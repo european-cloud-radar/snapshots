@@ -10545,10 +10545,10 @@
           "flavor": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/publicCloud.instance.InstanceFlavor"
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationFlavor"
               }
             ],
-            "description": "Dedicated flavor created for this reservation. Use its id when creating instances to consume the reserved capacity.",
+            "description": "Reserved flavor of the instance reservation and its original flavor. Create instances with the `id` of the reserved flavor to use the reserved capacity.",
             "readOnly": true
           },
           "location": {
@@ -10566,7 +10566,7 @@
             "type": "string"
           },
           "orderId": {
-            "description": "Identifier of the order linked to the instance reservation. Null until order is created during reservation creation process.",
+            "description": "Identifier of the order of the instance reservation. Null until the order is created.",
             "nullable": true,
             "readOnly": true,
             "type": "integer"
@@ -10586,6 +10586,106 @@
         },
         "type": "object"
       },
+      "publicCloud.instanceReservation.InstanceReservationFlavor": {
+        "description": "Reserved flavor of an instance reservation and the original flavor it copies",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.FlavorBandwidth"
+              }
+            ],
+            "description": "Network bandwidth of the reserved flavor in Mbit/s. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "disk": {
+            "description": "Size of the local root disk of the reserved flavor in GB. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "gpus": {
+            "description": "Number of physical GPUs of the reserved flavor. 0 for a flavor without GPU. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "id": {
+            "description": "Identifier of the reserved flavor. Create instances with it to use the reserved capacity. Null until the reserved flavor is created.",
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the reserved flavor. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "originalFlavorId": {
+            "description": "Identifier of the original flavor. Instances created with it do not use the reserved capacity.",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "originalFlavorName": {
+            "description": "Name of the original flavor",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ram": {
+            "description": "Amount of RAM of the reserved flavor in MB. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vcpus": {
+            "description": "Number of virtual CPUs of the reserved flavor. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationOriginalFlavorRef": {
+        "description": "Reference to the original flavor to reserve capacity for",
+        "properties": {
+          "originalFlavorId": {
+            "description": "Identifier of the original flavor to reserve capacity for. The reservation creates a reserved flavor that copies it.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "originalFlavorId"
+        ],
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationSortEnum": {
+        "description": "Field to sort capacity reservations by. `NAME`: `targetSpec.name`. `ID`: `id`. `REGION`: `targetSpec.location.region`. `ORIGINAL_FLAVOR_NAME`: name of the reserved public flavor. `DURATION`: `targetSpec.duration`. `STATUS`: `resourceStatus`, in alphabetical order. `START_TIME`: `currentState.startTime`. `END_TIME`: `currentState.endTime`.",
+        "enum": [
+          "DURATION",
+          "END_TIME",
+          "ID",
+          "NAME",
+          "ORIGINAL_FLAVOR_NAME",
+          "REGION",
+          "START_TIME",
+          "STATUS"
+        ],
+        "type": "string"
+      },
+      "publicCloud.instanceReservation.InstanceReservationSortOrderEnum": {
+        "description": "Order of a sort. `ASC`: ascending. `DESC`: descending.",
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string"
+      },
       "publicCloud.instanceReservation.InstanceReservationTargetSpec": {
         "description": "Desired instance reservation specification. User-controlled specification of an instance reservation: what flavor to reserve, how many instances, where and for how long.",
         "properties": {
@@ -10597,7 +10697,7 @@
           "flavor": {
             "allOf": [
               {
-                "$ref": "#/components/schemas/publicCloud.instance.InstanceFlavorRef"
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationOriginalFlavorRef"
               }
             ],
             "description": "Reference to the flavor to reserve capacity for"
