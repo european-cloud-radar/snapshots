@@ -1,0 +1,2423 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "networkDefense.RegionEnum": {
+        "description": "Representation of a Region",
+        "enum": [
+          "CA",
+          "EU",
+          "US"
+        ],
+        "type": "string"
+      },
+      "networkDefense.Vac.Event": {
+        "description": "DDoS mitigation event. It typically starts when the DDoS detection system sends an alert, and the traffic of the subnet is routed through the mitigation system (VAC).",
+        "properties": {
+          "endedAt": {
+            "description": "End date of the event. Null when the event is ongoing.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "startedAt": {
+            "description": "Start date of the event",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "subnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "IP subnet affected by the event",
+            "readOnly": true
+          },
+          "vectors": {
+            "description": "Attack vector",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.VectorsEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.EventsResponse": {
+        "description": "List of DDoS mitigation events",
+        "properties": {
+          "events": {
+            "description": "List of events",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.Vac.Event"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicyAsyncAdd": {
+        "description": "Fields to create a policy",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicySpecInput"
+              }
+            ],
+            "description": "Protection configuration to apply to the policy"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicyAsyncResource": {
+        "description": "A protection policy within a VAC resource. Changes are applied in the background, so its status shows whether the policy is ready or a change is still being applied.",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the current configuration, used to detect concurrent changes. Provide it on update to avoid overwriting another change.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Date and time the policy was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicyState"
+              }
+            ],
+            "description": "Configuration currently being enforced. Null while the policy is still being created (CREATING).",
+            "nullable": true,
+            "readOnly": true
+          },
+          "errorMessage": {
+            "description": "Details of the last error, set when the status is ERROR",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the policy",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Current status of the policy",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicySpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is being applied (CREATING, UPDATING or ERROR) it differs from currentState. Once READY it mirrors currentState. Null while the policy is being deleted.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time the policy was last updated",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicyAsyncResourceWithIAM": {
+        "description": "A protection policy within a VAC resource. Changes are applied in the background, so its status shows whether the policy is ready or a change is still being applied.",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the current configuration, used to detect concurrent changes. Provide it on update to avoid overwriting another change.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Date and time the policy was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicyState"
+              }
+            ],
+            "description": "Configuration currently being enforced. Null while the policy is still being created (CREATING).",
+            "nullable": true,
+            "readOnly": true
+          },
+          "errorMessage": {
+            "description": "Details of the last error, set when the status is ERROR",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the policy",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Current status of the policy",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicySpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is being applied (CREATING, UPDATING or ERROR) it differs from currentState. Once READY it mirrors currentState. Null while the policy is being deleted.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time the policy was last updated",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicyAsyncUpdate": {
+        "description": "Fields to update a policy",
+        "properties": {
+          "checksum": {
+            "description": "Checksum returned by the last read, used to detect concurrent changes. A stale value is rejected with HTTP 412.",
+            "nullable": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicySpecInput"
+              }
+            ],
+            "description": "Protection configuration to apply to the policy"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicySpec": {
+        "description": "Protection configuration of a policy: its name, the targets it protects, and the profile and sensitivity enforced on those targets",
+        "properties": {
+          "enabled": {
+            "description": "Whether the policy is active. A disabled policy keeps its configuration but does not protect any traffic.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the policy. Renaming it does not change the protection being enforced.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "profileId": {
+            "description": "Identifier of the protection profile, chosen from the available profile catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sensitivity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.SensitivityEnum"
+              }
+            ],
+            "description": "Protection sensitivity level",
+            "readOnly": true
+          },
+          "targets": {
+            "description": "The complete set of targets the policy protects, excluding the ones being removed. Only the PREFIX type is available today.",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.Vac.TargetDefinition"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicySpecInput": {
+        "description": "Protection configuration to apply to a policy: its name, the targets to protect, and the profile and sensitivity to enforce on them",
+        "properties": {
+          "enabled": {
+            "description": "Whether the policy is active. Defaults to true.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name for the policy. Renaming it does not change the protection being enforced.",
+            "type": "string"
+          },
+          "profileId": {
+            "description": "Identifier of the protection profile, chosen from the available profile catalog",
+            "type": "string"
+          },
+          "sensitivity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.SensitivityEnum"
+              }
+            ],
+            "description": "Protection sensitivity level"
+          },
+          "targets": {
+            "description": "The complete set of targets to protect. Every write fully replaces the previous set: omitting this field or sending an empty list removes every target. At most 1000 entries. Changing only the targets is always accepted, even while another change is still being applied.",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.Vac.TargetDefinition"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "profileId",
+          "sensitivity"
+        ],
+        "type": "object"
+      },
+      "networkDefense.Vac.PolicyState": {
+        "description": "Protection configuration currently enforced by a policy, including the targets it currently holds, together with the read-only details of the enforced deployment",
+        "properties": {
+          "enabled": {
+            "description": "Whether the policy is active. A disabled policy keeps its configuration but does not protect any traffic.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the policy. Renaming it does not change the protection being enforced.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "profileId": {
+            "description": "Identifier of the protection profile, chosen from the available profile catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "profileVersion": {
+            "description": "Version of the enforced configuration, increased each time a change is applied",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sensitivity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.SensitivityEnum"
+              }
+            ],
+            "description": "Protection sensitivity level",
+            "readOnly": true
+          },
+          "serviceId": {
+            "description": "Identifier of the VAC resource this policy belongs to",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "targets": {
+            "description": "The targets currently held by the policy, each with the status of every prefix it protects. Also includes the targets removed from the configuration that are still being taken down, so it can list more targets than the configuration does.",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.Vac.TargetState"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.PrefixDefinition": {
+        "description": "A PREFIX target: a single IP range in CIDR notation",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "CIDR notation, for example `192.0.2.0/24`"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.Profile": {
+        "description": "A VAC profile: an expert-curated protection configuration for a workload type, for example DNS server, web server. Read-only catalog entry, filtered by per-customer eligibility.",
+        "properties": {
+          "description": {
+            "description": "Human-readable description of the profile's intended use case",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the profile",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Profile name, for example `DNS server`",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sensitivities": {
+            "description": "Sensitivity levels offered for this profile",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.Vac.SensitivityEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.ProfileStateEnum"
+              }
+            ],
+            "description": "Lifecycle state of the profile. Only RETIRED blocks new policy assignments.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.ProfileStateEnum": {
+        "description": "Lifecycle state of a VAC profile. Only RETIRED blocks new policy assignments. BETA and DEPRECATED profiles remain selectable.",
+        "enum": [
+          "ACTIVE",
+          "BETA",
+          "DEPRECATED",
+          "RETIRED"
+        ],
+        "type": "string"
+      },
+      "networkDefense.Vac.ResolvedPrefix": {
+        "description": "One IP prefix protected by a target, with its current status",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "CIDR notation, for example `192.0.2.0/24`",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.TargetStatusEnum"
+              }
+            ],
+            "description": "Current status of this prefix",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.Resource": {
+        "description": "A VAC resource groups your anti-DDoS protection policies. It holds no protection settings of its own, so its status only reflects whether it is being deleted.",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the resource was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name you chose for the resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Current status of the resource. For a VAC resource this is only ever READY or DELETING.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time the resource was last updated",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.ResourceUpdate": {
+        "description": "Fields that can be changed on a VAC resource",
+        "properties": {
+          "name": {
+            "description": "New name for the resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "networkDefense.Vac.ResourceWithIAM": {
+        "description": "A VAC resource groups your anti-DDoS protection policies. It holds no protection settings of its own, so its status only reflects whether it is being deleted.",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the resource was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name you chose for the resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Current status of the resource. For a VAC resource this is only ever READY or DELETING.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time the resource was last updated",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.SensitivityEnum": {
+        "description": "Protection sensitivity level chosen for a policy. A higher sensitivity means tighter detection thresholds and a more aggressive mitigation profile.",
+        "enum": [
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ],
+        "type": "string"
+      },
+      "networkDefense.Vac.TargetDefinition": {
+        "description": "One target declared in a policy's configuration: what the policy protects. A target is identified by its value, not by an identifier. Only the PREFIX type is available today, so the prefix field must be set.",
+        "properties": {
+          "prefix": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PrefixDefinition"
+              }
+            ],
+            "description": "The IP range for the PREFIX target"
+          }
+        },
+        "required": [
+          "prefix"
+        ],
+        "type": "object"
+      },
+      "networkDefense.Vac.TargetState": {
+        "description": "One target currently held by a policy, with the status of every IP prefix it protects. A target listed here but no longer present in the policy's configuration is being taken down: its prefixes stay DELETING until they are cleared.",
+        "properties": {
+          "id": {
+            "description": "Read-only target identifier. It is not part of the policy configuration: a target is declared by its value.",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "prefix": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.PrefixDefinition"
+              }
+            ],
+            "description": "The IP range, set when the target type is PREFIX",
+            "nullable": true,
+            "readOnly": true
+          },
+          "resolved": {
+            "description": "The IP prefixes this target currently protects, each with its status. A PREFIX target always has exactly one entry.",
+            "items": {
+              "$ref": "#/components/schemas/networkDefense.Vac.ResolvedPrefix"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.TargetTypeEnum"
+              }
+            ],
+            "description": "Type of target, which determines which definition field is set",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.TargetStatusEnum": {
+        "description": "Status of a single protected prefix within a policy. Each target protects one or more prefixes, each carrying this status.",
+        "enum": [
+          "ACTIVE",
+          "DELETING",
+          "PENDING"
+        ],
+        "type": "string"
+      },
+      "networkDefense.Vac.TargetTypeEnum": {
+        "description": "Type of a policy target. Only PREFIX (a single CIDR range) is available today. Other types will be added in the future.",
+        "enum": [
+          "PREFIX"
+        ],
+        "type": "string"
+      },
+      "networkDefense.Vac.TrafficResponse": {
+        "description": "DDoS mitigation traffic statistics. All arrays have the same length. The Nth item of the dropped or passed arrays matches the Nth timestamp.",
+        "properties": {
+          "bps": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.TrafficResponseData"
+              }
+            ],
+            "description": "Bits per seconds statistics",
+            "readOnly": true
+          },
+          "pps": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/networkDefense.Vac.TrafficResponseData"
+              }
+            ],
+            "description": "Packets per seconds statistics",
+            "readOnly": true
+          },
+          "timestamps": {
+            "description": "Timestamps of the statistics points",
+            "items": {
+              "format": "date-time",
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.Vac.TrafficResponseData": {
+        "description": "DDoS mitigation traffic statistics",
+        "properties": {
+          "dropped": {
+            "description": "Volume of traffic dropped by the VAC (DDoS protection)",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "passed": {
+            "description": "Volume of traffic which was not dropped by the VAC (DDoS protection)",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "networkDefense.VectorsEnum": {
+        "description": "Network Defense DDoS attack vectors",
+        "enum": [
+          "CHARGEN",
+          "DNS",
+          "DNS_TO_OVH",
+          "FRAGMENT",
+          "ICMP",
+          "IP_NULL",
+          "NTP",
+          "OTHER",
+          "TCP_ACK",
+          "TCP_FIN",
+          "TCP_NULL",
+          "TCP_PSH",
+          "TCP_RST",
+          "TCP_SYN",
+          "UDP",
+          "VECTOR_TYPE_UNSPECIFIED"
+        ],
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.ca.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.ca.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "3292275fce398e01",
+        "x-client-secret": "de32e5bf62d8a4192f2a38282b4f31de"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/networkDefense/vac/event": {
+      "get": {
+        "description": "Returns the detection events of the VAC DDoS protection, with their start and end dates and attack vectors when available. Filter by date range, region or subnet. Ongoing events, not finished, can be requested on their own.",
+        "operationId": "getVacEvents",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Query events which started after the given date",
+            "in": "query",
+            "name": "after",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Query events which ended before the given date",
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Query for ongoing events only. If this is set, `after` and `before` parameters are ignored.",
+            "in": "query",
+            "name": "ongoingOnly",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Query events for the given region",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "$ref": "#/components/schemas/networkDefense.RegionEnum"
+            }
+          },
+          {
+            "description": "Query events for the given subnets",
+            "in": "query",
+            "name": "subnets",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/ipBlock"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.EventsResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List VAC detection events",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Observability"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ip:apiovh:networkDefense/vac/event/get",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/networkDefense/vac/reference/profile": {
+      "get": {
+        "description": "Returns the list of VAC DDoS protection network traffic profiles available to the account. Every profile is an expert-curated configuration for a workload type, such as a VPN or a Web Server, with the sensitivity levels it offers. A RETIRED profile cannot be assigned to a policy.",
+        "operationId": "getAllVacProfiles",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/networkDefense.Vac.Profile"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List VAC network traffic profiles",
+        "tags": [
+          "Reference"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "References@@@10"
+          ]
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/networkDefense/vac/reference/profile/{profileId}": {
+      "get": {
+        "description": "Returns a VAC DDoS protection network traffic profile with its name, description, sensitivity levels and lifecycle state.",
+        "operationId": "getVacProfile",
+        "parameters": [
+          {
+            "description": "Profile ID",
+            "in": "path",
+            "name": "profileId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.Profile"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ProfileDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ProfileDoesNotExist",
+                      "message": "Profile {{.profileId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a VAC network traffic profile",
+        "tags": [
+          "Reference"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "References@@@20"
+          ]
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/networkDefense/vac/resource": {
+      "get": {
+        "description": "Returns the list of VAC DDoS protection resources within the account. Every resource groups policies, profile and sensitivity with target IP address prefixes in order to tune detection and mitigation rules.",
+        "operationId": "getAllVacResources",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/networkDefense.Vac.ResourceWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List VAC resources",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Services@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/networkDefense/vac/resource/{resourceName}": {
+      "get": {
+        "description": "Returns a VAC DDoS protection resource with its name, status and creation and update dates. The status is READY, or DELETING while the resource is being removed.",
+        "operationId": "getVacResource",
+        "parameters": [
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.ResourceWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ServiceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ServiceDoesNotExist",
+                      "message": "VAC service {{.serviceId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a VAC resource",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Services@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Changes the name of a VAC DDoS protection resource. No other field can be updated through this call.",
+        "operationId": "editVacResource",
+        "parameters": [
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/networkDefense.Vac.ResourceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.Resource"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::FieldTooLong": {
+                    "value": {
+                      "class": "Client::BadRequest::FieldTooLong",
+                      "message": "Field {{.field}} must be at most {{.maxLength}} bytes."
+                    }
+                  },
+                  "Client::BadRequest::ImmutableField": {
+                    "value": {
+                      "class": "Client::BadRequest::ImmutableField",
+                      "message": "Field {{.field}} cannot be changed."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ServiceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ServiceDoesNotExist",
+                      "message": "VAC service {{.serviceId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Rename a VAC resource",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Services@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/networkDefense/vac/resource/{resourceName}/policy": {
+      "get": {
+        "description": "Returns the list of policies within a VAC DDoS protection resource. Every policy applies a profile and a sensitivity level to target IP address prefixes, and carries the configuration requested and the one currently enforced.",
+        "operationId": "getAllVacPolicies",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          },
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncResourceWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List VAC policies",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Configuration@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/policy/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Creates a policy within a VAC DDoS protection resource, applying a profile and a sensitivity level to target IP address prefixes in order to tune detection and mitigation rules. Async call, follow resourceStatus for operation progress. A target whose prefix carries protection settings that were not set via a policy is refused, unless you send force=true to overwrite them.",
+        "operationId": "createVacPolicy",
+        "parameters": [
+          {
+            "description": "Overwrite the protection settings that were not set via a policy on the targets this request adds. Without it, such a request is refused. The previous settings are lost: you cannot restore them yourself. The `force` flag is not stored in the policy spec.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncAdd"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncResource"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::DuplicateTarget": {
+                    "value": {
+                      "class": "Client::BadRequest::DuplicateTarget",
+                      "message": "Target {{.prefix}} is declared more than once."
+                    }
+                  },
+                  "Client::BadRequest::InvalidPrefix": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidPrefix",
+                      "message": "'{{.prefix}}' is not a valid prefix, e.g. 192.0.2.0/24."
+                    }
+                  },
+                  "Client::BadRequest::ProfileDoesNotExist": {
+                    "value": {
+                      "class": "Client::BadRequest::ProfileDoesNotExist",
+                      "message": "Profile {{.profileId}} does not exist."
+                    }
+                  },
+                  "Client::BadRequest::ProfileNotAssignable": {
+                    "value": {
+                      "class": "Client::BadRequest::ProfileNotAssignable",
+                      "message": "The profile and sensitivity can no longer be assigned. Read the profile again and retry."
+                    }
+                  },
+                  "Client::BadRequest::ProfileRetired": {
+                    "value": {
+                      "class": "Client::BadRequest::ProfileRetired",
+                      "message": "Profile {{.profileId}} is retired and cannot be assigned to a policy."
+                    }
+                  },
+                  "Client::BadRequest::RequiredField": {
+                    "value": {
+                      "class": "Client::BadRequest::RequiredField",
+                      "message": "Field {{.field}} is required."
+                    }
+                  },
+                  "Client::BadRequest::SensitivityNotDefined": {
+                    "value": {
+                      "class": "Client::BadRequest::SensitivityNotDefined",
+                      "message": "Profile {{.profileId}} does not define sensitivity {{.sensitivity}}."
+                    }
+                  },
+                  "Client::BadRequest::TooManyTargets": {
+                    "value": {
+                      "class": "Client::BadRequest::TooManyTargets",
+                      "message": "A policy can declare at most {{.maxTargets}} targets."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Forbidden::DestinationNotAllowed": {
+                    "value": {
+                      "class": "Client::Forbidden::DestinationNotAllowed",
+                      "message": "You are not allowed to protect the requested prefixes."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 403 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ServiceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ServiceDoesNotExist",
+                      "message": "VAC service {{.serviceId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::PolicyNameAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::PolicyNameAlreadyExists",
+                      "message": "A policy named '{{.name}}' already exists in this VAC service."
+                    }
+                  },
+                  "Client::Conflict::PrefixAlreadyAssigned": {
+                    "value": {
+                      "class": "Client::Conflict::PrefixAlreadyAssigned",
+                      "message": "Prefix {{.prefix}} is already protected by another policy."
+                    }
+                  },
+                  "Client::Conflict::QuotaExceeded": {
+                    "value": {
+                      "class": "Client::Conflict::QuotaExceeded",
+                      "message": "VAC service {{.serviceId}} already holds the maximum of {{.limit}} policies."
+                    }
+                  },
+                  "Client::Conflict::ResourceBusy": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceBusy",
+                      "message": "Resource {{.resourceId}} is being applied or deleted."
+                    }
+                  },
+                  "Client::Conflict::UnmanagedConfiguration": {
+                    "value": {
+                      "class": "Client::Conflict::UnmanagedConfiguration",
+                      "message": "Prefixes {{.prefixes}} carry protection settings that were not set via a policy. Retry with force=true to overwrite them."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a VAC policy",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Configuration@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/policy/create",
+            "required": true
+          },
+          {
+            "name": "ip:apiovh:networkDefense/vac/protect",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/networkDefense/vac/resource/{resourceName}/policy/{policyId}": {
+      "delete": {
+        "description": "Deletes a policy from a VAC DDoS protection resource. All settings of linked target IP address prefixes return to their default states.",
+        "operationId": "deleteVacPolicy",
+        "parameters": [
+          {
+            "description": "Policy ID",
+            "in": "path",
+            "name": "policyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncResource"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::PolicyDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::PolicyDoesNotExist",
+                      "message": "Policy {{.policyId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceBusy": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceBusy",
+                      "message": "Resource {{.resourceId}} is being applied or deleted."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a VAC policy",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Configuration@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/policy/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns a policy with the configuration requested and the one currently enforced, including the status of every protected IP address prefix.",
+        "operationId": "getVacPolicy",
+        "parameters": [
+          {
+            "description": "Policy ID",
+            "in": "path",
+            "name": "policyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncResourceWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::PolicyDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::PolicyDoesNotExist",
+                      "message": "Policy {{.policyId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a VAC policy",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Configuration@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/policy/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Updates the name, enabled state, targets, profile and sensitivity level of a policy. The targets sent fully replace the previous ones: an omitted or empty list of targets removes every target from the policy. Removed target IPs reset their VAC DDoS protection settings to the default state. Send the checksum from the last read. A stale value is rejected. A new target whose prefix carries protection settings that were not set via a policy is refused, unless you send force=true to overwrite them.",
+        "operationId": "editVacPolicy",
+        "parameters": [
+          {
+            "description": "Overwrite the protection settings that were not set via a policy on the targets this request adds. Without it, such a request is refused. The previous settings are lost: you cannot restore them yourself. The `force` flag is not stored in the policy spec.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Policy ID",
+            "in": "path",
+            "name": "policyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Resource name",
+            "in": "path",
+            "name": "resourceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.PolicyAsyncResource"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::DuplicateTarget": {
+                    "value": {
+                      "class": "Client::BadRequest::DuplicateTarget",
+                      "message": "Target {{.prefix}} is declared more than once."
+                    }
+                  },
+                  "Client::BadRequest::InvalidPrefix": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidPrefix",
+                      "message": "'{{.prefix}}' is not a valid prefix, e.g. 192.0.2.0/24."
+                    }
+                  },
+                  "Client::BadRequest::ProfileDoesNotExist": {
+                    "value": {
+                      "class": "Client::BadRequest::ProfileDoesNotExist",
+                      "message": "Profile {{.profileId}} does not exist."
+                    }
+                  },
+                  "Client::BadRequest::ProfileNotAssignable": {
+                    "value": {
+                      "class": "Client::BadRequest::ProfileNotAssignable",
+                      "message": "The profile and sensitivity can no longer be assigned. Read the profile again and retry."
+                    }
+                  },
+                  "Client::BadRequest::ProfileRetired": {
+                    "value": {
+                      "class": "Client::BadRequest::ProfileRetired",
+                      "message": "Profile {{.profileId}} is retired and cannot be assigned to a policy."
+                    }
+                  },
+                  "Client::BadRequest::RequiredField": {
+                    "value": {
+                      "class": "Client::BadRequest::RequiredField",
+                      "message": "Field {{.field}} is required."
+                    }
+                  },
+                  "Client::BadRequest::SensitivityNotDefined": {
+                    "value": {
+                      "class": "Client::BadRequest::SensitivityNotDefined",
+                      "message": "Profile {{.profileId}} does not define sensitivity {{.sensitivity}}."
+                    }
+                  },
+                  "Client::BadRequest::TooManyTargets": {
+                    "value": {
+                      "class": "Client::BadRequest::TooManyTargets",
+                      "message": "A policy can declare at most {{.maxTargets}} targets."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Forbidden::DestinationNotAllowed": {
+                    "value": {
+                      "class": "Client::Forbidden::DestinationNotAllowed",
+                      "message": "You are not allowed to protect the requested prefixes."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 403 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::PolicyDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::PolicyDoesNotExist",
+                      "message": "Policy {{.policyId}} does not exist."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::PolicyNameAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::PolicyNameAlreadyExists",
+                      "message": "A policy named '{{.name}}' already exists in this VAC service."
+                    }
+                  },
+                  "Client::Conflict::PrefixAlreadyAssigned": {
+                    "value": {
+                      "class": "Client::Conflict::PrefixAlreadyAssigned",
+                      "message": "Prefix {{.prefix}} is already protected by another policy."
+                    }
+                  },
+                  "Client::Conflict::ResourceBusy": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceBusy",
+                      "message": "Resource {{.resourceId}} is being applied or deleted."
+                    }
+                  },
+                  "Client::Conflict::TargetAlreadyDeclared": {
+                    "value": {
+                      "class": "Client::Conflict::TargetAlreadyDeclared",
+                      "message": "Target {{.prefix}} is already declared on this policy."
+                    }
+                  },
+                  "Client::Conflict::UnmanagedConfiguration": {
+                    "value": {
+                      "class": "Client::Conflict::UnmanagedConfiguration",
+                      "message": "Prefixes {{.prefixes}} carry protection settings that were not set via a policy. Retry with force=true to overwrite them."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::PreconditionFailed::InvalidChecksum": {
+                    "value": {
+                      "class": "Client::PreconditionFailed::InvalidChecksum",
+                      "message": "The policy changed since it was read. Get it again and resend the update with its new checksum."
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 412 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a VAC policy",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Configuration@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vac:apiovh:resource/policy/edit",
+            "required": true
+          },
+          {
+            "name": "ip:apiovh:networkDefense/vac/protect",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/networkDefense/vac/traffic": {
+      "get": {
+        "description": "Returns the traffic dropped and passed by the VAC DDoS protection after a detection event. Request by subnet, IPv4 /32 or IPv6 /64 CIDR, in bits and packets per second, over a date range.",
+        "operationId": "getVacTraffic",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Query statistics after the given date",
+            "in": "query",
+            "name": "after",
+            "required": true,
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Query statistics before the given date",
+            "in": "query",
+            "name": "before",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Query statistics for the given subnet (currently, only IPv4/32 or IPv6/64 are supported)",
+            "in": "query",
+            "name": "subnet",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/networkDefense.Vac.TrafficResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get VAC traffic statistics",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Anti-DDoS",
+            "Observability"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ip:apiovh:networkDefense/vac/traffic/get",
+            "required": false
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.ca.ovhcloud.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Missing description",
+      "name": "Reference",
+      "x-tag-expanded": false
+    }
+  ]
+}

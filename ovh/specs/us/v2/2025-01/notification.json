@@ -1,0 +1,3441 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.Task": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskProgress": {
+        "description": "Detailed information about an asynchronous operation progress steps",
+        "properties": {
+          "name": {
+            "description": "Progress step name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current status of the progress step",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskStatusEnum": {
+        "description": "Current status of a task",
+        "enum": [
+          "DONE",
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.TaskWithInputs_notification.contactMean.TaskInputs": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "inputs": {
+            "$ref": "#/components/schemas/notification.contactMean.TaskInputs"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "inputs"
+        ],
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "notification.SortOrderEnum": {
+        "description": "Choose how to order some results",
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string"
+      },
+      "notification.contactMean.ContactMean": {
+        "description": "A contact mean",
+        "properties": {
+          "createdAt": {
+            "description": "Date at which the contact mean was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentTasks": {
+            "description": "Task to do on this contact mean",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "default": {
+            "description": "Is this the default contact mean",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Arbitrary description for this contact mean",
+            "nullable": true,
+            "type": "string"
+          },
+          "email": {
+            "description": "When type is EMAIL, the email address this contact mean uses",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "error": {
+            "description": "When status is ERROR, details about the error",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the contact mean",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.contactMean.StatusEnum"
+              }
+            ],
+            "description": "Status of the contact mean"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.contactMean.TypeEnum"
+              }
+            ],
+            "description": "Type of the contact mean",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "notification.contactMean.ContactMeanTypeEnum": {
+        "description": "Type of a contact mean",
+        "enum": [
+          "EMAIL"
+        ],
+        "type": "string"
+      },
+      "notification.contactMean.PostInput": {
+        "description": "Payload to create a new contact mean",
+        "properties": {
+          "description": {
+            "description": "Arbitrary description for this contact mean",
+            "nullable": true,
+            "type": "string"
+          },
+          "email": {
+            "description": "When type is EMAIL, the email address that will be used",
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.contactMean.TypeEnum"
+              }
+            ],
+            "description": "Type of the contact mean to create"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "notification.contactMean.StatusEnum": {
+        "description": "Status of a contact mean",
+        "enum": [
+          "DISABLED",
+          "ERROR",
+          "TO_VALIDATE",
+          "VALID"
+        ],
+        "type": "string"
+      },
+      "notification.contactMean.TaskInputs": {
+        "description": "Contact mean task input",
+        "properties": {
+          "otp": {
+            "description": "The OTP received by your contact mean to validate it",
+            "type": "string"
+          },
+          "resendOTP": {
+            "description": "Specify a new date in order to request a new OTP (for terraform compatibility)",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "notification.contactMean.TypeEnum": {
+        "description": "Type of a contact mean",
+        "enum": [
+          "EMAIL"
+        ],
+        "type": "string"
+      },
+      "notification.contactMean.ValidateInput": {
+        "description": "Payload to validate the contact mean",
+        "properties": {
+          "otp": {
+            "description": "The OTP received by your contact mean to validate it",
+            "type": "string"
+          }
+        },
+        "required": [
+          "otp"
+        ],
+        "type": "object"
+      },
+      "notification.history.Attachment": {
+        "description": "Attachment linked to a notification (full version)",
+        "properties": {
+          "contentType": {
+            "description": "Content type of the attachment",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the attachment",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sizeBytes": {
+            "description": "Size of the attachment, in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "url": {
+            "description": "URL to use to download the attachment",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "notification.history.Contact": {
+        "description": "Contact attempt made for a notification",
+        "properties": {
+          "error": {
+            "description": "Error encountered when attempting this contact",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the contact",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sentAt": {
+            "description": "Date at which this contact happened",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.history.ContactStatusEnum"
+              }
+            ],
+            "description": "Status of the contact",
+            "readOnly": true
+          },
+          "to": {
+            "description": "Destination of this contact attempt",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.contactMean.ContactMeanTypeEnum"
+              }
+            ],
+            "description": "Type of the contact mean used",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "notification.history.ContactStatusEnum": {
+        "description": "Status of a notification contact attempt",
+        "enum": [
+          "BOUNCED",
+          "DELIVERED",
+          "DROPPED",
+          "QUEUED",
+          "SENT"
+        ],
+        "type": "string"
+      },
+      "notification.history.Notification": {
+        "description": "Notification sent to this account",
+        "properties": {
+          "attachments": {
+            "description": "Attachments linked to this notification",
+            "items": {
+              "$ref": "#/components/schemas/notification.history.Attachment"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "categories": {
+            "description": "Categories of the notification",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "contacts": {
+            "description": "Contact attempts made for this notification",
+            "items": {
+              "$ref": "#/components/schemas/notification.history.Contact"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "createdAt": {
+            "description": "Date at which the notification was sent",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "html": {
+            "description": "HTML text of the notification",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the notification",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priority": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.history.NotificationPriorityEnum"
+              }
+            ],
+            "description": "Priority of the notification",
+            "readOnly": true
+          },
+          "summary": {
+            "description": "Summary of the notification",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Tags of the notification",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "text": {
+            "description": "Raw text of the notification",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "title": {
+            "description": "Title of the notification",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "notification.history.NotificationPriorityEnum": {
+        "description": "Priority of a notification",
+        "enum": [
+          "HIGH",
+          "LOW",
+          "MEDIUM"
+        ],
+        "type": "string"
+      },
+      "notification.history.TagFilter": {
+        "description": "Notification tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.history.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "notification.history.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "notification.reference.Reference": {
+        "description": "Reference data for /notification",
+        "properties": {
+          "categories": {
+            "description": "Available notification categories",
+            "items": {
+              "$ref": "#/components/schemas/notification.reference.ReferenceCategory"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "priorities": {
+            "description": "Available notification priorities",
+            "items": {
+              "$ref": "#/components/schemas/notification.reference.ReferencePriority"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "notification.reference.ReferenceCategory": {
+        "description": "Category of a notification",
+        "properties": {
+          "description": {
+            "description": "Category description",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Category name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "notification.reference.ReferencePriority": {
+        "description": "Priority of a notification",
+        "properties": {
+          "description": {
+            "description": "Priority description",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.history.NotificationPriorityEnum"
+              }
+            ],
+            "description": "Priority name",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "notification.routing.PostInput": {
+        "description": "A routing",
+        "properties": {
+          "active": {
+            "description": "Whether this routing is currently active",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the routing",
+            "type": "string"
+          },
+          "rules": {
+            "description": "Type of the contact mean",
+            "items": {
+              "$ref": "#/components/schemas/notification.routing.Rule"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "active",
+          "name",
+          "rules"
+        ],
+        "type": "object"
+      },
+      "notification.routing.Routing": {
+        "description": "A routing",
+        "properties": {
+          "active": {
+            "description": "Whether this routing is currently active",
+            "type": "boolean"
+          },
+          "createdAt": {
+            "description": "Date at which the routing was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the routing",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the routing",
+            "type": "string"
+          },
+          "rules": {
+            "description": "Type of the contact mean",
+            "items": {
+              "$ref": "#/components/schemas/notification.routing.Rule"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "notification.routing.Rule": {
+        "description": "A routing",
+        "properties": {
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.routing.RuleCondition"
+              }
+            ],
+            "description": "Condition for the route to match"
+          },
+          "contactMeans": {
+            "description": "Contact means to route the nofitications to",
+            "items": {
+              "$ref": "#/components/schemas/notification.routing.RuleContactMean"
+            },
+            "type": "array"
+          },
+          "continue": {
+            "description": "Wheter the processing stops at this rule, if it matches",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "condition",
+          "contactMeans",
+          "continue"
+        ],
+        "type": "object"
+      },
+      "notification.routing.RuleCondition": {
+        "description": "A routing",
+        "properties": {
+          "category": {
+            "description": "Notification categories, the rule will be valid if one of the categories matches, if not empty",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "priority": {
+            "description": "Notification priorities, the rule will be valid if one of the priorities matches, if not empty",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "notification.routing.RuleContactMean": {
+        "description": "A routing",
+        "properties": {
+          "email": {
+            "description": "When type is EMAIL, the email address this contact mean uses",
+            "readOnly": true,
+            "type": "string"
+          },
+          "error": {
+            "description": "When status is ERROR, details about the error",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the contact mean",
+            "format": "uuid",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.contactMean.StatusEnum"
+              }
+            ],
+            "description": "Status of the contact mean",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/notification.contactMean.TypeEnum"
+              }
+            ],
+            "description": "Type of the contact mean",
+            "readOnly": true
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "type": "object"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/notification/contactMean": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "List the contact means": {
+                    "summary": "Dump of the contact means",
+                    "value": [
+                      {
+                        "createdAt": "2025-02-01T12:00:00+00:00",
+                        "currentTasks": [
+                          {
+                            "id": "f106647f-3750-4500-abb9-923386eb9d0b",
+                            "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/f106647f-3750-4500-abb9-923386eb9d0b",
+                            "status": "WAITING_USER_INPUT",
+                            "type": "ContactMeanOTPValidation"
+                          }
+                        ],
+                        "default": false,
+                        "description": "Email1",
+                        "email": "email1@example.com",
+                        "error": null,
+                        "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                        "status": "VALID",
+                        "type": "EMAIL"
+                      },
+                      {
+                        "createdAt": "2025-02-01T12:00:00+00:00",
+                        "currentTasks": [],
+                        "default": false,
+                        "description": "Email2",
+                        "email": "email2@example.com",
+                        "error": null,
+                        "id": "b202eff2-4885-4133-85c8-6a7f887e2cc8",
+                        "status": "VALID",
+                        "type": "EMAIL"
+                      },
+                      {
+                        "createdAt": "2025-03-01T12:00:00+00:00",
+                        "currentTasks": [],
+                        "default": false,
+                        "description": "Email3",
+                        "email": "email3@example.com",
+                        "error": null,
+                        "id": "6c31ab9f-7a5b-490a-95f4-0f99791cd998",
+                        "status": "DISABLED",
+                        "type": "EMAIL"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::CursorParametersConflict": {
+                    "value": {
+                      "class": "Client::BadRequest::CursorParametersConflict",
+                      "message": "Provided cursor and received parameters are conflicting"
+                    }
+                  },
+                  "Client::BadRequest::InvalidCursor": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidCursor",
+                      "message": "Provided cursor is invalid"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve every contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Create an email contact mean": {
+                  "summary": "Input needed to create the contact mean",
+                  "value": {
+                    "description": "The boss' email",
+                    "email": "boss@example.com",
+                    "type": "EMAIL"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/notification.contactMean.PostInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Created contact mean": {
+                    "summary": "Created contact mean using the input payload",
+                    "value": {
+                      "createdAt": "2025-04-01T12:00:00+00:00",
+                      "currentTasks": [],
+                      "default": false,
+                      "description": "The boss' email",
+                      "email": "boss@example.com",
+                      "error": null,
+                      "id": "f106647f-3750-4500-abb9-923386eb9d0b",
+                      "status": "TO_VALIDATE",
+                      "type": "EMAIL"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::ContactMeanAlreadyExists": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanAlreadyExists",
+                      "message": "You already have a contact mean with type {{.type}} and destination {{.destination}}"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanCreationMissingDestination": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanCreationMissingDestination",
+                      "message": "Cannot create a {{.type}} contact mean without filling the {{.missingKey}} key"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanInvalidDescription": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanInvalidDescription",
+                      "message": "The contact mean description is not valid (it cannot be empty)"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanValidationThresholdReached": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationThresholdReached",
+                      "message": "You cannot process another validation yet"
+                    }
+                  },
+                  "Client::BadRequest::InvalidEmailAddress": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidEmailAddress",
+                      "message": "Invalid email address provided"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/notification/contactMean/{contactMeanId}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete the contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get a contact mean": {
+                    "summary": "Dump of a contact mean",
+                    "value": {
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "currentTasks": [
+                        {
+                          "id": "f106647f-3750-4500-abb9-923386eb9d0b",
+                          "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/f106647f-3750-4500-abb9-923386eb9d0b",
+                          "status": "WAITING_USER_INPUT",
+                          "type": "ContactMeanOTPValidation"
+                        }
+                      ],
+                      "default": false,
+                      "description": "Email1",
+                      "email": "email1@example.com",
+                      "error": null,
+                      "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                      "status": "VALID",
+                      "type": "EMAIL"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve information about a contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Update a contact mean status": {
+                  "summary": "Input needed to update a contact mean",
+                  "value": {
+                    "description": "New description",
+                    "status": "DISABLED"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Updated contact mean": {
+                    "summary": "Updated contact mean using the input payload",
+                    "value": {
+                      "createdAt": "2025-04-01T12:00:00+00:00",
+                      "currentTasks": [],
+                      "default": false,
+                      "description": "The boss' email",
+                      "email": "boss@example.com",
+                      "error": null,
+                      "id": "f106647f-3750-4500-abb9-923386eb9d0b",
+                      "status": "DISABLED",
+                      "type": "EMAIL"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::ContactMeanDefaultRO": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanDefaultRO",
+                      "message": "Cannot alter the default contact mean"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanInvalidDescription": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanInvalidDescription",
+                      "message": "The contact mean description is not valid (it cannot be empty)"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanStatusChangeForbidden": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanStatusChangeForbidden",
+                      "message": "Status change is only possible between VALID and DISABLED"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/notification/contactMean/{contactMeanId}/restartValidation": {
+      "post": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Contact mean after restart": {
+                    "summary": "The contact mean after its validation process has been restarted",
+                    "value": {
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "currentTasks": [
+                        {
+                          "id": "f106647f-3750-4500-abb9-923386eb9d0b",
+                          "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/f106647f-3750-4500-abb9-923386eb9d0b",
+                          "status": "WAITING_USER_INPUT",
+                          "type": "ContactMeanOTPValidation"
+                        }
+                      ],
+                      "default": false,
+                      "description": "Email1",
+                      "email": "email1@example.com",
+                      "error": null,
+                      "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                      "status": "TO_VALIDATE",
+                      "type": "EMAIL"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::ContactMeanDefaultRO": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanDefaultRO",
+                      "message": "Cannot alter the default contact mean"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanInvalidStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanInvalidStatus",
+                      "message": "The contact mean {{.contactMeanID}} has the wrong status for this call (got {{.gotStatus}}, wanted {{.expectedStatus}})"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanValidationThresholdReached": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationThresholdReached",
+                      "message": "You cannot process another validation yet"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanWaitBetweenValidations": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanWaitBetweenValidations",
+                      "message": "You cannot start another validation yet"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Restart the validation process for this contact mean, if you did not receive the OTP",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/restartValidation",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/notification/contactMean/{contactMeanId}/task": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "List the tasks": {
+                    "summary": "Dump of the tasks",
+                    "value": [
+                      {
+                        "createdAt": "2025-01-01T00:00:00+00:00",
+                        "errors": [],
+                        "finishedAt": "2025-01-03T00:00:00+00:00",
+                        "id": "019817d6-f40f-74ae-a6c6-2e1b6644c794",
+                        "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/019817d6-f40f-74ae-a6c6-2e1b6644c794",
+                        "message": "Validation task for contact mean 019817d6-f40f-74ae-a6c6-2e1b6644c794, awaiting for OTP",
+                        "progress": [],
+                        "startedAt": "2025-01-02T00:00:00+00:00",
+                        "status": "RUNNING",
+                        "type": "ContactMeanOTPValidation",
+                        "updatedAt": "2025-01-03T00:00:00+00:00"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidCursor": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidCursor",
+                      "message": "Provided cursor is invalid"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the list of tasks on a contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/notification/contactMean/{contactMeanId}/task/{taskId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "List the tasks": {
+                    "summary": "Dump of the tasks",
+                    "value": {
+                      "createdAt": "2025-01-01T00:00:00+00:00",
+                      "errors": [],
+                      "finishedAt": "2025-01-03T00:00:00+00:00",
+                      "id": "019817d6-f40f-74ae-a6c6-2e1b6644c794",
+                      "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/019817d6-f40f-74ae-a6c6-2e1b6644c794",
+                      "message": "Validation task for contact mean 019817d6-f40f-74ae-a6c6-2e1b6644c794, awaiting for OTP",
+                      "progress": [],
+                      "startedAt": "2025-01-02T00:00:00+00:00",
+                      "status": "RUNNING",
+                      "type": "ContactMeanOTPValidation",
+                      "updatedAt": "2025-01-03T00:00:00+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  },
+                  "Client::NotFound::ContactMeanTaskNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanTaskNotFound",
+                      "message": "Contact mean task {{.contactMeanTaskID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task on a contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Update a task": {
+                  "summary": "Input for this task",
+                  "value": {
+                    "inputs": {
+                      "otp": "a1b2c3",
+                      "resendOTP": "2025-01-03T00:00:00+00:00"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/common.TaskWithInputs_notification.contactMean.TaskInputs"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Update a task": {
+                    "summary": "Dump of the updated task",
+                    "value": {
+                      "createdAt": "2025-01-01T00:00:00+00:00",
+                      "errors": [],
+                      "finishedAt": "2025-01-03T00:00:00+00:00",
+                      "id": "019817d6-f40f-74ae-a6c6-2e1b6644c794",
+                      "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/019817d6-f40f-74ae-a6c6-2e1b6644c794",
+                      "message": "Validation task for contact mean 019817d6-f40f-74ae-a6c6-2e1b6644c794, awaiting for OTP",
+                      "progress": [],
+                      "startedAt": "2025-01-02T00:00:00+00:00",
+                      "status": "RUNNING",
+                      "type": "ContactMeanOTPValidation",
+                      "updatedAt": "2025-01-03T00:00:00+00:00"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::ContactMeanValidationExpired": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationExpired",
+                      "message": "Cannot validate contact mean {{.contactMeanID}}: the OTP was correct but is expired"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanValidationFailed": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationFailed",
+                      "message": "Cannot validate contact mean {{.contactMeanID}}: the OTP was incorrect"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanValidationThresholdReached": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationThresholdReached",
+                      "message": "You cannot process another validation yet"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanWaitBetweenValidations": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanWaitBetweenValidations",
+                      "message": "You cannot start another validation yet"
+                    }
+                  },
+                  "Client::BadRequest::InvalidResendOTP": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidResendOTP",
+                      "message": "ResendOTP must be within the next minute, and greater than the value it replaces"
+                    }
+                  },
+                  "Client::BadRequest::MissingInput": {
+                    "value": {
+                      "class": "Client::BadRequest::MissingInput",
+                      "message": "Nothing to update in the provided input"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  },
+                  "Client::NotFound::ContactMeanTaskNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanTaskNotFound",
+                      "message": "Contact mean task {{.contactMeanTaskID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a task on a contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/task/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/notification/contactMean/{contactMeanId}/validate": {
+      "post": {
+        "parameters": [
+          {
+            "description": "Contact mean ID",
+            "in": "path",
+            "name": "contactMeanId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Payload with an OTP": {
+                  "summary": "Paylaod used to validate a contact mean",
+                  "value": {
+                    "otp": "the_otp"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/notification.contactMean.ValidateInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Validated contact mean": {
+                    "summary": "The contact mean after it has been validated",
+                    "value": {
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "currentTasks": [
+                        {
+                          "id": "f106647f-3750-4500-abb9-923386eb9d0b",
+                          "link": "/v2/notification/contactMean/019817d2-78b6-7ca3-91fc-efe1872cbe2c/tasks/f106647f-3750-4500-abb9-923386eb9d0b",
+                          "status": "RUNNING",
+                          "type": "ContactMeanOTPValidation"
+                        }
+                      ],
+                      "default": false,
+                      "description": "Email1",
+                      "email": "email1@example.com",
+                      "error": null,
+                      "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                      "status": "VALID",
+                      "type": "EMAIL"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.contactMean.ContactMean"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::ContactMeanDefaultRO": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanDefaultRO",
+                      "message": "Cannot alter the default contact mean"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanInvalidStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanInvalidStatus",
+                      "message": "The contact mean {{.contactMeanID}} has the wrong status for this call (got {{.gotStatus}}, wanted {{.expectedStatus}})"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanValidationExpired": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationExpired",
+                      "message": "Cannot validate contact mean {{.contactMeanID}}: the OTP was correct but is expired"
+                    }
+                  },
+                  "Client::BadRequest::ContactMeanValidationFailed": {
+                    "value": {
+                      "class": "Client::BadRequest::ContactMeanValidationFailed",
+                      "message": "Cannot validate contact mean {{.contactMeanID}}: the OTP was incorrect"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ContactMeanNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ContactMeanNotFound",
+                      "message": "Contact mean {{.contactMeanID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Validate this contact mean",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/contactMean/validate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/notification/history": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Select notifications belonging to one of these categories",
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Select notifications created after this date",
+            "in": "query",
+            "name": "createdAfter",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Select notifications created before this date",
+            "in": "query",
+            "name": "createdBefore",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Select notifications matching one of these priorities",
+            "in": "query",
+            "name": "priority",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/notification.history.NotificationPriorityEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Sort by createdAt field (default DESC)",
+            "in": "query",
+            "name": "sortCreatedAt",
+            "schema": {
+              "$ref": "#/components/schemas/notification.SortOrderEnum"
+            }
+          },
+          {
+            "description": "Filter notifications using tag filters",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/notification.history.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          },
+          {
+            "description": "Select notifications which title contains this text",
+            "in": "query",
+            "name": "titleContains",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Add summary field to response",
+            "in": "query",
+            "name": "withSummary",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get notifications": {
+                    "summary": "Notifications that have been sent",
+                    "value": [
+                      {
+                        "attachments": [
+                          {
+                            "contentType": "text/plain",
+                            "name": "attachment1",
+                            "sizeBytes": 100
+                          },
+                          {
+                            "contentType": "application/json",
+                            "name": "attachment2",
+                            "sizeBytes": 200
+                          }
+                        ],
+                        "categories": [
+                          "MAINTENANCE",
+                          "BILLING"
+                        ],
+                        "contacts": [
+                          {
+                            "error": null,
+                            "id": "610660a7-3a5d-4725-9c20-8a106a383394",
+                            "sentAt": "2025-01-01T13:00:00+00:00",
+                            "status": "SENT",
+                            "to": "test@example.com",
+                            "type": "EMAIL"
+                          },
+                          {
+                            "error": "Email bounced",
+                            "id": "01978dd8-0a35-70c0-bf90-b90a6d94e881",
+                            "sentAt": "2025-01-01T14:00:00+00:00",
+                            "status": "DROPPED",
+                            "to": "test2@example.com",
+                            "type": "EMAIL"
+                          }
+                        ],
+                        "createdAt": "2025-01-01T12:00:00+00:00",
+                        "html": null,
+                        "id": "01975e44-9b60-77b4-8af3-58efdcd12e90",
+                        "priority": "HIGH",
+                        "text": null,
+                        "title": "Title notif1"
+                      },
+                      {
+                        "attachments": [],
+                        "categories": [
+                          "BILLING"
+                        ],
+                        "contacts": [
+                          {
+                            "error": null,
+                            "id": "c3c79123-ed07-4c1b-a4ed-0a420fe05f80",
+                            "sentAt": "2025-01-02T13:00:00+00:00",
+                            "status": "SENT",
+                            "to": "test@example.com",
+                            "type": "EMAIL"
+                          }
+                        ],
+                        "createdAt": "2025-01-02T12:00:00+00:00",
+                        "html": null,
+                        "id": "01975e45-1e53-7b16-b0c3-a82c5cadcbac",
+                        "priority": "MEDIUM",
+                        "text": null,
+                        "title": "Title notif2"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/notification.history.Notification"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::CursorParametersConflict": {
+                    "value": {
+                      "class": "Client::BadRequest::CursorParametersConflict",
+                      "message": "Provided cursor and received parameters are conflicting"
+                    }
+                  },
+                  "Client::BadRequest::InvalidCursor": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidCursor",
+                      "message": "Provided cursor is invalid"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve every notification sent to you",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/history/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/notification/history/{notificationId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Notification ID",
+            "in": "path",
+            "name": "notificationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get a notification": {
+                    "summary": "A notification that has been sent",
+                    "value": {
+                      "attachments": [
+                        {
+                          "contentType": "text/plain",
+                          "name": "attachment1",
+                          "sizeBytes": 100
+                        },
+                        {
+                          "contentType": "application/json",
+                          "name": "attachment2",
+                          "sizeBytes": 200
+                        }
+                      ],
+                      "categories": [
+                        "MAINTENANCE",
+                        "BILLING"
+                      ],
+                      "contacts": [
+                        {
+                          "error": null,
+                          "id": "610660a7-3a5d-4725-9c20-8a106a383394",
+                          "sentAt": "2025-01-01T13:00:00+00:00",
+                          "status": "SENT",
+                          "to": "test@example.com",
+                          "type": "EMAIL"
+                        },
+                        {
+                          "error": "Email bounced",
+                          "id": "01978dd8-0a35-70c0-bf90-b90a6d94e881",
+                          "sentAt": "2025-01-01T14:00:00+00:00",
+                          "status": "DROPPED",
+                          "to": "test2@example.com",
+                          "type": "EMAIL"
+                        }
+                      ],
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "html": "<html>HTML notif1</html>",
+                      "id": "01975e44-9b60-77b4-8af3-58efdcd12e90",
+                      "priority": "HIGH",
+                      "tags": {
+                        "tag1": "value1",
+                        "tag2": "value2"
+                      },
+                      "text": "TEXT notif1",
+                      "title": "Title notif1"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.history.Notification"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::NotificationNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::NotificationNotFound",
+                      "message": "Notification {{.notificationID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve information about a notification sent to you",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/history/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/notification/history/{notificationId}/attachment/{attachmentName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Attachment name",
+            "in": "path",
+            "name": "attachmentName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Notification ID",
+            "in": "path",
+            "name": "notificationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get an attachment of a notification": {
+                    "summary": "Attachment linked to a notification",
+                    "value": {
+                      "contentType": "text/plain",
+                      "name": "attachment1",
+                      "sizeBytes": 100,
+                      "url": "https://example.com/url1"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.history.Attachment"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::AttachmentNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::AttachmentNotFound",
+                      "message": "Notification attachment {{.attachmentName}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a notification attachment",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/history/attachment/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/notification/reference": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Fetch the reference": {
+                    "summary": "Response body returned containing the enums used in /notification",
+                    "value": {
+                      "categories": [
+                        {
+                          "description": "BILLING Category",
+                          "name": "BILLING"
+                        },
+                        {
+                          "description": "LEGAL Category",
+                          "name": "LEGAL"
+                        }
+                      ],
+                      "priorities": [
+                        {
+                          "description": "HIGH Priority",
+                          "name": "HIGH"
+                        },
+                        {
+                          "description": "MEDIUM Priority",
+                          "name": "MEDIUM"
+                        },
+                        {
+                          "description": "LOW Priority",
+                          "name": "LOW"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.reference.Reference"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve data referential for /notification endpoints",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ]
+      }
+    },
+    "/notification/routing": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "List the routings": {
+                    "summary": "Dump of the routings",
+                    "value": [
+                      {
+                        "active": true,
+                        "createdAt": "2025-01-01T12:00:00+00:00",
+                        "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                        "name": "Rule1",
+                        "rules": [
+                          {
+                            "condition": {
+                              "category": [
+                                "BILLING",
+                                "LEGAL"
+                              ],
+                              "priority": [
+                                "LOW",
+                                "HIGH"
+                              ]
+                            },
+                            "contactMeans": [
+                              {
+                                "email": "email1@example.com",
+                                "id": "01983cf8-ed82-7685-8cbf-b75225993c61",
+                                "status": "VALID",
+                                "type": "EMAIL"
+                              }
+                            ],
+                            "continue": false
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/notification.routing.Routing"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::CursorParametersConflict": {
+                    "value": {
+                      "class": "Client::BadRequest::CursorParametersConflict",
+                      "message": "Provided cursor and received parameters are conflicting"
+                    }
+                  },
+                  "Client::BadRequest::InvalidCursor": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidCursor",
+                      "message": "Provided cursor is invalid"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve every routing",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/routing/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Create a routing": {
+                  "summary": "Input needed to create the routing",
+                  "value": {
+                    "active": true,
+                    "name": "Rule1",
+                    "rules": [
+                      {
+                        "condition": {
+                          "category": [
+                            "BILLING",
+                            "LEGAL"
+                          ],
+                          "priority": [
+                            "LOW",
+                            "HIGH"
+                          ]
+                        },
+                        "contactMeans": [
+                          {
+                            "id": "01983cf8-ed82-7685-8cbf-b75225993c61"
+                          }
+                        ],
+                        "continue": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/notification.routing.PostInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Created routing": {
+                    "summary": "Created routing using the input payload",
+                    "value": {
+                      "active": true,
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                      "name": "Rule1",
+                      "rules": [
+                        {
+                          "condition": {
+                            "category": [
+                              "BILLING",
+                              "LEGAL"
+                            ],
+                            "priority": [
+                              "LOW",
+                              "HIGH"
+                            ]
+                          },
+                          "contactMeans": [
+                            {
+                              "email": "email1@example.com",
+                              "id": "01983cf8-ed82-7685-8cbf-b75225993c61",
+                              "status": "VALID",
+                              "type": "EMAIL"
+                            }
+                          ],
+                          "continue": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.routing.Routing"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidEmailAddress": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidEmailAddress",
+                      "message": "Invalid email address provided"
+                    }
+                  },
+                  "Client::BadRequest::RoutingAlreadyExists": {
+                    "value": {
+                      "class": "Client::BadRequest::RoutingAlreadyExists",
+                      "message": "Routing {{.name}} already exists"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a routing",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/routing/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/notification/routing/{routingId}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "Routing ID",
+            "in": "path",
+            "name": "routingId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete the routing",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/routing/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Routing ID",
+            "in": "path",
+            "name": "routingId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get a routing": {
+                    "summary": "Dump of a routing",
+                    "value": {
+                      "active": true,
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                      "name": "Rule1",
+                      "rules": [
+                        {
+                          "condition": {
+                            "category": [
+                              "BILLING",
+                              "LEGAL"
+                            ],
+                            "priority": [
+                              "LOW",
+                              "HIGH"
+                            ]
+                          },
+                          "contactMeans": [
+                            {
+                              "email": "email1@example.com",
+                              "id": "01983cf8-ed82-7685-8cbf-b75225993c61",
+                              "status": "VALID",
+                              "type": "EMAIL"
+                            }
+                          ],
+                          "continue": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.routing.Routing"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::RoutingNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::RoutingNotFound",
+                      "message": "Routing {{.routingID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieve information about a routing",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/routing/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "Routing ID",
+            "in": "path",
+            "name": "routingId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Update a routing status": {
+                  "summary": "Input needed to update a routing",
+                  "value": {
+                    "active": true,
+                    "name": "Rule2",
+                    "rules": [
+                      {
+                        "condition": {
+                          "category": [
+                            "BILLING",
+                            "LEGAL"
+                          ],
+                          "priority": [
+                            "LOW",
+                            "MEDIUM"
+                          ]
+                        },
+                        "contactMeans": [
+                          {
+                            "id": "01983cf8-ed82-7685-8cbf-b75225993c61"
+                          }
+                        ],
+                        "continue": false
+                      }
+                    ]
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/notification.routing.Routing"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Updated routing": {
+                    "summary": "Updated routing using the input payload",
+                    "value": {
+                      "active": true,
+                      "createdAt": "2025-01-01T12:00:00+00:00",
+                      "id": "2c94ebf4-5818-478d-a4d2-186e96e58412",
+                      "name": "Rule2",
+                      "rules": [
+                        {
+                          "condition": {
+                            "category": [
+                              "BILLING",
+                              "LEGAL"
+                            ],
+                            "priority": [
+                              "LOW",
+                              "MEDIUM"
+                            ]
+                          },
+                          "contactMeans": [
+                            {
+                              "email": "email1@example.com",
+                              "id": "01983cf8-ed82-7685-8cbf-b75225993c61",
+                              "status": "VALID",
+                              "type": "EMAIL"
+                            }
+                          ],
+                          "continue": false
+                        }
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/notification.routing.Routing"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::RoutingNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::RoutingNotFound",
+                      "message": "Routing {{.routingID}} not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a routing",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Notifications"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:notification/routing/edit",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v2"
+    }
+  ]
+}

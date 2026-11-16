@@ -1,0 +1,4741 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future.",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.Task": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskProgress": {
+        "description": "Detailed information about an asynchronous operation progress steps",
+        "properties": {
+          "name": {
+            "description": "Progress step name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current status of the progress step",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskStatusEnum": {
+        "description": "Current status of a task",
+        "enum": [
+          "DONE",
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "vrackServices.AllowedPrefixes": {
+        "description": "Allowed IP prefixes for BGP configuration, separated by IP version",
+        "properties": {
+          "ipv4": {
+            "description": "List of allowed IPv4 prefixes. IPv4 blocks must have a prefix length between /24 and /30.",
+            "items": {
+              "$ref": "#/components/schemas/ipv4Block"
+            },
+            "type": "array"
+          },
+          "ipv6": {
+            "description": "List of allowed IPv6 prefixes. IPv6 blocks must have a prefix length of /56.",
+            "items": {
+              "$ref": "#/components/schemas/ipv6Block"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.Bgp": {
+        "description": "BGP configuration of the vRack Services",
+        "properties": {
+          "allowedPrefixes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.AllowedPrefixes"
+              }
+            ],
+            "description": "List of allowed prefixes, OVH public IP blocks",
+            "readOnly": true
+          },
+          "bandwidth": {
+            "description": "BGP bandwidth in Mbps, direct: INGRESS",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "bgpRange": {
+            "description": "BGP ranges",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.BgpRange"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "clientAsn": {
+            "description": "Client ASN",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "configurationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.BgpConfigurationStatus"
+              }
+            ],
+            "description": "BGP configuration status",
+            "readOnly": true
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata of the BGP configuration",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Identifier of the BGP",
+            "readOnly": true,
+            "type": "string"
+          },
+          "infrastructureAsn": {
+            "description": "Infrastructure ASN",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.BgpConfigurationStatus": {
+        "description": "BGP configuration status",
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.BgpConfigurationStatusReasonEnum"
+              }
+            ],
+            "description": "Reason for the status. Omitted when status is READY.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.BgpConfigurationStatusEnum"
+              }
+            ],
+            "description": "Configuration status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.BgpConfigurationStatusEnum": {
+        "description": "BGP configuration status",
+        "enum": [
+          "DRAFT",
+          "READY",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "vrackServices.BgpConfigurationStatusReasonEnum": {
+        "description": "BGP configuration status reasons",
+        "enum": [
+          "MISSING_ALLOWED_PREFIX",
+          "MISSING_ALLOWED_PREFIX,MISSING_BGP_RANGE",
+          "MISSING_BGP_RANGE"
+        ],
+        "type": "string"
+      },
+      "vrackServices.BgpRange": {
+        "description": "BGP range configuration",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "BGP range CIDR",
+            "readOnly": true
+          },
+          "clientPeers": {
+            "description": "Client peer IPs within the BGP range CIDR. The range first and last addresses are reserved and cannot be used as peer IPs.",
+            "items": {
+              "$ref": "#/components/schemas/ip"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "infrastructurePeers": {
+            "description": "Infrastructure peer IPs within the BGP range CIDR. The range first and last addresses are reserved and cannot be used as peer IPs.",
+            "items": {
+              "$ref": "#/components/schemas/ip"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "subnetCidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Referenced subnet CIDR",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.BgpRangeTargetSpec": {
+        "description": "Target specification of a BGP range",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "BGP range CIDR"
+          },
+          "clientPeers": {
+            "description": "Client peer IPs within the BGP range CIDR. Must be same IP protocol version than the referenced Subnet.",
+            "items": {
+              "$ref": "#/components/schemas/ip"
+            },
+            "type": "array"
+          },
+          "infrastructurePeers": {
+            "description": "Infrastructure peer IPs within the BGP range CIDR. Must be same IP protocol version than the referenced Subnet.",
+            "items": {
+              "$ref": "#/components/schemas/ip"
+            },
+            "type": "array"
+          },
+          "subnetCidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Referenced subnet CIDR. The targeted subnet must be untagged: its `vlan` property must be `null`. Tagged subnets (`vlan` in `[2 - 4094]`) cannot host a BGP range."
+          }
+        },
+        "required": [
+          "cidr",
+          "clientPeers",
+          "infrastructurePeers",
+          "subnetCidr"
+        ],
+        "type": "object"
+      },
+      "vrackServices.BgpTargetSpec": {
+        "description": "Target specification of the BGP configuration",
+        "properties": {
+          "allowedPrefixes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.AllowedPrefixes"
+              }
+            ],
+            "description": "List of allowed prefixes, OVH public IP blocks"
+          },
+          "bgpRange": {
+            "description": "BGP ranges",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.BgpRangeTargetSpec"
+            },
+            "type": "array"
+          },
+          "clientAsn": {
+            "description": "Private client ASN. Authorized values: [64512 - 65533]. Defaults to 64512.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "infrastructureAsn": {
+            "description": "Private infrastructure ASN. Authorized values: [64513-65534]. Defaults to 65534.",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.DHCPConfigurationStatus": {
+        "description": "DHCP configuration status",
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.DHCPConfigurationStatusReasonEnum"
+              }
+            ],
+            "description": "Reason for the status. Omitted when status is READY.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.DHCPConfigurationStatusEnum"
+              }
+            ],
+            "description": "Configuration status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.DHCPConfigurationStatusEnum": {
+        "description": "DHCP configuration status",
+        "enum": [
+          "DRAFT",
+          "READY"
+        ],
+        "type": "string"
+      },
+      "vrackServices.DHCPConfigurationStatusReasonEnum": {
+        "description": "DHCP configuration status reasons",
+        "enum": [
+          "MISSING_DEDICATED_SERVER_INTERFACE_ASSOCIATIONS"
+        ],
+        "type": "string"
+      },
+      "vrackServices.DHCPCurrentState": {
+        "description": "Current state of the DHCP/netboot block. Present on untagged subnets only (netboot).",
+        "properties": {
+          "dedicatedServerInterfaceAssociations": {
+            "description": "List of associations between dedicatedServerInterfaces and private IPs",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.DedicatedServerInterfaceAssociationCurrentState"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "displayName": {
+            "description": "DHCP displayName",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.DHCPTarget": {
+        "description": "Target specification of DHCP/netboot. Accepted on an untagged subnet only (netboot). A tagged subnet is rejected.",
+        "properties": {
+          "dedicatedServerInterfaceAssociations": {
+            "description": "List of associations between dedicatedServerInterfaces and private IPs",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.DedicatedServerInterfaceAssociationTarget"
+            },
+            "type": "array"
+          },
+          "displayName": {
+            "description": "DHCP displayName",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "dedicatedServerInterfaceAssociations"
+        ],
+        "type": "object"
+      },
+      "vrackServices.DedicatedServerInterfaceAssociationCurrentState": {
+        "description": "Association between a private IP and a dedicatedServerInterface UUID",
+        "properties": {
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Private IP in the subnet",
+            "readOnly": true
+          },
+          "netboot": {
+            "description": "Whether netboot is active or not",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "uuid": {
+            "description": "UUID that identifies a dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.DedicatedServerInterfaceAssociationTarget": {
+        "description": "Association between a private IP and a dedicatedServerInterface UUID",
+        "properties": {
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Private IP of the dedicatedServerInterface. Must be within the subnet CIDR, outside the service range CIDR and outside any BGP range CIDR of that subnet. The subnet's first and last addresses are reserved. Unique within the subnet."
+          },
+          "uuid": {
+            "description": "UUID that identifies a dedicatedServerInterface",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ip",
+          "uuid"
+        ],
+        "type": "object"
+      },
+      "vrackServices.EligibleBgpAllowedPrefixes": {
+        "description": "List of eligible allowed IP prefixes for vRack Services, separated by IP version",
+        "properties": {
+          "ipv4": {
+            "description": "List of eligible IPv4 prefixes",
+            "items": {
+              "$ref": "#/components/schemas/ipv4Block"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "ipv6": {
+            "description": "List of eligible IPv6 prefixes",
+            "items": {
+              "$ref": "#/components/schemas/ipv6Block"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.EligibleDedicatedServerInterface": {
+        "description": "List of eligible dedicatedServerInterfaces for vRack Services, listed by availabilityZone",
+        "properties": {
+          "availabilityZone": {
+            "description": "The availabilityZone where the dedicatedServerInterfaces are located",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dedicatedServerInterfaces": {
+            "description": "List of eligible dedicatedServerInterfaces",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.EligibleDedicatedServerInterfaceItem"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.EligibleDedicatedServerInterfaceItem": {
+        "description": "An eligible dedicatedServerInterface",
+        "properties": {
+          "serverName": {
+            "description": "Name of the dedicated server owning the dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          },
+          "uuid": {
+            "description": "UUID that identifies the dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.EligibleManagedService": {
+        "description": "List of managed services eligible to the requested vRack Services",
+        "properties": {
+          "managedServiceType": {
+            "description": "IAM resource type. Compatible managed service types are listed by /reference/compatibleManagedServiceType call.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "managedServiceURNs": {
+            "description": "List of IAM resource URNs",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.Endpoint": {
+        "description": "Endpoint holding a managed service IP",
+        "properties": {
+          "description": {
+            "description": "IP description defined in the managed service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "IP address assigned by OVHcloud",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.FeatureAvailability": {
+        "description": "Availability of a feature in a region, derived from its availability zones",
+        "properties": {
+          "availabilityZones": {
+            "description": "Availability of the feature in each availability zone of the region",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.FeatureAvailabilityZone"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.FeatureAvailabilityStatusEnum"
+              }
+            ],
+            "description": "AVAILABLE in every availability zone, in some, or in none",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.FeatureAvailabilityStatusEnum": {
+        "description": "Availability of a feature in a region",
+        "enum": [
+          "AVAILABLE",
+          "PARTIALLY_AVAILABLE",
+          "UNAVAILABLE"
+        ],
+        "type": "string"
+      },
+      "vrackServices.FeatureAvailabilityZone": {
+        "description": "Availability of a feature in one availability zone",
+        "properties": {
+          "name": {
+            "description": "Availability zone name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.FeatureAvailabilityZoneStatusEnum"
+              }
+            ],
+            "description": "Availability of the feature in the availability zone",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.FeatureAvailabilityZoneStatusEnum": {
+        "description": "Availability of a feature in an availability zone",
+        "enum": [
+          "AVAILABLE",
+          "UNAVAILABLE"
+        ],
+        "type": "string"
+      },
+      "vrackServices.Region": {
+        "description": "A vRack Services compatible localization",
+        "properties": {
+          "name": {
+            "description": "Region name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.RegionFeatureAvailability": {
+        "description": "Feature availability of a region",
+        "properties": {
+          "features": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/vrackServices.FeatureAvailability"
+            },
+            "description": "Availability of each feature, keyed by feature: bgp, netboot and each compatible managed service type listed by /reference/compatibleManagedServiceType. New keys can be added at any time: ignore the keys you do not know. A feature missing from the map is not offered in the region: treat it as UNAVAILABLE.",
+            "readOnly": true,
+            "type": "object"
+          },
+          "region": {
+            "description": "Region name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.ResourceStatusEnum": {
+        "description": "It reflects the readiness of the vRack Services resource. The status `READY` indicates that the vRack Services state is stable. It guarantees that the `currentState` is fully aligned with the `targetSpec`. A new target specification request will be accepted only in this status.",
+        "enum": [
+          "CREATING",
+          "DELETING",
+          "ERROR",
+          "READY",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "vrackServices.ServiceEndpoint": {
+        "description": "A Service Endpoint provides an access to managed services directly from one or several private IPs in the associated vRack",
+        "properties": {
+          "endpoints": {
+            "description": "Endpoints representing the IPs assigned to the managed services",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.Endpoint"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "managedServiceURN": {
+            "description": "IAM Resource URN of the managed service. Compatible managed service types are listed by /reference/compatibleManagedServiceType call.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.ServiceEndpointTarget": {
+        "description": "Target specification of a Service Endpoint providing an access to one managed service directly from one or several private IPs in the associated vRack",
+        "properties": {
+          "managedServiceURN": {
+            "description": "IAM Resource URN of the managed service",
+            "type": "string"
+          }
+        },
+        "required": [
+          "managedServiceURN"
+        ],
+        "type": "object"
+      },
+      "vrackServices.ServiceEndpointsConfigurationStatus": {
+        "description": "Service endpoints configuration status",
+        "properties": {
+          "reason": {
+            "description": "Reason for the status",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.ServiceEndpointsConfigurationStatusEnum"
+              }
+            ],
+            "description": "Configuration status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.ServiceEndpointsConfigurationStatusEnum": {
+        "description": "Service endpoints configuration status",
+        "enum": [
+          "DRAFT",
+          "READY"
+        ],
+        "type": "string"
+      },
+      "vrackServices.ServiceRangeCurrentState": {
+        "description": "Service range current state",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Service range CIDR",
+            "readOnly": true
+          },
+          "dhcp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.DHCPCurrentState"
+              }
+            ],
+            "description": "DHCP configuration. Beta feature. Null when the service range has no DHCP configuration.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "dhcpConfigurationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.DHCPConfigurationStatus"
+              }
+            ],
+            "description": "DHCP configuration status. Beta feature. Null when the service range has no DHCP configuration.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "remainingIps": {
+            "description": "Number of IPs still attributable to managed service endpoints. If the service range starts at the subnet's first IP or ends at its last IP, that single IP (subnet network or broadcast IP) is not attributable",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "remainingReservedIps": {
+            "description": "Number of OVHcloud-reserved IPs still free",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "serviceEndpoints": {
+            "description": "Service endpoints",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.ServiceEndpoint"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "serviceEndpointsConfigurationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.ServiceEndpointsConfigurationStatus"
+              }
+            ],
+            "description": "Service endpoints configuration status",
+            "nullable": true,
+            "readOnly": true
+          },
+          "subnetCidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Subnet CIDR",
+            "readOnly": true
+          },
+          "usedIps": {
+            "description": "Number of IPs attributed to managed service endpoints. DHCP associations are outside the service range and never counted",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "usedReservedIps": {
+            "description": "Number of OVHcloud-reserved IPs in use, e.g. by the DHCP/netboot serviceIP",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.ServiceRangeTarget": {
+        "description": "Service range target specification",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Service range CIDR"
+          },
+          "dhcp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.DHCPTarget"
+              }
+            ],
+            "description": "Target specification of the DHCP configuration (Beta)",
+            "nullable": true
+          },
+          "serviceEndpoints": {
+            "description": "Service endpoint targets",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.ServiceEndpointTarget"
+            },
+            "type": "array"
+          },
+          "subnetCidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Referenced subnet CIDR"
+          }
+        },
+        "required": [
+          "cidr",
+          "serviceEndpoints",
+          "subnetCidr"
+        ],
+        "type": "object"
+      },
+      "vrackServices.ServicesCurrentState": {
+        "description": "Services current state",
+        "properties": {
+          "serviceRange": {
+            "description": "Service ranges",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.ServiceRangeCurrentState"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.ServicesTarget": {
+        "description": "Services target specification",
+        "properties": {
+          "serviceRange": {
+            "description": "Service range target specifications",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.ServiceRangeTarget"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "serviceRange"
+        ],
+        "type": "object"
+      },
+      "vrackServices.Subnet": {
+        "description": "A network segment of the associated vRack. It represents an IP addressing scheme inside the private network.",
+        "properties": {
+          "az": {
+            "description": "Availability zone",
+            "readOnly": true,
+            "type": "string"
+          },
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "IP address range of the subnet in CIDR format",
+            "readOnly": true
+          },
+          "displayName": {
+            "description": "Display name of the subnet",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "vlan": {
+            "description": "Unique inner VLAN that allows subnets segregation",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.TargetSubnet": {
+        "description": "Target specification of a subnet",
+        "properties": {
+          "az": {
+            "description": "Availability zone of the subnet, one of the vRack Services region zones (`<region>-a` today). Immutable once the subnet exists: a change is ignored, delete and recreate the subnet instead.",
+            "type": "string"
+          },
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "IP address range of the subnet in CIDR format. Must be a private network address (RFC 1918 for IPv4, RFC 4193 for IPv6). Authorized prefix length: /23 to /24 for IPv4, /64 for IPv6."
+          },
+          "displayName": {
+            "description": "Display name of the subnet. Format must follow `^[ a-zA-Z0-9-_.]{0,40}$`.",
+            "nullable": true,
+            "type": "string"
+          },
+          "vlan": {
+            "description": "Unique inner VLAN that allows subnets segregation. Authorized values: [2 - 4094] and `null` (untagged traffic). Must be `null` for an IPv6 subnet, and when the subnet is referenced by a BGP range (see `bgp.bgpRange[].subnetCidr`). Only one untagged subnet is allowed per IP version and per availability zone.",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "az",
+          "cidr"
+        ],
+        "type": "object"
+      },
+      "vrackServices.VrackServices": {
+        "description": "A vRack Services",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Date of the vRack Services delivery",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesCurrentState"
+              }
+            ],
+            "description": "Current configuration applied to the vRack Services",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the vRack Services",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the vRack Services. A new target specification request will be accepted only in `READY` status.",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesTargetSpec"
+              }
+            ],
+            "description": "Last target specification of the vRack Services",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date of the Last vRack Services update",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.VrackServicesConfigurationStatus": {
+        "description": "vRack Services configuration status",
+        "properties": {
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesConfigurationStatusReasonEnum"
+              }
+            ],
+            "description": "Reason for the status. Omitted when status is READY.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesConfigurationStatusEnum"
+              }
+            ],
+            "description": "Configuration status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.VrackServicesConfigurationStatusEnum": {
+        "description": "vRack Services configuration status",
+        "enum": [
+          "DRAFT",
+          "READY",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "vrackServices.VrackServicesConfigurationStatusReasonEnum": {
+        "description": "vRack Services configuration status reasons",
+        "enum": [
+          "MISSING_VRACK_ASSOCIATION"
+        ],
+        "type": "string"
+      },
+      "vrackServices.VrackServicesCurrentState": {
+        "description": "Current state of the vRack Services",
+        "properties": {
+          "bgp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.Bgp"
+              }
+            ],
+            "description": "BGP configuration of the vRack Services (Beta)",
+            "nullable": true,
+            "readOnly": true
+          },
+          "configurationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesConfigurationStatus"
+              }
+            ],
+            "description": "vRack Services configuration status",
+            "nullable": true,
+            "readOnly": true
+          },
+          "region": {
+            "description": "Region of the vRack Services. List of compatible regions can be retrieved from /reference/region.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "services": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.ServicesCurrentState"
+              }
+            ],
+            "description": "Services current state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "subnets": {
+            "description": "Subnets of the current vRack Services",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.Subnet"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "vrackId": {
+            "description": "vRack associated to the vRack Services",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.VrackServicesInput": {
+        "description": "A vRack Services input payload",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the target specification value the request is based on.",
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesTargetSpec"
+              }
+            ],
+            "description": "Requested target specification"
+          }
+        },
+        "required": [
+          "checksum",
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vrackServices.VrackServicesTargetSpec": {
+        "description": "Target specification of the vRack Services",
+        "properties": {
+          "bgp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.BgpTargetSpec"
+              }
+            ],
+            "description": "Target specification of the BGP configuration (Beta)",
+            "nullable": true
+          },
+          "services": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.ServicesTarget"
+              }
+            ],
+            "description": "Target specification of the services",
+            "nullable": true
+          },
+          "subnets": {
+            "description": "Target specification of the subnets. At most 3 subnets per vRack Services.",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.TargetSubnet"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "subnets"
+        ],
+        "type": "object"
+      },
+      "vrackServices.VrackServicesWithIAM": {
+        "description": "A vRack Services",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Date of the vRack Services delivery",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesCurrentState"
+              }
+            ],
+            "description": "Current configuration applied to the vRack Services",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the vRack Services",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the vRack Services. A new target specification request will be accepted only in `READY` status.",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesTargetSpec"
+              }
+            ],
+            "description": "Last target specification of the vRack Services",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date of the Last vRack Services update",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/vrackServices/resource": {
+      "get": {
+        "description": "Returns the vRack Services of the account, each with its requested and current configuration.",
+        "operationId": "getAllVrackServices",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on a dedicatedServerInterface",
+            "in": "query",
+            "name": "dedicatedServerInterface",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "01-OneVrackServices": {
+                    "summary": "01. One vRack Services",
+                    "value": [
+                      {
+                        "checksum": "d41d8cd98f00b204e9800998ecf8427e",
+                        "createdAt": "2023-03-10T12:00:00Z",
+                        "currentState": {
+                          "bgp": null,
+                          "configurationStatus": {
+                            "reason": "MISSING_VRACK_ASSOCIATION",
+                            "status": "DRAFT"
+                          },
+                          "region": "eu-west-lim",
+                          "services": {
+                            "serviceRange": []
+                          },
+                          "subnets": [],
+                          "vrackId": null
+                        },
+                        "currentTasks": [],
+                        "id": "vrs-ahc-fw4-od1-efq",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "subnets": []
+                        },
+                        "updatedAt": "2023-03-10T12:00:00Z"
+                      }
+                    ]
+                  },
+                  "02-TwoVrackServices": {
+                    "summary": "02. Two vRack Services",
+                    "value": [
+                      {
+                        "checksum": "d41d8cd98f00b204e9800998ecf8427e",
+                        "createdAt": "2023-03-10T12:00:00Z",
+                        "currentState": {
+                          "bgp": null,
+                          "configurationStatus": {
+                            "reason": "MISSING_VRACK_ASSOCIATION",
+                            "status": "DRAFT"
+                          },
+                          "region": "eu-west-lim",
+                          "services": {
+                            "serviceRange": []
+                          },
+                          "subnets": [],
+                          "vrackId": null
+                        },
+                        "currentTasks": [],
+                        "id": "vrs-ahc-fw4-od1-efq",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "subnets": []
+                        },
+                        "updatedAt": "2023-03-10T12:00:00Z"
+                      },
+                      {
+                        "checksum": "4c5d68ea2231e90db7495406018a0f5e",
+                        "createdAt": "2023-03-10T10:00:00Z",
+                        "currentState": {
+                          "bgp": null,
+                          "configurationStatus": {
+                            "reason": "MISSING_VRACK_ASSOCIATION",
+                            "status": "DRAFT"
+                          },
+                          "region": "eu-west-gra",
+                          "services": null,
+                          "subnets": [
+                            {
+                              "az": "eu-west-gra-a",
+                              "cidr": "192.168.0.0/24",
+                              "displayName": "My.Subnet",
+                              "vlan": 30
+                            }
+                          ],
+                          "vrackId": null
+                        },
+                        "currentTasks": [],
+                        "id": "vrs-ar7-72w-poh-3qe",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "subnets": [
+                            {
+                              "az": "eu-west-gra-a",
+                              "cidr": "192.168.0.0/24",
+                              "displayName": "My.Subnet",
+                              "vlan": 30
+                            }
+                          ]
+                        },
+                        "updatedAt": "2023-03-10T10:10:00Z"
+                      }
+                    ]
+                  },
+                  "03-NoVrackServices": {
+                    "summary": "03. No vRack Services",
+                    "value": []
+                  },
+                  "04-WithBgpAndUntaggedSubnet": {
+                    "summary": "04. BGP configured: one BGP range, one untagged subnet",
+                    "value": [
+                      {
+                        "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+                        "createdAt": "2023-03-10T09:00:00Z",
+                        "currentState": {
+                          "bgp": {
+                            "allowedPrefixes": {
+                              "ipv4": [
+                                "203.0.113.0/24"
+                              ],
+                              "ipv6": []
+                            },
+                            "bandwidth": 5000,
+                            "bgpRange": [
+                              {
+                                "cidr": "10.120.0.16/28",
+                                "clientPeers": [
+                                  "10.120.0.20",
+                                  "10.120.0.21",
+                                  "10.120.0.22",
+                                  "10.120.0.23"
+                                ],
+                                "infrastructurePeers": [
+                                  "10.120.0.17",
+                                  "10.120.0.18",
+                                  "10.120.0.19",
+                                  "10.120.0.27"
+                                ],
+                                "subnetCidr": "10.120.0.0/24"
+                              }
+                            ],
+                            "clientAsn": 65000,
+                            "configurationStatus": {
+                              "status": "READY"
+                            },
+                            "iam": {
+                              "displayName": "bgp-5su-bf4-td8-t6a",
+                              "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                              "state": "OK",
+                              "urn": "urn:v1:eu:resource:vrackServices:vrs-nzo-ql7-o63-73p/bgp/bgp-5su-bf4-td8-t6a"
+                            },
+                            "id": "bgp-5su-bf4-td8-t6a",
+                            "infrastructureAsn": 65534
+                          },
+                          "configurationStatus": {
+                            "status": "READY"
+                          },
+                          "region": "eu-west-rbx",
+                          "services": {
+                            "serviceRange": [
+                              {
+                                "cidr": "10.120.0.0/28",
+                                "remainingIps": 10,
+                                "remainingReservedIps": 4,
+                                "serviceEndpoints": [
+                                  {
+                                    "endpoints": [
+                                      {
+                                        "description": "Nominal",
+                                        "ip": "10.120.0.5"
+                                      }
+                                    ],
+                                    "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb"
+                                  }
+                                ],
+                                "serviceEndpointsConfigurationStatus": {
+                                  "status": "READY"
+                                },
+                                "subnetCidr": "10.120.0.0/24",
+                                "usedIps": 1,
+                                "usedReservedIps": 0
+                              }
+                            ]
+                          },
+                          "subnets": [
+                            {
+                              "az": "eu-west-rbx-a",
+                              "cidr": "10.120.0.0/24",
+                              "displayName": "My Untagged Subnet",
+                              "vlan": null
+                            }
+                          ],
+                          "vrackId": "pn-1234567"
+                        },
+                        "currentTasks": [],
+                        "id": "vrs-nzo-ql7-o63-73p",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "bgp": {
+                            "allowedPrefixes": {
+                              "ipv4": [
+                                "203.0.113.0/24"
+                              ],
+                              "ipv6": []
+                            },
+                            "bgpRange": [
+                              {
+                                "cidr": "10.120.0.16/28",
+                                "clientPeers": [
+                                  "10.120.0.20",
+                                  "10.120.0.21",
+                                  "10.120.0.22",
+                                  "10.120.0.23"
+                                ],
+                                "infrastructurePeers": [
+                                  "10.120.0.17",
+                                  "10.120.0.18",
+                                  "10.120.0.19",
+                                  "10.120.0.27"
+                                ],
+                                "subnetCidr": "10.120.0.0/24"
+                              }
+                            ],
+                            "clientAsn": 65000,
+                            "infrastructureAsn": 65534
+                          },
+                          "subnets": [
+                            {
+                              "az": "eu-west-rbx-a",
+                              "cidr": "10.120.0.0/24",
+                              "displayName": "My Untagged Subnet",
+                              "vlan": null
+                            }
+                          ]
+                        },
+                        "updatedAt": "2023-03-10T09:30:00Z"
+                      }
+                    ]
+                  },
+                  "05-BgpAsnOnlyNoRanges": {
+                    "summary": "05. Partial BGP: ASNs assigned, no prefixes or BGP range",
+                    "value": [
+                      {
+                        "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7",
+                        "createdAt": "2023-04-12T10:00:00Z",
+                        "currentState": {
+                          "bgp": {
+                            "allowedPrefixes": {
+                              "ipv4": [],
+                              "ipv6": []
+                            },
+                            "bandwidth": 5000,
+                            "bgpRange": [],
+                            "clientAsn": 64512,
+                            "configurationStatus": {
+                              "reason": "MISSING_ALLOWED_PREFIX,MISSING_BGP_RANGE",
+                              "status": "DRAFT"
+                            },
+                            "iam": {
+                              "displayName": "bgp-hxe-xmy-xqg-ouo",
+                              "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                              "state": "OK",
+                              "urn": "urn:v1:eu:resource:vrackServices:vrs-0ms-ahw-d8e-k26/bgp/bgp-hxe-xmy-xqg-ouo"
+                            },
+                            "id": "bgp-hxe-xmy-xqg-ouo",
+                            "infrastructureAsn": 65534
+                          },
+                          "configurationStatus": {
+                            "reason": "MISSING_VRACK_ASSOCIATION",
+                            "status": "DRAFT"
+                          },
+                          "region": "eu-west-rbx",
+                          "services": null,
+                          "subnets": [
+                            {
+                              "az": "eu-west-rbx-a",
+                              "cidr": "192.168.0.0/24",
+                              "displayName": "BgpMinimalSubnet",
+                              "vlan": null
+                            }
+                          ],
+                          "vrackId": "pn-1122335"
+                        },
+                        "currentTasks": [],
+                        "id": "vrs-0ms-ahw-d8e-k26",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "bgp": {
+                            "allowedPrefixes": {
+                              "ipv4": [],
+                              "ipv6": []
+                            },
+                            "bgpRange": []
+                          },
+                          "subnets": [
+                            {
+                              "az": "eu-west-rbx-a",
+                              "cidr": "192.168.0.0/24",
+                              "displayName": "BgpMinimalSubnet",
+                              "vlan": null
+                            }
+                          ]
+                        },
+                        "updatedAt": "2023-04-12T10:10:00Z"
+                      }
+                    ]
+                  },
+                  "06-VrackServicesWithNetboot": {
+                    "summary": "06. A vRack Services with netboot",
+                    "value": [
+                      {
+                        "checksum": "2607903bd5c35916f466a9567bea891c",
+                        "createdAt": "2023-04-12T11:00:00Z",
+                        "currentState": {
+                          "configurationStatus": {
+                            "status": "READY"
+                          },
+                          "region": "eu-west-rbx",
+                          "services": {
+                            "serviceRange": [
+                              {
+                                "cidr": "10.120.0.0/28",
+                                "dhcp": {
+                                  "dedicatedServerInterfaceAssociations": [
+                                    {
+                                      "ip": "10.120.0.56",
+                                      "netboot": true,
+                                      "uuid": "12345678-aaaa-eeee-ffff-1234567890ab"
+                                    }
+                                  ],
+                                  "displayName": "my_netboot"
+                                },
+                                "dhcpConfigurationStatus": {
+                                  "status": "READY"
+                                },
+                                "remainingIps": 11,
+                                "remainingReservedIps": 3,
+                                "serviceEndpoints": [],
+                                "subnetCidr": "10.120.0.0/24",
+                                "usedIps": 0,
+                                "usedReservedIps": 1
+                              }
+                            ]
+                          },
+                          "subnets": [
+                            {
+                              "az": "eu-west-rbx-a",
+                              "cidr": "10.120.0.0/24",
+                              "displayName": "NetbootSubnet",
+                              "vlan": null
+                            }
+                          ],
+                          "vrackId": "pn-3344556"
+                        },
+                        "currentTasks": [
+                          {
+                            "id": "f2a3b4c5-6d7e-8f9a-0b1c-2d3e4f5a6b7c",
+                            "link": "/v2/vrackServices/resource/vrs-ane-tbo-ot1-cfg",
+                            "status": "PENDING",
+                            "type": "VrackServicesUpdate"
+                          }
+                        ],
+                        "id": "vrs-ane-tbo-ot1-cfg",
+                        "resourceStatus": "UPDATING",
+                        "targetSpec": {
+                          "services": {
+                            "serviceRange": [
+                              {
+                                "cidr": "10.120.0.0/28",
+                                "dhcp": {
+                                  "dedicatedServerInterfaceAssociations": [
+                                    {
+                                      "ip": "10.120.0.56",
+                                      "uuid": "12345678-aaaa-eeee-ffff-1234567890ab"
+                                    }
+                                  ],
+                                  "displayName": "my_netboot"
+                                },
+                                "serviceEndpoints": [],
+                                "subnetCidr": "10.120.0.0/24"
+                              }
+                            ]
+                          },
+                          "subnets": [
+                            {
+                              "az": "eu-west-rbx-a",
+                              "cidr": "10.120.0.0/24",
+                              "displayName": "NetbootSubnet",
+                              "vlan": null
+                            }
+                          ]
+                        },
+                        "updatedAt": "2023-04-12T11:10:00Z"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrackServices.VrackServicesWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List vRack Services",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Services@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}": {
+      "get": {
+        "description": "Returns the requested and current configuration of the vRack Services: region, associated vRack, subnets with their Service Endpoints, status and running tasks.",
+        "operationId": "getVrackService",
+        "parameters": [
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "01-JustDelivered": {
+                    "summary": "01. A vRack Services that is just delivered",
+                    "value": {
+                      "checksum": "d41d8cd98f00b204e9800998ecf8427e",
+                      "createdAt": "2023-03-10T12:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-lim",
+                        "services": {
+                          "serviceRange": []
+                        },
+                        "subnets": [],
+                        "vrackId": null
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-ahc-fw4-od1-efq",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "subnets": []
+                      },
+                      "updatedAt": "2023-03-10T12:00:00Z"
+                    }
+                  },
+                  "02-EmptySubnet": {
+                    "summary": "02. A vRack Services with an empty Subnet",
+                    "value": {
+                      "checksum": "1aabac6d068eef6a7bad3fdf50a05cc8",
+                      "createdAt": "2023-03-10T11:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "vlan": 2
+                          }
+                        ],
+                        "vrackId": null
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-ak0-ok0-sy5-8py",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "vlan": 2
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T11:10:00Z"
+                    }
+                  },
+                  "03-TwoServiceEndpoints": {
+                    "summary": "03. A vRack Services with two Service Endpoints",
+                    "value": {
+                      "checksum": "4c5d68ea2231e90db7495406018a0f5e",
+                      "createdAt": "2023-03-10T10:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-gra",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-gra-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "My.Subnet",
+                            "vlan": 30
+                          }
+                        ],
+                        "vrackId": null
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-ar7-72w-poh-3qe",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "subnets": [
+                          {
+                            "az": "eu-west-gra-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "My.Subnet",
+                            "vlan": 30
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T10:10:00Z"
+                    }
+                  },
+                  "04-ManagedServicesReachableFromVrack": {
+                    "summary": "04. A vRack Services with a managed service reachable from a vRack",
+                    "value": {
+                      "checksum": "8b70a21702a41638e32778c6400e1848",
+                      "createdAt": "2023-03-10T08:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": {
+                          "serviceRange": [
+                            {
+                              "cidr": "172.16.0.0/28",
+                              "remainingIps": 10,
+                              "remainingReservedIps": 4,
+                              "serviceEndpoints": [
+                                {
+                                  "endpoints": [
+                                    {
+                                      "description": "Nominal",
+                                      "ip": "172.16.0.5"
+                                    }
+                                  ],
+                                  "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb"
+                                }
+                              ],
+                              "serviceEndpointsConfigurationStatus": {
+                                "status": "READY"
+                              },
+                              "subnetCidr": "172.16.0.0/24",
+                              "usedIps": 1,
+                              "usedReservedIps": 0
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "172.16.0.0/24",
+                            "displayName": "MySub",
+                            "vlan": 30
+                          }
+                        ],
+                        "vrackId": "pn-1234567"
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-anb-dic-dsi-raw",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "172.16.0.0/24",
+                            "displayName": "MySub",
+                            "vlan": 30
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-06-10T08:10:00Z"
+                    }
+                  },
+                  "05-BeingUpdated": {
+                    "summary": "05. A vRack Services being updated",
+                    "value": {
+                      "checksum": "003df9f0d644a36164a7de26ab20bf6c",
+                      "createdAt": "2023-03-10T09:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": {
+                          "serviceRange": []
+                        },
+                        "subnets": [],
+                        "vrackId": null
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "84b8c9cd-499c-4875-9504-26a82d5115af",
+                          "link": "/v2/vrackServices/resource/vrs-ahz-9t0-7lb-b5l",
+                          "status": "RUNNING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-ahz-9t0-7lb-b5l",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "172.21.0.0/24",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T09:10:00Z"
+                    }
+                  },
+                  "06-ErrorState": {
+                    "summary": "06. A vRack Services in ERROR state",
+                    "value": {
+                      "checksum": "fdd6a7a50286fd969102e319ef6b8545",
+                      "createdAt": "2023-03-10T07:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": {
+                          "serviceRange": []
+                        },
+                        "subnets": [],
+                        "vrackId": null
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "9a45931c-a3ba-4ea4-a91d-67d3ef296c8b",
+                          "link": "/v2/vrackServices/resource/vrs-asp-dtl-lym-wza",
+                          "status": "ERROR",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-asp-dtl-lym-wza",
+                      "resourceStatus": "ERROR",
+                      "targetSpec": {
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "172.21.0.0/24",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T07:10:00Z"
+                    }
+                  },
+                  "07-BgpWithRangeNoPrefixes": {
+                    "summary": "07. Partial BGP: no prefixes, default ASNs, one BGP range",
+                    "value": {
+                      "checksum": "b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6",
+                      "createdAt": "2023-04-12T08:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 64512,
+                          "configurationStatus": {
+                            "reason": "MISSING_ALLOWED_PREFIX",
+                            "status": "DRAFT"
+                          },
+                          "iam": {
+                            "displayName": "bgp-003-rqw-uhi-lqz",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-507-2ti-0yy-2ie/bgp/bgp-003-rqw-uhi-lqz"
+                          },
+                          "id": "bgp-003-rqw-uhi-lqz",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpMinimalSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-1122334"
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-507-2ti-0yy-2ie",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpMinimalSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T08:10:00Z"
+                    }
+                  },
+                  "08-BgpAsnOnlyNoRanges": {
+                    "summary": "08. Partial BGP: ASNs assigned, no prefixes or BGP range",
+                    "value": {
+                      "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d7",
+                      "createdAt": "2023-04-12T10:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [],
+                          "clientAsn": 64512,
+                          "configurationStatus": {
+                            "reason": "MISSING_ALLOWED_PREFIX,MISSING_BGP_RANGE",
+                            "status": "DRAFT"
+                          },
+                          "iam": {
+                            "displayName": "bgp-hxe-xmy-xqg-ouo",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-0ms-ahw-d8e-k26/bgp/bgp-hxe-xmy-xqg-ouo"
+                          },
+                          "id": "bgp-hxe-xmy-xqg-ouo",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpMinimalSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-1122335"
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-0ms-ahw-d8e-k26",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bgpRange": []
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpMinimalSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T10:10:00Z"
+                    }
+                  },
+                  "09-BgpWithPrefixesNoRanges": {
+                    "summary": "09. Partial BGP: allowed IPv4 prefix set, no BGP range",
+                    "value": {
+                      "checksum": "5e8b4f1c2d3a4b5c6d7e8f9a0b1c2d3e",
+                      "createdAt": "2023-04-12T09:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [],
+                          "clientAsn": 65000,
+                          "configurationStatus": {
+                            "reason": "MISSING_BGP_RANGE",
+                            "status": "DRAFT"
+                          },
+                          "iam": {
+                            "displayName": "bgp-y59-kid-tbc-yob",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-deu-rh5-wg2-8d7/bgp/bgp-y59-kid-tbc-yob"
+                          },
+                          "id": "bgp-y59-kid-tbc-yob",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [],
+                        "vrackId": "pn-2233445"
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-deu-rh5-wg2-8d7",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bgpRange": [],
+                          "clientAsn": 65000,
+                          "infrastructureAsn": 65534
+                        },
+                        "subnets": []
+                      },
+                      "updatedAt": "2023-04-12T09:10:00Z"
+                    }
+                  },
+                  "10-FullBgpConfiguration": {
+                    "summary": "10. Full BGP configuration: allowed prefixes and BGP range",
+                    "value": {
+                      "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+                      "createdAt": "2023-04-12T11:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21",
+                                "192.168.0.22",
+                                "192.168.0.23"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 65000,
+                          "configurationStatus": {
+                            "status": "READY"
+                          },
+                          "iam": {
+                            "displayName": "bgp-2i5-5at-4an-678",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-l75-h31-keg-eyt/bgp/bgp-2i5-5at-4an-678"
+                          },
+                          "id": "bgp-2i5-5at-4an-678",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpFullSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-3344556"
+                      },
+                      "currentTasks": [],
+                      "id": "vrs-l75-h31-keg-eyt",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21",
+                                "192.168.0.22",
+                                "192.168.0.23"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 65000,
+                          "infrastructureAsn": 65534
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpFullSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T11:30:00Z"
+                    }
+                  },
+                  "11-Netboot": {
+                    "summary": "11. Netboot configuration in an untagged subnet",
+                    "value": {
+                      "checksum": "2607903bd5c35916f466a9567bea891c",
+                      "createdAt": "2023-04-12T11:00:00Z",
+                      "currentState": {
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": {
+                          "serviceRange": [
+                            {
+                              "cidr": "10.120.0.0/28",
+                              "dhcp": {
+                                "dedicatedServerInterfaceAssociations": [
+                                  {
+                                    "ip": "10.120.0.56",
+                                    "netboot": true,
+                                    "uuid": "12345678-aaaa-eeee-ffff-1234567890ab"
+                                  }
+                                ],
+                                "displayName": "my_netboot"
+                              },
+                              "dhcpConfigurationStatus": {
+                                "status": "READY"
+                              },
+                              "remainingIps": 11,
+                              "remainingReservedIps": 3,
+                              "serviceEndpoints": [],
+                              "subnetCidr": "10.120.0.0/24",
+                              "usedIps": 0,
+                              "usedReservedIps": 1
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "displayName": "NetbootSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-3344556"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "f2a3b4c5-6d7e-8f9a-0b1c-2d3e4f5a6b7c",
+                          "link": "/v2/vrackServices/resource/vrs-aaa-111-bbb-222",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-aaa-111-bbb-222",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "services": {
+                          "serviceRange": [
+                            {
+                              "cidr": "10.120.0.0/28",
+                              "dhcp": {
+                                "dedicatedServerInterfaceAssociations": [
+                                  {
+                                    "ip": "10.120.0.56",
+                                    "uuid": "12345678-aaaa-eeee-ffff-1234567890ab"
+                                  }
+                                ],
+                                "displayName": "my_netboot"
+                              },
+                              "serviceEndpoints": [],
+                              "subnetCidr": "10.120.0.0/24"
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "displayName": "NetbootSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T11:10:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/vrackServices.VrackServicesWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::VrackServicesNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::VrackServicesNotFound",
+                      "message": "VrackServices '{{.vrackServicesID}}' not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a vRack Services",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Services@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "> **Beta**: BGP (`bgp`) and DHCP/netboot (`services.serviceRange[].dhcp`) are Beta features: their behaviour and payload may still change.\n\nReplaces the target specification of the vRack Services, subnets and Service Endpoints, and applies it asynchronously.\n\nIt is the unique route handling any update on the vRack Services configuration. It works as following:\n1. You define a new target specification in the request payload,\n2. If this specification is validated, you get the resource with updated `targetSpec` and `checksum` values in return,\n3. The request is processed by one or several asynchronous tasks that aims to reconciliate the `currentState` with the `targetSpec`\n\n### Asynchronous processing\n* To follow this processing, the VrackServices resource can be polled with `GET /vrackServices/resource/{vrackServicesId}`<br>As soon as its `resourceStatus` is *READY*, the requested specification can be considered as applied to the vRack Services.\n* The `checksum` helps on detecting concurrency cases on update requests. If the polled `checksum` value differs from the one returned in response of your initial request, it means that processing of your request is completed and another request is being processed.\n* In case of processing error (that is `resourceStatus` in *ERROR*), the current vRack Services configuration is still active, but modification requests will be refused until the intervention of the support.\n* An overview on the asynchronous task(s) is available via the `currentTasks` attribute.<br>More details on a task are provided by the route `GET /vrackServices/resource/{vrackServicesId}/task/{taskId}`\n\n### DHCP / netboot limits\n* Untagged subnet only (`vlan: null`): a DHCP block on a tagged subnet is rejected\n* Service range required: the DHCP block is declared on `services.serviceRange[]`\n* vRack association required to bind a dedicatedServerInterface\n* Maximum 200 dedicatedServerInterface associations per subnet\n* `netboot` is read-only, derived from the subnet VLAN: always `true` today, since only untagged subnets accept a DHCP block\n\n### Seamless configuration actions\nThe request can combine any of the following seamless actions (meaning there won't be any cut of the service while updating):\n* create a Subnet\n* delete a Subnet without any Service Endpoint\n* update a Subnet:\n  * create one or several Service Endpoints\n  * add or remove dedicatedServerInterface associations in its DHCP block\n\nNote that a Subnet with several Service Endpoints can be created in the same payload\n\n### Not seamless configuration actions\nThe modification of the Subnet characteristics listed below will result in a service cut while processing the update as they are interpreted as the deletion of the existing Subnet and creation of a new Subnet with provided characteristics. The IPs that were given to the Managed Services will be reelected and may as a result change:\n* modifications on the Subnet `ServiceRange`\n* modifications on the Subnet `Vlan`\n* modifications on the Subnet `CIDR` \n\nThe embedded Service Endpoints will be also deleted and re-created which implies a flapping accessibility in the vRack for every related managed services.  \nNote that deleting a Subnet will also delete embedded Service Endpoints\n\n**Note** that omitting `dhcp` on a Service Range that carries one **WILL** remove its DHCP/netboot configuration (netboot stops for every bound dedicatedServerInterface): always resend the `dhcp` block returned by GET.\n\nThe `vrackId` is a read-only attribute as the association vRack/vRackServices is handled by the [vRack API](console-preview/?section=%2Fvrack&branch=v1)",
+        "operationId": "editVrackService",
+        "parameters": [
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "01-CreateEmptySubnet": {
+                  "summary": "01. Create an empty Subnet",
+                  "value": {
+                    "checksum": "fa7cda24e4e94031fb70956edfdfb33a",
+                    "targetSpec": {
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "10.120.0.0/24",
+                          "vlan": 2
+                        }
+                      ]
+                    }
+                  }
+                },
+                "02-CreateServiceEndpointInSubnet": {
+                  "summary": "02. Create a Service Endpoint in an existing Subnet",
+                  "value": {
+                    "checksum": "4c5d68ea2231e90db7495406018a0f5e",
+                    "targetSpec": {
+                      "services": {
+                        "serviceRange": [
+                          {
+                            "cidr": "192.168.0.0/28",
+                            "serviceEndpoints": [
+                              {
+                                "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb"
+                              }
+                            ],
+                            "subnetCidr": "192.168.0.0/24"
+                          }
+                        ]
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "192.168.0.0/24",
+                          "displayName": "My.Subnet",
+                          "vlan": 30
+                        }
+                      ]
+                    }
+                  }
+                },
+                "03-CreateSubnetWithTwoServiceEndpoints": {
+                  "summary": "03. Create a Subnet with two Service Endpoints",
+                  "value": {
+                    "checksum": "af41611d8156aca52740fbb4347a02d0",
+                    "targetSpec": {
+                      "services": {
+                        "serviceRange": [
+                          {
+                            "cidr": "10.120.0.0/28",
+                            "serviceEndpoints": [
+                              {
+                                "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb"
+                              },
+                              {
+                                "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-a77c-478e-93ce-06aa94cbd9d1"
+                              }
+                            ],
+                            "subnetCidr": "10.120.0.0/24"
+                          }
+                        ]
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "10.120.0.0/24",
+                          "vlan": 35
+                        }
+                      ]
+                    }
+                  }
+                },
+                "04-DeleteASubnetWithItsServiceEndpoints": {
+                  "summary": "04. Delete a Subnet with its Service Endpoints",
+                  "value": {
+                    "checksum": "8b70a21702a41638e32778c6400e1848",
+                    "targetSpec": {
+                      "subnets": []
+                    }
+                  }
+                },
+                "05-BgpWithRangeNoPrefixes": {
+                  "summary": "05. Configure partial BGP: no prefixes, default ASN, one BGP range",
+                  "value": {
+                    "checksum": "c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7",
+                    "targetSpec": {
+                      "bgp": {
+                        "allowedPrefixes": {
+                          "ipv4": [],
+                          "ipv6": []
+                        },
+                        "bgpRange": [
+                          {
+                            "cidr": "192.168.0.16/28",
+                            "clientPeers": [
+                              "192.168.0.20"
+                            ],
+                            "infrastructurePeers": [
+                              "192.168.0.17",
+                              "192.168.0.18",
+                              "192.168.0.19",
+                              "192.168.0.27"
+                            ],
+                            "subnetCidr": "192.168.0.0/24"
+                          }
+                        ]
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "192.168.0.0/24",
+                          "displayName": "BgpMinimalSubnet",
+                          "vlan": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "06-BgpWithPrefixesNoRanges": {
+                  "summary": "06. Configure partial BGP: one IPv4 prefix, no BGP range",
+                  "value": {
+                    "checksum": "5e8b4f1c2d3a4b5c6d7e8f9a0b1c2d3e",
+                    "targetSpec": {
+                      "bgp": {
+                        "allowedPrefixes": {
+                          "ipv4": [
+                            "203.0.113.0/24"
+                          ],
+                          "ipv6": []
+                        },
+                        "bgpRange": [],
+                        "clientAsn": 65000,
+                        "infrastructureAsn": 65534
+                      },
+                      "subnets": []
+                    }
+                  }
+                },
+                "07-FullBgpConfiguration": {
+                  "summary": "07. Configure complete BGP: one prefix and one BGP range",
+                  "value": {
+                    "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+                    "targetSpec": {
+                      "bgp": {
+                        "allowedPrefixes": {
+                          "ipv4": [
+                            "203.0.113.0/24"
+                          ],
+                          "ipv6": []
+                        },
+                        "bgpRange": [
+                          {
+                            "cidr": "192.168.0.16/28",
+                            "clientPeers": [
+                              "192.168.0.20",
+                              "192.168.0.21",
+                              "192.168.0.22",
+                              "192.168.0.23"
+                            ],
+                            "infrastructurePeers": [
+                              "192.168.0.17",
+                              "192.168.0.18",
+                              "192.168.0.19",
+                              "192.168.0.27"
+                            ],
+                            "subnetCidr": "192.168.0.0/24"
+                          }
+                        ],
+                        "clientAsn": 65000,
+                        "infrastructureAsn": 65534
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "192.168.0.0/24",
+                          "displayName": "BgpFullSubnet",
+                          "vlan": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "08-UpdateBgpAllowedPrefixes": {
+                  "summary": "08. Update BGP allowed prefixes: replace with two new IPv4",
+                  "value": {
+                    "checksum": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+                    "targetSpec": {
+                      "bgp": {
+                        "allowedPrefixes": {
+                          "ipv4": [
+                            "192.0.2.0/24",
+                            "198.51.100.0/24"
+                          ],
+                          "ipv6": []
+                        },
+                        "bgpRange": [
+                          {
+                            "cidr": "192.168.0.16/28",
+                            "clientPeers": [
+                              "192.168.0.20",
+                              "192.168.0.21",
+                              "192.168.0.22",
+                              "192.168.0.23"
+                            ],
+                            "infrastructurePeers": [
+                              "192.168.0.17",
+                              "192.168.0.18",
+                              "192.168.0.19",
+                              "192.168.0.27"
+                            ],
+                            "subnetCidr": "192.168.0.0/24"
+                          }
+                        ],
+                        "clientAsn": 65000,
+                        "infrastructureAsn": 65534
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "192.168.0.0/24",
+                          "displayName": "BgpFullSubnet",
+                          "vlan": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "09-AttachIpBlockToBgp": {
+                  "summary": "09. Attach public IP Block to vRack Services BGP",
+                  "value": {
+                    "checksum": "2607903bd5c35916f466a9567bea891c",
+                    "targetSpec": {
+                      "bgp": {
+                        "allowedPrefixes": {
+                          "ipv4": [
+                            "203.0.113.0/24"
+                          ],
+                          "ipv6": []
+                        },
+                        "bgpRange": [
+                          {
+                            "cidr": "192.168.0.16/28",
+                            "clientPeers": [
+                              "192.168.0.20",
+                              "192.168.0.21"
+                            ],
+                            "infrastructurePeers": [
+                              "192.168.0.17",
+                              "192.168.0.18",
+                              "192.168.0.19",
+                              "192.168.0.27"
+                            ],
+                            "subnetCidr": "192.168.0.0/24"
+                          }
+                        ],
+                        "clientAsn": 64512,
+                        "infrastructureAsn": 65534
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-par-a",
+                          "cidr": "192.168.0.0/24",
+                          "displayName": "BgpSubnet",
+                          "vlan": null
+                        }
+                      ]
+                    }
+                  }
+                },
+                "10-NetbootConfigured": {
+                  "summary": "10. A VNIC is attached to a private IP in an untagged VLAN subnet",
+                  "value": {
+                    "checksum": "2607903bd5c35916f466a9567bea891c",
+                    "targetSpec": {
+                      "services": {
+                        "serviceRange": [
+                          {
+                            "cidr": "10.120.0.0/28",
+                            "dhcp": {
+                              "dedicatedServerInterfaceAssociations": [
+                                {
+                                  "ip": "10.120.0.56",
+                                  "uuid": "12345678-aaaa-eeee-ffff-1234567890ab"
+                                }
+                              ],
+                              "displayName": "my_netboot"
+                            },
+                            "serviceEndpoints": [],
+                            "subnetCidr": "10.120.0.0/24"
+                          }
+                        ]
+                      },
+                      "subnets": [
+                        {
+                          "az": "eu-west-rbx-a",
+                          "cidr": "10.120.0.0/24",
+                          "displayName": "NetbootSubnet",
+                          "vlan": null
+                        }
+                      ]
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/vrackServices.VrackServicesInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "01-CreateEmptySubnet": {
+                    "summary": "01. Create an empty Subnet",
+                    "value": {
+                      "checksum": "fa7cda24e4e94031fb70956edfdfb33a",
+                      "createdAt": "2023-03-10T11:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": {
+                          "serviceRange": []
+                        },
+                        "subnets": [],
+                        "vrackId": null
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "e368bc10-6e20-46d5-a31e-57fc3f38f98f",
+                          "link": "/v2/vrackServices/resource/vrs-ak0-ok0-sy5-8py",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-ak0-ok0-sy5-8py",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "vlan": 2
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T12:42:00Z"
+                    }
+                  },
+                  "02-CreateServiceEndpointInSubnet": {
+                    "summary": "02. Create a Service Endpoint in an existing Subnet",
+                    "value": {
+                      "checksum": "4c5d68ea2231e90db7495406018a0f5e",
+                      "createdAt": "2023-03-10T10:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-gra",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-gra-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "My.Subnet",
+                            "vlan": 30
+                          }
+                        ],
+                        "vrackId": null
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "3e4026f8-157e-49b4-a9fc-42433bb0ba27",
+                          "link": "/v2/vrackServices/resource/vrs-ar7-72w-poh-3qe",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-ar7-72w-poh-3qe",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "services": {
+                          "serviceRange": [
+                            {
+                              "cidr": "192.168.0.0/28",
+                              "serviceEndpoints": [
+                                {
+                                  "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb"
+                                }
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-gra-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "My.Subnet",
+                            "vlan": 30
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T11:22:00Z"
+                    }
+                  },
+                  "03-CreateSubnetWithTwoServiceEndpoints": {
+                    "summary": "03. Create a Subnet with two Service Endpoints",
+                    "value": {
+                      "checksum": "af41611d8156aca52740fbb4347a02d0",
+                      "createdAt": "2023-03-10T11:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": {
+                          "serviceRange": []
+                        },
+                        "subnets": [],
+                        "vrackId": null
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "25ef4fba-6ca6-4848-858e-5ddb93aed760",
+                          "link": "/v2/vrackServices/resource/vrs-asw-dtl-lym-wza",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-asw-dtl-lym-wza",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "services": {
+                          "serviceRange": [
+                            {
+                              "cidr": "10.120.0.0/28",
+                              "serviceEndpoints": [
+                                {
+                                  "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb"
+                                },
+                                {
+                                  "managedServiceURN": "urn:v1:eu:resource:storageNetApp:examples-a77c-478e-93ce-06aa94cbd9d1"
+                                }
+                              ],
+                              "subnetCidr": "10.120.0.0/24"
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "vlan": 35
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-03-10T12:42:00Z"
+                    }
+                  },
+                  "04-DeleteASubnetWithItsServiceEndpoints": {
+                    "summary": "04. Delete a Subnet with its Service Endpoints",
+                    "value": {
+                      "checksum": "8b70a21702a41638e32778c6400e1848",
+                      "createdAt": "2023-03-10T08:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "172.16.0.0/24",
+                            "displayName": "MySub",
+                            "vlan": 30
+                          }
+                        ],
+                        "vrackId": "pn-1234567"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "a23654a5-cec7-4c49-8c37-ba5311f0f2e8",
+                          "link": "/v2/vrackServices/resource/vrs-anb-dic-dsi-raw",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-anb-dic-dsi-raw",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "subnets": []
+                      },
+                      "updatedAt": "2023-06-10T08:10:00Z"
+                    }
+                  },
+                  "05-BgpWithRangeNoPrefixes": {
+                    "summary": "05. Configure partial BGP: no prefixes, default ASN, one BGP range",
+                    "value": {
+                      "checksum": "c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7",
+                      "createdAt": "2023-04-12T10:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [],
+                          "clientAsn": 64512,
+                          "configurationStatus": {
+                            "reason": "MISSING_ALLOWED_PREFIX,MISSING_BGP_RANGE",
+                            "status": "DRAFT"
+                          },
+                          "iam": {
+                            "displayName": "bgp-hxe-xmy-xqg-ouo",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-0ms-ahw-d8e-k26/bgp/bgp-hxe-xmy-xqg-ouo"
+                          },
+                          "id": "bgp-hxe-xmy-xqg-ouo",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "reason": "MISSING_VRACK_ASSOCIATION",
+                          "status": "DRAFT"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpMinimalSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-1122335"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "b1c2d3e4-5f6a-7b8c-9d0e-1f2a3b4c5d6e",
+                          "link": "/v2/vrackServices/resource/vrs-0ms-ahw-d8e-k26",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-0ms-ahw-d8e-k26",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpMinimalSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T10:10:00Z"
+                    }
+                  },
+                  "06-BgpWithPrefixesNoRanges": {
+                    "summary": "06. Configure partial BGP: one IPv4 prefix, no BGP range",
+                    "value": {
+                      "checksum": "5e8b4f1c2d3a4b5c6d7e8f9a0b1c2d3e",
+                      "createdAt": "2023-04-12T09:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [],
+                        "vrackId": "pn-2233445"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "76e1d2c3-4b5a-4321-9876-1a2b3c4d5e6f",
+                          "link": "/v2/vrackServices/resource/vrs-deu-rh5-wg2-8d7",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-deu-rh5-wg2-8d7",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bgpRange": [],
+                          "clientAsn": 65000,
+                          "infrastructureAsn": 65534
+                        },
+                        "subnets": []
+                      },
+                      "updatedAt": "2023-04-12T09:10:00Z"
+                    }
+                  },
+                  "07-FullBgpConfiguration": {
+                    "summary": "07. Configure complete BGP: one prefix and one BGP range",
+                    "value": {
+                      "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+                      "createdAt": "2023-04-12T11:00:00Z",
+                      "currentState": {
+                        "bgp": null,
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpFullSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-3344556"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "ed6c7b8a-9012-4321-abcd-fedcba987654",
+                          "link": "/v2/vrackServices/resource/vrs-l75-h31-keg-eyt",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-l75-h31-keg-eyt",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21",
+                                "192.168.0.22",
+                                "192.168.0.23"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 65000,
+                          "infrastructureAsn": 65534
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpFullSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T11:30:00Z"
+                    }
+                  },
+                  "08-UpdateBgpAllowedPrefixes": {
+                    "summary": "08. Update BGP allowed prefixes: replace with two new IPv4",
+                    "value": {
+                      "checksum": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7",
+                      "createdAt": "2023-04-12T11:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21",
+                                "192.168.0.22",
+                                "192.168.0.23"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 65000,
+                          "configurationStatus": {
+                            "status": "READY"
+                          },
+                          "iam": {
+                            "displayName": "bgp-2i5-5at-4an-678",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-l75-h31-keg-eyt/bgp/bgp-2i5-5at-4an-678"
+                          },
+                          "id": "bgp-2i5-5at-4an-678",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpFullSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-3344556"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "f1a2b3c4-5d6e-7f8a-9b0c-1d2e3f4a5b6c",
+                          "link": "/v2/vrackServices/resource/vrs-l75-h31-keg-eyt",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-l75-h31-keg-eyt",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "192.0.2.0/24",
+                              "198.51.100.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21",
+                                "192.168.0.22",
+                                "192.168.0.23"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 65000,
+                          "infrastructureAsn": 65534
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpFullSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T11:30:00Z"
+                    }
+                  },
+                  "09-AttachIpBlockToBgp": {
+                    "summary": "09. Attach public IP Block to vRack Services BGP",
+                    "value": {
+                      "checksum": "2607903bd5c35916f466a9567bea891c",
+                      "createdAt": "2023-04-12T11:00:00Z",
+                      "currentState": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [],
+                            "ipv6": []
+                          },
+                          "bandwidth": 5000,
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 64512,
+                          "configurationStatus": {
+                            "status": "READY"
+                          },
+                          "iam": {
+                            "displayName": "bgp-66s-h5q-877-d0g",
+                            "id": "f3e7a00d-21c8-4d5c-8f6f-dcd27e1e9077",
+                            "state": "OK",
+                            "urn": "urn:v1:eu:resource:vrackServices:vrs-u28-sms-ol1-try/bgp/bgp-66s-h5q-877-d0g"
+                          },
+                          "id": "bgp-66s-h5q-877-d0g",
+                          "infrastructureAsn": 65534
+                        },
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-3344556"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "f2a3b4c5-6d7e-8f9a-0b1c-2d3e4f5a6b7c",
+                          "link": "/v2/vrackServices/resource/vrs-u28-sms-ol1-try",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-u28-sms-ol1-try",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "bgp": {
+                          "allowedPrefixes": {
+                            "ipv4": [
+                              "203.0.113.0/24"
+                            ],
+                            "ipv6": []
+                          },
+                          "bgpRange": [
+                            {
+                              "cidr": "192.168.0.16/28",
+                              "clientPeers": [
+                                "192.168.0.20",
+                                "192.168.0.21"
+                              ],
+                              "infrastructurePeers": [
+                                "192.168.0.17",
+                                "192.168.0.18",
+                                "192.168.0.19",
+                                "192.168.0.27"
+                              ],
+                              "subnetCidr": "192.168.0.0/24"
+                            }
+                          ],
+                          "clientAsn": 64512,
+                          "infrastructureAsn": 65534
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "192.168.0.0/24",
+                            "displayName": "BgpSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T11:10:00Z"
+                    }
+                  },
+                  "10-NetbootConfigured": {
+                    "summary": "10. A VNIC is attached to a private IP in an untagged VLAN subnet, netboot mode",
+                    "value": {
+                      "checksum": "2607903bd5c35916f466a9567bea891c",
+                      "createdAt": "2023-04-12T11:00:00Z",
+                      "currentState": {
+                        "configurationStatus": {
+                          "status": "READY"
+                        },
+                        "region": "eu-west-rbx",
+                        "services": null,
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "displayName": "NetbootSubnet",
+                            "vlan": null
+                          }
+                        ],
+                        "vrackId": "pn-3344556"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "f2a3b4c5-6d7e-8f9a-0b1c-2d3e4f5a6b7c",
+                          "link": "/v2/vrackServices/resource/vrs-ane-tbo-ot1-cfg",
+                          "status": "PENDING",
+                          "type": "VrackServicesUpdate"
+                        }
+                      ],
+                      "id": "vrs-ane-tbo-ot1-cfg",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "services": {
+                          "serviceRange": [
+                            {
+                              "cidr": "10.120.0.0/28",
+                              "dhcp": {
+                                "dedicatedServerInterfaceAssociations": [
+                                  {
+                                    "ip": "10.120.0.56",
+                                    "uuid": "12345678-aaaa-eeee-ffff-1234567890ab"
+                                  }
+                                ],
+                                "displayName": "my_netboot"
+                              },
+                              "serviceEndpoints": [],
+                              "subnetCidr": "10.120.0.0/24"
+                            }
+                          ]
+                        },
+                        "subnets": [
+                          {
+                            "az": "eu-west-rbx-a",
+                            "cidr": "10.120.0.0/24",
+                            "displayName": "NetbootSubnet",
+                            "vlan": null
+                          }
+                        ]
+                      },
+                      "updatedAt": "2023-04-12T11:10:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/vrackServices.VrackServices"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::ChecksumBadFormat": {
+                    "value": {
+                      "class": "Client::BadRequest::ChecksumBadFormat",
+                      "message": "Invalid Checksum format: '{{.providedChecksum}}' is not a valid MD5 hash"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationIPBadFormat": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationIPBadFormat",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association IP '{{.dhcpAssociationIP}}' is not a valid IP address"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationIPDuplicated": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationIPDuplicated",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association IP '{{.dhcpAssociationIP}}' is duplicated within the subnet"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationIPInBGPRange": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationIPInBGPRange",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association IP '{{.dhcpAssociationIP}}' must not be within the BGP range CIDR '{{.bgpRangeCidr}}'"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationIPInServiceRange": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationIPInServiceRange",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association IP '{{.dhcpAssociationIP}}' must not be within the ServiceRange CIDR '{{.serviceRangeCidr}}'"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationIPNotInSubnet": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationIPNotInSubnet",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association IP '{{.dhcpAssociationIP}}' is not contained within subnet CIDR '{{.subnetCidr}}'"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationIPReserved": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationIPReserved",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association IP '{{.dhcpAssociationIP}}' must not be the subnet's first or last IP"
+                    }
+                  },
+                  "Client::BadRequest::DHCPAssociationLimitExceeded": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPAssociationLimitExceeded",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP associations count ({{.dhcpAssociationCount}}) exceeds the maximum of {{.dhcpAssociationLimit}} per subnet"
+                    }
+                  },
+                  "Client::BadRequest::DHCPNetbootRequiresUntaggedSubnet": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPNetbootRequiresUntaggedSubnet",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP/netboot requires an untagged subnet, VLAN {{.subnetVlan}} is not supported"
+                    }
+                  },
+                  "Client::BadRequest::DHCPRequiresServiceRange": {
+                    "value": {
+                      "class": "Client::BadRequest::DHCPRequiresServiceRange",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP requires a service range on the subnet"
+                    }
+                  },
+                  "Client::BadRequest::DedicatedServerInterfaceAlreadyBound": {
+                    "value": {
+                      "class": "Client::BadRequest::DedicatedServerInterfaceAlreadyBound",
+                      "message": "Dedicated server interface(s) '{{.dedicatedServerInterfaceUUID}}' already bound to a vRackServices: a dedicated server interface can be bound to only one vRackServices at a time"
+                    }
+                  },
+                  "Client::BadRequest::DedicatedServerInterfaceDuplicated": {
+                    "value": {
+                      "class": "Client::BadRequest::DedicatedServerInterfaceDuplicated",
+                      "message": "Dedicated server interface '{{.dedicatedServerInterfaceUUID}}' is requested multiple times: a dedicated server interface can be bound only once in a vRackServices specification"
+                    }
+                  },
+                  "Client::BadRequest::DedicatedServerInterfaceNotEligible": {
+                    "value": {
+                      "class": "Client::BadRequest::DedicatedServerInterfaceNotEligible",
+                      "message": "Dedicated server interface(s) '{{.dedicatedServerInterfaceUUID}}' not eligible: a dedicated server interface must be bootable, in the vRack of the vRackServices, in the AZ of its Subnet, and the requester needs the IAM action 'dedicatedServer:apiovh:vrackServices/vnicAttach' on its dedicated server to be bound to the vRackServices"
+                    }
+                  },
+                  "Client::BadRequest::DedicatedServerInterfaceUUIDEmpty": {
+                    "value": {
+                      "class": "Client::BadRequest::DedicatedServerInterfaceUUIDEmpty",
+                      "message": "Invalid DHCP on Subnet '{{.subnetCidr}}': DHCP association dedicated server interface UUID must not be empty"
+                    }
+                  },
+                  "Client::BadRequest::FeatureUnavailable": {
+                    "value": {
+                      "class": "Client::BadRequest::FeatureUnavailable",
+                      "message": "Feature(s) '{{.unavailableFeatures}}' unavailable: a feature can only be used where GET /vrackServices/reference/featureAvailability lists it as available"
+                    }
+                  },
+                  "Client::BadRequest::InvalidJSON": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidJSON",
+                      "message": "The input that you provided isn't valid JSON or not well formatted"
+                    }
+                  },
+                  "Client::BadRequest::ManagedServiceAlreadyAttached": {
+                    "value": {
+                      "class": "Client::BadRequest::ManagedServiceAlreadyAttached",
+                      "message": "Managed Service '{{.managedServiceURN}}' is already attached to VrackServices '{{.vrackServicesID}}': a Managed Service can be attached to only one vRackServices at a time"
+                    }
+                  },
+                  "Client::BadRequest::ManagedServiceDuplicated": {
+                    "value": {
+                      "class": "Client::BadRequest::ManagedServiceDuplicated",
+                      "message": "Managed Service '{{.managedServiceURN}}' is requested multiple times: a Managed Service can be referenced only once in a vRackServices specification"
+                    }
+                  },
+                  "Client::BadRequest::ManagedServiceIncompatibleType": {
+                    "value": {
+                      "class": "Client::BadRequest::ManagedServiceIncompatibleType",
+                      "message": "Managed Service '{{.managedServiceURN}}' has type '{{.managedServiceType}}': the type must be compatible with vRackServices"
+                    }
+                  },
+                  "Client::BadRequest::ManagedServiceNotAvailable": {
+                    "value": {
+                      "class": "Client::BadRequest::ManagedServiceNotAvailable",
+                      "message": "Managed Service '{{.managedServiceURN}}' is in state '{{.managedServiceState}}': the Managed Service must be active to be attached to the vRackServices"
+                    }
+                  },
+                  "Client::BadRequest::ManagedServiceRegionMismatch": {
+                    "value": {
+                      "class": "Client::BadRequest::ManagedServiceRegionMismatch",
+                      "message": "Managed Service '{{.managedServiceURN}}' is in region '{{.managedServiceRegion}}': a Managed Service must be in the vRackServices region '{{.vrackServicesRegion}}'"
+                    }
+                  },
+                  "Client::BadRequest::ManagedServiceURNBadFormat": {
+                    "value": {
+                      "class": "Client::BadRequest::ManagedServiceURNBadFormat",
+                      "message": "Invalid Managed Service '{{.managedServiceURN}}': managedServiceURN must be a valid IAM resourceURN"
+                    }
+                  },
+                  "Client::BadRequest::ServiceRangeCIDRNotInSubnetCIDR": {
+                    "value": {
+                      "class": "Client::BadRequest::ServiceRangeCIDRNotInSubnetCIDR",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': ServiceRange CIDR '{{.serviceRangeCidr}}' is not a sub-network of the Subnet CIDR"
+                    }
+                  },
+                  "Client::BadRequest::ServiceRangeCIDRNotNetworkIP": {
+                    "value": {
+                      "class": "Client::BadRequest::ServiceRangeCIDRNotNetworkIP",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': ServiceRange CIDR '{{.serviceRangeCidr}}' is not a base IP (network address)"
+                    }
+                  },
+                  "Client::BadRequest::ServiceRangeCIDRNotPrivateNetwork": {
+                    "value": {
+                      "class": "Client::BadRequest::ServiceRangeCIDRNotPrivateNetwork",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': ServiceRange CIDR '{{.serviceRangeCidr}}' is not a private network address (see RFC1918)"
+                    }
+                  },
+                  "Client::BadRequest::ServiceRangeCIDRPrefixLengthOutOfRange": {
+                    "value": {
+                      "class": "Client::BadRequest::ServiceRangeCIDRPrefixLengthOutOfRange",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': ServiceRange CIDR '{{.serviceRangeCidr}}' prefix length is out of range [{{.serviceRangeCidrPrefixLengthMin}}, {{.serviceRangeCidrPrefixLengthMax}}]"
+                    }
+                  },
+                  "Client::BadRequest::ServiceRangeIPsCapacityExceeded": {
+                    "value": {
+                      "class": "Client::BadRequest::ServiceRangeIPsCapacityExceeded",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': requested ServiceEndpoints require {{.serviceEndpointsRequiredIPsCount}} IPs, it exceeds the ServiceRange '{{.serviceRangeCidr}}' IPs capacity ({{.serviceRangeIPsCapacity}})"
+                    }
+                  },
+                  "Client::BadRequest::SubnetCIDRNotNetworkIP": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetCIDRNotNetworkIP",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': Subnet CIDR '{{.subnetCidr}}' is not a base IP (network address)"
+                    }
+                  },
+                  "Client::BadRequest::SubnetCIDRNotPrivateNetwork": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetCIDRNotPrivateNetwork",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': Subnet CIDR '{{.subnetCidr}}' must be a private network address (see RFC 1918 for IPv4, RFC 4193 for IPv6)"
+                    }
+                  },
+                  "Client::BadRequest::SubnetCIDROverlap": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetCIDROverlap",
+                      "message": "Subnet CIDR '{{.subnetCidr}}' overlaps '{{.subnetCidr2}}': Subnet CIDRs must not overlap each other"
+                    }
+                  },
+                  "Client::BadRequest::SubnetCIDRPrefixLengthIncorrect": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetCIDRPrefixLengthIncorrect",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': Subnet CIDR '{{.subnetCidr}}' prefix length must be between {{.subnetCidrPrefixLengthMin}} and {{.subnetCidrPrefixLengthMax}} ('{{.ipVersion}}')"
+                    }
+                  },
+                  "Client::BadRequest::SubnetDisplayNameBadFormat": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetDisplayNameBadFormat",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': invalid displayName, expected pattern ^[ a-zA-Z0-9-_.]{0,40}$"
+                    }
+                  },
+                  "Client::BadRequest::SubnetLimitExceeded": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetLimitExceeded",
+                      "message": "Too many Subnets: at most {{.subnetLimit}} Subnets are allowed per vRackServices"
+                    }
+                  },
+                  "Client::BadRequest::SubnetVLANOutOfRange": {
+                    "value": {
+                      "class": "Client::BadRequest::SubnetVLANOutOfRange",
+                      "message": "Invalid Subnet '{{.subnetCidr}}': VLAN {{.subnetVlan}} is out of range [{{.subnetVlanMin}}, {{.subnetVlanMax}}]"
+                    }
+                  },
+                  "Client::BadRequest::VrackServicesDHCPRequiresVrack": {
+                    "value": {
+                      "class": "Client::BadRequest::VrackServicesDHCPRequiresVrack",
+                      "message": "VrackServices '{{.vrackServicesID}}' is not associated to a vRack: DHCP/netboot requires the vRack association"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ManagedServiceNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::ManagedServiceNotFound",
+                      "message": "Managed Service '{{.managedServiceURN}}' not found"
+                    }
+                  },
+                  "Client::NotFound::VrackServicesNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::VrackServicesNotFound",
+                      "message": "VrackServices '{{.vrackServicesID}}' not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "412": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::PreconditionFailed::ChecksumMismatch": {
+                    "value": {
+                      "class": "Client::PreconditionFailed::ChecksumMismatch",
+                      "message": "Provided checksum '{{.providedChecksum}}' does not match the current one '{{.currentChecksum}}'. Please read the last state of the vRackServices again, it may have been updated"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 412 response"
+          },
+          "423": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Locked::AllowedPrefixLocked": {
+                    "value": {
+                      "class": "Client::Locked::AllowedPrefixLocked",
+                      "message": "Allowed prefix '{{.allowedPrefix}}' is already locked: an allowed prefix can be part of only one processing request at a time"
+                    }
+                  },
+                  "Client::Locked::DedicatedServerInterfaceLocked": {
+                    "value": {
+                      "class": "Client::Locked::DedicatedServerInterfaceLocked",
+                      "message": "Dedicated server interface '{{.dedicatedServerInterfaceUUID}}' is already locked: a dedicated server interface can be part of only one processing request at a time"
+                    }
+                  },
+                  "Client::Locked::ManagedServiceLocked": {
+                    "value": {
+                      "class": "Client::Locked::ManagedServiceLocked",
+                      "message": "Managed Service '{{.managedServiceURN}}' is already locked: a Managed Service can be part of only one processing request at a time"
+                    }
+                  },
+                  "Client::Locked::VrackServicesLocked": {
+                    "value": {
+                      "class": "Client::Locked::VrackServicesLocked",
+                      "message": "VrackServices '{{.vrackServicesID}}' is already locked: a vRackServices can process only one request at a time"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 423 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a vRack Services",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Services@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "description": "Update the vRack Services configuration",
+            "name": "vrackServices:apiovh:resource/edit",
+            "required": true
+          },
+          {
+            "description": "Required to add an Enterprise File Storage into the vRack Services",
+            "name": "vrackServices:apiovh:storageNetApp/attach",
+            "required": false
+          },
+          {
+            "description": "Required to remove an Enterprise File Storage from the vRack Services",
+            "name": "vrackServices:apiovh:storageNetApp/detach",
+            "required": false
+          },
+          {
+            "description": "Attach an Enterprise File Storage service to a vRack Services",
+            "name": "storageNetApp:apiovh:vrackServices/attach",
+            "required": false
+          },
+          {
+            "description": "Required to add a HA-NAS into the vRack Services",
+            "name": "vrackServices:apiovh:nasHA/attach",
+            "required": false
+          },
+          {
+            "description": "Required to remove a HA-NAS from the vRack Services",
+            "name": "vrackServices:apiovh:nasHA/detach",
+            "required": false
+          },
+          {
+            "description": "Attach a HA-NAS service to a vRack Services",
+            "name": "nasHA:apiovh:vrackServices/attach",
+            "required": false
+          },
+          {
+            "description": "Required to add a public IP Block (allowed prefix) onto the vRack Services's BGP",
+            "name": "vrackServices:apiovh:bgp/ip/additionalIp/move",
+            "required": false
+          },
+          {
+            "description": "Action on the public IP block (allowed prefix) to move it onto the vRack Services's BGP",
+            "name": "ip:apiovh:move",
+            "required": false
+          },
+          {
+            "description": "Required to attach a dedicated server network interface into the vRack Services",
+            "name": "vrackServices:apiovh:dedicatedServer/vnicAttach",
+            "required": false
+          },
+          {
+            "description": "Action on the dedicated server to attach its network interface to the vRack Services",
+            "name": "dedicatedServer:apiovh:vrackServices/vnicAttach",
+            "required": false
+          },
+          {
+            "description": "Required to detach a dedicated server network interface from the vRack Services",
+            "name": "vrackServices:apiovh:dedicatedServer/vnicDetach",
+            "required": false
+          },
+          {
+            "description": "Action on the dedicated server to detach its network interface from the vRack Services",
+            "name": "dedicatedServer:apiovh:vrackServices/vnicDetach",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}/eligibleBgpAllowedPrefixes": {
+      "get": {
+        "description": "Returns the Additional IPv4 and IPv6 blocks that can be used in the BGP Service of the vRack Services: blocks in the same region that are not used elsewhere.",
+        "operationId": "getVrackServiceEligibleBgpAllowedPrefixes",
+        "parameters": [
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "ipv4": [
+                        "56.56.56.0/24"
+                      ],
+                      "ipv6": []
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/vrackServices.EligibleBgpAllowedPrefixes"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligible IP prefixes for BGP Service",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "BGP Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/eligibleBgpAllowedPrefixes/get",
+            "required": true
+          },
+          {
+            "description": "Action on a vrack Services's BGP to add a public IP block (allowed prefix) in it",
+            "name": "vrackServices:apiovh:bgp/ip/additionalIp/move",
+            "required": false
+          },
+          {
+            "description": "Action on the public IP block (allowed prefix) to move it onto the vRack Services's BGP",
+            "name": "ip:apiovh:move",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}/eligibleDedicatedServerInterfaces": {
+      "get": {
+        "description": "Returns, by availability zone, the dedicated server interfaces that can be added to the vRack Services, with the server each one belongs to.",
+        "operationId": "getVrackServiceEligibleDedicatedServerInterfaces",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "availabilityZone": "eu-west-rbx-a",
+                        "dedicatedServerInterfaces": [
+                          {
+                            "serverName": "ns12345679.ip-1-2-4.eu",
+                            "uuid": "12345678-aaaa-eeee-ffff-1234567890ac"
+                          },
+                          {
+                            "serverName": "ns12345680.ip-1-2-5.eu",
+                            "uuid": "12345678-aaaa-eeee-ffff-1234567890ad"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrackServices.EligibleDedicatedServerInterface"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::VrackServicesDHCPRequiresVrack": {
+                    "value": {
+                      "class": "Client::BadRequest::VrackServicesDHCPRequiresVrack",
+                      "message": "VrackServices '{{.vrackServicesID}}' is not associated to a vRack: DHCP/netboot requires the vRack association"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::VrackServicesNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::VrackServicesNotFound",
+                      "message": "VrackServices '{{.vrackServicesID}}' not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligible server interfaces",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Services@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/eligibleDedicatedServerInterfaces/get",
+            "required": true
+          },
+          {
+            "description": "Action required on a vRack Services to attach a dedicated server network interface in it",
+            "name": "vrackServices:apiovh:dedicatedServer/vnicAttach",
+            "required": false
+          },
+          {
+            "description": "Action required on a dedicated server to attach its network interface into a vRack Services",
+            "name": "dedicatedServer:apiovh:vrackServices/vnicAttach",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}/eligibleManagedService": {
+      "get": {
+        "description": "Returns, by type, the managed services that can get a Service Endpoint in the vRack Services. Only services in the same region are eligible.",
+        "operationId": "getVrackServiceEligibleManagedServices",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "managedServiceType": "storageNetApp",
+                        "managedServiceURNs": [
+                          "urn:v1:eu:resource:storageNetApp:examples-00e1-4a3d-ae89-ac145675c8bb",
+                          "urn:v1:eu:resource:storageNetApp:examples-a77c-478e-93ce-06aa94cbd9d1"
+                        ]
+                      },
+                      {
+                        "managedServiceType": "anotherManagedService",
+                        "managedServiceURNs": [
+                          "urn:v1:eu:resource:anotherManagedService:examples-4011-496d-881a-bea1867b5626"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrackServices.EligibleManagedService"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligible managed services",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Endpoints@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/eligibleManagedService/get",
+            "required": true
+          },
+          {
+            "description": "Action required on a vrack Services to add an Enterprise File Storage in it",
+            "name": "vrackServices:apiovh:storageNetApp/attach",
+            "required": false
+          },
+          {
+            "description": "Action required on an Enterprise File Storage service to be added into a vRack Services",
+            "name": "storageNetApp:apiovh:vrackServices/attach",
+            "required": false
+          },
+          {
+            "description": "Action required on a vrack Services to add a HA-NAS in it",
+            "name": "vrackServices:apiovh:nasHA/attach",
+            "required": false
+          },
+          {
+            "description": "Action required on a HA-NAS service to be added into a vRack Services",
+            "name": "nasHA:apiovh:vrackServices/attach",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}/task": {
+      "get": {
+        "description": "Returns the asynchronous operations run on the vRack Services, with their status and progress steps.",
+        "operationId": "getAllVrackServiceTasks",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List tasks",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Tasks@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the type, status, progress steps and errors of the task.",
+        "operationId": "getVrackServiceTask",
+        "parameters": [
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::TaskNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::TaskNotFound",
+                      "message": "Task '{{.taskID}}' not found: taskId must reference a task of VrackServices '{{.vrackServicesID}}'"
+                    }
+                  },
+                  "Client::NotFound::VrackServicesNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::VrackServicesNotFound",
+                      "message": "VrackServices '{{.vrackServicesID}}' not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Tasks@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "This section contains reference data used across the vRack Services.",
+      "name": "Reference",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "A <b>resource</b> represents an available vRack Services.",
+      "name": "Resource",
+      "x-tag-expanded": false
+    }
+  ]
+}

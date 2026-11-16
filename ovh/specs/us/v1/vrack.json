@@ -1,0 +1,5947 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "complexType.UnitAndValue_double": {
+        "description": "A numeric value tagged with its unit",
+        "properties": {
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.MrtgPeriodEnum": {
+        "description": "distincts MRTG period",
+        "enum": [
+          "daily",
+          "hourly",
+          "monthly",
+          "weekly",
+          "yearly"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.MrtgTimestampValue": {
+        "description": "A timestamp associated to a value",
+        "properties": {
+          "timestamp": {
+            "type": "integer"
+          },
+          "value": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/complexType.UnitAndValue_double"
+              }
+            ],
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.MrtgTypeEnum": {
+        "description": "distincts MRTG type",
+        "enum": [
+          "errors:download",
+          "errors:upload",
+          "packets:download",
+          "packets:upload",
+          "traffic:download",
+          "traffic:upload"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "services.NonExpiringService": {
+        "description": "Details about a non-expiring Service",
+        "properties": {
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "vrack.AllowedDedicatedServerInterfaces": {
+        "description": "A structure giving all dedicated server interfaces allowed for this vrack",
+        "properties": {
+          "dedicatedServer": {
+            "description": "the name of dedicatedServer",
+            "type": "string"
+          },
+          "dedicatedServerInterface": {
+            "description": "the unique identifier of dedicatedServerInterface",
+            "type": "string"
+          },
+          "name": {
+            "description": "the name of dedicatedServerInterface",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.AllowedServiceEnum": {
+        "description": "Possible values for vrack allowed service",
+        "enum": [
+          "cloudProject",
+          "dedicatedCloud",
+          "dedicatedCloudDatacenter",
+          "dedicatedConnect",
+          "dedicatedServer",
+          "dedicatedServerInterface",
+          "ip",
+          "ipLoadbalancing",
+          "ipv6",
+          "legacyVrack",
+          "ovhCloudConnect",
+          "vmwareCloudDirectorVirtualDataCenter",
+          "vrackServices"
+        ],
+        "type": "string"
+      },
+      "vrack.AllowedServices": {
+        "description": "A structure given all service allowed for this vrack",
+        "properties": {
+          "cloudProject": {
+            "description": "list of publicCloud projects allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "dedicatedCloud": {
+            "description": "list of dedicated cloud allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "dedicatedCloudDatacenter": {
+            "description": "list of dedicated cloud datacenters allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "dedicatedConnect": {
+            "description": "list of dedicated connect links allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "dedicatedServer": {
+            "description": "list of dedicated servers allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "dedicatedServerInterface": {
+            "description": "list of dedicated server interfaces allowed to be connected to vrack",
+            "items": {
+              "$ref": "#/components/schemas/vrack.AllowedDedicatedServerInterfaces"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "ip": {
+            "description": "list of blocks allowed to be connected to vrack",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "ipLoadbalancing": {
+            "description": "list of ipLoadbalancing allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "ipv6": {
+            "description": "list of ipv6 blocks allowed to be connected to vrack",
+            "items": {
+              "$ref": "#/components/schemas/ipv6Block"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "legacyVrack": {
+            "description": "list of legacy vrack (1.0) allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "ovhCloudConnect": {
+            "description": "List of the ovhCloudConnect services allowed to be connected to vrack",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "vmwareCloudDirectorVirtualDataCenter": {
+            "description": "List of the vmwareCloudDirectorVirtualDataCenter allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "vrackServices": {
+            "description": "List of the vrackServices allowed to be connected to vrack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.EligibleDedicatedServerInterfaces": {
+        "description": "Dedicated server interfaces allowed for this vRack",
+        "properties": {
+          "dedicatedServer": {
+            "description": "The name of the dedicatedServer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dedicatedServerInterface": {
+            "description": "The unique identifier of the dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "The name of the dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.EligibleServices": {
+        "description": "Eligible services for this vRack",
+        "properties": {
+          "cloudProject": {
+            "description": "List of publicCloud projects allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "dedicatedCloud": {
+            "description": "List of dedicated cloud allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "dedicatedCloudDatacenter": {
+            "description": "List of dedicated cloud datacenters allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "dedicatedConnect": {
+            "description": "List of dedicated connect links allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "dedicatedServer": {
+            "description": "List of dedicated servers allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "dedicatedServerInterface": {
+            "description": "List of dedicated server interfaces allowed to be connected to this vRack",
+            "items": {
+              "$ref": "#/components/schemas/vrack.EligibleDedicatedServerInterfaces"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "ip": {
+            "description": "List of blocks allowed to be connected to this vRack",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "ipLoadbalancing": {
+            "description": "List of ipLoadbalancing allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "ipv6": {
+            "description": "List of ipv6 blocks allowed to be connected to this vRack",
+            "items": {
+              "$ref": "#/components/schemas/ipv6Block"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "legacyVrack": {
+            "description": "List of legacy vRack (1.0) allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "ovhCloudConnect": {
+            "description": "List of the ovhCloudConnect services allowed to be connected to this vRack",
+            "items": {
+              "format": "uuid",
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "vmwareCloudDirectorVirtualDataCenter": {
+            "description": "List of the VMwareCloudDirectorVirtualDatacenter allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "vrackServices": {
+            "description": "List of the vrackServices allowed to be connected to this vRack",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.EligibleServicesEnum": {
+        "description": "Possible values for vrack eligible services",
+        "enum": [
+          "cloudProject",
+          "dedicatedCloud",
+          "dedicatedServer",
+          "dedicatedServerInterface",
+          "ip",
+          "ipLoadbalancing",
+          "ipv6",
+          "legacyVrack",
+          "ovhCloudConnect",
+          "vmwareCloudDirectorVirtualDataCenter",
+          "vrackServices"
+        ],
+        "type": "string"
+      },
+      "vrack.EligibleServicesResponse": {
+        "description": "Eligible services call response",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the call",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "List of services where an error has been encountered",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrack.EligibleServices"
+              }
+            ],
+            "description": "Eligible services for this vRack",
+            "readOnly": true
+          },
+          "status": {
+            "description": "Status of the call",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.PublicRoutingBandwidthLimit": {
+        "description": "A structure describing a public routing bandwidth limit (in Mbps)",
+        "properties": {
+          "bandwidthLimit": {
+            "description": "Bandwidth limit for blocks in your vRack (in Mbps)",
+            "type": "integer"
+          },
+          "bandwidthLimitType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrack.PublicRoutingBandwidthLimitTypeEnum"
+              }
+            ],
+            "description": "Public routing bandwidth limit type"
+          },
+          "region": {
+            "description": "Region name",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.PublicRoutingBandwidthLimitTypeEnum": {
+        "description": "Possible values for bandwidth limit type",
+        "enum": [
+          "default",
+          "upgraded"
+        ],
+        "type": "string"
+      },
+      "vrack.PublicRoutingDefinition": {
+        "description": "A structure defining the priority for EVERY region's availability zones",
+        "properties": {
+          "name": {
+            "description": "Availability zone name",
+            "type": "string"
+          },
+          "priority": {
+            "description": "Unique priority value [1..3]",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.PublicRoutingPriorityTypeEnum": {
+        "description": "Possible values for public routing priority type",
+        "enum": [
+          "custom",
+          "default"
+        ],
+        "type": "string"
+      },
+      "vrack.PublicRoutingRegion": {
+        "description": "A structure describing a Region where a block can be announced to",
+        "properties": {
+          "defaultBandwidthLimit": {
+            "description": "Default bandwidth limit for blocks in your vRack (in Mbps)",
+            "type": "integer"
+          },
+          "publicRoutingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrack.PublicRoutingType"
+              }
+            ],
+            "description": "Type of public routing in the region. It indicates how many availability zones (one or three) can be configured to route blocks in this region. PublicRoutingPriority can be defined only on type PUBLIC-ROUTING-3-AZ."
+          },
+          "region": {
+            "description": "Region name",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.PublicRoutingType": {
+        "description": "Type of public routing in the region",
+        "enum": [
+          "PUBLIC-ROUTING-1-AZ",
+          "PUBLIC-ROUTING-3-AZ"
+        ],
+        "type": "string"
+      },
+      "vrack.SlaacEnum": {
+        "description": "Possible values for slaac",
+        "enum": [
+          "disabled",
+          "enabled"
+        ],
+        "type": "string"
+      },
+      "vrack.Task": {
+        "description": "vrack tasks",
+        "properties": {
+          "function": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "lastUpdate": {
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "orderId": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "serviceName": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrack.TaskStatusEnum"
+              }
+            ],
+            "description": "Task status",
+            "readOnly": true
+          },
+          "targetDomain": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "todoDate": {
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.TaskStatusEnum": {
+        "description": "All states a vRack Task can be in",
+        "enum": [
+          "cancelled",
+          "doing",
+          "done",
+          "init",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "vrack.bridgedSubrange": {
+        "description": "Bridged subrange within your IP v6 block",
+        "properties": {
+          "bridgedSubrange": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv6Block"
+              }
+            ],
+            "description": "subrange bridged into your vrack",
+            "readOnly": true
+          },
+          "gateway": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv6"
+              }
+            ],
+            "description": "Your gateway",
+            "readOnly": true
+          },
+          "slaac": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrack.SlaacEnum"
+              }
+            ],
+            "description": "Slaac status"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.cloudProject": {
+        "description": "PublicCloud project in vrack",
+        "properties": {
+          "project": {
+            "description": "publicCloud project",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.dedicatedCloud": {
+        "description": "VMware on OVHcloud vRack link",
+        "properties": {
+          "dedicatedCloud": {
+            "description": "your dedicated cloud service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vlanId": {
+            "description": "Dedicated cloud vlanId used",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.dedicatedConnect": {
+        "description": "vrack dedicated connect interface",
+        "properties": {
+          "name": {
+            "description": "A name for your dedicatedConnect link",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.dedicatedServer": {
+        "description": "vrack dedicated server interfaces (LEGACY)",
+        "properties": {
+          "dedicatedServer": {
+            "description": "Dedicated Server",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.dedicatedServerInterface": {
+        "description": "vrack dedicated server interfaces",
+        "properties": {
+          "dedicatedServerInterface": {
+            "description": "Dedicated Server Interface",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.ip": {
+        "description": "IP block in vrack",
+        "properties": {
+          "gateway": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Your gateway",
+            "nullable": true,
+            "readOnly": true
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Your IP block",
+            "readOnly": true
+          },
+          "publicRoutingType": {
+            "description": "Mode in which gateway is configured",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "description": "Where you want your block announced on the network",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.iplb": {
+        "description": "ipLoadbalancing in vrack",
+        "properties": {
+          "ipLoadbalancing": {
+            "description": "Your ipLoadbalancing",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.ipv6": {
+        "description": "IP v6 block in vrack",
+        "properties": {
+          "ipv6": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv6Block"
+              }
+            ],
+            "description": "Your IP v6 block",
+            "readOnly": true
+          },
+          "publicRoutingType": {
+            "description": "Mode in which gateway is configured",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "description": "Where you want your block announced on the network",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.legacyVrack": {
+        "description": "interface between legacy vrack (vrackXXXX) and vrack (pn-XXXX)",
+        "properties": {
+          "legacyVrack": {
+            "description": "your legacy vrack service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vlanId": {
+            "description": "vlan to set on legacy vrack equipments",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.ovhCloudConnect": {
+        "description": "ovhCloudConnect in vrack",
+        "properties": {
+          "ovhCloudConnect": {
+            "description": "ovhCloudConnect service name",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.pccDatacenter": {
+        "description": "vrack datacenter interface",
+        "properties": {
+          "datacenter": {
+            "description": "Your dedicatedCloud datacenter name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dedicatedCloud": {
+            "description": "Your dedicatedCloud name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.publicRoutingPriority": {
+        "description": "Public routing priority",
+        "properties": {
+          "availabilityZones": {
+            "description": "Priority definition per availability zone",
+            "items": {
+              "$ref": "#/components/schemas/vrack.PublicRoutingDefinition"
+            },
+            "type": "array"
+          },
+          "priorityId": {
+            "description": "Public routing priority identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "description": "Name of the region where public routing priority is defined",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vrack.PublicRoutingPriorityTypeEnum"
+              }
+            ],
+            "description": "Public routing priority type",
+            "readOnly": true
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.routedSubrange": {
+        "description": "Routed subranges within your IP v6 block",
+        "properties": {
+          "nexthop": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv6"
+              }
+            ],
+            "description": "nexthop used as a gateway for your routed subrange",
+            "readOnly": true
+          },
+          "routedSubrange": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv6Block"
+              }
+            ],
+            "description": "subrange routed into your vrack",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vrack.vmwareCloudDirectorVirtualDataCenter": {
+        "description": "vmwareCloudDirector virtualDataCenter in vrack",
+        "properties": {
+          "vmwareCloudDirectorVirtualDataCenter": {
+            "description": "vmwareCloudDirectorVirtualDataCenter service name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.vrack": {
+        "description": "vrack",
+        "properties": {
+          "description": {
+            "description": "Description of the vRack",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the vRack",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Service name of your vRack on OVHcloud",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.vrackServices": {
+        "description": "vrackServices in vrack",
+        "properties": {
+          "vrack": {
+            "description": "vrack name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrackServices": {
+            "description": "vrackServices service name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vrack.vrackWithIAM": {
+        "description": "vrack",
+        "properties": {
+          "description": {
+            "description": "Description of the vRack",
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "name": {
+            "description": "Name of the vRack",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Service name of your vRack on OVHcloud",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/vrack": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List vRacks. Returns the service names of the vRacks of the account.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Services@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/publicRoutingRegion": {
+      "get": {
+        "description": "List regions. Returns the regions where an Additional IP block can be announced from a vRack, with the number of availability zones and the default public bandwidth of each.",
+        "parameters": [
+          {
+            "description": "Filter by region name",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrack.PublicRoutingRegion"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List regions",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Public bandwidth@@@10"
+          ]
+        ]
+      }
+    },
+    "/vrack/{serviceName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.vrackWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a vRack. Returns the name and description of the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Services@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vrack.vrack"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a vRack. Updates the name or description of the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Services@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:put",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/allowedServices": {
+      "get": {
+        "deprecated": true,
+        "description": "List allowed services (deprecated). Returns, by service family, the services that can be attached to the vRack. Deprecated: use eligibleServices instead.",
+        "parameters": [
+          {
+            "description": "Filter on a specific service family",
+            "in": "query",
+            "name": "serviceFamily",
+            "schema": {
+              "$ref": "#/components/schemas/vrack.AllowedServiceEnum"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.AllowedServices"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List allowed services (deprecated)",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2025-12-02T00:00:00+01:00",
+        "x-deprecation-date": "2025-09-02T00:00:00+01:00",
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Eligible services@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:allowedServices/get",
+            "required": true
+          },
+          {
+            "description": "Needed on the Cloud Project services to be listed in the response body",
+            "name": "publicCloudProject:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the legacy vRack services to be listed in the response body",
+            "name": "legacyVrack:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the IP Load Balancer services to be listed in the response body",
+            "name": "ipLoadbalancing:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the OVH Cloud Connect services to be listed in the response body",
+            "name": "ovhCloudConnect:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the Dedicated Server services to be listed in dedicatedServer and dedicatedServerInterface body entries",
+            "name": "dedicatedServer:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the Dedicated Cloud (VMware) services to be listed in the response body",
+            "name": "pccVMware:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the VrackServices services to be listed in the response body",
+            "name": "vrackServices:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the IP services to be listed in the response body",
+            "name": "ip:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the VCD VirtualDataCenter services to be listed in the response body",
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrack/attach",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/cloudProject": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List projects. Returns the identifiers of the Public Cloud projects attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Public Cloud@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:cloudProject/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project": {
+                    "description": "publicCloud project to add",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "project"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a project. Attaches a Public Cloud project to the vRack. Returns the task that performs it.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Public Cloud@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:cloudProject/attach",
+            "required": true
+          },
+          {
+            "name": "publicCloudProject:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/cloudProject/{project}": {
+      "delete": {
+        "description": "Detach a project. Detaches the Public Cloud project from the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "publicCloud project",
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a project",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Public Cloud@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:cloudProject/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "publicCloud project",
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.cloudProject"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a project. Returns the attached Public Cloud project and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Public Cloud@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:cloudProject/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedCloud": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List services. Returns the Hosted Private Cloud services attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:pccVMware/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a service. Attaches a Hosted Private Cloud service to the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dedicatedCloud": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dedicatedCloud"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:pccVMware/attach",
+            "required": true
+          },
+          {
+            "name": "pccVMware:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedCloud/{dedicatedCloud}": {
+      "delete": {
+        "description": "Detach a service. Detaches the Hosted Private Cloud service from the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "your dedicated cloud service",
+            "in": "path",
+            "name": "dedicatedCloud",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:pccVMware/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "your dedicated cloud service",
+            "in": "path",
+            "name": "dedicatedCloud",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.dedicatedCloud"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a service. Returns the attached Hosted Private Cloud service and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:pccVMware/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedCloudDatacenter": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List datacenters. Returns the Private Cloud datacenters attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedCloudDatacenter/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Your dedicatedCloud datacenter name",
+            "in": "path",
+            "name": "datacenter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.pccDatacenter"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a datacenter. Returns the attached Private Cloud datacenter and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedCloudDatacenter/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}/allowedVrack": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Your dedicatedCloud datacenter name",
+            "in": "path",
+            "name": "datacenter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List target vRacks. Returns the vRacks the Private Cloud datacenter can be moved to.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedCloudDatacenter/allowedVrack/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedCloudDatacenter/{datacenter}/move": {
+      "post": {
+        "description": "Move a datacenter. Moves the Private Cloud datacenter to another vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "Your dedicatedCloud datacenter name",
+            "in": "path",
+            "name": "datacenter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "targetServiceName": {
+                    "description": "The internal name of your target vrack",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "targetServiceName"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Move a datacenter",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Managed VMware vSphere@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedCloudDatacenter/move",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedConnect": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List links. Returns the names of the Dedicated Connect links attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated Connect@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedConnect/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedConnect/{name}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "A name for your dedicatedConnect link",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.dedicatedConnect"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a link. Returns the name of the Dedicated Connect link.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated Connect@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedConnect/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "A name for your dedicatedConnect link",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vrack.dedicatedConnect"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a link. Updates the name of the Dedicated Connect link.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated Connect@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedConnect/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedServer": {
+      "get": {
+        "description": "List servers (legacy). Returns the dedicated servers attached as a whole to the vRack, in the legacy mode. Attaching by interface replaces it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List servers (legacy)",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServer/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a server (legacy). Attaches a whole dedicated server to the vRack, in the legacy mode. Prefer attaching one of its interfaces. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dedicatedServer": {
+                    "description": "Dedicated server to add ",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dedicatedServer"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a server (legacy)",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServer/attach",
+            "required": true
+          },
+          {
+            "name": "dedicatedServer:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedServer/{dedicatedServer}": {
+      "delete": {
+        "description": "Detach a server (legacy). Detaches a whole dedicated server from the vRack, in the legacy mode. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "Dedicated Server",
+            "in": "path",
+            "name": "dedicatedServer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a server (legacy)",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServer/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Get a server link (legacy). Returns the attached server and its vRack. This is the legacy whole-server link, not an interface link.",
+        "parameters": [
+          {
+            "description": "Dedicated Server",
+            "in": "path",
+            "name": "dedicatedServer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.dedicatedServer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a server link (legacy)",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServer/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedServer/{dedicatedServer}/mrtg": {
+      "get": {
+        "deprecated": true,
+        "description": "Get traffic graph values (deprecated). Returns the traffic, packets or errors measured on the vRack port of the server, for a period from hourly to yearly. Deprecated: use the dedicated server statistics instead.",
+        "parameters": [
+          {
+            "description": "Dedicated Server",
+            "in": "path",
+            "name": "dedicatedServer",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "mrtg period",
+            "in": "query",
+            "name": "period",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.server.MrtgPeriodEnum"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "mrtg type",
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.server.MrtgTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dedicated.server.MrtgTimestampValue"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get traffic graph values (deprecated)",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2018-04-23T00:00:00+01:00",
+        "x-deprecation-date": "2017-10-23T00:00:00+01:00",
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServer/mrtg/get",
+            "required": true
+          }
+        ],
+        "x-replacement-route": "/dedicated/server/{serviceName}/networkInterfaceController"
+      }
+    },
+    "/vrack/{serviceName}/dedicatedServerInterface": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List server interfaces. Returns the dedicated server network interfaces attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServerInterface/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a server interface. Attaches a dedicated server network interface to the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dedicatedServerInterface": {
+                    "description": "Dedicated server interface to add ",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "dedicatedServerInterface"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a server interface",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServerInterface/attach",
+            "required": true
+          },
+          {
+            "description": "Check the action on the Dedicated Server that bares the Dedicated Server Interface",
+            "name": "dedicatedServer:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedServerInterface/{dedicatedServerInterface}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "Dedicated Server Interface",
+            "in": "path",
+            "name": "dedicatedServerInterface",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a server interface. Detaches the interface from the vRack. Returns the task that performs it.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServerInterface/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Dedicated Server Interface",
+            "in": "path",
+            "name": "dedicatedServerInterface",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.dedicatedServerInterface"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a server interface. Returns the attached interface and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServerInterface/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/dedicatedServerInterfaceDetails": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrack.AllowedDedicatedServerInterfaces"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List server interface details. Returns the attached interfaces with the server each one belongs to.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Dedicated servers@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:dedicatedServerInterfaceDetails/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/eligibleServices": {
+      "get": {
+        "description": "Returns, by service family, the services that can be attached to the vRack. The eligibility check runs asynchronously: the route can be called several times until all the eligible services are returned.\n\nWhile the `status` is set to `pending` the results are partial.\n\nOnce the `status` is set to `done`, all the eligible services have been found.\n\nIn the eventuality of errors getting specific service types, the errors will be listed in the `errors` field.",
+        "parameters": [
+          {
+            "description": "serviceFamily allows to filter on a specific service family",
+            "in": "query",
+            "name": "serviceFamily",
+            "schema": {
+              "$ref": "#/components/schemas/vrack.EligibleServicesEnum"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "1. Partial result": {
+                    "summary": "1. Partial result",
+                    "value": {
+                      "createdAt": "2024-06-21 08:38:09",
+                      "errors": [],
+                      "result": {
+                        "ip": [
+                          "123.123.123.123/24",
+                          "234.234.234.234/28",
+                          "34.34.34.34/30"
+                        ],
+                        "ipv6": [
+                          "2001:3000:b00::/56"
+                        ],
+                        "legacyVrack": []
+                      },
+                      "status": "pending"
+                    }
+                  },
+                  "2. Complete result": {
+                    "summary": "2. Complete result",
+                    "value": {
+                      "createdAt": "2024-06-21 08:38:09",
+                      "errors": [],
+                      "result": {
+                        "cloudProject": [],
+                        "dedicatedCloud": [],
+                        "dedicatedServer": [
+                          "nsxxxxxxx.ip-xxx-xxx-xxx.eu",
+                          "nsyyyyyy.ip-yyy-yy-yyy.eu"
+                        ],
+                        "dedicatedServerInterface": [],
+                        "ip": [
+                          "123.123.123.123/24",
+                          "234.234.234.234/28",
+                          "34.34.34.34/30"
+                        ],
+                        "ipLoadbalancing": [
+                          "loadbalancer-abcdef1234567890abcdef1234567890"
+                        ],
+                        "ipv6": [
+                          "2001:3000:b00::/56"
+                        ],
+                        "legacyVrack": [],
+                        "ovhCloudConnect": [],
+                        "vmwareCloudDirectorVirtualDataCenter": [],
+                        "vrackServices": [
+                          "vrs-xxx-xxx-xxx-xxx"
+                        ]
+                      },
+                      "status": "done"
+                    }
+                  },
+                  "3. Error in result": {
+                    "summary": "3. Error in result",
+                    "value": {
+                      "createdAt": "2024-06-21 08:38:09",
+                      "errors": [
+                        "cloudProject"
+                      ],
+                      "result": {
+                        "cloudProject": [],
+                        "dedicatedCloud": [],
+                        "dedicatedServer": [
+                          "nsxxxxxxx.ip-xxx-xxx-xxx.eu",
+                          "nsyyyyyy.ip-yyy-yy-yyy.eu"
+                        ],
+                        "dedicatedServerInterface": [],
+                        "ip": [
+                          "123.123.123.123/24",
+                          "234.234.234.234/28",
+                          "34.34.34.34/30"
+                        ],
+                        "ipLoadbalancing": [
+                          "loadbalancer-abcdef1234567890abcdef1234567890"
+                        ],
+                        "ipv6": [
+                          "2001:3000:b00::/56"
+                        ],
+                        "legacyVrack": [],
+                        "ovhCloudConnect": [],
+                        "vmwareCloudDirectorVirtualDataCenter": [],
+                        "vrackServices": [
+                          "vrs-xxx-xxx-xxx-xxx"
+                        ]
+                      },
+                      "status": "done"
+                    }
+                  },
+                  "4. Complete result with filter on ip serviceFamily": {
+                    "summary": "4. Complete result with filter on ip serviceFamily",
+                    "value": {
+                      "createdAt": "2024-06-21 08:38:09",
+                      "errors": [],
+                      "result": {
+                        "ip": [
+                          "123.123.123.123/24",
+                          "234.234.234.234/28",
+                          "34.34.34.34/30"
+                        ]
+                      },
+                      "status": "done"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.EligibleServicesResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligible services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Eligible services@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:eligibleServices/get",
+            "required": true
+          },
+          {
+            "description": "Needed on the legacy vRack services to be listed in the response body",
+            "name": "legacyVrack:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the IP Load Balancer services to be listed in the response body",
+            "name": "ipLoadbalancing:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the OVH Cloud Connect services to be listed in the response body",
+            "name": "ovhCloudConnect:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the Dedicated Server services to be listed in dedicatedServer and dedicatedServerInterface body entries",
+            "name": "dedicatedServer:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the Dedicated Cloud (VMware) services to be listed in the response body",
+            "name": "pccVMware:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the VrackServices services to be listed in the response body",
+            "name": "vrackServices:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the IP Block services to be listed in the response body",
+            "name": "ip:apiovh:vrack/attach",
+            "required": false
+          },
+          {
+            "description": "Needed on the VMwareCloudDirector VirtualDataCenter services to be listed in the response body",
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrack/attach",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ip": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipBlock"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List blocks. Returns the Additional IPv4 blocks routed in the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv4 blocks@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ip/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a block. Routes an Additional IPv4 block in the vRack, in the given region. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "block": {
+                    "$ref": "#/components/schemas/ipBlock",
+                    "description": "Your IP block"
+                  },
+                  "region": {
+                    "description": "Choose the region in which to route the block",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "block"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a block",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv4 blocks@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ip/attach",
+            "required": true
+          },
+          {
+            "name": "ip:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ip/{ip}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "Your IP block",
+            "in": "path",
+            "name": "ip",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a block. Removes the Additional IPv4 block from the vRack. Returns the task that performs it.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv4 blocks@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ip/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Your IP block",
+            "in": "path",
+            "name": "ip",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.ip"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a block. Returns the Additional IPv4 block, its gateway, its region and its public routing type.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv4 blocks@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ip/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipLoadbalancing": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List load balancers. Returns the IP Load Balancer services attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "IP Load Balancer@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipLoadbalancing/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a load balancer. Attaches an IP Load Balancer service to the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ipLoadbalancing": {
+                    "description": "Your ipLoadbalancing",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ipLoadbalancing"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a load balancer",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "IP Load Balancer@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipLoadbalancing/attach",
+            "required": true
+          },
+          {
+            "name": "ipLoadbalancing:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipLoadbalancing/{ipLoadbalancing}": {
+      "delete": {
+        "description": "Detach a load balancer. Detaches the IP Load Balancer service from the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "Your ipLoadbalancing",
+            "in": "path",
+            "name": "ipLoadbalancing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a load balancer",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "IP Load Balancer@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipLoadbalancing/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Your ipLoadbalancing",
+            "in": "path",
+            "name": "ipLoadbalancing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.iplb"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a load balancer. Returns the attached IP Load Balancer service and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "IP Load Balancer@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipLoadbalancing/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipv6": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipv6Block"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List blocks. Returns the Additional IPv6 blocks attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "block": {
+                    "$ref": "#/components/schemas/ipv6Block",
+                    "description": "Your IP v6 block"
+                  }
+                },
+                "required": [
+                  "block"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a block. Attaches an Additional IPv6 block to the vRack. Returns the task that performs it.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/attach",
+            "required": true
+          },
+          {
+            "name": "ip:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipv6/{ipv6}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a block. Removes the Additional IPv6 block from the vRack. Returns the task that performs it.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.ipv6"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a block. Returns the attached Additional IPv6 block.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipv6Block"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List bridged subranges. Returns the subranges of the block bridged in the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipv6/{ipv6}/bridgedSubrange/{bridgedSubrange}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "subrange bridged into your vrack",
+            "in": "path",
+            "name": "bridgedSubrange",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.bridgedSubrange"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a bridged subrange. Returns the subrange, its gateway and whether SLAAC is enabled.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update the SLAAC status. Enables or disables SLAAC on the bridged subrange. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "subrange bridged into your vrack",
+            "in": "path",
+            "name": "bridgedSubrange",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vrack.bridgedSubrange"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update the SLAAC status",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/bridgedSubrange/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipv6Block"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List routed subranges. Returns the subranges of the block routed in the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Route a subrange. Routes a subrange of the block to a next hop. The next hop must belong to a bridged subrange. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "nexthop": {
+                    "$ref": "#/components/schemas/ipv6",
+                    "description": "nexthop to configure for your routed subrange (must be part of bridged subrange)"
+                  },
+                  "routedSubrange": {
+                    "$ref": "#/components/schemas/ipv6Block",
+                    "description": "subrange to route into your vrack"
+                  }
+                },
+                "required": [
+                  "nexthop",
+                  "routedSubrange"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Route a subrange",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/routedSubrange/create",
+            "required": true
+          },
+          {
+            "name": "ip:apiovh:vrack/routedSubrange/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ipv6/{ipv6}/routedSubrange/{routedSubrange}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "subrange routed into your vrack",
+            "in": "path",
+            "name": "routedSubrange",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Unroute a subrange. Removes the route of the subrange. Returns the task that performs it.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/routedSubrange/delete",
+            "required": true
+          },
+          {
+            "name": "ip:apiovh:vrack/routedSubrange/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "Your IP v6 block",
+            "in": "path",
+            "name": "ipv6",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "subrange routed into your vrack",
+            "in": "path",
+            "name": "routedSubrange",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv6Block"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.routedSubrange"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a routed subrange. Returns the subrange and its next hop.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Additional IPv6 blocks@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ipv6/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/legacyVrack": {
+      "get": {
+        "deprecated": true,
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List legacy vRacks (deprecated). Returns the legacy vRacks (vrackXXXX) bridged in the vRack.",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2026-10-07T00:00:00Z",
+        "x-deprecation-date": "2026-09-07T00:00:00Z",
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Legacy vRack@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:legacyVrack/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "deprecated": true,
+        "description": "Attach a legacy vRack (deprecated). Bridges a legacy vRack (vrackXXXX) in the vRack (pn-XXXX). Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "legacyVrack": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "legacyVrack"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a legacy vRack (deprecated)",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2026-10-07T00:00:00Z",
+        "x-deprecation-date": "2026-09-07T00:00:00Z",
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Legacy vRack@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:legacyVrack/attach",
+            "required": true
+          },
+          {
+            "name": "legacyVrack:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/legacyVrack/{legacyVrack}": {
+      "delete": {
+        "deprecated": true,
+        "description": "Detach a legacy vRack (deprecated). Removes the legacy vRack from the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "your legacy vrack service",
+            "in": "path",
+            "name": "legacyVrack",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a legacy vRack (deprecated)",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2026-10-07T00:00:00Z",
+        "x-deprecation-date": "2026-09-07T00:00:00Z",
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Legacy vRack@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:legacyVrack/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "deprecated": true,
+        "parameters": [
+          {
+            "description": "your legacy vrack service",
+            "in": "path",
+            "name": "legacyVrack",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.legacyVrack"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a legacy vRack (deprecated). Returns the bridged legacy vRack.",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2026-10-07T00:00:00Z",
+        "x-deprecation-date": "2026-09-07T00:00:00Z",
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "Legacy vRack@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:legacyVrack/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ovhCloudConnect": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List services. Returns the identifiers of the OVHcloud Connect services attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "OVHcloud Connect@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ovhCloudConnect/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a service. Attaches an OVHcloud Connect service to the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ovhCloudConnect": {
+                    "description": "ovhCloudConnect service name",
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ovhCloudConnect"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "OVHcloud Connect@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ovhCloudConnect/attach",
+            "required": true
+          },
+          {
+            "name": "ovhCloudConnect:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/ovhCloudConnect/{ovhCloudConnect}": {
+      "delete": {
+        "description": "Detach a service. Detaches the OVHcloud Connect service from the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "ovhCloudConnect service name",
+            "in": "path",
+            "name": "ovhCloudConnect",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "OVHcloud Connect@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ovhCloudConnect/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "ovhCloudConnect service name",
+            "in": "path",
+            "name": "ovhCloudConnect",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.ovhCloudConnect"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a service. Returns the attached OVHcloud Connect service and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "OVHcloud Connect@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:ovhCloudConnect/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/publicRoutingBandwidthLimit": {
+      "get": {
+        "description": "List bandwidth limits. Returns, per region, the public bandwidth limit in Mbps of the Additional IP blocks routed in the vRack, and whether it is the default or an upgraded one.",
+        "parameters": [
+          {
+            "description": "Filter by region name",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrack.PublicRoutingBandwidthLimit"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List bandwidth limits",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Public bandwidth@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:publicRoutingBandwidthLimit/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/publicRoutingPriority": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List priorities. Returns the identifiers of the 3-AZ failover priorities of the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Failover priorities@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:publicRoutingPriority/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a priority.\n\nThis endpoint will create a new 'custom' routing priority.\n\nYou can create a new 'custom' routing priority if you have an additional IP block in your vRack in the same region or not.\n\nYou do not have to create a 'custom' routing priority for RTvRack 3AZ to work. If you add an additional IP block in a 3AZ region without any routing priority and any additional IP block, a 'default' routing priority will automatically be chosen for you.\n\nPriorities must be set to `1`, `2` or `3` for each availability zone.\n\n`1` stands for the availability zone with highest priority, which will handle traffic by default.\n\n`2` is the availability zone with second-highest priority, which will handle traffic as soon as priority `1` availability zone is not available.\n\n`3` is the availability zone with lowest priority, it will handle traffic if neither the availability zone with priority `1` nor the availability zone with priority `2` are available.\n\nAll availability zones in a 3AZ region must be set in the payload in order for the 'custom' routing priority to be created.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "availabilityZones": {
+                    "description": "Priority definition, every region's availability zones MUST be listed",
+                    "items": {
+                      "$ref": "#/components/schemas/vrack.PublicRoutingDefinition"
+                    },
+                    "type": "array"
+                  },
+                  "region": {
+                    "description": "Name of the region where Public routing priority is defined",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "availabilityZones",
+                  "region"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a priority",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Failover priorities@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:publicRoutingPriority/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/publicRoutingPriority/{priorityId}": {
+      "delete": {
+        "description": "Delete a priority. Deletes a custom failover priority. If Additional IP blocks remain in the region, a default priority is generated from the infrastructure usage.",
+        "parameters": [
+          {
+            "description": "Public routing priority identifier",
+            "in": "path",
+            "name": "priorityId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a priority",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Failover priorities@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:publicRoutingPriority/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Get a priority. Returns the region, the type, default or custom, and the priority of each availability zone.",
+        "parameters": [
+          {
+            "description": "Public routing priority identifier",
+            "in": "path",
+            "name": "priorityId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.publicRoutingPriority"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a priority",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Failover priorities@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:publicRoutingPriority/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update a priority. Updates the priority of each availability zone of a custom failover priority. A default one cannot be updated: create a custom one first.",
+        "parameters": [
+          {
+            "description": "Public routing priority identifier",
+            "in": "path",
+            "name": "priorityId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vrack.publicRoutingPriority"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a priority",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Public IP connectivity",
+            "Failover priorities@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:publicRoutingPriority/update",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/serviceInfos": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.NonExpiringService"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Subscription@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/task": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List tasks. Returns the identifiers of the tasks run on the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Tasks@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/task/{taskId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task. Returns the function, status, target and dates of the task.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Tasks@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/vrackServices": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List vRack Services. Returns the vRack Services attached to the vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "vRack Services@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:vrackServices/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Attach a vRack Services. Attaches a vRack Services to the vRack. Its subnets and Service Endpoints are then configured with the vRack Services API. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "vrackServices": {
+                    "description": "vrackServices service name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "vrackServices"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Attach a vRack Services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "vRack Services@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:vrackServices/attach",
+            "required": true
+          },
+          {
+            "name": "vrackServices:apiovh:vrack/attach",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vrack/{serviceName}/vrackServices/{vrackServices}": {
+      "delete": {
+        "description": "Detach a vRack Services. Detaches the vRack Services from the vRack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "vrackServices service name",
+            "in": "path",
+            "name": "vrackServices",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Detach a vRack Services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "vRack Services@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:vrackServices/detach",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your vrack",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "vrackServices service name",
+            "in": "path",
+            "name": "vrackServices",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vrack.vrackServices"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a vRack Services. Returns the attached vRack Services and its vRack.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack",
+            "Attached services",
+            "vRack Services@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrack:apiovh:vrackServices/get",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v1"
+    }
+  ]
+}

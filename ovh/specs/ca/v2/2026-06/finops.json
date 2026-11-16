@@ -1,0 +1,1707 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future.",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.Event": {
+        "description": "Represents an event for an async envelope",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the event",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Nature of the event",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the event related resource",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of what happened on the event",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.EventTypeEnum"
+              }
+            ],
+            "description": "Type of the event",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.EventTypeEnum": {
+        "description": "Nature of an event",
+        "enum": [
+          "TARGET_SPEC_UPDATE",
+          "TASK_ERROR",
+          "TASK_START",
+          "TASK_SUCCESS"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.Task": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskProgress": {
+        "description": "Detailed information about an asynchronous operation progress steps",
+        "properties": {
+          "name": {
+            "description": "Progress step name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current status of the progress step",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskStatusEnum": {
+        "description": "Current status of a task",
+        "enum": [
+          "DONE",
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "finops.bucketExport.AsyncConfiguration": {
+        "description": "Bucket Export Configuration",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the Bucket Export Configuration",
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.bucketExport.Configuration"
+              }
+            ],
+            "description": "Current state of the billing account",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Task to do on this billing account",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the billing account",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Billing account readiness in the system",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.bucketExport.Configuration"
+              }
+            ],
+            "description": "Target Spec for the FinOps Bucket Export Configuration"
+          }
+        },
+        "type": "object"
+      },
+      "finops.bucketExport.AsyncCreateConfiguration": {
+        "description": "FinOps Bucket Export creation parameters",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.bucketExport.Configuration"
+              }
+            ],
+            "description": "Target Spec for the bucket export configuration"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "finops.bucketExport.BucketConfiguration": {
+        "description": "Configuration of the target bucket, which must be S3™*-compatible",
+        "properties": {
+          "accessKey": {
+            "description": "S3™* access key",
+            "format": "password",
+            "type": "string"
+          },
+          "bucketName": {
+            "description": "Name of the bucket where the file will be put",
+            "type": "string"
+          },
+          "endpointURL": {
+            "description": "Hostname used to reach the S3™* cluster",
+            "type": "string"
+          },
+          "pathPrefix": {
+            "description": "Folder where the files will be created",
+            "type": "string"
+          },
+          "region": {
+            "description": "S3™* region name",
+            "type": "string"
+          },
+          "secretKey": {
+            "description": "S3™* secret key",
+            "format": "password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessKey",
+          "bucketName",
+          "endpointURL",
+          "region",
+          "secretKey"
+        ],
+        "type": "object"
+      },
+      "finops.bucketExport.Configuration": {
+        "description": "FinOps bucket export configuration",
+        "properties": {
+          "bucketConfiguration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.bucketExport.BucketConfiguration"
+              }
+            ],
+            "description": "Configuration of the target bucket, which must be S3™*-compatible"
+          },
+          "exportHour": {
+            "description": "The hour (in UTC) we will deposit the file at. For example, if set to 7, the export will be triggered starting at 7:00 UTC. Only applicable to period=DAILY.",
+            "type": "integer"
+          },
+          "filePolicy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.bucketExport.FilePolicyEnum"
+              }
+            ],
+            "description": "Strategy for file creation"
+          },
+          "period": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.bucketExport.PeriodEnum"
+              }
+            ],
+            "description": "The period at which your finops data will be exported. Defaults to DAILY.",
+            "nullable": true
+          },
+          "scope": {
+            "description": "Scope of this export",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.bucketExport.FilePolicyEnum": {
+        "description": "Policy applied for file creation",
+        "enum": [
+          "CREATE",
+          "REPLACE"
+        ],
+        "type": "string"
+      },
+      "finops.bucketExport.PeriodEnum": {
+        "description": "The period at which your finops data will be exported",
+        "enum": [
+          "DAILY",
+          "HOURLY"
+        ],
+        "type": "string"
+      },
+      "finops.costExplorer.BreakdownCreation": {
+        "description": "Parameters of a cost breakdown computation",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.CurrencyEnum"
+              }
+            ],
+            "description": "Currency to keep, for example EUR: only the cost lines billed in this currency are kept. Needed only when the cost lines of the range hold a non-zero cost in more than one currency. Null keeps every currency. The computation then ends in ERROR when more than one currency is present, and the error message lists them.",
+            "nullable": true
+          },
+          "filters": {
+            "description": "Filters on the cost lines. A cost line is kept when it passes every filter, and a dimension without a filter keeps every value. Null or empty keeps every cost line.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.BreakdownFilter"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "from": {
+            "description": "Start of the range, included",
+            "format": "date-time",
+            "type": "string"
+          },
+          "granularity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.GranularityEnum"
+              }
+            ],
+            "description": "Finest width of a period. The computation uses a coarser one when the range holds more than 744 periods of this width."
+          },
+          "groupBy": {
+            "description": "Key of the dimension whose values split the cost into series, as GET /v2/finops/costExplorer/dimension lists it. Null groups by CATEGORY.",
+            "nullable": true,
+            "type": "string"
+          },
+          "to": {
+            "description": "End of the range, excluded. It must be after from.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "granularity",
+          "to"
+        ],
+        "type": "object"
+      },
+      "finops.costExplorer.BreakdownFilter": {
+        "description": "Keeps only the cost lines whose value of the dimension is one of the values",
+        "properties": {
+          "dimension": {
+            "description": "Key of the dimension to filter on, as GET /v2/finops/costExplorer/dimension lists it. Two filters of the same breakdown cannot name the same dimension.",
+            "type": "string"
+          },
+          "values": {
+            "description": "Values to keep, at least one, as POST /v2/finops/costExplorer/dimensionValue lists them. The comparison is exact and case-sensitive. An empty string keeps the cost lines that have no value for the dimension.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dimension",
+          "values"
+        ],
+        "type": "object"
+      },
+      "finops.costExplorer.BreakdownResult": {
+        "description": "Cost of a range, split into periods and into series",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.CurrencyEnum"
+              }
+            ],
+            "description": "Currency of every amount, for example EUR. Null when the range holds no cost.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "from": {
+            "description": "Start of the range, included",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "granularity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.GranularityEnum"
+              }
+            ],
+            "description": "Width of the periods. It is the requested granularity, or a coarser one when the range holds more than 744 periods of the requested width.",
+            "readOnly": true
+          },
+          "periods": {
+            "description": "Cost of each period, in time order",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.Period"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "series": {
+            "description": "Values of the groupBy dimension present in the result, by total cost descending. Each one is a key of the amounts of every period and of totals. An empty string groups the cost lines that have no value for the dimension.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "timezone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.TimezoneEnum"
+              }
+            ],
+            "description": "IANA time zone that the periods align with. Always UTC for now.",
+            "readOnly": true
+          },
+          "to": {
+            "description": "End of the range, excluded",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Cost of each series over all the periods, in the currency of the breakdown, keyed by the values of series",
+            "readOnly": true,
+            "type": "object"
+          },
+          "truncated": {
+            "description": "Whether cost data is missing for a part of the range, so the amounts of that part are incomplete",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.BreakdownTask": {
+        "description": "Asynchronous computation of a cost breakdown, and its result. The computation is kept for a limited time after its last update. It is then no longer found.",
+        "properties": {
+          "createdAt": {
+            "description": "Date when the computation was started",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that ended the computation. Empty unless the status is ERROR.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.TaskError"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the computation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.BreakdownResult"
+              }
+            ],
+            "description": "Cost breakdown. Null unless the status is DONE.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Status of the computation: PENDING, RUNNING, DONE or ERROR. DONE and ERROR are final.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.CurrencyEnum": {
+        "description": "Currency of the cost lines: an ISO 4217 code, or POINTS",
+        "enum": [
+          "AUD",
+          "CAD",
+          "CZK",
+          "EUR",
+          "GBP",
+          "INR",
+          "LTL",
+          "MAD",
+          "PLN",
+          "POINTS",
+          "SGD",
+          "TND",
+          "USD",
+          "XOF"
+        ],
+        "type": "string"
+      },
+      "finops.costExplorer.Dimension": {
+        "description": "Attribute of the cost lines that a cost breakdown can filter on or group by",
+        "properties": {
+          "key": {
+            "description": "Identifier of the dimension, for example CATEGORY, as the groupBy and the filters of a cost breakdown take it",
+            "readOnly": true,
+            "type": "string"
+          },
+          "label": {
+            "description": "Display name of the dimension, in English, for example `Product category`",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.DimensionValueCreation": {
+        "description": "Parameters of a dimension values listing",
+        "properties": {
+          "from": {
+            "description": "Start of the range, included",
+            "format": "date-time",
+            "type": "string"
+          },
+          "to": {
+            "description": "End of the range, excluded. It must be after from.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "finops.costExplorer.DimensionValueList": {
+        "description": "Values of one dimension present in the cost lines of a range",
+        "properties": {
+          "dimension": {
+            "description": "Key of the dimension that the values belong to, as GET /v2/finops/costExplorer/dimension lists it",
+            "readOnly": true,
+            "type": "string"
+          },
+          "values": {
+            "description": "Distinct values of the dimension in the cost lines of the range, sorted. Each one can feed a filter of a cost breakdown. An empty string stands for the cost lines that have no value for the dimension.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.DimensionValueTask": {
+        "description": "Asynchronous listing of the values of every dimension in the cost lines of a range, and its result. The listing is kept for a limited time after its last update. It is then no longer found.",
+        "properties": {
+          "createdAt": {
+            "description": "Date when the listing was started",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that ended the listing. Empty unless the status is ERROR.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.TaskError"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the listing",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "description": "Values of each dimension, in the order of GET /v2/finops/costExplorer/dimension. Null unless the status is DONE.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.DimensionValueList"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Status of the listing: PENDING, RUNNING, DONE or ERROR. DONE and ERROR are final.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.GranularityEnum": {
+        "description": "Width of a period of a cost breakdown. Periods align with UTC hours, days or months.",
+        "enum": [
+          "DAY",
+          "HOUR",
+          "MONTH"
+        ],
+        "type": "string"
+      },
+      "finops.costExplorer.Period": {
+        "description": "Cost recognized during one period of a cost breakdown, split into series",
+        "properties": {
+          "amounts": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Cost of each series during the period, in the currency of the breakdown, keyed by the values of series. Every series has an entry.",
+            "readOnly": true,
+            "type": "object"
+          },
+          "end": {
+            "description": "End of the period, excluded, in UTC. The last period ends at the to of the range.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "start": {
+            "description": "Start of the period, included, in UTC. The first period starts at the from of the range.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.TaskError": {
+        "description": "Error that ended a cost explorer computation",
+        "properties": {
+          "class": {
+            "description": "Class of the error: - Client::BadRequest::CurrencyRequired: the cost spans several currencies. Start the breakdown again with one of those the message lists. - Server::ServiceUnavailable::Timeout: start again over a shorter range. - Server::ServiceUnavailable::Interrupted: start again. - Server::InternalServerError: unexpected failure.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Human-readable description of the error",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.TimezoneEnum": {
+        "description": "IANA time zone that the periods of a cost breakdown align with",
+        "enum": [
+          "UTC"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.ca.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.ca.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "3292275fce398e01",
+        "x-client-secret": "de32e5bf62d8a4192f2a38282b4f31de"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/finops/bucketExport": {
+      "get": {
+        "description": "<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "operationId": "getAllFinopsBucketExports",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "List of bucket exports": {
+                    "summary": "List containing a single ready bucket export",
+                    "value": [
+                      {
+                        "checksum": "12345678901234567890123456789012",
+                        "currentState": {
+                          "bucketConfiguration": {
+                            "accessKey": "abcdef1234567890",
+                            "bucketName": "my-finops",
+                            "endpointURL": "s3.gra.io.cloud.ovh.net",
+                            "pathPrefix": "/finops-reports/",
+                            "region": "gra",
+                            "secretKey": "abcdef1234567890"
+                          },
+                          "exportHour": 7,
+                          "filePolicy": "CREATE",
+                          "period": "DAILY",
+                          "scope": "urn:nichandle:nic1"
+                        },
+                        "currentTasks": [],
+                        "id": "1241b431-2a13-4974-835f-78f0e231a9b1",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "bucketConfiguration": {
+                            "accessKey": "abcdef1234567890",
+                            "bucketName": "my-finops",
+                            "endpointURL": "s3.gra.io.cloud.ovh.net",
+                            "pathPrefix": "/finops-reports/",
+                            "region": "gra",
+                            "secretKey": "abcdef1234567890"
+                          },
+                          "exportHour": 7,
+                          "filePolicy": "CREATE",
+                          "period": "DAILY",
+                          "scope": "urn:nichandle:nic1"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/finops.bucketExport.AsyncConfiguration"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List FinOps bucket export configurations. The target bucket must be S3™*-compatible.",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "operationId": "createFinopsBucketExport",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Create bucket export": {
+                  "summary": "Creation payload pointing at a GRA bucket",
+                  "value": {
+                    "targetSpec": {
+                      "bucketConfiguration": {
+                        "accessKey": "abcdef1234567890",
+                        "bucketName": "my-finops",
+                        "endpointURL": "s3.gra.io.cloud.ovh.net",
+                        "pathPrefix": "/finops-reports/",
+                        "region": "gra",
+                        "secretKey": "abcdef1234567890"
+                      },
+                      "exportHour": 7,
+                      "filePolicy": "CREATE",
+                      "period": "DAILY"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/finops.bucketExport.AsyncCreateConfiguration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Created bucket export": {
+                    "summary": "Configuration in CREATING state with a creation task",
+                    "value": {
+                      "checksum": "12345678901234567890123456789012",
+                      "currentState": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "9a1f7d2e-3c4b-4f5a-8d6e-7f8a9b0c1d2e",
+                          "link": "/finops/bucketExport/1241b431-2a13-4974-835f-78f0e231a9b1/task/9a1f7d2e-3c4b-4f5a-8d6e-7f8a9b0c1d2e",
+                          "type": "CreateBucketExport"
+                        }
+                      ],
+                      "id": "1241b431-2a13-4974-835f-78f0e231a9b1",
+                      "resourceStatus": "CREATING",
+                      "targetSpec": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.bucketExport.AsyncConfiguration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a FinOps bucket export configuration. The target bucket must be S3™*-compatible.",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/finops/bucketExport/{id}": {
+      "delete": {
+        "description": "<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "operationId": "deleteFinopsBucketExport",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Deleting bucket export": {
+                    "summary": "Configuration transitioning to DELETING with a delete task",
+                    "value": {
+                      "checksum": "12345678901234567890123456789012",
+                      "currentState": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "7e3f2a1b-4c5d-4e6f-8a9b-0c1d2e3f4a5b",
+                          "link": "/finops/bucketExport/1241b431-2a13-4974-835f-78f0e231a9b1/task/7e3f2a1b-4c5d-4e6f-8a9b-0c1d2e3f4a5b",
+                          "type": "DeleteBucketExport"
+                        }
+                      ],
+                      "id": "1241b431-2a13-4974-835f-78f0e231a9b1",
+                      "resourceStatus": "DELETING",
+                      "targetSpec": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.bucketExport.AsyncConfiguration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a FinOps bucket export configuration. The target bucket must be S3™*-compatible.",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "operationId": "getFinopsBucketExport",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Ready bucket export": {
+                    "summary": "A bucket export configuration in READY state",
+                    "value": {
+                      "checksum": "12345678901234567890123456789012",
+                      "currentState": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      },
+                      "currentTasks": [],
+                      "id": "1241b431-2a13-4974-835f-78f0e231a9b1",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.bucketExport.AsyncConfiguration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a FinOps bucket export configuration. The target bucket must be S3™*-compatible.",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "operationId": "editFinopsBucketExport",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Update bucket export": {
+                  "summary": "Update changing the export hour and file policy",
+                  "value": {
+                    "checksum": "12345678901234567890123456789012",
+                    "targetSpec": {
+                      "bucketConfiguration": {
+                        "accessKey": "abcdef1234567890",
+                        "bucketName": "my-finops",
+                        "endpointURL": "s3.gra.io.cloud.ovh.net",
+                        "pathPrefix": "/finops-reports/",
+                        "region": "gra",
+                        "secretKey": "abcdef1234567890"
+                      },
+                      "exportHour": 9,
+                      "filePolicy": "REPLACE"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/finops.bucketExport.AsyncConfiguration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Updated bucket export": {
+                    "summary": "Configuration transitioning to UPDATING with an update task",
+                    "value": {
+                      "checksum": "12345678901234567890123456789012",
+                      "currentState": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 7,
+                        "filePolicy": "CREATE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "5b2c8e4f-1a9d-4e6b-9c7f-0d3e1a2b3c4d",
+                          "link": "/finops/bucketExport/1241b431-2a13-4974-835f-78f0e231a9b1/task/5b2c8e4f-1a9d-4e6b-9c7f-0d3e1a2b3c4d",
+                          "type": "UpdateBucketExport"
+                        }
+                      ],
+                      "id": "1241b431-2a13-4974-835f-78f0e231a9b1",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "bucketConfiguration": {
+                          "accessKey": "abcdef1234567890",
+                          "bucketName": "my-finops",
+                          "endpointURL": "s3.gra.io.cloud.ovh.net",
+                          "pathPrefix": "/finops-reports/",
+                          "region": "gra",
+                          "secretKey": "abcdef1234567890"
+                        },
+                        "exportHour": 9,
+                        "filePolicy": "REPLACE",
+                        "period": "DAILY",
+                        "scope": "urn:nichandle:nic1"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.bucketExport.AsyncConfiguration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Modify a FinOps bucket export configuration. The target bucket must be S3™*-compatible.",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/finops/bucketExport/{id}/event": {
+      "get": {
+        "operationId": "getFinopsBucketExportEvents",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Update event": {
+                    "summary": "Event emitted when a bucket export update task starts",
+                    "value": [
+                      {
+                        "createdAt": "2026-05-07T08:00:00Z",
+                        "kind": "UPDATE_BUCKET_EXPORT",
+                        "link": "/v2/finops/bucketExport/1241b431-2a13-4974-835f-78f0e231a9b1/task/5b2c8e4f-1a9d-4e6b-9c7f-0d3e1a2b3c4d",
+                        "message": "Task started to update FinOps bucket export configuration '1241b431-2a13-4974-835f-78f0e231a9b1'",
+                        "type": "TASK_START"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Event"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a list of events",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS",
+            "Event"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/event/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/finops/bucketExport/{id}/task": {
+      "get": {
+        "operationId": "getAllFinopsBucketExportTasks",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "List of tasks": {
+                    "summary": "List containing a single running update task",
+                    "value": [
+                      {
+                        "createdAt": "2026-05-07T08:00:00Z",
+                        "errors": [],
+                        "id": "5b2c8e4f-1a9d-4e6b-9c7f-0d3e1a2b3c4d",
+                        "link": "/v2/finops/bucketExport/1241b431-2a13-4974-835f-78f0e231a9b1",
+                        "message": "Updating FinOps bucket export configuration '1241b431-2a13-4974-835f-78f0e231a9b1'",
+                        "progress": [
+                          {
+                            "name": "validating bucket configuration",
+                            "status": "DONE"
+                          },
+                          {
+                            "name": "applying new configuration",
+                            "status": "RUNNING"
+                          }
+                        ],
+                        "startedAt": "2026-05-07T08:01:00Z",
+                        "status": "RUNNING",
+                        "type": "UPDATE_BUCKET_EXPORT",
+                        "updatedAt": "2026-05-07T08:01:00Z"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a list of tasks",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS",
+            "Task@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/finops/bucketExport/{id}/task/{taskId}": {
+      "get": {
+        "operationId": "getFinopsBucketExportTask",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Running update task": {
+                    "summary": "Update task currently applying a new bucket configuration",
+                    "value": {
+                      "createdAt": "2026-05-07T08:00:00Z",
+                      "errors": [],
+                      "id": "5b2c8e4f-1a9d-4e6b-9c7f-0d3e1a2b3c4d",
+                      "link": "/v2/finops/bucketExport/1241b431-2a13-4974-835f-78f0e231a9b1",
+                      "message": "Updating FinOps bucket export configuration '1241b431-2a13-4974-835f-78f0e231a9b1'",
+                      "progress": [
+                        {
+                          "name": "validating bucket configuration",
+                          "status": "DONE"
+                        },
+                        {
+                          "name": "applying new configuration",
+                          "status": "RUNNING"
+                        }
+                      ],
+                      "startedAt": "2026-05-07T08:01:00Z",
+                      "status": "RUNNING",
+                      "type": "UPDATE_BUCKET_EXPORT",
+                      "updatedAt": "2026-05-07T08:01:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a single task",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Export FOCUS",
+            "Task@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/bucketExport/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.ca.ovhcloud.com/v2"
+    }
+  ]
+}

@@ -1,0 +1,2623 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future.",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "webhosting.AttachedDomain": {
+        "description": "Webhosting attached domain",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.AttachedDomainCurrentState"
+              }
+            ],
+            "description": "Current state of the attached domain",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the attached domain",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the attached domain",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ipLocation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.IpLocationCountryEnum"
+              }
+            ],
+            "description": "IP Location for the attached domain",
+            "nullable": true,
+            "readOnly": true
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting attached domain readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.AttachedDomainCurrentState": {
+        "description": "Current state of the hosting web attached domain",
+        "properties": {
+          "cdn": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CdnStatus"
+              }
+            ],
+            "description": "CDN related to the attached domain",
+            "readOnly": true
+          },
+          "firewall": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.FirewallStatus"
+              }
+            ],
+            "description": "Firewall of the attached domain",
+            "readOnly": true
+          },
+          "fqdn": {
+            "description": "FQDN of the attached domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "git": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.Git"
+              }
+            ],
+            "description": "Git details of the attached domain",
+            "readOnly": true
+          },
+          "hosting": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.AttachedDomainHosting"
+              }
+            ],
+            "description": "Hosting details of the attached domain",
+            "readOnly": true
+          },
+          "isDefault": {
+            "description": "Default attached domain can't be updated and can't support SSL",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "ownLog": {
+            "description": "Domain to separate the logs from the others attached domains",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the attached domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ssl": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.AttachedDomainSsl"
+              }
+            ],
+            "description": "SSL details",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.AttachedDomainHosting": {
+        "description": "Hosting details of the attached domain",
+        "properties": {
+          "boostOffer": {
+            "description": "Boost offer of the hosting related to the attached domain",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "displayName": {
+            "description": "Display name of the hosting related to the attached domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "offer": {
+            "description": "Offer of the hosting related to the attached domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Service name of the hosting related to the attached domain",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.AttachedDomainSsl": {
+        "description": "SSL details of the attached domain",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.SslStatusEnum"
+              }
+            ],
+            "description": "SSL status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.CdnStatus": {
+        "description": "CDN details",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CdnStatusEnum"
+              }
+            ],
+            "description": "CDN status"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "webhosting.CdnStatusEnum": {
+        "description": "Cdn status enum",
+        "enum": [
+          "ACTIVE",
+          "NONE"
+        ],
+        "type": "string"
+      },
+      "webhosting.CustomerApproval": {
+        "description": "Customer approval given for an operation on a target resource",
+        "properties": {
+          "approvalCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CustomerApprovalCodeEnum"
+              }
+            ],
+            "description": "Code identifying the operation the customer approves",
+            "readOnly": true
+          },
+          "approved": {
+            "description": "Whether the customer approved the operation",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "createdAt": {
+            "description": "Date when the customer approval was registered",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the customer approval",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "resourceId": {
+            "description": "Identifier of the resource the approval targets",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CustomerApprovalResourceTypeEnum"
+              }
+            ],
+            "description": "Type of the resource the approval targets",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.CustomerApprovalCodeEnum": {
+        "description": "Customer approval code enum",
+        "enum": [
+          "CLOUDWEB_MIGRATION"
+        ],
+        "type": "string"
+      },
+      "webhosting.CustomerApprovalPostPayload": {
+        "description": "Customer approval post payload",
+        "properties": {
+          "approvalCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CustomerApprovalCodeEnum"
+              }
+            ],
+            "description": "Code identifying the operation the customer approves"
+          },
+          "approved": {
+            "description": "Whether the customer approved the operation",
+            "type": "boolean"
+          },
+          "resourceId": {
+            "description": "Identifier of the resource the approval targets",
+            "type": "string"
+          },
+          "resourceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CustomerApprovalResourceTypeEnum"
+              }
+            ],
+            "description": "Type of the resource the approval targets"
+          }
+        },
+        "required": [
+          "approvalCode",
+          "approved",
+          "resourceId",
+          "resourceType"
+        ],
+        "type": "object"
+      },
+      "webhosting.CustomerApprovalResourceTypeEnum": {
+        "description": "Customer approval resource type enum",
+        "enum": [
+          "WEB"
+        ],
+        "type": "string"
+      },
+      "webhosting.DatabaseConfiguration": {
+        "description": "Database a module connects to, supplied when installing it on a web hosting plan",
+        "properties": {
+          "databaseName": {
+            "description": "Name of the database to use during the module installation",
+            "type": "string"
+          },
+          "password": {
+            "description": "Database password used for authentication",
+            "type": "string"
+          },
+          "port": {
+            "description": "Port used to connect to the database server",
+            "type": "integer"
+          },
+          "server": {
+            "description": "Hostname or address of the database server, for example mydb.mysql.db",
+            "type": "string"
+          },
+          "user": {
+            "description": "Database username used for authentication",
+            "type": "string"
+          }
+        },
+        "required": [
+          "databaseName",
+          "password",
+          "port",
+          "server",
+          "user"
+        ],
+        "type": "object"
+      },
+      "webhosting.Domain": {
+        "description": "Webhosting Domain",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.DomainCurrentState"
+              }
+            ],
+            "description": "Current state of the domain",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the website's domain",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting Domain readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.DomainCurrentState": {
+        "description": "Current state of the website's domain",
+        "properties": {
+          "cdn": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CdnStatus"
+              }
+            ],
+            "description": "CDN status for domain",
+            "readOnly": true
+          },
+          "firewall": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.FirewallStatus"
+              }
+            ],
+            "description": "Firewall status for domain",
+            "readOnly": true
+          },
+          "fqdn": {
+            "description": "FQDN of the domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Target specification of the domain path",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ssl": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.AttachedDomainSsl"
+              }
+            ],
+            "description": "SSL details",
+            "nullable": true,
+            "readOnly": true
+          },
+          "websiteId": {
+            "description": "Unique identifier of the website the domain belongs to",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.FirewallStatus": {
+        "description": "Firewall details",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.FirewallStatusEnum"
+              }
+            ],
+            "description": "Firewall status"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "type": "object"
+      },
+      "webhosting.FirewallStatusEnum": {
+        "description": "Firewall status enum",
+        "enum": [
+          "ACTIVE",
+          "NONE"
+        ],
+        "type": "string"
+      },
+      "webhosting.Git": {
+        "description": "Git details",
+        "properties": {
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.GitStatusEnum"
+              }
+            ],
+            "description": "Git status",
+            "readOnly": true
+          },
+          "vcsBranch": {
+            "description": "Branch of the repository containing the website source code to deploy",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "vcsUrl": {
+            "description": "URL of the repository containing the website source code to deploy",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.GitStatusEnum": {
+        "description": "Git status",
+        "enum": [
+          "CREATED",
+          "CREATING",
+          "DELETING",
+          "DEPLOYING",
+          "DISABLED",
+          "ERROR",
+          "INITIAL_ERROR"
+        ],
+        "type": "string"
+      },
+      "webhosting.IpLocationCountryEnum": {
+        "description": "Available cluster countries",
+        "enum": [
+          "BE",
+          "CA",
+          "CZ",
+          "DE",
+          "ES",
+          "FI",
+          "FR",
+          "IE",
+          "IT",
+          "LT",
+          "NL",
+          "PL",
+          "PT",
+          "UK"
+        ],
+        "type": "string"
+      },
+      "webhosting.Module": {
+        "description": "Module details",
+        "properties": {
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.ModuleNameEnum"
+              }
+            ],
+            "description": "Module name"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "webhosting.ModuleAdminConfiguration": {
+        "description": "Administrator credentials and settings for module deployment",
+        "properties": {
+          "adminLogin": {
+            "description": "Administrator username for accessing the module backend",
+            "type": "string"
+          },
+          "adminPassword": {
+            "description": "Password for the module administrator account",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Domain name on which the module will be installed",
+            "type": "string"
+          },
+          "installPath": {
+            "description": "Directory path where the module will be installed inside the hosting",
+            "nullable": true,
+            "type": "string"
+          },
+          "language": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.ModuleLanguageEnum"
+              }
+            ],
+            "description": "Language selected for module installation"
+          }
+        },
+        "required": [
+          "adminLogin",
+          "adminPassword",
+          "domain",
+          "language"
+        ],
+        "type": "object"
+      },
+      "webhosting.ModuleLanguageEnum": {
+        "description": "Available languages",
+        "enum": [
+          "cz",
+          "de",
+          "en",
+          "es",
+          "fi",
+          "fr",
+          "it",
+          "lt",
+          "nl",
+          "pl",
+          "pt"
+        ],
+        "type": "string"
+      },
+      "webhosting.ModuleNameEnum": {
+        "description": "Module name",
+        "enum": [
+          "DRUPAL",
+          "JOOMLA",
+          "PRESTASHOP",
+          "WORDPRESS"
+        ],
+        "type": "string"
+      },
+      "webhosting.ModuleStatus": {
+        "description": "Module enabled status",
+        "properties": {
+          "enabled": {
+            "description": "module enabled status",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.SSL": {
+        "description": "Webhosting SSL",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.SSLCurrentState"
+              }
+            ],
+            "description": "Current state of the SSL",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the SSL",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the SSL",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting SSL readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.SSLCertificateTypeEnum": {
+        "description": "SSL certificate type enum",
+        "enum": [
+          "COMODO",
+          "CUSTOM",
+          "LETSENCRYPT",
+          "SECTIGO"
+        ],
+        "type": "string"
+      },
+      "webhosting.SSLCurrentState": {
+        "description": "Current state of the web hosting SSL certificate",
+        "properties": {
+          "additionalDomains": {
+            "description": "Additional domains of the SSL",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "certificateType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.SSLCertificateTypeEnum"
+              }
+            ],
+            "description": "Certificate type of the SSL",
+            "readOnly": true
+          },
+          "createdAt": {
+            "description": "Date of creation of the SSL",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiredAt": {
+            "description": "Date of expiration of the SSL",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "mainDomain": {
+            "description": "Main domain of the SSL",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.SSLStateEnum"
+              }
+            ],
+            "description": "State of the SSL",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.SSLStateEnum": {
+        "description": "SSL state enum",
+        "enum": [
+          "ACTIVE",
+          "CREATING",
+          "DELETING",
+          "EXPIRED",
+          "IMPORTING",
+          "REGENERATING"
+        ],
+        "type": "string"
+      },
+      "webhosting.SpoofingAllowedDomain": {
+        "description": "Allowed sender domain for email spoofing",
+        "properties": {
+          "lastAccessAt": {
+            "description": "Last time this sender domain was used",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "senderDomain": {
+            "description": "Allowed envelope sender domain",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.SslStatusEnum": {
+        "description": "SSL status enum",
+        "enum": [
+          "ACTIVE",
+          "NONE"
+        ],
+        "type": "string"
+      },
+      "webhosting.User": {
+        "description": "Webhosting User",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserCurrentState"
+              }
+            ],
+            "description": "Current state of the User",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the User",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the User",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting User readiness in the system",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserTargetSpec"
+              }
+            ],
+            "description": "Latest target specification of the user",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.UserCurrentState": {
+        "description": "Current state of the web hosting User",
+        "properties": {
+          "home": {
+            "description": "Home of the User",
+            "readOnly": true,
+            "type": "string"
+          },
+          "login": {
+            "description": "Login of the User",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sshState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
+              }
+            ],
+            "description": "SSH state of the User",
+            "readOnly": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserStateEnum"
+              }
+            ],
+            "description": "State of the User",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.UserPatchPayload": {
+        "description": "Object representing PATCH user route payload",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserPatchTargetSpec"
+              }
+            ],
+            "description": "Patch target specification of the user"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.UserPatchTargetSpec": {
+        "description": "User patch payload target specification",
+        "properties": {
+          "home": {
+            "description": "User home",
+            "nullable": true,
+            "type": "string"
+          },
+          "password": {
+            "description": "User password",
+            "nullable": true,
+            "type": "string"
+          },
+          "sshState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
+              }
+            ],
+            "description": "SSH state of the User",
+            "nullable": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserStateEnum"
+              }
+            ],
+            "description": "State of the User",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.UserPostPayload": {
+        "description": "Object representing POST user route payload",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserPostTargetSpec"
+              }
+            ],
+            "description": "Post target specification of the user"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "webhosting.UserPostTargetSpec": {
+        "description": "User post payload target specification",
+        "properties": {
+          "home": {
+            "description": "User home",
+            "type": "string"
+          },
+          "login": {
+            "description": "User login",
+            "type": "string"
+          },
+          "password": {
+            "description": "User password",
+            "type": "string"
+          },
+          "sshState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
+              }
+            ],
+            "description": "SSH state of the User"
+          }
+        },
+        "required": [
+          "home",
+          "login",
+          "password",
+          "sshState"
+        ],
+        "type": "object"
+      },
+      "webhosting.UserPutPayload": {
+        "description": "Object representing PUT user route payload",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserPutTargetSpec"
+              }
+            ],
+            "description": "Put target specification of the user"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "webhosting.UserPutTargetSpec": {
+        "description": "User put payload target specification",
+        "properties": {
+          "home": {
+            "description": "User home",
+            "type": "string"
+          },
+          "password": {
+            "description": "User password",
+            "type": "string"
+          },
+          "sshState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
+              }
+            ],
+            "description": "SSH state of the User"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserStateEnum"
+              }
+            ],
+            "description": "State of the User"
+          }
+        },
+        "required": [
+          "home",
+          "password",
+          "sshState",
+          "state"
+        ],
+        "type": "object"
+      },
+      "webhosting.UserSSHStateEnum": {
+        "description": "User SSH state enum",
+        "enum": [
+          "ACTIVE",
+          "NONE",
+          "SFTP_ONLY"
+        ],
+        "type": "string"
+      },
+      "webhosting.UserStateEnum": {
+        "description": "User state enum",
+        "enum": [
+          "OFF",
+          "RW"
+        ],
+        "type": "string"
+      },
+      "webhosting.UserTargetSpec": {
+        "description": "Target specification of the user",
+        "properties": {
+          "home": {
+            "description": "User home",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sshState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserSSHStateEnum"
+              }
+            ],
+            "description": "SSH state of the User",
+            "readOnly": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.UserStateEnum"
+              }
+            ],
+            "description": "State of the User",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.Web": {
+        "description": "Webhosting Web",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.WebCurrentState"
+              }
+            ],
+            "description": "Current state of the hosting plan",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the hosting plan",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the resource. Here, the service name is used as an identifier.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting resource readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.WebCurrentState": {
+        "description": "Current state of the Web",
+        "properties": {
+          "name": {
+            "description": "Name of the hosting",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.WebWithIAM": {
+        "description": "Webhosting Web",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.WebCurrentState"
+              }
+            ],
+            "description": "Current state of the hosting plan",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the hosting plan",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the resource. Here, the service name is used as an identifier.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting resource readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.Website": {
+        "description": "Webhosting Website",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.WebsiteCurrentState"
+              }
+            ],
+            "description": "Current state of the website",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the website",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the website",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Webhosting Website readiness in the system",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.WebsiteTargetSpec"
+              }
+            ],
+            "description": "Webhosting Website target specification",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.WebsiteCurrentState": {
+        "description": "Current state of the website",
+        "properties": {
+          "git": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.Git"
+              }
+            ],
+            "description": "Git details of the website",
+            "readOnly": true
+          },
+          "linkedDomains": {
+            "description": "Number of domain linked to a website",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "module": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.ModuleStatus"
+              }
+            ],
+            "description": "module status of the website",
+            "readOnly": true
+          },
+          "name": {
+            "description": "Name of the website",
+            "readOnly": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the website",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "webhosting.WebsitePostPayload": {
+        "description": "website post payload target specification",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.WebsitePostTargetSpec"
+              }
+            ],
+            "description": "Target specification of the website"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "webhosting.WebsitePostTargetSpec": {
+        "description": "Post payload of the website",
+        "properties": {
+          "adminConfiguration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.ModuleAdminConfiguration"
+              }
+            ],
+            "description": "Configuration of the admin account for module installation",
+            "nullable": true
+          },
+          "bypassDNSConfiguration": {
+            "description": "If set to true, DNS zone will not be updated by the operation",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "cdn": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.CdnStatus"
+              }
+            ],
+            "description": "CDN related to the domain",
+            "nullable": true
+          },
+          "databaseConfiguration": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.DatabaseConfiguration"
+              }
+            ],
+            "description": "Configuration of the database for module installation",
+            "nullable": true
+          },
+          "firewall": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.FirewallStatus"
+              }
+            ],
+            "description": "Firewall of the domain",
+            "nullable": true
+          },
+          "fqdn": {
+            "description": "FQDN of the domain",
+            "type": "string"
+          },
+          "ipLocation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.IpLocationCountryEnum"
+              }
+            ],
+            "description": "Change domain's DNS to the IP of the country",
+            "nullable": true
+          },
+          "module": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.Module"
+              }
+            ],
+            "description": "Type of module to install on the domain",
+            "nullable": true
+          },
+          "name": {
+            "description": "Target specification of the website name",
+            "type": "string"
+          },
+          "path": {
+            "description": "Path of the domain",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "fqdn",
+          "name"
+        ],
+        "type": "object"
+      },
+      "webhosting.WebsitePutPayload": {
+        "description": "website put payload target specification",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/webhosting.WebsiteTargetSpec"
+              }
+            ],
+            "description": "Target specification of the resource"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "webhosting.WebsiteTargetSpec": {
+        "description": "Target specification of a webhosting website",
+        "properties": {
+          "name": {
+            "description": "Target specification of the website name",
+            "type": "string"
+          },
+          "path": {
+            "description": "Root folder of the website",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.ca.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.ca.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "3292275fce398e01",
+        "x-client-secret": "de32e5bf62d8a4192f2a38282b4f31de"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/webhosting/attachedDomain": {
+      "get": {
+        "description": "Returns the domains attached to all the web hostings of the account. Filter them by name with the domain parameter.",
+        "operationId": "getAccountWebHostingAttachedDomains",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Optional query param to only filter domain name",
+            "in": "query",
+            "name": "domain",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.AttachedDomain"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List attached domains",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@180"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:webHosting/attachedDomain/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/webhosting/customerApproval": {
+      "get": {
+        "operationId": "getAllWebHostingCustomerApprovals",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Code identifying the operation the customer approves",
+            "in": "query",
+            "name": "approvalCode",
+            "schema": {
+              "$ref": "#/components/schemas/webhosting.CustomerApprovalCodeEnum"
+            }
+          },
+          {
+            "description": "Identifier of the resource the approval targets",
+            "in": "query",
+            "name": "resourceId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Type of the resource the approval targets",
+            "in": "query",
+            "name": "resourceType",
+            "schema": {
+              "$ref": "#/components/schemas/webhosting.CustomerApprovalResourceTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.CustomerApproval"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List customer approvals, optionally filtered by approval code, resource type and resource id",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:webHosting/customerApproval/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "operationId": "createWebHostingCustomerApproval",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/webhosting.CustomerApprovalPostPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.CustomerApproval"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Register a customer approval",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:webHosting/customerApproval/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/customerApproval/{customerApprovalId}": {
+      "get": {
+        "operationId": "getWebHostingCustomerApproval",
+        "parameters": [
+          {
+            "description": "Customer approval ID",
+            "in": "path",
+            "name": "customerApprovalId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.CustomerApproval"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a customer approval",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:webHosting/customerApproval/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/webhosting/resource": {
+      "get": {
+        "description": "Returns the web hostings of the account.",
+        "operationId": "getAllWebHostings",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.WebWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List web hostings",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/resource/{name}": {
+      "get": {
+        "description": "Returns the web hosting, identified by its service name, with its current state and running tasks.",
+        "operationId": "getWebHosting",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.WebWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a web hosting",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting@@@240"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/resource/{name}/attachedDomain": {
+      "get": {
+        "description": "Returns the domains attached to the hosting, with their path and their SSL, CDN, firewall and Git settings.",
+        "operationId": "getWebHostingAttachedDomains",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.AttachedDomain"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List attached domains",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@190"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:attachedDomain/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/webhosting/resource/{name}/certificate": {
+      "get": {
+        "description": "Returns the SSL certificates of the hosting, with their type, domains and expiration date.",
+        "operationId": "getWebHostingCertificates",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.SSL"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List SSL certificates",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "SSL@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:ssl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/webhosting/resource/{name}/spoofing": {
+      "get": {
+        "operationId": "getWebHostingSpoofingAllowedDomains",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.SpoofingAllowedDomain"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:spoofing/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/resource/{name}/spoofing/{senderDomain}": {
+      "delete": {
+        "operationId": "deleteWebHostingSpoofingAllowedDomain",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sender domain",
+            "in": "path",
+            "name": "senderDomain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:spoofing/delete",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/resource/{name}/website": {
+      "get": {
+        "description": "Returns the websites of the hosting.",
+        "operationId": "getAllWebHostingWebsites",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.Website"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List websites",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:website/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates a website on a domain, with its root folder, and can install a WordPress, Joomla, Drupal or PrestaShop module. Creation is asynchronous: follow resourceStatus until READY. Set bypassDNSConfiguration to true to leave the DNS zone unchanged.",
+        "operationId": "createWebHostingWebsite",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/webhosting.WebsitePostPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@290"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:website/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/resource/{name}/website/{websiteId}": {
+      "get": {
+        "description": "Returns the website name, root folder, number of linked domains and its Git and module status.",
+        "operationId": "getWebHostingWebsite",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@200"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:website/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the name and root folder of the website.",
+        "operationId": "editWebHostingWebsite",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/webhosting.WebsitePutPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webhosting.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@360"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:website/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/webhosting/resource/{name}/website/{websiteId}/domain": {
+      "get": {
+        "description": "Returns the domains linked to the website, with their path, CDN and firewall status.",
+        "operationId": "getWebHostingWebsiteDomains",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/webhosting.Domain"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List website domains",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Web Hosting",
+            "My sites@@@210"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "webHosting:apiovh:website/domain/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.ca.ovhcloud.com/v2"
+    }
+  ]
+}

@@ -1,0 +1,675 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "complexType.SafeKeyValue_string": {
+        "description": "Key and value, with proper key strings",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.BillingStateEnum": {
+        "description": "Possible billing states",
+        "enum": [
+          "expired",
+          "ok",
+          "pending",
+          "unpaid"
+        ],
+        "type": "string"
+      },
+      "service.Plan": {
+        "description": "Plan information",
+        "properties": {
+          "code": {
+            "description": "Product code",
+            "nullable": true,
+            "type": "string"
+          },
+          "product": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.plan.Product"
+              }
+            ],
+            "description": "Product plan information"
+          }
+        },
+        "type": "object"
+      },
+      "service.Renew": {
+        "description": "Renew information",
+        "properties": {
+          "dayOfMonth": {
+            "description": "Renew day number",
+            "nullable": true,
+            "type": "integer"
+          },
+          "interval": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.renew.Interval"
+              }
+            ],
+            "description": "Interval between each renewal",
+            "nullable": true
+          },
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.renew.Mode"
+              }
+            ],
+            "description": "Renewal mode"
+          },
+          "possibleIntervals": {
+            "description": "Possible interval between each renewal",
+            "items": {
+              "$ref": "#/components/schemas/service.renew.Interval"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "possibleModes": {
+            "description": "Possible renewal mode",
+            "items": {
+              "$ref": "#/components/schemas/service.renew.Mode"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "service.Resource": {
+        "description": "Resource service informations",
+        "properties": {
+          "displayName": {
+            "description": "Custom display name of the service",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the service",
+            "nullable": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.ResourceStateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "service.ResourceStateEnum": {
+        "description": "Possible resource states",
+        "enum": [
+          "deleted",
+          "deleting",
+          "ok",
+          "opening",
+          "suspended",
+          "suspending",
+          "toDelete",
+          "toOpen",
+          "toSuspend"
+        ],
+        "type": "string"
+      },
+      "service.Route": {
+        "description": "route of this service",
+        "properties": {
+          "path": {
+            "description": "Path to use in API",
+            "nullable": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "Path with variables applyed",
+            "nullable": true,
+            "type": "string"
+          },
+          "vars": {
+            "description": "Variables to use in the path",
+            "items": {
+              "$ref": "#/components/schemas/complexType.SafeKeyValue_string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "service.plan.Product": {
+        "description": "Product plan information",
+        "properties": {
+          "name": {
+            "description": "Product name",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "service.renew.Interval": {
+        "description": "Interval enum information",
+        "enum": [
+          "P1M",
+          "P1Y",
+          "P2Y",
+          "P3M",
+          "P3Y",
+          "P6M"
+        ],
+        "type": "string"
+      },
+      "service.renew.Mode": {
+        "description": "Mode enum informations",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "automaticV2024",
+          "deleteAtEndEngagement",
+          "deleteAtExpiration",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "serviceList.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "creationDate": {
+            "description": "Creation date",
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "details": {
+            "description": "Resource details",
+            "items": {
+              "$ref": "#/components/schemas/complexType.SafeKeyValue_string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "engagementDate": {
+            "description": "Engagement date",
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expirationDate": {
+            "description": "Expiration date",
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "nextBillingDate": {
+            "description": "The next billing date",
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "plan": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.Plan"
+              }
+            ],
+            "description": "Plan service description",
+            "readOnly": true
+          },
+          "quantity": {
+            "description": "Quantity",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.Renew"
+              }
+            ],
+            "description": "Renew service description",
+            "nullable": true,
+            "readOnly": true
+          },
+          "resource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.Resource"
+              }
+            ],
+            "description": "Resource service description"
+          },
+          "route": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.Route"
+              }
+            ],
+            "description": "Route to use in API",
+            "readOnly": true
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.BillingStateEnum"
+              }
+            ],
+            "description": "Billing state of your service",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/service": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Services",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Services"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:service/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/service/{serviceId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal ID of your service",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serviceList.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Services"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:service/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "The internal ID of your service",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/serviceList.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Alter this object properties",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Services"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:service/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/service/{serviceId}/reopen": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal ID of your service",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reopen a suspended service",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Services"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:service/reopen",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/service/{serviceId}/suspend": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal ID of your service",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Suspend the service. The service won't be accessible, but you will still be charged for it",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Services"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:service/suspend",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/service/{serviceId}/terminate": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal ID of your service",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Terminates a suspended service",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Services"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:service/terminate",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v1"
+    }
+  ]
+}

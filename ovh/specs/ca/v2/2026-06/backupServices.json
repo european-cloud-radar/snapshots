@@ -1,0 +1,5061 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "backup.AddonEnum": {
+        "description": "Add-on features that can be enabled on a VSPC tenant",
+        "enum": [
+          "BACKUP_AGENT",
+          "BACKUP_LICENSES",
+          "MANAGED_BACKUP"
+        ],
+        "type": "string"
+      },
+      "backup.AgentProductTypeEnum": {
+        "description": "Backup agent target product type for your environment",
+        "enum": [
+          "ON_PREMISE",
+          "OVHCLOUD_BAREMETAL",
+          "OVHCLOUD_PUBLIC_CLOUD",
+          "OVHCLOUD_VPS"
+        ],
+        "type": "string"
+      },
+      "backup.AgentStatusEnum": {
+        "description": "Indicates the status of the backup agent",
+        "enum": [
+          "CREATING",
+          "DISABLED",
+          "ENABLED",
+          "NOT_CONFIGURED",
+          "NOT_INSTALLED",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "backup.BackupServerOsTypeEnum": {
+        "description": "Operating system of the backup server as reported by VSPC discovery",
+        "enum": [
+          "LINUX_APPLIANCE",
+          "OTHER",
+          "ROCKY_LINUX",
+          "WINDOWS"
+        ],
+        "type": "string"
+      },
+      "backup.BackupServerStatusEnum": {
+        "description": "Indicates the status of the backup server (extends backup.AgentStatusEnum with ERROR)",
+        "enum": [
+          "CREATING",
+          "DELETING",
+          "DISABLED",
+          "ENABLED",
+          "ERROR",
+          "NOT_CONFIGURED",
+          "NOT_INSTALLED",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "backup.BucketPerformanceEnum": {
+        "description": "Defines performance levels for a bucket",
+        "enum": [
+          "HIGH_PERF",
+          "STANDARD"
+        ],
+        "type": "string"
+      },
+      "backup.BucketRoleEnum": {
+        "description": "Roles that a bucket can assume",
+        "enum": [
+          "PRIMARY",
+          "REPLICA"
+        ],
+        "type": "string"
+      },
+      "backup.LicenseStatusEnum": {
+        "description": "Indicates the installation status of the Veeam license on the backup server",
+        "enum": [
+          "CREATING",
+          "DELETING",
+          "EXPIRED",
+          "INSTALLED",
+          "NOT_INSTALLED",
+          "NOT_SUPPORTED",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "backup.LicenseTypeEnum": {
+        "description": "Veeam license type applied to a backup server",
+        "enum": [
+          "VEEAM_BACKUP_REPLICATION_ENTERPRISE_PLUS",
+          "VEEAM_DATA_PLATFORM_ADVANCED",
+          "VEEAM_DATA_PLATFORM_FOUNDATION",
+          "VEEAM_DATA_PLATFORM_PREMIUM"
+        ],
+        "type": "string"
+      },
+      "backup.ManagedBackupSizeBandEnum": {
+        "description": "Billing size band of a protected virtual machine. Each value is the exclusive upper bound of the used size, a size on a boundary falls into the upper band.",
+        "enum": [
+          "MAX_1TB",
+          "MAX_250GB",
+          "MAX_2TB",
+          "MAX_4TB",
+          "MAX_6TB",
+          "MAX_8TB"
+        ],
+        "type": "string"
+      },
+      "backup.ManagedBackupVaultLevelEnum": {
+        "description": "Protection level of a Managed Backup vault, selected per virtual machine with the vSphere tag of the same name (standard, advanced or premium)",
+        "enum": [
+          "ADVANCED",
+          "PREMIUM",
+          "STANDARD"
+        ],
+        "type": "string"
+      },
+      "backup.ManagedBackupVmProtectionStatusEnum": {
+        "description": "Indicates whether a virtual machine carries a valid Managed Backup vault tag. Independent of the result of its backups.",
+        "enum": [
+          "PROTECTED",
+          "UNPROTECTED"
+        ],
+        "type": "string"
+      },
+      "backup.ManagementAgentStatusEnum": {
+        "description": "Indicates the status of the VSPC management agent on the backup server",
+        "enum": [
+          "CONNECTED",
+          "ERROR",
+          "INSTALLED",
+          "NOT_CONNECTED",
+          "NOT_INSTALLED",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "backup.RegionCodeEnum": {
+        "description": "Short S3 region code of the Object Storage endpoint, entered in lower case",
+        "enum": [
+          "ap-south-mum",
+          "ap-southeast-syd",
+          "bhs",
+          "ca-east-tor",
+          "de",
+          "eu-south-mil",
+          "eu-west-par",
+          "gra",
+          "rbx",
+          "sbg",
+          "sgp",
+          "uk",
+          "waw"
+        ],
+        "type": "string"
+      },
+      "backup.VaultProductLineEnum": {
+        "description": "Product line that owns the vault",
+        "enum": [
+          "BACKUP_AGENT",
+          "BACKUP_LICENSES",
+          "MANAGED_BACKUP"
+        ],
+        "type": "string"
+      },
+      "backup.VaultTypeEnum": {
+        "description": "Indicates a vault billing type",
+        "enum": [
+          "BUNDLE",
+          "PAYGO"
+        ],
+        "type": "string"
+      },
+      "backup.VspcTypeEnum": {
+        "description": "VSPC infrastructure type backing the tenant, set by the platform at provisioning. BASIC carries backup agents, ADVANCED carries Backup Licenses and Managed Backup.",
+        "enum": [
+          "ADVANCED",
+          "BASIC"
+        ],
+        "type": "string"
+      },
+      "backup.reference.ManagedBackupVaultRegion": {
+        "description": "Regions hosting the vaults of the Managed Backup service of a Hosted Private Cloud located in a given region, and the regions allowed for their replica. Static reference data, identical for every customer.",
+        "properties": {
+          "primaryRegionName": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region hosting the backup stack and the primary copy of the vaults for a Hosted Private Cloud located in this region, as reported in the vaultRegion of a Managed Backup service",
+            "readOnly": true
+          },
+          "secondaryRegions": {
+            "description": "Regions that can be chosen as replication secondary site when ordering a Managed Backup service for a Hosted Private Cloud located in this region",
+            "items": {
+              "$ref": "#/components/schemas/backup.reference.ManagedBackupVaultRegionCandidate"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "backup.reference.ManagedBackupVaultRegionCandidate": {
+        "description": "A region that can be chosen as replication secondary site",
+        "properties": {
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region that can be chosen as replication secondary site",
+            "readOnly": true
+          },
+          "preferred": {
+            "description": "True for the default secondary region proposed at order time. Absent for the other candidates.",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant": {
+        "description": "Backup tenant resource",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the backup tenant is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.CurrentState"
+              }
+            ],
+            "description": "Current operational state of the backup tenant",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "List of tasks that are currently running for the backup tenant",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the backup tenant",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Readiness status of the backup tenant",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.TargetSpec"
+              }
+            ],
+            "description": "Specification of the target state of the backup tenant",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time the backup tenant is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.CurrentState": {
+        "description": "Shows the current state of a backup tenant with its associated VSPC tenants and vaults",
+        "properties": {
+          "id": {
+            "description": "Identifier of the backup tenant",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the backup tenant",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vaults": {
+            "description": "List of vault resource names associated with the backup tenant",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "vspcTenants": {
+            "description": "List of VSPC tenant resource names associated with the backup tenant",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.TargetSpec": {
+        "description": "Specifies the target state of your backup tenant",
+        "properties": {
+          "name": {
+            "description": "The display name of your backup tenant",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vault": {
+        "description": "Represents a backup tenant vault",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when you created the vault",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vault.CurrentState"
+              }
+            ],
+            "description": "Current state of your vault",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "List of tasks currently running on your vault",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of your vault. A UUID for Backup Agent and Backup Licenses vaults, the vault name for Managed Backup vaults.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the readiness of your vault",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vault.TargetSpec"
+              }
+            ],
+            "description": "Specification of your vault target",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when you last updated the vault",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vault.CurrentState": {
+        "description": "Provides vault resource for a backup tenant",
+        "properties": {
+          "buckets": {
+            "description": "Provides list of vault buckets",
+            "items": {
+              "$ref": "#/components/schemas/backup.tenant.vault.bucket"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifies the vault uniquely. A UUID for Backup Agent and Backup Licenses vaults, the vault name for Managed Backup vaults.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "includedSoftQuotaGb": {
+            "description": "Included soft quota in GB for a Backup Licenses BUNDLE vault. Null for PAYGO, BACKUP_AGENT, MANAGED_BACKUP or when not applicable.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Specifies the vault name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Specifies the region where the vault is located",
+            "readOnly": true
+          },
+          "resourceName": {
+            "description": "Specifies the vault resource name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the current status of the vault",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.VaultTypeEnum"
+              }
+            ],
+            "description": "Specifies the vault type",
+            "readOnly": true
+          },
+          "vaultProductLine": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.VaultProductLineEnum"
+              }
+            ],
+            "description": "Product line that owns the vault. Interpret it together with type to tell the two PAYGO offers apart. Null for vaults created before this field existed.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vspcTenants": {
+            "description": "Lists resource names of VSPC tenants linked to the vault",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vault.TargetSpec": {
+        "description": "Specifies the target state of your vault",
+        "properties": {
+          "name": {
+            "description": "Display name of your vault",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "backup.tenant.vault.bucket": {
+        "description": "Represents a bucket resource for a vault",
+        "properties": {
+          "encrypted": {
+            "description": "Whether the backup data stored in the bucket is encrypted. Always true for Managed Backup buckets. Null when not reported by the platform.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Specifies the unique identifier of the bucket",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "immutability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vault.bucket.Immutability"
+              }
+            ],
+            "description": "Immutability settings of the bucket, enabled on the buckets of a PREMIUM Managed Backup vault. Null when not reported by the platform.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "name": {
+            "description": "Specifies the name of the bucket",
+            "readOnly": true,
+            "type": "string"
+          },
+          "performance": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BucketPerformanceEnum"
+              }
+            ],
+            "description": "Specifies the performance tier of the bucket",
+            "readOnly": true
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Specifies the geographic region where the bucket is located",
+            "readOnly": true
+          },
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BucketRoleEnum"
+              }
+            ],
+            "description": "Specifies the role assigned to the bucket",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Specifies the current status of the bucket",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vault.bucket.Credentials": {
+        "description": "S3 credentials and connection endpoint of a vault bucket. Credentials are sensitive, never log or cache them.",
+        "properties": {
+          "accessKey": {
+            "description": "S3 access key",
+            "readOnly": true,
+            "type": "string"
+          },
+          "bucketName": {
+            "description": "Name of the bucket these credentials belong to",
+            "readOnly": true,
+            "type": "string"
+          },
+          "endpoint": {
+            "description": "S3 endpoint URL to configure in your environment",
+            "readOnly": true,
+            "type": "string"
+          },
+          "regionCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.RegionCodeEnum"
+              }
+            ],
+            "description": "Short region code of the bucket",
+            "readOnly": true
+          },
+          "secretKey": {
+            "description": "S3 secret key, sensitive value",
+            "format": "password",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vault.bucket.Immutability": {
+        "description": "Immutability settings of a vault bucket. When enabled, no one can modify or delete a restore point during the retention period.",
+        "properties": {
+          "enabled": {
+            "description": "Whether restore points stored in the bucket are immutable",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "retentionDays": {
+            "description": "Number of days during which a restore point can neither be modified nor deleted. Null when immutability is disabled.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vaultWithIAM": {
+        "description": "Represents a backup tenant vault",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when you created the vault",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vault.CurrentState"
+              }
+            ],
+            "description": "Current state of your vault",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "List of tasks currently running on your vault",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of your vault. A UUID for Backup Agent and Backup Licenses vaults, the vault name for Managed Backup vaults.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the readiness of your vault",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vault.TargetSpec"
+              }
+            ],
+            "description": "Specification of your vault target",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when you last updated the vault",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc": {
+        "description": "Represents a VSPC tenant",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when the tenant is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.CurrentState"
+              }
+            ],
+            "description": "Current state of the tenant",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "List of tasks currently running for the tenant",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the tenant",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates whether the vault is ready",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.TargetSpec"
+              }
+            ],
+            "description": "Specification of the target for the tenant",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when the tenant is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.CurrentState": {
+        "description": "Details about a VSPC tenant",
+        "properties": {
+          "accessUrl": {
+            "description": "URL you use to access the tenant",
+            "readOnly": true,
+            "type": "string"
+          },
+          "backupAgents": {
+            "description": "Backup agents associated with the tenant",
+            "items": {
+              "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent.CurrentState"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "backupLicensesId": {
+            "description": "Backup Licenses subscription identifier of the tenant. Null when the Backup Licenses add-on is not enabled.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "companyName": {
+            "description": "Name of your tenant company in VSPC",
+            "readOnly": true,
+            "type": "string"
+          },
+          "enabledAddons": {
+            "description": "Add-ons active on this tenant",
+            "items": {
+              "$ref": "#/components/schemas/backup.AddonEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the tenant",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "managedBackupIds": {
+            "description": "Managed Backup service identifiers of the tenant, one per protected Hosted Private Cloud, each formatted managed-backup- followed by the Hosted Private Cloud service name. Null when the Managed Backup add-on is not enabled.",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "name": {
+            "description": "Display name of the tenant",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region where the tenant is located",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Current status of the tenant",
+            "readOnly": true
+          },
+          "vaults": {
+            "description": "Vaults linked to the tenant",
+            "items": {
+              "$ref": "#/components/schemas/backup.tenant.vspc.vault"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "vspcType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.VspcTypeEnum"
+              }
+            ],
+            "description": "VSPC infrastructure type backing this tenant. BASIC carries backup agents, ADVANCED carries Backup Licenses and Managed Backup.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.TargetSpec": {
+        "description": "Specifies the target state of your VSPC tenant",
+        "properties": {
+          "name": {
+            "description": "Display name of the tenant",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupAgent": {
+        "description": "Represents a VSPC backup agent",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when you create the backup agent",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent.CurrentState"
+              }
+            ],
+            "description": "Current state of the backup agent",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks that the backup agent performs",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the backup agent",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.AgentStatusEnum"
+              }
+            ],
+            "description": "Shows whether the backup agent is ready",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent.TargetSpec"
+              }
+            ],
+            "description": "Target specification for the backup agent",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when you update the backup agent",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupAgent.CreateSpec": {
+        "description": "Creates a VSPC backup agent",
+        "properties": {
+          "displayName": {
+            "description": "Specifies the name of the backup agent",
+            "type": "string"
+          },
+          "ips": {
+            "description": "Specifies the IP addresses assigned to the backup agent",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "type": "array"
+          },
+          "productResourceName": {
+            "description": "Specifies the product resource name that the agent backs up",
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Specifies the geographic region where the backup agent operates"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupAgent.CurrentState": {
+        "description": "Represents a VSPC backup agent",
+        "properties": {
+          "id": {
+            "description": "Unique identifier of the backup agent",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ips": {
+            "description": "List of IP addresses assigned to the backup agent",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "name": {
+            "description": "Name of the backup agent",
+            "readOnly": true,
+            "type": "string"
+          },
+          "policy": {
+            "description": "VSPC backup policy configured for the agent",
+            "readOnly": true,
+            "type": "string"
+          },
+          "productResourceName": {
+            "description": "Resource name of the product backed up by the agent",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.AgentProductTypeEnum"
+              }
+            ],
+            "description": "Type of the product managed by the agent",
+            "readOnly": true
+          },
+          "vaultId": {
+            "description": "Unique identifier of the vault storing the backup agent data",
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupAgent.TargetSpec": {
+        "description": "Specifies the desired target state of a backup agent",
+        "properties": {
+          "displayName": {
+            "description": "Human readable name of the backup agent",
+            "type": "string"
+          },
+          "ips": {
+            "description": "IP addresses assigned to the backup agent",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "type": "array"
+          },
+          "policy": {
+            "description": "Name of the backup policy applied to the agent",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicenses": {
+        "description": "Represents the Backup Licenses subscription",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when the subscription is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.CurrentState"
+              }
+            ],
+            "description": "Current state of the subscription",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks running on the subscription",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the Backup Licenses subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the readiness of the subscription",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when the subscription is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicenses.CurrentState": {
+        "description": "Current state of the Backup Licenses subscription with a flat summary of its backup servers",
+        "properties": {
+          "backupServers": {
+            "description": "Backup servers registered as members of the subscription",
+            "items": {
+              "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer.Summary"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the Backup Licenses subscription",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicenses.backupServer": {
+        "description": "Represents a backup server, member of the Backup Licenses subscription",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when you register the backup server",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer.CurrentState"
+              }
+            ],
+            "description": "Current state of the backup server",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks running on the backup server",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the backup server",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BackupServerStatusEnum"
+              }
+            ],
+            "description": "Shows whether the backup server is ready",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer.TargetSpec"
+              }
+            ],
+            "description": "Target specification for the backup server",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when you update the backup server",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicenses.backupServer.CurrentState": {
+        "description": "Observed state of a backup server registered under the Backup Licenses subscription",
+        "properties": {
+          "backupServerVersion": {
+            "description": "Veeam Backup & Replication version reported by discovery",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "displayName": {
+            "description": "Name of the backup server",
+            "readOnly": true,
+            "type": "string"
+          },
+          "externalIps": {
+            "description": "External IP addresses of the backup server used for the cloud gateway allowlist",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the backup server",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "licenseStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseStatusEnum"
+              }
+            ],
+            "description": "Installation status of the Veeam license",
+            "readOnly": true
+          },
+          "licenseType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseTypeEnum"
+              }
+            ],
+            "description": "License type currently applied",
+            "nullable": true,
+            "readOnly": true
+          },
+          "licenseTypeRequested": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseTypeEnum"
+              }
+            ],
+            "description": "License type requested by the customer, echo of the target specification",
+            "readOnly": true
+          },
+          "managementAgentStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagementAgentStatusEnum"
+              }
+            ],
+            "description": "Status of the management agent on the backup server",
+            "readOnly": true
+          },
+          "osType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BackupServerOsTypeEnum"
+              }
+            ],
+            "description": "Operating system reported by discovery",
+            "nullable": true,
+            "readOnly": true
+          },
+          "privateIps": {
+            "description": "Private IP addresses of the backup server used as VSPC discovery match key. Null when not provided.",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicenses.backupServer.Summary": {
+        "description": "Backup server details",
+        "properties": {
+          "displayName": {
+            "description": "Name of the backup server",
+            "readOnly": true,
+            "type": "string"
+          },
+          "externalIps": {
+            "description": "External IP addresses of the backup server",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the backup server",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "licenseStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseStatusEnum"
+              }
+            ],
+            "description": "Installation status of the Veeam license",
+            "readOnly": true
+          },
+          "licenseType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseTypeEnum"
+              }
+            ],
+            "description": "License type currently applied",
+            "nullable": true,
+            "readOnly": true
+          },
+          "licenseTypeRequested": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseTypeEnum"
+              }
+            ],
+            "description": "License type requested by the customer",
+            "readOnly": true
+          },
+          "managementAgentStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagementAgentStatusEnum"
+              }
+            ],
+            "description": "Status of the management agent on the backup server",
+            "readOnly": true
+          },
+          "osType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BackupServerOsTypeEnum"
+              }
+            ],
+            "description": "Operating system reported by discovery",
+            "nullable": true,
+            "readOnly": true
+          },
+          "privateIps": {
+            "description": "Private IP addresses of the backup server used as VSPC discovery match key. Null when not provided.",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BackupServerStatusEnum"
+              }
+            ],
+            "description": "Shows whether the backup server is ready",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicenses.backupServer.TargetSpec": {
+        "description": "Specifies the desired state of a backup server",
+        "properties": {
+          "displayName": {
+            "description": "Name of the backup server",
+            "type": "string"
+          },
+          "externalIps": {
+            "description": "External IP addresses of the backup server",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "type": "array"
+          },
+          "licenseType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.LicenseTypeEnum"
+              }
+            ],
+            "description": "Requested license type"
+          },
+          "privateIps": {
+            "description": "Private IP addresses used for discovery",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "externalIps",
+          "licenseType"
+        ],
+        "type": "object"
+      },
+      "backup.tenant.vspc.backupLicensesWithIAM": {
+        "description": "Represents the Backup Licenses subscription",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when the subscription is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.CurrentState"
+              }
+            ],
+            "description": "Current state of the subscription",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks running on the subscription",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the Backup Licenses subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the readiness of the subscription",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when the subscription is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackup": {
+        "description": "Represents a Managed Backup service protecting one Hosted Private Cloud. Ordered and terminated through the OVHcloud Control Panel.",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when the service is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.CurrentState"
+              }
+            ],
+            "description": "Current state of the service",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks running on the service",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the Managed Backup service, formatted managed-backup- followed by the service name of the protected Hosted Private Cloud",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the readiness of the service. SUSPENDED while backup schedules are stopped.",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.TargetSpec"
+              }
+            ],
+            "description": "Target specification for the service",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when the service is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackup.Consumption": {
+        "description": "Current billable consumption of a Managed Backup service: number of backed up virtual machines per vault level and size band. No price is returned.",
+        "properties": {
+          "billedVmCount": {
+            "description": "Number of virtual machines generating a billing line, the sum of the vmCount of all lines",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "lines": {
+            "description": "One line per non-empty combination of vault level and size band. Empty while the service is suspended.",
+            "items": {
+              "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.ConsumptionLine"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackup.ConsumptionLine": {
+        "description": "Number of backed up virtual machines for one combination of vault level and size band",
+        "properties": {
+          "planCode": {
+            "description": "Plan code of the consumption plan the line is billed on",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sizeBand": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagedBackupSizeBandEnum"
+              }
+            ],
+            "description": "Billing size band of the line",
+            "readOnly": true
+          },
+          "vaultLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagedBackupVaultLevelEnum"
+              }
+            ],
+            "description": "Vault level of the line",
+            "readOnly": true
+          },
+          "vmCount": {
+            "description": "Number of virtual machines whose last backup was validated in this vault level and size band",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackup.CurrentState": {
+        "description": "Observed state of a Managed Backup service, collected from the backup platform",
+        "properties": {
+          "hostedPrivateCloudServiceName": {
+            "description": "Service name of the protected Hosted Private Cloud. Set at order time, cannot be changed.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "protectedVmCount": {
+            "description": "Number of virtual machines carrying a valid vault tag",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unprotectedVmCount": {
+            "description": "Number of virtual machines without a valid vault tag, not backed up and not billed",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vaultRegion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region hosting the backup stack and the primary copy of the vaults of the service",
+            "readOnly": true
+          },
+          "vaultSecondaryRegion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region hosting the replicated copy of the ADVANCED and PREMIUM vaults of the service. Chosen at order time, cannot be changed.",
+            "readOnly": true
+          },
+          "vbrLogin": {
+            "description": "Username of your account on the Veeam Backup & Replication web interface. Its password is delivered at activation and on every resetPassword action. Null while the service is being created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "vbrUrl": {
+            "description": "URL of the Veeam Backup & Replication web interface where backup jobs, restores and file-level recoveries are managed. Null while the service is being created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackup.TargetSpec": {
+        "description": "Specifies the desired state of a Managed Backup service",
+        "properties": {
+          "displayName": {
+            "description": "Display name of the service",
+            "type": "string"
+          }
+        },
+        "required": [
+          "displayName"
+        ],
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackup.virtualMachine": {
+        "description": "Protection state of a virtual machine of the Hosted Private Cloud covered by the Managed Backup service",
+        "properties": {
+          "id": {
+            "description": "vSphere managed object reference of the virtual machine, vm- prefix included, for example vm-4021. A restored virtual machine is a new vSphere object with a new identifier.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastBackupAt": {
+            "description": "Date and time of the last backup cycle that included the virtual machine. Null when it has never been backed up.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the virtual machine in vSphere at the last refresh",
+            "readOnly": true,
+            "type": "string"
+          },
+          "protectionStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagedBackupVmProtectionStatusEnum"
+              }
+            ],
+            "description": "Indicates whether the virtual machine carries a valid vault tag. Independent of the result of its backups.",
+            "readOnly": true
+          },
+          "refreshedAt": {
+            "description": "Date and time when this entry was last refreshed from the backup platform",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "restorePointCount": {
+            "description": "Number of restore points currently held for the virtual machine. 0 when it has never been backed up.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sizeBand": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagedBackupSizeBandEnum"
+              }
+            ],
+            "description": "Billing size band validated at the last backup of the virtual machine. Null when no backup has been validated yet.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vaultLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.ManagedBackupVaultLevelEnum"
+              }
+            ],
+            "description": "Vault level resolved from the vSphere tag of the virtual machine at the last backup cycle. The tag category allows a single vault tag per virtual machine. Null when the virtual machine is unprotected.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vmSizeGb": {
+            "description": "Used size of the virtual machine in GB, measured at the last backup and used to compute its sizeBand. Null when no measurement is available yet.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managedBackupWithIAM": {
+        "description": "Represents a Managed Backup service protecting one Hosted Private Cloud. Ordered and terminated through the OVHcloud Control Panel.",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when the service is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.CurrentState"
+              }
+            ],
+            "description": "Current state of the service",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks running on the service",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the Managed Backup service, formatted managed-backup- followed by the service name of the protected Hosted Private Cloud",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates the readiness of the service. SUSPENDED while backup schedules are stopped.",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.TargetSpec"
+              }
+            ],
+            "description": "Target specification for the service",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when the service is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.managementAgent": {
+        "description": "Provides the download links for the Management Agent for all the supported OS",
+        "properties": {
+          "linuxDeployScript": {
+            "description": "URL of the script used to install the Linux Management Agent",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "linuxUrl": {
+            "description": "URL of the Management Agent download for Linux",
+            "readOnly": true,
+            "type": "string"
+          },
+          "macUrl": {
+            "description": "URL of the Management Agent download for MacOS",
+            "readOnly": true,
+            "type": "string"
+          },
+          "windowsUrl": {
+            "description": "URL of the Management Agent download for Windows",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspc.vault": {
+        "description": "Represent a vault linked to your VSPC tenant",
+        "properties": {
+          "allowedIps": {
+            "description": "Provides list of allowed IPs at the vault level",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the vault",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the vault",
+            "readOnly": true,
+            "type": "string"
+          },
+          "performance": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.BucketPerformanceEnum"
+              }
+            ],
+            "description": "Performance tier of the vault",
+            "readOnly": true
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Geographic region where the vault is located",
+            "readOnly": true
+          },
+          "resourceName": {
+            "description": "Resource name of the vault as used in the system",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Current status of the vault",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.VaultTypeEnum"
+              }
+            ],
+            "description": "Kind of vault",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenant.vspcWithIAM": {
+        "description": "Represents a VSPC tenant",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time when the tenant is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.CurrentState"
+              }
+            ],
+            "description": "Current state of the tenant",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "List of tasks currently running for the tenant",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the tenant",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Indicates whether the vault is ready",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.vspc.TargetSpec"
+              }
+            ],
+            "description": "Specification of the target for the tenant",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time when the tenant is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "backup.tenantWithIAM": {
+        "description": "Backup tenant resource",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the backup tenant is created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.CurrentState"
+              }
+            ],
+            "description": "Current operational state of the backup tenant",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "List of tasks that are currently running for the backup tenant",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the backup tenant",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Readiness status of the backup tenant",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/backup.tenant.TargetSpec"
+              }
+            ],
+            "description": "Specification of the target state of the backup tenant",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time the backup tenant is last updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future.",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.RegionEnum": {
+        "description": "OVHcloud region identifier",
+        "enum": [
+          "af-north-lz-rba",
+          "ap-south-mum",
+          "ap-southeast-sgp",
+          "ap-southeast-syd",
+          "ca-east-bhs",
+          "ca-east-tor",
+          "eu-central-lz-buh",
+          "eu-central-lz-prg",
+          "eu-central-lz-sof",
+          "eu-central-waw",
+          "eu-north-lz-cph",
+          "eu-north-lz-hel",
+          "eu-north-lz-osl",
+          "eu-north-lz-sto",
+          "eu-south-lz-lis",
+          "eu-south-lz-mad",
+          "eu-south-lz-mil",
+          "eu-south-mil",
+          "eu-west-eri",
+          "eu-west-gra",
+          "eu-west-gra-snc",
+          "eu-west-lim",
+          "eu-west-lz-ams",
+          "eu-west-lz-bru",
+          "eu-west-lz-dln",
+          "eu-west-lz-lux",
+          "eu-west-lz-mnc",
+          "eu-west-lz-mrs",
+          "eu-west-lz-vie",
+          "eu-west-lz-zrh",
+          "eu-west-par",
+          "eu-west-rbx",
+          "eu-west-rbx-snc",
+          "eu-west-sbg",
+          "eu-west-sbg-snc",
+          "us-central-lz-slc",
+          "us-central-lz-stl",
+          "us-east-lz-atl",
+          "us-east-lz-bos",
+          "us-east-lz-chi",
+          "us-east-lz-dal",
+          "us-east-lz-mia",
+          "us-east-lz-nyc",
+          "us-east-vin",
+          "us-west-hil",
+          "us-west-lz-den",
+          "us-west-lz-lax",
+          "us-west-lz-pao",
+          "us-west-lz-phx",
+          "us-west-lz-sea"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.ca.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.ca.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "3292275fce398e01",
+        "x-client-secret": "de32e5bf62d8a4192f2a38282b4f31de"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/backupServices/reference/managedBackupVaultRegion": {
+      "get": {
+        "operationId": "getManagedBackupVaultRegions",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "$ref": "#/components/schemas/backup.reference.ManagedBackupVaultRegion"
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lists, per region where a Hosted Private Cloud is located, the region hosting the vaults of its Managed Backup service and the regions allowed as replication secondary site",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ]
+      }
+    },
+    "/backupServices/tenant": {
+      "get": {
+        "operationId": "getAllBackupTenants",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenantWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the backup tenants you manage",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}": {
+      "get": {
+        "operationId": "getBackupTenant",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenantWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the details of your backup tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vault": {
+      "get": {
+        "operationId": "getAllBackupVaults",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vaultWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lists vaults for your tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vault/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vault/{vaultId}": {
+      "get": {
+        "operationId": "getBackupVault",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vault ID",
+            "in": "path",
+            "name": "vaultId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vaultWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves specific vault details",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vault/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "operationId": "editBackupVault",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vault ID",
+            "in": "path",
+            "name": "vaultId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vault.TargetSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vault"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Updates vault display name and cloud repository",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vault/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vault/{vaultId}/bucket": {
+      "get": {
+        "operationId": "getAllBackupVaultBuckets",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vault ID",
+            "in": "path",
+            "name": "vaultId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vault.bucket"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lists buckets of the vault",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vault/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vault/{vaultId}/bucket/{bucketId}": {
+      "get": {
+        "operationId": "getBackupVaultBucket",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bucket ID",
+            "in": "path",
+            "name": "bucketId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vault ID",
+            "in": "path",
+            "name": "vaultId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vault.bucket"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Gets specific vault bucket details",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vault/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vault/{vaultId}/bucket/{bucketId}/credentials": {
+      "get": {
+        "description": "<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "operationId": "getBackupVaultBucketCredentials",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Bucket ID",
+            "in": "path",
+            "name": "bucketId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vault ID",
+            "in": "path",
+            "name": "vaultId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vault.bucket.Credentials"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves S3™*-compatible credentials and connection endpoint for a vault bucket",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vault/credentials/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc": {
+      "get": {
+        "operationId": "getAllVspcTenants",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vspcWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves list of VSPC tenants",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}": {
+      "get": {
+        "operationId": "getVspcTenant",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspcWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves details of a specific VSPC tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "operationId": "editVspcTenant",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vspc.TargetSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Updates the display name of a VSPC tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ],
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ],
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupAgent": {
+      "get": {
+        "operationId": "getAllBackupAgents",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lists backup agents",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "operationId": "createBackupAgent",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent.CreateSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Creates backup agent",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupAgent/{backupAgentId}": {
+      "delete": {
+        "operationId": "deleteBackupAgent",
+        "parameters": [
+          {
+            "description": "Backup agent ID",
+            "in": "path",
+            "name": "backupAgentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Deletes backup agent",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/edit",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getBackupAgent",
+        "parameters": [
+          {
+            "description": "Backup agent ID",
+            "in": "path",
+            "name": "backupAgentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Gets specific backup agent details",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "operationId": "editBackupAgent",
+        "parameters": [
+          {
+            "description": "Backup agent ID",
+            "in": "path",
+            "name": "backupAgentId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupAgent.TargetSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Updates backup agent",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupLicenses": {
+      "get": {
+        "operationId": "getAllBackupLicenses",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vspc.backupLicensesWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the Backup Licenses subscription list of the VSPC tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupLicenses/{backupLicensesId}": {
+      "get": {
+        "operationId": "getBackupLicense",
+        "parameters": [
+          {
+            "description": "Backup licenses ID",
+            "in": "path",
+            "name": "backupLicensesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.backupLicensesWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the Backup Licenses subscription of the VSPC tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupLicenses/{backupLicensesId}/backupServer": {
+      "get": {
+        "operationId": "getAllBackupLicenseServers",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup licenses ID",
+            "in": "path",
+            "name": "backupLicensesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lists backup servers of the Backup Licenses subscription",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "operationId": "createBackupLicenseServer",
+        "parameters": [
+          {
+            "description": "Backup licenses ID",
+            "in": "path",
+            "name": "backupLicensesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer.TargetSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Registers an additional backup server under the Backup Licenses subscription",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupLicenses/{backupLicensesId}/backupServer/{backupServerId}": {
+      "delete": {
+        "operationId": "deleteBackupLicenseServer",
+        "parameters": [
+          {
+            "description": "Backup licenses ID",
+            "in": "path",
+            "name": "backupLicensesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup server ID",
+            "in": "path",
+            "name": "backupServerId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Deregisters a backup server from the Backup Licenses subscription; the subscription and license types are retained",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getBackupLicenseServer",
+        "parameters": [
+          {
+            "description": "Backup licenses ID",
+            "in": "path",
+            "name": "backupLicensesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup server ID",
+            "in": "path",
+            "name": "backupServerId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Gets specific backup server details",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "operationId": "editBackupLicenseServer",
+        "parameters": [
+          {
+            "description": "Backup licenses ID",
+            "in": "path",
+            "name": "backupLicensesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup server ID",
+            "in": "path",
+            "name": "backupServerId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer.TargetSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.backupLicenses.backupServer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Updates a backup server; IP and display name changes apply immediately, a license type change is applied on the 1st of the next month",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/backupLicenses/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/backupPolicies": {
+      "get": {
+        "operationId": "getVspcBackupPolicies",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the list of backup policies available in your VSPC",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Agent"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managedBackup": {
+      "get": {
+        "operationId": "getAllManagedBackups",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vspc.managedBackupWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the Managed Backup services of the VSPC tenant, one per protected Hosted Private Cloud; empty when the Managed Backup add-on is not enabled",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managedBackup/{managedBackupId}": {
+      "get": {
+        "operationId": "getManagedBackup",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Managed backup ID",
+            "in": "path",
+            "name": "managedBackupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.managedBackupWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves a Managed Backup service of the VSPC tenant",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "operationId": "editManagedBackup",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Managed backup ID",
+            "in": "path",
+            "name": "managedBackupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.TargetSpec"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Updates the display name of a Managed Backup service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managedBackup/{managedBackupId}/consumption": {
+      "get": {
+        "operationId": "getManagedBackupConsumption",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Managed backup ID",
+            "in": "path",
+            "name": "managedBackupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.Consumption"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the current billable consumption of the Managed Backup service: number of backed up virtual machines per vault level and size band with the matching plan code; no price is returned",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managedBackup/{managedBackupId}/resetPassword": {
+      "post": {
+        "description": "The account is the one reported in currentState.vbrLogin. The new password is generated by the platform and delivered to the contacts of your account. It is never returned by the API. Accepted on a READY or SUSPENDED service without a password reset already in progress.",
+        "operationId": "resetManagedBackupPassword",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Managed backup ID",
+            "in": "path",
+            "name": "managedBackupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Forbidden::Busy": {
+                    "value": {
+                      "class": "Client::Forbidden::Busy",
+                      "message": "A task is already running on this resource. Please try again later"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 403 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "The Managed Backup service is not in a status that allows this action"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Resets the password of your account on the Veeam Backup & Replication web interface of the Managed Backup service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/resetPassword",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managedBackup/{managedBackupId}/virtualMachine": {
+      "get": {
+        "operationId": "getAllManagedBackupVirtualMachines",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Managed backup ID",
+            "in": "path",
+            "name": "managedBackupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.virtualMachine"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lists the virtual machines known to the Managed Backup service with their protection state, billing dimensions and last backup information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managedBackup/{managedBackupId}/virtualMachine/{virtualMachineId}": {
+      "get": {
+        "operationId": "getManagedBackupVirtualMachine",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Managed backup ID",
+            "in": "path",
+            "name": "managedBackupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual machine ID",
+            "in": "path",
+            "name": "virtualMachineId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.managedBackup.virtualMachine"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "A request parameter is invalid; check its format and value"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::VirtualMachineDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::VirtualMachineDoesNotExist",
+                      "message": "This virtual machine is not known to the Managed Backup service"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the protection state, billing dimensions and last backup information of a virtual machine",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Managed VMware",
+            "Managed VMware vSphere",
+            "Backup & Replication",
+            "Veeam Managed Backup"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/managedBackup/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/backupServices/tenant/{backupServicesId}/vspc/{vspcTenantId}/managementAgent": {
+      "get": {
+        "operationId": "getVspcManagementAgent",
+        "parameters": [
+          {
+            "description": "Backup services ID",
+            "in": "path",
+            "name": "backupServicesId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Vspc tenant ID",
+            "in": "path",
+            "name": "vspcTenantId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/backup.tenant.vspc.managementAgent"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Retrieves the download link for the management agent",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Backup Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "backupServices:apiovh:vspc/get",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.ca.ovhcloud.com/v2"
+    }
+  ]
+}

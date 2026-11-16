@@ -1,0 +1,326 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "revisions.revision.AccountRevision": {
+        "description": "API revision resource",
+        "properties": {
+          "availableRevisions": {
+            "description": "Available API revisions to transition to",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/revisions.revision.AccountRevisionCurrentState"
+              }
+            ],
+            "description": "Current state of the API revision",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/revisions.revision.AccountRevisionTargetSpec"
+              }
+            ],
+            "description": "Target specification for the API revision",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "revisions.revision.AccountRevisionCurrentState": {
+        "description": "Current state of the API revision",
+        "properties": {
+          "revision": {
+            "description": "Currently active API revision",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "revisions.revision.AccountRevisionInput": {
+        "description": "Input payload to update the API revision",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/revisions.revision.AccountRevisionTargetSpec"
+              }
+            ],
+            "description": "Requested target specification"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "revisions.revision.AccountRevisionTargetSpec": {
+        "description": "Target specification for the API revision",
+        "properties": {
+          "revision": {
+            "description": "API revision to set as active",
+            "type": "string"
+          }
+        },
+        "required": [
+          "revision"
+        ],
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/account/api/revision": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get the current API revision": {
+                    "summary": "Response body containing the current and available API revisions",
+                    "value": {
+                      "availableRevisions": [
+                        "2026-06",
+                        "2026-09"
+                      ],
+                      "currentState": {
+                        "revision": "2026-06"
+                      },
+                      "targetSpec": {
+                        "revision": "2026-06"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/revisions.revision.AccountRevision"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the current and available API revisions",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Account"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:revision/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Switch to API revision 2026-09": {
+                  "summary": "Request body to switch to API revision 2026-09",
+                  "value": {
+                    "targetSpec": {
+                      "revision": "2026-09"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/revisions.revision.AccountRevisionInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Switch to API revision 2026-09": {
+                    "summary": "Response body after switching to API revision 2026-09",
+                    "value": {
+                      "availableRevisions": [
+                        "2026-06",
+                        "2026-09"
+                      ],
+                      "currentState": {
+                        "revision": "2026-06"
+                      },
+                      "targetSpec": {
+                        "revision": "2026-09"
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/revisions.revision.AccountRevision"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update the current API revision",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Account"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:revision/edit",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.eu.ovhcloud.com/v2"
+    }
+  ]
+}

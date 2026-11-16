@@ -1,0 +1,5417 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.Event": {
+        "description": "Represents an event for an async envelope",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the event",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Nature of the event",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the event related resource",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of what happened on the event",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.EventTypeEnum"
+              }
+            ],
+            "description": "Type of the event",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.EventTypeEnum": {
+        "description": "Nature of an event",
+        "enum": [
+          "TARGET_SPEC_UPDATE",
+          "TASK_ERROR",
+          "TASK_START",
+          "TASK_SUCCESS"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.Task": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskProgress": {
+        "description": "Detailed information about an asynchronous operation progress steps",
+        "properties": {
+          "name": {
+            "description": "Progress step name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current status of the progress step",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskStatusEnum": {
+        "description": "Current status of a task",
+        "enum": [
+          "DONE",
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "vmwareCloudDirector.AZNameEnum": {
+        "description": "The AZ Name of your VMware Cloud Director project",
+        "enum": [
+          "ca-east-bhs-a",
+          "eu-central-waw-a",
+          "eu-west-eri-a",
+          "eu-west-lim-a",
+          "eu-west-rbx-a",
+          "eu-west-sbg-a",
+          "us-east-vin-a",
+          "us-west-hil-a"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.BackupOfferNameEnum": {
+        "description": "The backup offer type of your VMware Cloud Director project",
+        "enum": [
+          "BRONZE",
+          "GOLD",
+          "SILVER"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.BackupResourceStatusEnum": {
+        "description": "Status of VMware Cloud Director backup service",
+        "enum": [
+          "CREATING",
+          "DISABLED",
+          "DISABLING",
+          "READY",
+          "REMOVED",
+          "REMOVING",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.BillingTypeEnum": {
+        "description": "The billing type of your VMware Cloud Director project",
+        "enum": [
+          "DEMO",
+          "MONTHLY"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.CommercialRangeEnum": {
+        "description": "The commercial range of your VMware Cloud Director project",
+        "enum": [
+          "NSX",
+          "STANDARD",
+          "VSAN-NSX"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.Compute": {
+        "description": "Organization Virtual DataCenter compute resource",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.compute.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization Virtual DataCenter compute resource",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization Virtual DataCenter compute resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.EdgeGateway": {
+        "description": "Organization Virtual DataCenter edge gateway resource",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.edgeGateway.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization Virtual DataCenter edge gateway",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Universal Unique identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization Virtual DataCenter edge gateway resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the VMware Cloud Director organization edge gateway",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.EdgeGateway.Create": {
+        "description": "Create VMware Cloud Director organization edge gateway",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the VMware Cloud Director organization edge gateway"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.EdgeGateway.TargetSpec": {
+        "description": "Organization Virtual DataCenter edge gateway target spec",
+        "properties": {
+          "name": {
+            "description": "New target specification edge gateway resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.EdgeGateway.Update": {
+        "description": "Update the specification of the Organization Virtual DataCenter edge gateway",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway.TargetSpec"
+              }
+            ],
+            "description": "New target specification of the Organization Virtual DataCenter edge gateway"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.EdgeGatewayDeploymentModeEnum": {
+        "description": "Deployment type for the edge gateway",
+        "enum": [
+          "ACTIVE_STANDBY",
+          "DISTRIBUTED_ONLY"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.NetworkAcl": {
+        "description": "Organization network access control list resource",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.networkAcl.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization network access control list resource",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization network access control list resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.networkAcl.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.OrderableResource": {
+        "description": "Available orderable resources",
+        "properties": {
+          "compute": {
+            "description": "Available orderable compute resources to your organization Virtual DataCenter",
+            "items": {
+              "$ref": "#/components/schemas/vmwareCloudDirector.orderableResource.Compute"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "storage": {
+            "description": "Available orderable storage resources to your organization Virtual DataCenter",
+            "items": {
+              "$ref": "#/components/schemas/vmwareCloudDirector.orderableResource.Storage"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.Organization": {
+        "description": "VMware Cloud Director organization service",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.organization.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the VMware Cloud Director organization",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the VMware Cloud Director organization. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.organization.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.OrganizationWithIAM": {
+        "description": "VMware Cloud Director organization service",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.organization.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the VMware Cloud Director organization",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the VMware Cloud Director organization. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.organization.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.Region": {
+        "description": "Where a VMware Cloud Director resource is hosted.",
+        "properties": {
+          "location": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.RegionLocationEnum"
+              }
+            ],
+            "description": "Datacenter the resource runs in, which is where your data is stored.",
+            "readOnly": true
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.RegionNameEnum"
+              }
+            ],
+            "description": "Geographic area the datacenter belongs to, used to pick where to deploy.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.RegionLocationEnum": {
+        "description": "The region of your VMware Cloud Director project",
+        "enum": [
+          "Asia Pacific (Australia - Sydney)",
+          "Asia Pacific (Singapore -Singapore)",
+          "Europe (France - Gravelines)",
+          "Europe (France - Paris)",
+          "Europe (France - Roubaix)",
+          "Europe (France - Strasbourg)",
+          "Europe (Germany - Limburg)",
+          "Europe (Poland - Warsaw)",
+          "Europe (United Kingdom - Erith)",
+          "North America (Canada - East - Beauharnois)",
+          "North America (US - East - Vinthill)",
+          "North America (US - West - Hillsboro)"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.RegionNameEnum": {
+        "description": "The region of your VMware Cloud Director project",
+        "enum": [
+          "ap-south-mum",
+          "ap-southeast-sgp",
+          "ap-southeast-syd",
+          "ca-east-bhs",
+          "ca-east-tor",
+          "eu-central-waw",
+          "eu-west-eri",
+          "eu-west-gra",
+          "eu-west-lim",
+          "eu-west-par",
+          "eu-west-rbx",
+          "eu-west-sbg",
+          "us-east-va",
+          "us-east-vin",
+          "us-west-hil",
+          "us-west-or"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.Storage": {
+        "description": "Organization Virtual DataCenter storage resource",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.storage.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization Virtual DataCenter storage resource",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization Virtual DataCenter storage resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.VirtualDataCenter": {
+        "description": "Organization Virtual DataCenter service",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.virtualDataCenter.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization Virtual DataCenter",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization Virtual DataCenter. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.virtualDataCenter.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.VirtualDataCenterWithIAM": {
+        "description": "Organization Virtual DataCenter service",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.virtualDataCenter.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization Virtual DataCenter",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization Virtual DataCenter. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.virtualDataCenter.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.VrackSegment": {
+        "description": "Organization Virtual DataCenter vrack segment resource",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.vrackSegment.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization Virtual DataCenter vrack segment resource",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization Virtual DataCenter vrack segment resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.vrackSegment.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.VrackSegmentModeEnum": {
+        "description": "Connection mode of the segment",
+        "enum": [
+          "NSX_EDGE_GATEWAY",
+          "TAGGED",
+          "TRUNK",
+          "UNTAGGED"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.VrackSegmentTypeEnum": {
+        "description": "Type of vrack segment",
+        "enum": [
+          "DEFAULT",
+          "MIGRATED"
+        ],
+        "type": "string"
+      },
+      "vmwareCloudDirector.backup.BackupDetails": {
+        "description": "VMware Cloud Director Backup service",
+        "properties": {
+          "createdAt": {
+            "description": "Datetime when backup was enabled",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.backup.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the VMware Cloud Director organization backup service",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the VMware Cloud Director backup",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BackupResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the VMware Cloud Director organization backup service. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.backup.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Datetime when backup is modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.backup.BackupDetailsWithIAM": {
+        "description": "VMware Cloud Director Backup service",
+        "properties": {
+          "createdAt": {
+            "description": "Datetime when backup was enabled",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.backup.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the VMware Cloud Director organization backup service",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the VMware Cloud Director backup",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BackupResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the VMware Cloud Director organization backup service. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.backup.TargetSpec"
+              }
+            ],
+            "description": "Configuration you requested. While a change is still being applied it differs from currentState.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Datetime when backup is modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.backup.CurrentState": {
+        "description": "VMware Cloud Director Backup service current state",
+        "properties": {
+          "azName": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.AZNameEnum"
+              }
+            ],
+            "description": "Availability zone of VMware Cloud Director organization backup",
+            "readOnly": true
+          },
+          "offers": {
+            "description": "List of your VMware Cloud Director organization backup offers",
+            "items": {
+              "$ref": "#/components/schemas/vmwareCloudDirector.backup.CurrentStateOffer"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.backup.CurrentStateOffer": {
+        "description": "VMware Cloud Director Backup current state",
+        "properties": {
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BackupOfferNameEnum"
+              }
+            ],
+            "description": "Backup service offer type (BRONZE|SILVER|GOLD)",
+            "readOnly": true
+          },
+          "protectionPrimaryRegion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.RegionNameEnum"
+              }
+            ],
+            "description": "Backup repository primary region",
+            "readOnly": true
+          },
+          "protectionReplicatedRegion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.RegionNameEnum"
+              }
+            ],
+            "description": "Backup repository replicated region",
+            "nullable": true,
+            "readOnly": true
+          },
+          "quotaInTB": {
+            "description": "Backup repository quota in TB",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BackupResourceStatusEnum"
+              }
+            ],
+            "description": "Backup offer status",
+            "readOnly": true
+          },
+          "usedSpaceInGB": {
+            "description": "Backup repository used space in GB",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.backup.TargetOffer": {
+        "description": "VMware Cloud Director Backup target",
+        "properties": {
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BackupOfferNameEnum"
+              }
+            ],
+            "description": "Backup service offer type (BRONZE|SILVER|GOLD)"
+          },
+          "quotaInTB": {
+            "description": "Backup repository quota in TB",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "name",
+          "quotaInTB"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.backup.TargetSpec": {
+        "description": "VMware Cloud Director Backup target spec",
+        "properties": {
+          "offers": {
+            "description": "List of your VMware Cloud Director backup offers",
+            "items": {
+              "$ref": "#/components/schemas/vmwareCloudDirector.backup.TargetOffer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "offers"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.backup.backupDetails.Update": {
+        "description": "Update specification of VMware Cloud Director Backup service",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.backup.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the VMware Cloud Director organization backup service and offers"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.compute.CurrentState": {
+        "description": "Current status of organization Virtual DataCenter compute resource",
+        "properties": {
+          "billingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BillingTypeEnum"
+              }
+            ],
+            "description": "Billing type of your organization Virtual DataCenter compute resource",
+            "readOnly": true
+          },
+          "memoryQuota": {
+            "description": "Memory quota (GB) assigned to your organization Virtual DataCenter compute resource",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of your organization Virtual DataCenter compute resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "profile": {
+            "description": "Profile of your organization Virtual DataCenter compute resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vCPUCount": {
+            "description": "vCPU core count allocated to your organization Virtual DataCenter compute resource",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.edgeGateway.CurrentState": {
+        "description": "Current status of organization Virtual DataCenter edge gateway resource",
+        "properties": {
+          "deploymentMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGatewayDeploymentModeEnum"
+              }
+            ],
+            "description": "Edge gateway resource deployment mode",
+            "readOnly": true
+          },
+          "idurn": {
+            "description": "Edge gateway resource VCD ID",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of your organization Virtual DataCenter edge gateway resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "providerGateway": {
+            "description": "Name of the provider gateway",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.ipSpace": {
+        "description": "VMware Cloud Director organization IP Space resource",
+        "properties": {
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform. It catches up with targetSpec once the requested change has been applied.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations ongoing on the organization IP Space",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Universal Unique identifier",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the organization IP Space resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the VMware Cloud Director organization IP space",
+            "nullable": true,
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.ipSpace.CurrentState": {
+        "description": "Current status of organization IP Space resource",
+        "properties": {
+          "edgeGatewayId": {
+            "description": "Universal Unique identifier of the associated edge gateway",
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "internalScope": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Network CIDR of the IP space. Must be in form of <ip-address>/<mask>",
+            "readOnly": true
+          },
+          "name": {
+            "description": "Name of your organization IP Space resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.ipSpace.TargetSpec": {
+        "description": "Organization IP Space target spec",
+        "properties": {
+          "edgeGatewayId": {
+            "description": "Universal Unique identifier",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the IP space",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.ipSpace.Update": {
+        "description": "Update the specification of the VMware Cloud Director organization IP Space",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the VMware Cloud Director organization IP Space"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.networkAcl.CurrentState": {
+        "description": "Current status of the network access control list associated to an organization",
+        "properties": {
+          "networks": {
+            "description": "List of rules in this network access control list.",
+            "items": {
+              "$ref": "#/components/schemas/vmwareCloudDirector.networkAcl.Rule"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.networkAcl.Rule": {
+        "description": "A network access control list rule allows a given IP block to reach an organization",
+        "properties": {
+          "name": {
+            "description": "Name of the rule",
+            "type": "string"
+          },
+          "network": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "IP block allowed by the rule. Must be in form of <ip-address>/<mask>"
+          }
+        },
+        "required": [
+          "name",
+          "network"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.networkAcl.TargetSpec": {
+        "description": "Desired status of organization network access control list resource",
+        "properties": {
+          "networks": {
+            "description": "List of network access control list rules associated with the organization",
+            "items": {
+              "$ref": "#/components/schemas/vmwareCloudDirector.networkAcl.Rule"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "networks"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.networkAcl.Update": {
+        "description": "Update specification of the organization network access control list resource",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.networkAcl.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the organization network access control list"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.orderableResource.Compute": {
+        "description": "Possible Virtual Host",
+        "properties": {
+          "memoryQuota": {
+            "description": "Memory quota (GB) assigned to your organization Virtual DataCenter compute profile",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of your organization Virtual DataCenter compute profile",
+            "readOnly": true,
+            "type": "string"
+          },
+          "profile": {
+            "description": "Profile (plan code) of your organization Virtual DataCenter compute profile",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vCPUCount": {
+            "description": "vCPU core count allocated to your organization Virtual DataCenter compute profile",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vCPUSpeed": {
+            "description": "Effective vCPU speed (GHz) for VMs in your organization Virtual DataCenter compute profile",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.orderableResource.Storage": {
+        "description": "Possible Storage",
+        "properties": {
+          "capacity": {
+            "description": "Capacity available (GB) for the given resource in your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "performanceClass": {
+            "description": "Minimum ratio of input/output Operations (IOPS) per TB",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "profile": {
+            "description": "Profile (plan code) of your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.organization.CurrentState": {
+        "description": "Current status of VMware Cloud Director organization service",
+        "properties": {
+          "apiUrl": {
+            "description": "API URL to interact with your VMware Cloud Director organization on OVHcloud",
+            "readOnly": true,
+            "type": "string"
+          },
+          "billingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BillingTypeEnum"
+              }
+            ],
+            "description": "Billing type of your VMware Cloud Director project",
+            "readOnly": true
+          },
+          "description": {
+            "description": "Description of your VMware Cloud Director organization on OVHcloud",
+            "readOnly": true,
+            "type": "string"
+          },
+          "fullName": {
+            "description": "Human readable full name of your VMware Cloud Director organization",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of your VMware Cloud Director organization",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.RegionNameEnum"
+              }
+            ],
+            "description": "Datacenter where your VMware Cloud Director organization is physically located",
+            "readOnly": true
+          },
+          "spla": {
+            "description": "SPLA licensing state",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "webInterfaceUrl": {
+            "description": "URL to administrate your VMware Cloud Director organization on OVHcloud",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.organization.TargetSpec": {
+        "description": "Target specification of VMware Cloud Director organization service",
+        "properties": {
+          "description": {
+            "description": "Description of your VMware Cloud Director organization on OVHcloud",
+            "type": "string"
+          },
+          "fullName": {
+            "description": "Human readable full name of your VMware Cloud Director organization",
+            "type": "string"
+          }
+        },
+        "required": [
+          "fullName"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.organization.Update": {
+        "description": "Update specification of VMware Cloud Director organization service",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.organization.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the VMware Cloud Director organization"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.storage.CurrentState": {
+        "description": "Current status of organization Virtual DataCenter storage resource",
+        "properties": {
+          "billingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.BillingTypeEnum"
+              }
+            ],
+            "description": "Billing type of your organization Virtual DataCenter storage resource",
+            "readOnly": true
+          },
+          "capacity": {
+            "description": "Capacity available (GB) for the given resource in your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "profile": {
+            "description": "Profile of your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of your organization Virtual DataCenter storage resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.virtualDataCenter.CurrentState": {
+        "description": "Current status of organization Virtual DataCenter service",
+        "properties": {
+          "commercialRange": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.CommercialRangeEnum"
+              }
+            ],
+            "description": "Commercial range of your VMware Cloud Director project",
+            "readOnly": true
+          },
+          "description": {
+            "description": "Description of your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ipQuota": {
+            "description": "IP address quota assigned to your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "memoryQuota": {
+            "description": "Memory quota (GB) assigned to your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.RegionNameEnum"
+              }
+            ],
+            "description": "Datacenter where your VMware Cloud Director organization is physically located",
+            "readOnly": true
+          },
+          "storageQuota": {
+            "description": "Storage quota (GB) assigned to your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vCPUCount": {
+            "description": "vCPU core count allocated to your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vCPUSpeed": {
+            "description": "Effective vCPU speed (GHz) for VMs in your organization Virtual DataCenter",
+            "readOnly": true,
+            "type": "number"
+          },
+          "vrack": {
+            "description": "vRack name assigned to your organization Virtual DataCenter",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.virtualDataCenter.TargetSpec": {
+        "description": "Target specification of organization Virtual DataCenter service",
+        "properties": {
+          "description": {
+            "description": "Description of your VMware Cloud Director organization Virtual DataCenter",
+            "type": "string"
+          },
+          "vCPUSpeed": {
+            "description": "Effective vCPU speed (GHz) for VMs in your organization Virtual DataCenter",
+            "type": "number"
+          }
+        },
+        "required": [
+          "description",
+          "vCPUSpeed"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.virtualDataCenter.Update": {
+        "description": "Update specification of organization Virtual DataCenter service",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.virtualDataCenter.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the organization Virtual DataCenter"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.vrackSegment.CurrentState": {
+        "description": "Current status of segment associated to an organization",
+        "properties": {
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegmentModeEnum"
+              }
+            ],
+            "description": "Connection mode for a segment associated to the organization",
+            "readOnly": true
+          },
+          "networks": {
+            "description": "List of network associated to vrack segment. Must be in form of <ip-address>/<mask>.",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegmentTypeEnum"
+              }
+            ],
+            "description": "Type of vrack segment resource",
+            "readOnly": true
+          },
+          "vlanId": {
+            "description": "VLAN ID associated to vrack segment",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "vmwareCloudDirector.vrackSegment.TargetSpec": {
+        "description": "Current status of organization Virtual DataCenter vrack segment resource",
+        "properties": {
+          "mode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegmentModeEnum"
+              }
+            ],
+            "description": "Connection mode of the organization Virtual DataCenter vrack segment resource"
+          },
+          "networks": {
+            "description": "List of network gateway CIDRs associated with the organization Virtual DataCenter vrack segment resource. Must be in form of <ip-address>/<mask>.",
+            "items": {
+              "$ref": "#/components/schemas/ipBlock"
+            },
+            "type": "array"
+          },
+          "vlanId": {
+            "description": "VLAN ID associated with the organization Virtual DataCenter vrack segment resource",
+            "type": "string"
+          }
+        },
+        "required": [
+          "mode",
+          "networks",
+          "vlanId"
+        ],
+        "type": "object"
+      },
+      "vmwareCloudDirector.vrackSegment.Update": {
+        "description": "Update specification of the organization Virtual DataCenter vrack segment resource",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/vmwareCloudDirector.vrackSegment.TargetSpec"
+              }
+            ],
+            "description": "New target specification for the organization Virtual DataCenter vrack segment"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/vmwareCloudDirector/backup": {
+      "get": {
+        "description": "Returns the backup services, with their offers and status.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.backup.BackupDetailsWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List backup services",
+        "tags": [
+          "Backup"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirectorBackup:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/backup/{backupId}": {
+      "get": {
+        "description": "Returns the backup service: offers with their quota and used space, availability zone and status.",
+        "parameters": [
+          {
+            "description": "Backup ID",
+            "in": "path",
+            "name": "backupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.backup.BackupDetailsWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a backup service",
+        "tags": [
+          "Backup"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirectorBackup:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Replaces the backup offers of the service: BRONZE, SILVER or GOLD, each with a quota in TB. An offer left out of the list is removed. Accepted only when the service is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Backup ID",
+            "in": "path",
+            "name": "backupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.backup.backupDetails.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.backup.BackupDetails"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a backup service",
+        "tags": [
+          "Backup"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirectorBackup:apiovh:edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/backup/{backupId}/task": {
+      "get": {
+        "description": "Returns the asynchronous tasks of the backup service.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Backup ID",
+            "in": "path",
+            "name": "backupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List backup tasks",
+        "tags": [
+          "Backup"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirectorBackup:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/backup/{backupId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the task: type, status, progress steps, errors and dates.",
+        "parameters": [
+          {
+            "description": "Backup ID",
+            "in": "path",
+            "name": "backupId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a backup task",
+        "tags": [
+          "Backup"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "Backup & Disaster recovery solutions",
+            "Managed Veeam for Public VCF aaS@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirectorBackup:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization": {
+      "get": {
+        "description": "Returns the organizations, with their state and specification.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.OrganizationWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List organizations",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}": {
+      "get": {
+        "description": "Returns the organization: name, region, billing type, API and web interface URLs, and requested specification.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.OrganizationWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an organization",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@130"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Updates the full name and description of the organization. Accepted only when the organization is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.organization.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.Organization"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update an organization",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@360"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/ipSpace": {
+      "get": {
+        "description": "Returns the IP spaces of the organization.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List IP spaces",
+        "tags": [
+          "IpSpace"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/ipSpace/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/ipSpace/{ipSpaceId}": {
+      "get": {
+        "description": "Returns the IP space: name, internal scope and associated edge gateway.",
+        "parameters": [
+          {
+            "description": "Ip space ID",
+            "in": "path",
+            "name": "ipSpaceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an IP space",
+        "tags": [
+          "IpSpace"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@150"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/ipSpace/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Renames the IP space or associates it with another edge gateway. Accepted only when the IP space is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Ip space ID",
+            "in": "path",
+            "name": "ipSpaceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.ipSpace"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update an IP space",
+        "tags": [
+          "IpSpace"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@370"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/ipSpace/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/ipSpace/{ipSpaceId}/task": {
+      "get": {
+        "description": "Returns the asynchronous tasks of the IP space.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Ip space ID",
+            "in": "path",
+            "name": "ipSpaceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List IP space tasks",
+        "tags": [
+          "IpSpace"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/ipSpace/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/ipSpace/{ipSpaceId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the task: type, status, progress steps, errors and dates.",
+        "parameters": [
+          {
+            "description": "Ip space ID",
+            "in": "path",
+            "name": "ipSpaceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an IP space task",
+        "tags": [
+          "IpSpace"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@160"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/ipSpace/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/networkAcl": {
+      "get": {
+        "description": "Returns the network access control lists of the organization.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.NetworkAcl"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List network ACLs",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/networkAcl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/networkAcl/{id}": {
+      "get": {
+        "description": "Returns the IP blocks allowed to reach the organization, as applied and as requested.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.NetworkAcl"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a network ACL",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@170"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/networkAcl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Replaces the rules of the network access control list: each rule allows an IP block to reach the organization. A rule left out of the list is removed. Accepted only when the network ACL is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.networkAcl.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.NetworkAcl"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Replace network ACL rules",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@380"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/networkAcl/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/password": {
+      "post": {
+        "description": "Resets the password of the organization administrator. The new password is sent by email to the admin contact.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset the administrator password",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@300"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/resetPassword",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/task": {
+      "get": {
+        "description": "Returns the asynchronous tasks of the organization.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List organization tasks",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the task: type, status, progress steps, errors and dates.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an organization task",
+        "tags": [
+          "Organization"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@180"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter": {
+      "get": {
+        "description": "Returns the virtual datacenters of the organization.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.VirtualDataCenterWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List virtual datacenters",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}": {
+      "get": {
+        "description": "Returns the virtual datacenter: commercial range, region, vCPU, memory, storage and IP quotas, and vRack.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.VirtualDataCenterWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a virtual datacenter",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@190"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Updates the description and the vCPU speed of the virtual datacenter. Accepted only when the virtual datacenter is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.virtualDataCenter.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.VirtualDataCenter"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a virtual datacenter",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@390"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/compute": {
+      "get": {
+        "description": "Returns the compute resources of the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.Compute"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List compute resources",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/compute/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/compute/{computeId}": {
+      "delete": {
+        "description": "Deletes the compute resource from the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Compute ID",
+            "in": "path",
+            "name": "computeId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a compute resource",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@340"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/compute/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the compute resource: profile, vCPU count, memory quota and billing type.",
+        "parameters": [
+          {
+            "description": "Compute ID",
+            "in": "path",
+            "name": "computeId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.Compute"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a compute resource",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@210"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/compute/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/edgeGateway": {
+      "get": {
+        "description": "Returns the edge gateways of the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List edge gateways",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates an edge gateway in the virtual datacenter, with the name given in `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway.Create"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create an edge gateway",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@310"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/edgeGateway/{edgeGatewayId}": {
+      "delete": {
+        "description": "Deletes the edge gateway from the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Edge gateway ID",
+            "in": "path",
+            "name": "edgeGatewayId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete an edge gateway",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@320"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the edge gateway: name, deployment mode, provider gateway and VMware Cloud Director ID.",
+        "parameters": [
+          {
+            "description": "Edge gateway ID",
+            "in": "path",
+            "name": "edgeGatewayId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an edge gateway",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@260"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Renames the edge gateway. Accepted only when the edge gateway is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Edge gateway ID",
+            "in": "path",
+            "name": "edgeGatewayId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.EdgeGateway"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update an edge gateway",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@400"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/edgeGateway/{edgeGatewayId}/task": {
+      "get": {
+        "description": "Returns the asynchronous tasks of the edge gateway.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Edge gateway ID",
+            "in": "path",
+            "name": "edgeGatewayId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List edge gateway tasks",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/edgeGateway/{edgeGatewayId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the task: type, status, progress steps, errors and dates.",
+        "parameters": [
+          {
+            "description": "Edge gateway ID",
+            "in": "path",
+            "name": "edgeGatewayId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an edge gateway task",
+        "tags": [
+          "EdgeGateway"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@200"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/edgeGateway/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/orderableResource": {
+      "get": {
+        "description": "Returns the compute and storage profiles that can be ordered for the virtual datacenter, with their quotas, vCPU speed and IOPS per TB.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.OrderableResource"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List orderable resources",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@290"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/orderableResource/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/storage": {
+      "get": {
+        "description": "Returns the storage resources of the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.Storage"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List storage resources",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/storage/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/storage/{storageId}": {
+      "delete": {
+        "description": "Deletes the storage resource from the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Storage ID",
+            "in": "path",
+            "name": "storageId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a storage resource",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@330"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/storage/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the storage resource: profile, type, capacity and billing type.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Storage ID",
+            "in": "path",
+            "name": "storageId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.Storage"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a storage resource",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@220"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/storage/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/task": {
+      "get": {
+        "description": "Returns the asynchronous tasks of the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List virtual datacenter tasks",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the task: type, status, progress steps, errors and dates.",
+        "parameters": [
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a virtual datacenter task",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@230"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/vrackSegment": {
+      "get": {
+        "description": "Returns the vRack segments of the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegment"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List vRack segments",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@120"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrackSegment/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/vrackSegment/{id}": {
+      "delete": {
+        "description": "Deletes the vRack segment from the virtual datacenter.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegment"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a vRack segment",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@350"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrackSegment/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the vRack segment: VLAN ID, networks, connection mode and type.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegment"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a vRack segment",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@240"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrackSegment/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the VLAN ID, the gateway networks in CIDR notation and the connection mode of the segment. Accepted only when the segment is `READY`, then applied asynchronously: `currentState` catches up with `targetSpec`.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/vmwareCloudDirector.vrackSegment.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/vmwareCloudDirector.VrackSegment"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a vRack segment",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@410"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrackSegment/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/vrackSegment/{id}/task": {
+      "get": {
+        "description": "Returns the asynchronous tasks of the vRack segment.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List vRack segment tasks",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@125"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrackSegment/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/organization/{organizationId}/virtualDataCenter/{virtualDataCenterId}/vrackSegment/{id}/task/{taskId}": {
+      "get": {
+        "description": "Returns the task: type, status, progress steps, errors and dates.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID",
+            "in": "path",
+            "name": "organizationId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Virtual data center ID",
+            "in": "path",
+            "name": "virtualDataCenterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a vRack segment task",
+        "tags": [
+          "VirtualDataCenter"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@270"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vmwareCloudDirector:apiovh:organization/virtualDataCenter/vrackSegment/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/vmwareCloudDirector/reference/region": {
+      "get": {
+        "description": "Returns the regions and the datacenters where resources can be deployed.",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vmwareCloudDirector.Region"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List regions",
+        "tags": [
+          "Reference"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Public VCF as-a-Service",
+            "Organization@@@280"
+          ]
+        ],
+        "x-response-identifier": "region"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Missing description",
+      "name": "Backup",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "EdgeGateway",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "IpSpace",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Organization",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Reference",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Resource",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "VirtualDataCenter",
+      "x-tag-expanded": false
+    }
+  ]
+}

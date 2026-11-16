@@ -1,0 +1,5623 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.RegionEnum": {
+        "description": "RegionEnum",
+        "enum": [
+          "af-north-lz-rba",
+          "ap-south-mum",
+          "ap-southeast-sgp",
+          "ap-southeast-syd",
+          "ca-east-bhs",
+          "ca-east-tor",
+          "eu-central-lz-buh",
+          "eu-central-lz-prg",
+          "eu-central-lz-sof",
+          "eu-central-waw",
+          "eu-north-lz-cph",
+          "eu-north-lz-hel",
+          "eu-north-lz-osl",
+          "eu-north-lz-sto",
+          "eu-south-lz-lis",
+          "eu-south-lz-mad",
+          "eu-south-lz-mil",
+          "eu-south-mil",
+          "eu-west-eri",
+          "eu-west-gra",
+          "eu-west-gra-snc",
+          "eu-west-lim",
+          "eu-west-lz-ams",
+          "eu-west-lz-bru",
+          "eu-west-lz-dln",
+          "eu-west-lz-lux",
+          "eu-west-lz-mnc",
+          "eu-west-lz-mrs",
+          "eu-west-lz-vie",
+          "eu-west-lz-zrh",
+          "eu-west-par",
+          "eu-west-rbx",
+          "eu-west-rbx-snc",
+          "eu-west-sbg",
+          "eu-west-sbg-snc",
+          "us-central-lz-slc",
+          "us-central-lz-stl",
+          "us-east-lz-atl",
+          "us-east-lz-bos",
+          "us-east-lz-chi",
+          "us-east-lz-dal",
+          "us-east-lz-mia",
+          "us-east-lz-nyc",
+          "us-east-vin",
+          "us-west-hil",
+          "us-west-lz-den",
+          "us-west-lz-lax",
+          "us-west-lz-pao",
+          "us-west-lz-sea"
+        ],
+        "type": "string"
+      },
+      "dbaas.logs.LogKind": {
+        "description": "Log kind",
+        "properties": {
+          "additionalReturnedFields": {
+            "description": "List of additional log fields managed in this log kind",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "createdAt": {
+            "description": "Creation date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "displayName": {
+            "description": "Log kind display name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kindId": {
+            "description": "Log kind ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Log kind name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscription": {
+        "description": "Log subscription",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Log kind name of this subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dbaas.logs.SubscriptionResource"
+              }
+            ],
+            "description": "Subscribed resource, where the logs come from",
+            "readOnly": true
+          },
+          "serviceName": {
+            "description": "Name of the destination log service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Id of the destination log stream",
+            "readOnly": true,
+            "type": "string"
+          },
+          "subscriptionId": {
+            "description": "Subscription ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionCreation": {
+        "description": "Log subscription creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name to subscribe to",
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Customer log stream ID",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "streamId"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResponse": {
+        "description": "Asynchronous operation after subscribing or unsubscribing to a resource logs",
+        "properties": {
+          "operationId": {
+            "description": "Identifier of the operation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Operation owner's service name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogUrlCreation": {
+        "description": "Log temporary URL creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.SubscriptionResource": {
+        "description": "Log subscription resource",
+        "properties": {
+          "name": {
+            "description": "Name of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.TemporaryLogsLink": {
+        "description": "Temporary url information",
+        "properties": {
+          "expirationDate": {
+            "description": "Temporary url expiration date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "Temporary url",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "ovhcloudconnect.Circuit": {
+        "description": "OVHcloud Connect Circuit",
+        "properties": {
+          "creationDate": {
+            "description": "Creation date of the circuit",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "doneDate": {
+            "description": "Date when the circuit was terminated",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Circuit id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "key": {
+            "description": "Pairing key of the circuit",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUpdate": {
+            "description": "Last update date of the circuit",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Circuit name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "operationalStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.circuit.OperationalStatusEnum"
+              }
+            ],
+            "description": "Operational status of the circuit",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.circuit.StatusEnum"
+              }
+            ],
+            "description": "Circuit status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Datacenter": {
+        "description": "OVHcloud Connect Datacenter",
+        "properties": {
+          "available": {
+            "description": "Get availability to add new configuration on it",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID of the datacenter",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "name of the datacenter",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "region of the datacenter",
+            "readOnly": true
+          },
+          "regionType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.datacenter.RegionTypeEnum"
+              }
+            ],
+            "description": "region type of the datacenter",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.DatacenterConfig": {
+        "description": "OVHcloud Connect Service Datacenter Configuration",
+        "properties": {
+          "datacenterId": {
+            "description": "ID of the datacenter linked",
+            "type": "integer"
+          },
+          "id": {
+            "description": "ID of the Datacenter configuration",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "ovhBgpArea": {
+            "description": "OVH Private AS",
+            "nullable": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.popConfig.StatusEnum"
+              }
+            ],
+            "description": "Status of the pop configuration",
+            "readOnly": true
+          },
+          "subnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4Block"
+              }
+            ],
+            "description": "Subnet should be a /28 min",
+            "nullable": true
+          }
+        },
+        "required": [
+          "datacenterId"
+        ],
+        "type": "object"
+      },
+      "ovhcloudconnect.DatacenterExtraConfig": {
+        "description": "OVHcloud Connect Service Datacenter Extra Configuration",
+        "properties": {
+          "bgpNeighborArea": {
+            "description": "BGP AS number",
+            "nullable": true,
+            "type": "integer"
+          },
+          "bgpNeighborIp": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4"
+              }
+            ],
+            "description": "Router IP for BGP",
+            "nullable": true
+          },
+          "id": {
+            "description": "ID of the extra configuration ",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "nextHop": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4"
+              }
+            ],
+            "description": "Static route next hop",
+            "nullable": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.popConfig.StatusEnum"
+              }
+            ],
+            "description": "Status of the pop configuration",
+            "readOnly": true
+          },
+          "subnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4Block"
+              }
+            ],
+            "description": "Static route ip",
+            "nullable": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.datacenterExtraConfig.TypeEnum"
+              }
+            ],
+            "description": "Type of the configuration"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "ovhcloudconnect.Diagnostic": {
+        "description": "OVHcloud Connect Diagnostic",
+        "properties": {
+          "date": {
+            "description": "Date of the diagnostic",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the diagnostic",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "function": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.diagnostic.FunctionEnum"
+              }
+            ],
+            "description": "Diagnostic function",
+            "readOnly": true
+          },
+          "id": {
+            "description": "Diagnostic id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "result": {
+            "description": "Diagnostic result",
+            "items": {
+              "$ref": "#/components/schemas/ovhcloudconnect.DiagnosticResult"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "source": {
+            "description": "Source where the diagnostic was run",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.task.StatusEnum"
+              }
+            ],
+            "description": "Diagnostic status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.DiagnosticConfiguration": {
+        "description": "OVHcloud Connect Service Diagnostic Configuration",
+        "properties": {
+          "dcConfigId": {
+            "description": "ID of the Datacenter configuration",
+            "type": "integer"
+          },
+          "diagnosticName": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.diagnostic.FunctionEnum"
+              }
+            ],
+            "description": "Name of the diagnostic"
+          },
+          "diagnosticType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.diagnostic.TypeEnum"
+              }
+            ],
+            "description": "Type of the diagnostic"
+          },
+          "edgeId": {
+            "description": "ID of the service Edge",
+            "type": "integer"
+          },
+          "extraConfigId": {
+            "description": "ID of the extra configuration",
+            "type": "integer"
+          },
+          "popConfigId": {
+            "description": "ID of the Pop Configuration",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "diagnosticName"
+        ],
+        "type": "object"
+      },
+      "ovhcloudconnect.DiagnosticResult": {
+        "description": "OVHcloud Connect Diagnostic Result",
+        "properties": {
+          "aspath": {
+            "description": "As-path for routes",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "cmd": {
+            "description": "Command sent to equipment",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "localprefix": {
+            "description": "Local prefix used for routes",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "mac": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/macAddress"
+              }
+            ],
+            "description": "Mac address",
+            "nullable": true,
+            "readOnly": true
+          },
+          "med": {
+            "description": "BGP Med (Metric)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "output": {
+            "description": "Output of command sent to equipment",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "prefix": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Prefix for routes",
+            "nullable": true,
+            "readOnly": true
+          },
+          "routermac": {
+            "description": "eVPN router mac",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "Local date when route/mac was declared",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Edge": {
+        "description": "OVHcloud Connect Edge",
+        "properties": {
+          "accessAddress": {
+            "description": "Address of the access name associated to the OCC Edge",
+            "readOnly": true,
+            "type": "string"
+          },
+          "accessName": {
+            "description": "Access name associated to the OCC Edge",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "OCC Edge id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.edge.OperatorEnum"
+              }
+            ],
+            "description": "Operator associated to the OCC Edge",
+            "readOnly": true
+          },
+          "ucpe": {
+            "description": "uCPE associated to the OCC Edge",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Incident": {
+        "description": "OVHcloud Connect Incident",
+        "properties": {
+          "endDate": {
+            "description": "Ending date of the incident",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Incident reference",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "startDate": {
+            "description": "Starting date of the incident",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.incident.TypeEnum"
+              }
+            ],
+            "description": "Type of incident",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Interface": {
+        "description": "OVHcloud Connect Interface",
+        "properties": {
+          "deviceDisplayName": {
+            "description": "Patch panel name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "deviceRackDisplayName": {
+            "description": "Equipment name in the rack",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Interface reference",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "incomingLightStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.interface.LightStatusEnum"
+              }
+            ],
+            "description": "Status of the light received on the port (checked every 5 min)",
+            "readOnly": true
+          },
+          "incomingLightValue": {
+            "description": "Value of the light received on the port (checked every 5 min)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "interfaceName": {
+            "description": "Port location",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "interfaceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.interface.LightStatusEnum"
+              }
+            ],
+            "description": "Status of the interface",
+            "readOnly": true
+          },
+          "interfaceStatusLastUpdate": {
+            "description": "Date of the last interface status change detected",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "interfaceTerminationType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.interface.TerminationTypeEnum"
+              }
+            ],
+            "description": "Fiber termination type",
+            "nullable": true,
+            "readOnly": true
+          },
+          "lightLastUpdate": {
+            "description": "Date of the last light change detected",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "outgoingLightStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.interface.LightStatusEnum"
+              }
+            ],
+            "description": "Status of the light emitted on the port (checked every 5 min)",
+            "readOnly": true
+          },
+          "outgoingLightValue": {
+            "description": "Value of the light emitted on the port (checked every 5 min)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.interface.StatusEnum"
+              }
+            ],
+            "description": "Status of the port",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.InterfaceStatus": {
+        "description": "OVHcloud Connect Interface status",
+        "properties": {
+          "lastChange": {
+            "description": "Last time the interface changed status",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastDown": {
+            "description": "Last time the interface status went from up to down",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUp": {
+            "description": "Last time the interface status went from down to up",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUpdate": {
+            "description": "Last time the status was updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.status.StatusEnum"
+              }
+            ],
+            "description": "Status of the interface",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Key": {
+        "description": "OVHcloud Connect Service Key",
+        "properties": {
+          "id": {
+            "description": "Service Key id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "key": {
+            "description": "Reference of the service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.ProviderEnum"
+              }
+            ],
+            "description": "Service Key provider",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.key.StatusEnum"
+              }
+            ],
+            "description": "Service Key status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Metrics": {
+        "description": "OVHcloud Connect Metrics",
+        "properties": {
+          "timestamp": {
+            "description": "timestamp corresponding to the value",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "value": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.MetricsValue"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.MetricsValue": {
+        "description": "OVHcloud Connect Metrics value",
+        "properties": {
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.interface.MetricsUnitEnum"
+              }
+            ],
+            "description": "Unit in which the value is expressed",
+            "readOnly": true
+          },
+          "value": {
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Migration": {
+        "description": "OVHcloud Connect migration",
+        "properties": {
+          "creationDate": {
+            "description": "Starting date of the migration",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "doneDate": {
+            "description": "Ending date of the migration",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Migration reference",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "productName": {
+            "description": "Name of the migration product",
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceId": {
+            "description": "ServiceId reference",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.migration.StatusEnum"
+              }
+            ],
+            "description": "Migration status",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.migration.TypeEnum"
+              }
+            ],
+            "description": "Type of migration",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Monitoring": {
+        "description": "OVHcloud Connect Monitoring",
+        "properties": {
+          "activated": {
+            "description": "Whether alert is activated",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of the monitoring alert",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the monitoring alert",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of the monitoring alert",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.PopConfStatus": {
+        "description": "OVHcloud Connect L3 peering current status",
+        "properties": {
+          "flapCount": {
+            "description": "Number of flap since last UP",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "lastChange": {
+            "description": "Last time the interface changed status",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastDown": {
+            "description": "Last time the interface status went from up to down",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastFlap": {
+            "description": "Last time the session flapped",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUp": {
+            "description": "Last time the interface status went from down to up",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUpdate": {
+            "description": "Last time the status was updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.status.StatusEnum"
+              }
+            ],
+            "description": "Status of the peering",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.PopConfig": {
+        "description": "OVHcloud Connect Service Pop Configuration",
+        "properties": {
+          "customerBgpArea": {
+            "description": "Customer Private AS",
+            "nullable": true,
+            "type": "integer"
+          },
+          "id": {
+            "description": "ID of the Pop Configuration",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "interfaceId": {
+            "description": "ID of the interface",
+            "type": "integer"
+          },
+          "ovhBgpArea": {
+            "description": "OVH Private AS",
+            "nullable": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.popConfig.StatusEnum"
+              }
+            ],
+            "description": "Status of the pop configuration",
+            "readOnly": true
+          },
+          "subnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4Block"
+              }
+            ],
+            "description": "Subnet should be a /30, first IP for OVH, second IP for customer",
+            "nullable": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.popConfig.TypeEnum"
+              }
+            ],
+            "description": "Type of the pop configuration"
+          }
+        },
+        "required": [
+          "interfaceId",
+          "type"
+        ],
+        "type": "object"
+      },
+      "ovhcloudconnect.SendKeyAnswer": {
+        "description": "OVHcloud Connect send key answer",
+        "properties": {
+          "messageCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.messageCode.Enum"
+              }
+            ],
+            "description": "message code for UX to display appropriate text",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Service": {
+        "description": "OVHcloud Connect Service",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.BandwidthEnum"
+              }
+            ],
+            "description": "Service bandwidth",
+            "readOnly": true
+          },
+          "description": {
+            "description": "Service description",
+            "readOnly": true,
+            "type": "string"
+          },
+          "family": {
+            "description": "Service family",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "interfaceList": {
+            "description": "List of interfaces linked to a service",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "pop": {
+            "description": "Pop reference where the service is delivered",
+            "readOnly": true,
+            "type": "string"
+          },
+          "portQuantity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.PortEnum"
+              }
+            ],
+            "description": "Port quantity",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Product name of the service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.ProviderEnum"
+              }
+            ],
+            "description": "Service provider",
+            "readOnly": true
+          },
+          "sector": {
+            "description": "Service sector",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.StatusEnum"
+              }
+            ],
+            "description": "Service status",
+            "readOnly": true
+          },
+          "uuid": {
+            "description": "Service UUID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack linked to the service",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.ServiceWithIAM": {
+        "description": "OVHcloud Connect Service",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.BandwidthEnum"
+              }
+            ],
+            "description": "Service bandwidth",
+            "readOnly": true
+          },
+          "description": {
+            "description": "Service description",
+            "readOnly": true,
+            "type": "string"
+          },
+          "family": {
+            "description": "Service family",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "interfaceList": {
+            "description": "List of interfaces linked to a service",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "pop": {
+            "description": "Pop reference where the service is delivered",
+            "readOnly": true,
+            "type": "string"
+          },
+          "portQuantity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.PortEnum"
+              }
+            ],
+            "description": "Port quantity",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Product name of the service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "provider": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.ProviderEnum"
+              }
+            ],
+            "description": "Service provider",
+            "readOnly": true
+          },
+          "sector": {
+            "description": "Service sector",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.service.StatusEnum"
+              }
+            ],
+            "description": "Service status",
+            "readOnly": true
+          },
+          "uuid": {
+            "description": "Service UUID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vrack": {
+            "description": "vrack linked to the service",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Subscriptions": {
+        "description": "OVHcloud Connect Subscriptions",
+        "properties": {
+          "subscriptions": {
+            "description": "List of subscriptions alerts.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.Task": {
+        "description": "OVHcloud Connect Task",
+        "properties": {
+          "function": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.task.FunctionEnum"
+              }
+            ],
+            "description": "Task function",
+            "readOnly": true
+          },
+          "id": {
+            "description": "Task id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "resourceId": {
+            "description": "Reference of the created resource",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.task.StatusEnum"
+              }
+            ],
+            "description": "Task status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.To": {
+        "description": "OVHcloud Connect email",
+        "properties": {
+          "email": {
+            "description": "Email address to send the key",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email"
+        ],
+        "type": "object"
+      },
+      "ovhcloudconnect.Update": {
+        "description": "Missing description",
+        "properties": {
+          "description": {
+            "description": "New description for your service",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "ovhcloudconnect.circuit.OperationalStatusEnum": {
+        "description": "Enum values for circuit operational status",
+        "enum": [
+          "degraded",
+          "down",
+          "unknown",
+          "up"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.circuit.StatusEnum": {
+        "description": "Enum values for circuit status",
+        "enum": [
+          "active",
+          "pending",
+          "pending_customer",
+          "terminated",
+          "to_check"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.datacenter.RegionTypeEnum": {
+        "description": "Enum values for datacenter region type",
+        "enum": [
+          "1-AZ",
+          "3-AZ"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.datacenterExtraConfig.TypeEnum": {
+        "description": "Enum values for Datacenter Extra Configuration Type",
+        "enum": [
+          "bgp",
+          "network"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.diagnostic.FunctionEnum": {
+        "description": "Enum values for Diagnostic function",
+        "enum": [
+          "diagAccessEdge",
+          "diagMacs",
+          "diagPeering",
+          "diagPeeringExtra",
+          "diagRoutes"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.diagnostic.TypeEnum": {
+        "description": "Enum values for Diagnostic type",
+        "enum": [
+          "advertised-routes",
+          "default",
+          "routes"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.edge.OperatorEnum": {
+        "description": "Possible operators for an Edge",
+        "enum": [
+          "bouygues",
+          "covage"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.incident.TypeEnum": {
+        "description": "Enum values for incident type status",
+        "enum": [
+          "incident",
+          "maintenance"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.interface.LightStatusEnum": {
+        "description": "Enum values for the light status",
+        "enum": [
+          "down",
+          "unknown",
+          "up"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.interface.MetricsPeriodEnum": {
+        "description": "Enum values for the period of the statistics",
+        "enum": [
+          "daily",
+          "hourly",
+          "weekly"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.interface.MetricsTypeEnum": {
+        "description": "Enum values for the type of the statistics",
+        "enum": [
+          "error:download",
+          "error:upload",
+          "light:in",
+          "light:out",
+          "traffic:download",
+          "traffic:downloadBps",
+          "traffic:upload",
+          "traffic:uploadBps"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.interface.MetricsUnitEnum": {
+        "description": "Enum values for the unit of the statistics",
+        "enum": [
+          "bits/s",
+          "bytes/s",
+          "dbm",
+          "error/s",
+          "prefix_accepted",
+          "prefix_limit"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.interface.StatusEnum": {
+        "description": "Enum values for interface status",
+        "enum": [
+          "disabled",
+          "enabled",
+          "reserved"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.interface.TerminationTypeEnum": {
+        "description": "Enum values for the termination type",
+        "enum": [
+          "LC/PC",
+          "SC/PC"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.key.StatusEnum": {
+        "description": "Enum values for service key status",
+        "enum": [
+          "active",
+          "cancelled",
+          "doing",
+          "terminated",
+          "toCheck"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.messageCode.Enum": {
+        "description": "Enum values for messageCode",
+        "enum": [
+          "mailSent"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.migration.StatusEnum": {
+        "description": "Enum values for Migration status",
+        "enum": [
+          "cancelled",
+          "doing",
+          "done",
+          "error",
+          "pause",
+          "problem",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.migration.TypeEnum": {
+        "description": "Enum values for migration type status",
+        "enum": [
+          "repricing",
+          "total"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.popConfig.MetricsTypeEnum": {
+        "description": "Enum values for the type of the statistics",
+        "enum": [
+          "prefix:accepted",
+          "prefix:limit"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.popConfig.StatusEnum": {
+        "description": "Enum values for Pop Configuration Status",
+        "enum": [
+          "active",
+          "init",
+          "toDelete"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.popConfig.TypeEnum": {
+        "description": "Enum values for Pop Configuration Type",
+        "enum": [
+          "l2",
+          "l3"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.service.BandwidthEnum": {
+        "description": "Enum values for bandwidth",
+        "enum": [
+          "100g",
+          "100m",
+          "10g",
+          "1g",
+          "200m",
+          "20g",
+          "2g",
+          "500m",
+          "50m",
+          "5g"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.service.PortEnum": {
+        "description": "Enum values for port quantity",
+        "enum": [
+          "1",
+          "2"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.service.ProviderEnum": {
+        "description": "Enum values for service provider",
+        "enum": [
+          "OVHcloud",
+          "RISQ",
+          "consoleconnect",
+          "dcexp",
+          "digitalrealty",
+          "edge",
+          "equinix",
+          "fibrenoire",
+          "google",
+          "intercloud",
+          "internal",
+          "interxion",
+          "megaport",
+          "orange"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.service.StatusEnum": {
+        "description": "Enum values for the Service",
+        "enum": [
+          "active",
+          "closed"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.status.StatusEnum": {
+        "description": "Enum values for status",
+        "enum": [
+          "down",
+          "up"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.task.FunctionEnum": {
+        "description": "Enum values for Task function",
+        "enum": [
+          "addDatacenterConfiguration",
+          "addDatacenterExtraConfiguration",
+          "addPopConfiguration",
+          "addVrack",
+          "consumePairingKey",
+          "delDatacenterConfiguration",
+          "delDatacenterExtraConfiguration",
+          "delPopConfiguration",
+          "deleteCircuit",
+          "diagAccessEdge",
+          "diagMacs",
+          "diagPeering",
+          "diagPeeringExtra",
+          "diagRoutes",
+          "lockInterface",
+          "removeVrack",
+          "resetEdgeConfiguration",
+          "unlockInterface"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.task.StatusEnum": {
+        "description": "Enum values for Task status",
+        "enum": [
+          "denied",
+          "doing",
+          "done",
+          "error",
+          "pause",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.RenewType": {
+        "description": "Map a possible renew for a specific service",
+        "properties": {
+          "automatic": {
+            "description": "The service is automatically renewed",
+            "type": "boolean"
+          },
+          "deleteAtExpiration": {
+            "description": "The service will be deleted at expiration",
+            "type": "boolean"
+          },
+          "forced": {
+            "description": "The service forced to be renewed",
+            "type": "boolean"
+          },
+          "manualPayment": {
+            "description": "The service needs to be manually renewed and paid",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "period": {
+            "description": "period of renew in month",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "service.RenewalTypeEnum": {
+        "description": "Detailed renewal type of a service",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "description": "service.StateEnum",
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "service.TerminationFutureUseEnum": {
+        "description": "All future uses you can provide for a service termination",
+        "enum": [
+          "NOT_REPLACING_SERVICE",
+          "OTHER",
+          "SUBSCRIBE_AN_OTHER_SERVICE",
+          "SUBSCRIBE_OTHER_KIND_OF_SERVICE_WITH_COMPETITOR",
+          "SUBSCRIBE_SIMILAR_SERVICE_WITH_COMPETITOR"
+        ],
+        "type": "string"
+      },
+      "service.TerminationReasonEnum": {
+        "description": "All reasons you can provide for a service termination",
+        "enum": [
+          "FEATURES_DONT_SUIT_ME",
+          "LACK_OF_PERFORMANCES",
+          "MIGRATED_TO_ANOTHER_OVH_PRODUCT",
+          "MIGRATED_TO_COMPETITOR",
+          "NOT_ENOUGH_RECOGNITION",
+          "NOT_NEEDED_ANYMORE",
+          "NOT_RELIABLE",
+          "NO_ANSWER",
+          "OTHER",
+          "PRODUCT_DIMENSION_DONT_SUIT_ME",
+          "PRODUCT_TOOLS_DONT_SUIT_ME",
+          "TOO_EXPENSIVE",
+          "TOO_HARD_TO_USE",
+          "UNSATIFIED_BY_CUSTOMER_SUPPORT"
+        ],
+        "type": "string"
+      },
+      "services.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "canDeleteAtExpiration": {
+            "description": "Indicates that the service can be set up to be deleted at expiration",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "engagedUpTo": {
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "possibleRenewPeriod": {
+            "description": "All the possible renew period of your service in month",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewType"
+              }
+            ],
+            "description": "Way of handling the renew",
+            "nullable": true
+          },
+          "renewalType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewalTypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "services.confirmTermination": {
+        "description": "Service confirm termination payload",
+        "properties": {
+          "commentary": {
+            "description": "Commentary about your termination request",
+            "type": "string"
+          },
+          "commentaryFutureUse": {
+            "description": "Commentary about your future use",
+            "type": "string"
+          },
+          "commentaryReason": {
+            "description": "Commentary about your reason for termination request",
+            "type": "string"
+          },
+          "futureUse": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.TerminationFutureUseEnum"
+              }
+            ],
+            "description": "All future uses you can provide for a service termination"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.TerminationReasonEnum"
+              }
+            ],
+            "description": "All reasons you can provide for a service termination"
+          },
+          "token": {
+            "description": "The termination token sent by email to the admin contact",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/ovhCloudConnect": {
+      "get": {
+        "description": "Returns the UUIDs of your OVHcloud Connect services, filterable by IAM tags.",
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@5"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}": {
+      "get": {
+        "description": "Returns the service's provider, PoP, bandwidth, port count, vRack and status.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.ServiceWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Changes the service's free-text description, its only editable field.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service description",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/circuit": {
+      "get": {
+        "description": "Returns the IDs of the circuits created from Google pairing keys.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List circuits",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:circuit/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/circuit/{id}": {
+      "delete": {
+        "description": "Dissociates the pairing key and removes the circuit (async task).",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete circuit",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:circuit/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the circuit's pairing key, status and operational status.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Circuit"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get circuit",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:circuit/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop": {
+      "get": {
+        "description": "Returns the IDs of the PoP configurations.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List PoP configurations",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Sets configuration for an interface from `interfaceList`; Provided settings depends on type L2 or L3 (async task).",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.PopConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create PoP configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}": {
+      "delete": {
+        "description": "Removes the PoP configuration from its interface (async task).",
+        "parameters": [
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete PoP configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@120"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the configuration's type, interface, subnet, AS numbers and status.",
+        "parameters": [
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.PopConfig"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get PoP configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter": {
+      "get": {
+        "description": "Returns the IDs of the availability zones connected through this PoP configuration.",
+        "parameters": [
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List availability zone configurations",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Connects an availability zone to this PoP configuration; L3 also needs a /28 subnet and the OVHcloud AS (async task).",
+        "parameters": [
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.DatacenterConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create availability zone configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}": {
+      "delete": {
+        "description": "Disconnects the availability zone from this PoP configuration (async task).",
+        "parameters": [
+          {
+            "description": "Datacenter ID",
+            "in": "path",
+            "name": "datacenterId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete availability zone configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@130"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the linked availability zone, subnet, OVHcloud AS and status.",
+        "parameters": [
+          {
+            "description": "Datacenter ID",
+            "in": "path",
+            "name": "datacenterId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.DatacenterConfig"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get availability zone configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}/extra": {
+      "get": {
+        "description": "Returns the IDs of the BGP peers and static routes of this availability zone configuration.",
+        "parameters": [
+          {
+            "description": "Datacenter ID",
+            "in": "path",
+            "name": "datacenterId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List routing configurations",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/extra/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Adds a BGP peer (`bgp`) or a static route (`network`) to this availability zone configuration (async task).",
+        "parameters": [
+          {
+            "description": "Datacenter ID",
+            "in": "path",
+            "name": "datacenterId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.DatacenterExtraConfig"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create routing configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/extra/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}/datacenter/{datacenterId}/extra/{extraId}": {
+      "delete": {
+        "description": "Removes the BGP peer or static route (async task).",
+        "parameters": [
+          {
+            "description": "Datacenter ID",
+            "in": "path",
+            "name": "datacenterId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Extra ID",
+            "in": "path",
+            "name": "extraId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete routing configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@140"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/extra/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the route type, its BGP peer or static subnet and next hop, and its status.",
+        "parameters": [
+          {
+            "description": "Datacenter ID",
+            "in": "path",
+            "name": "datacenterId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Extra ID",
+            "in": "path",
+            "name": "extraId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.DatacenterExtraConfig"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get routing configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/datacenter/extra/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}/statistics": {
+      "get": {
+        "description": "Returns accepted BGP prefixes and the prefix limit over time for this PoP configuration.",
+        "parameters": [
+          {
+            "description": "The period the statistics are fetched for",
+            "in": "query",
+            "name": "period",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ovhcloudconnect.interface.MetricsPeriodEnum"
+            }
+          },
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The type of statistic to be fetched",
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ovhcloudconnect.popConfig.MetricsTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ovhcloudconnect.Metrics"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get BGP prefix statistics",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/pop/statistics/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/config/pop/{popId}/status": {
+      "get": {
+        "description": "Returns whether the L3 BGP session is up or down, with its flap count and last changes.",
+        "parameters": [
+          {
+            "description": "Pop ID",
+            "in": "path",
+            "name": "popId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.PopConfStatus"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get BGP session status",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:config/status/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/confirmTermination": {
+      "post": {
+        "description": "Confirms the termination with the emailed token and records your reason.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.confirmTermination"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Confirm termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@85"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:confirmTermination",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/datacenter": {
+      "get": {
+        "description": "Returns the IDs of the availability zones this service can connect to.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List availability zones",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:datacenter/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/datacenter/{id}": {
+      "get": {
+        "description": "Returns the availability zone's name, region, 1-AZ or 3-AZ type, and whether it accepts a new configuration.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Datacenter"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get availability zone",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Configuration@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:datacenter/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/diagnostic": {
+      "get": {
+        "description": "Returns the IDs of the diagnostics run on the service.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List diagnostics",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Diagnostics@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:diagnostic/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Checks BGP peering, routes or MAC addresses on a configuration; runs per 24 h are capped.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.DiagnosticConfiguration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Diagnostic"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Run diagnostic",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Diagnostics@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:diagnostic/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/diagnostic/{id}": {
+      "get": {
+        "description": "Returns the diagnostic status and the equipment output (BGP state, routes or MACs).",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Diagnostic"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get diagnostic",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Diagnostics@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:diagnostic/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/incident": {
+      "get": {
+        "description": "Returns the IDs of the incidents and planned maintenances affecting the service.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List incidents",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:incident/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/incident/{id}": {
+      "get": {
+        "description": "Returns whether it is an incident or a maintenance, with its start and end dates.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Incident"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get incident",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:incident/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/interface": {
+      "get": {
+        "description": "Returns the IDs of the service's physical ports.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List interfaces",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:interface/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/interface/{id}": {
+      "get": {
+        "description": "Returns the port's location, patch panel, status, connector type and optical light levels.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Interface"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get interface",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:interface/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/interface/{id}/lock": {
+      "post": {
+        "description": "Blocks all traffic on the port until it is unlocked (async task).",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lock interface",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Direct@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:interface/lock",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/interface/{id}/statistics": {
+      "get": {
+        "description": "Returns a time series of traffic, errors or optical levels for the chosen period.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The period the statistics are fetched for",
+            "in": "query",
+            "name": "period",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ovhcloudconnect.interface.MetricsPeriodEnum"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The type of statistic to be fetched",
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ovhcloudconnect.interface.MetricsTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ovhcloudconnect.Metrics"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get interface statistics",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:interface/statistics/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/interface/{id}/status": {
+      "get": {
+        "description": "Returns whether the port is up or down, with its last up, down and change times.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.InterfaceStatus"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get interface status",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:interface/status/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/interface/{id}/unlock": {
+      "post": {
+        "description": "Restores traffic on a locked port (async task).",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Unlock interface",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Direct@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:interface/unlock",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/loa": {
+      "post": {
+        "description": "Generates the Letter of Authorization the PoP operator needs to set up your cross-connect.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Generate LOA",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Direct@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:loa/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/log/kind": {
+      "get": {
+        "description": "Returns the names of the log kinds OVHcloud Connect emits, which can be forwarded to a stream.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List log kinds",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/kind/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/log/kind/{name}": {
+      "get": {
+        "description": "Returns a log kind and the additional fields its logs carry.",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogKind"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log kind",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/kind/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/log/subscription": {
+      "get": {
+        "description": "Returns the identifiers of the OVHcloud Connect log subscriptions. Set `kind` to restrict the list to one log kind.",
+        "parameters": [
+          {
+            "description": "Filter on a specific kind (e.g., audit)",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List log subscriptions",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/subscription/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Forwards OVHcloud Connect logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a log subscription",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/subscription/create",
+            "required": true
+          },
+          {
+            "description": "Required on the targeted LDP service",
+            "name": "ldp:apiovh:output/graylog/stream/forwardTo",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/log/subscription/{subscriptionId}": {
+      "delete": {
+        "description": "Deletes the subscription and stops forwarding OVHcloud Connect logs to the stream.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a log subscription",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/subscription/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the log kind and the destination stream of a subscription.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscription"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log subscription",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/subscription/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "subscriptionId"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/log/url": {
+      "post": {
+        "description": "Generates a temporary URL to read the logs of one kind. The URL expires.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogUrlCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.TemporaryLogsLink"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Generate a temporary log URL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:log/url/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/migration": {
+      "get": {
+        "description": "Returns the migration type (repricing or total), product, status and dates.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Migration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get migration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:migration/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Starts the migration of the service to its new offer.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Start migration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:migration/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/monitoring": {
+      "delete": {
+        "description": "Turns off every alert of the service.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Disable all notifications",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:monitoring/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns each alert type available on the service and whether it is active.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ovhcloudconnect.Monitoring"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List notifications",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@25"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:monitoring/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "type"
+      },
+      "post": {
+        "description": "Activates exactly the alert types listed; any type left out is turned off.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.Subscriptions"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Set notifications",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Observability@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:monitoring/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/pairingKey": {
+      "post": {
+        "description": "Consumes a Google Cloud Partner Interconnect pairing key to create a circuit; the service needs a vRack (async task).",
+        "parameters": [
+          {
+            "description": "Google pairing key",
+            "in": "query",
+            "name": "pairingKey",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Associate pairing key",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:pairingKey/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Returns contacts, creation and expiration dates, and renewal settings.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get subscription",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Changes how the service renews; `renew` is the only editable field.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update renewal settings",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/serviceKey": {
+      "get": {
+        "description": "Returns the IDs of all service keys generated for the provider, current and past.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List service keys",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:serviceKey/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}": {
+      "get": {
+        "description": "Returns the key value, its provider and its status.",
+        "parameters": [
+          {
+            "description": "Service key ID",
+            "in": "path",
+            "name": "serviceKeyId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Key"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service key",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:serviceKey/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/regenerate": {
+      "post": {
+        "description": "Generates a new key that the provider uses to set up the connection; previous service key is no longer active.",
+        "parameters": [
+          {
+            "description": "Service key ID",
+            "in": "path",
+            "name": "serviceKeyId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Key"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Regenerate service key",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:serviceKey/regenerate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/serviceKey/{serviceKeyId}/send": {
+      "post": {
+        "description": "Emails the key value to the given address.",
+        "parameters": [
+          {
+            "description": "Service key ID",
+            "in": "path",
+            "name": "serviceKeyId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ovhcloudconnect.To"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.SendKeyAnswer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Send service key",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Provider@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:serviceKey/send",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/task": {
+      "get": {
+        "description": "Returns the IDs of the service's asynchronous operations.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List tasks",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Tasks@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/task/{id}": {
+      "get": {
+        "description": "Returns the task function, status and the ID of the resource it created.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get task",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Tasks@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/terminate": {
+      "post": {
+        "description": "Emails a termination token to the admin contact, to use with *Confirm termination*.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Request termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:terminate",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v1"
+    }
+  ]
+}

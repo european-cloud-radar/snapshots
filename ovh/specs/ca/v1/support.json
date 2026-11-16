@@ -1,0 +1,1000 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "support.Message": {
+        "description": "Support ticket message",
+        "properties": {
+          "body": {
+            "description": "Message body",
+            "type": "string"
+          },
+          "creationDate": {
+            "description": "Message creation date",
+            "format": "date-time",
+            "type": "string"
+          },
+          "from": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/support.MessageSenderEnum"
+              }
+            ],
+            "description": "Message sender type"
+          },
+          "messageId": {
+            "description": "Message identifier",
+            "type": "integer"
+          },
+          "ticketId": {
+            "description": "Ticket identifier",
+            "type": "integer"
+          },
+          "updateDate": {
+            "description": "Message last update date",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "support.MessageSenderEnum": {
+        "description": "Message sender type",
+        "enum": [
+          "customer",
+          "support"
+        ],
+        "type": "string"
+      },
+      "support.NewMessageInfo": {
+        "description": "Newly created support identifiers",
+        "properties": {
+          "additionalNotice": {
+            "description": "Notice or warning",
+            "nullable": true,
+            "type": "string"
+          },
+          "messageId": {
+            "description": "Message identifier",
+            "type": "integer"
+          },
+          "ticketId": {
+            "description": "Ticket identifier",
+            "type": "integer"
+          },
+          "ticketNumber": {
+            "description": "Ticket external number",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "support.Ticket": {
+        "description": "Support Ticket",
+        "properties": {
+          "accountId": {
+            "description": "Customer account identifier",
+            "type": "string"
+          },
+          "canBeClosed": {
+            "description": "Can this ticket be closed or not",
+            "type": "boolean"
+          },
+          "category": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/support.TicketCategoryEnum"
+              }
+            ],
+            "description": "Ticket request category",
+            "nullable": true
+          },
+          "creationDate": {
+            "description": "Ticket creation date",
+            "format": "date-time",
+            "type": "string"
+          },
+          "lastMessageFrom": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/support.MessageSenderEnum"
+              }
+            ],
+            "description": "Sender type of last message"
+          },
+          "product": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/support.TicketProductEnum"
+              }
+            ],
+            "description": "Product service concerned by ticket",
+            "nullable": true
+          },
+          "score": {
+            "description": "Ticket score",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Name of service concerned by ticket",
+            "nullable": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/support.TicketStatusEnum"
+              }
+            ],
+            "description": "State of ticket"
+          },
+          "subject": {
+            "description": "Ticket subject",
+            "type": "string"
+          },
+          "ticketId": {
+            "description": "Ticket identifier",
+            "type": "integer"
+          },
+          "ticketNumber": {
+            "description": "Ticket external number",
+            "type": "integer"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/support.TicketTypeEnum"
+              }
+            ],
+            "description": "Ticket type"
+          },
+          "updateDate": {
+            "description": "Ticket last update date",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "support.TicketCategoryEnum": {
+        "description": "Ticket request category",
+        "enum": [
+          "assistance",
+          "billing",
+          "incident"
+        ],
+        "type": "string"
+      },
+      "support.TicketImpactUrgencyEnum": {
+        "description": "Ticket level of impact or urgency (reserved for Business or Enterprise support level accounts)",
+        "enum": [
+          "high",
+          "low",
+          "medium"
+        ],
+        "type": "string"
+      },
+      "support.TicketProductEnum": {
+        "description": "Ticket product",
+        "enum": [
+          "adsl",
+          "cdn",
+          "dedicated",
+          "dedicated-billing",
+          "dedicated-other",
+          "dedicatedcloud",
+          "domain",
+          "exchange",
+          "fax",
+          "hosting",
+          "housing",
+          "iaas",
+          "mail",
+          "network",
+          "publiccloud",
+          "sms",
+          "ssl",
+          "storage",
+          "telecom-billing",
+          "telecom-other",
+          "vac",
+          "voip",
+          "vps",
+          "web-billing",
+          "web-other"
+        ],
+        "type": "string"
+      },
+      "support.TicketStatusEnum": {
+        "description": "Support ticket statuses",
+        "enum": [
+          "closed",
+          "open",
+          "unknown"
+        ],
+        "type": "string"
+      },
+      "support.TicketSubCategoryEnum": {
+        "description": "Ticket request subcategory",
+        "enum": [
+          "alerts",
+          "autorenew",
+          "bill",
+          "down",
+          "inProgress",
+          "new",
+          "other",
+          "perfs",
+          "start",
+          "usage"
+        ],
+        "type": "string"
+      },
+      "support.TicketTypeEnum": {
+        "description": "DEPRECATED - Ticket type (criticalIntervention requires VIP support level)",
+        "enum": [
+          "criticalIntervention",
+          "genericRequest"
+        ],
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.ca.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.ca.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "3292275fce398e01",
+        "x-client-secret": "de32e5bf62d8a4192f2a38282b4f31de"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/support/tickets": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Search archived tickets",
+            "in": "query",
+            "name": "archived",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Search by ticket category",
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "$ref": "#/components/schemas/support.TicketCategoryEnum"
+            }
+          },
+          {
+            "description": "Tickets pending a customer reply",
+            "in": "query",
+            "name": "customerReplyNeeded",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Exclude auto-generated tickets",
+            "in": "query",
+            "name": "excludeAutogenerated",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Maximum creation date",
+            "in": "query",
+            "name": "maxCreationDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Minimum creation date",
+            "in": "query",
+            "name": "minCreationDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page of tickets to fetch (only if pageSize is defined)",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of ticket to fetch",
+            "in": "query",
+            "name": "pageSize",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Search by ticket product",
+            "in": "query",
+            "name": "product",
+            "schema": {
+              "$ref": "#/components/schemas/support.TicketProductEnum"
+            }
+          },
+          {
+            "description": "Ticket message service name",
+            "in": "query",
+            "name": "serviceName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Status of ticket",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/support.TicketStatusEnum"
+            }
+          },
+          {
+            "description": "Search by ticket subject",
+            "in": "query",
+            "name": "subject",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Search by ticket number",
+            "in": "query",
+            "name": "ticketNumber",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List support tickets identifiers for this service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/create": {
+      "post": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "description": "Ticket message body",
+                    "type": "string"
+                  },
+                  "category": {
+                    "$ref": "#/components/schemas/support.TicketCategoryEnum",
+                    "description": "Ticket message category"
+                  },
+                  "impact": {
+                    "$ref": "#/components/schemas/support.TicketImpactUrgencyEnum",
+                    "description": "Ticket impact (reserved for Business or Enterprise support level accounts)"
+                  },
+                  "product": {
+                    "$ref": "#/components/schemas/support.TicketProductEnum",
+                    "description": "Ticket message product"
+                  },
+                  "serviceName": {
+                    "description": "Ticket message service name",
+                    "type": "string"
+                  },
+                  "subcategory": {
+                    "$ref": "#/components/schemas/support.TicketSubCategoryEnum",
+                    "description": "Ticket message subcategory"
+                  },
+                  "subject": {
+                    "description": "Ticket message subject",
+                    "type": "string"
+                  },
+                  "type": {
+                    "$ref": "#/components/schemas/support.TicketTypeEnum",
+                    "description": "DEPRECATED - Ticket type (criticalIntervention requires VIP support level)"
+                  },
+                  "urgency": {
+                    "$ref": "#/components/schemas/support.TicketImpactUrgencyEnum",
+                    "description": "Ticket urgency (reserved for Business or Enterprise support level accounts)"
+                  },
+                  "watchers": {
+                    "description": "List of e-mail addresses to notify on ticket updates (max. 10)",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "body",
+                  "subject"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/support.NewMessageInfo"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a new ticket",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "internal identifier ticket",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/support.Ticket"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get ticket",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}/canBeScored": {
+      "get": {
+        "parameters": [
+          {
+            "description": "internal ticket identifier",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Checks whether ticket can be scored",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/canBeScored/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}/close": {
+      "post": {
+        "parameters": [
+          {
+            "description": "internal ticket identifier",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Close ticket",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/close",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}/messages": {
+      "get": {
+        "parameters": [
+          {
+            "description": "internal ticket identifier",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/support.Message"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get ticket messages",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/messages/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}/reopen": {
+      "post": {
+        "parameters": [
+          {
+            "description": "internal ticket identifier",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "description": "ticket reopen reason",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "body"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reopen a ticket",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/reopen",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}/reply": {
+      "post": {
+        "parameters": [
+          {
+            "description": "internal ticket identifier",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "description": "text body of ticket response",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "body"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reply to ticket",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/reply",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/support/tickets/{ticketId}/score": {
+      "post": {
+        "parameters": [
+          {
+            "description": "internal ticket identifier",
+            "in": "path",
+            "name": "ticketId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "score": {
+                    "description": "ticket score",
+                    "type": "string"
+                  },
+                  "scoreComment": {
+                    "description": "ticket comment about the score",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "score"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Set ticket score",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Misc",
+            "Support"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:support/tickets/score",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.ca.ovhcloud.com/v1"
+    }
+  ]
+}

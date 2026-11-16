@@ -1,0 +1,3517 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "complexType.UnitAndValue_double": {
+        "description": "A numeric value tagged with its unit",
+        "properties": {
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.TaskStatusEnum": {
+        "description": "different task status",
+        "enum": [
+          "cancelled",
+          "customerError",
+          "doing",
+          "done",
+          "init",
+          "ovhError",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "dedicated.nasTask.Task": {
+        "description": "Storage task",
+        "properties": {
+          "details": {
+            "description": "information about operation",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "doneDate": {
+            "description": "the date when the task finished",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUpdate": {
+            "description": "last modification of task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "operation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.TaskFunctionEnum"
+              }
+            ],
+            "description": "Task type of operation",
+            "readOnly": true
+          },
+          "partitionName": {
+            "description": "name of the partition",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.TaskStatusEnum"
+              }
+            ],
+            "description": "The actual state of the task",
+            "readOnly": true
+          },
+          "storageName": {
+            "description": "the name of your service",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "taskId": {
+            "description": "id of the task",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "todoDate": {
+            "description": "Insertion of task in the todo",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.Access": {
+        "description": "Define Acl for partition",
+        "properties": {
+          "accessId": {
+            "description": "the id of the access",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "aclDescription": {
+            "description": "a brief description of the acl",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "the ip in root on storage",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.AclTypeEnum"
+              }
+            ],
+            "description": "ACL type",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.Partition": {
+        "description": "Storage zpool partition",
+        "properties": {
+          "partitionCapacity": {
+            "description": "percentage of partition space used in %",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "partitionDescription": {
+            "description": "a brief description of the partition",
+            "nullable": true,
+            "type": "string"
+          },
+          "partitionName": {
+            "description": "the given name of partition",
+            "readOnly": true,
+            "type": "string"
+          },
+          "protocol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.ProtocolEnum"
+              }
+            ],
+            "description": "must be nfs cifs or both",
+            "readOnly": true
+          },
+          "size": {
+            "description": "Partition size",
+            "type": "integer"
+          },
+          "usedBySnapshots": {
+            "description": "percentage of partition space used by snapshots, in %",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.Quota": {
+        "description": "Partition Quota",
+        "properties": {
+          "size": {
+            "description": "the size to set in MB",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "uid": {
+            "description": "the uid to set quota on",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.Snapshot": {
+        "description": "Partition Snapshot",
+        "properties": {
+          "snapshotType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.SnapshotEnum"
+              }
+            ],
+            "description": "the interval of snapshot",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.Storage": {
+        "description": "Storage nas HA",
+        "properties": {
+          "canCreatePartition": {
+            "description": "True, if partition creation is allowed on this nas HA",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "customName": {
+            "description": "The name you give to the nas",
+            "nullable": true,
+            "type": "string"
+          },
+          "datacenter": {
+            "description": "area of nas",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "diskType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.DiskTypeEnum"
+              }
+            ],
+            "description": "the disk type of the nasHa",
+            "readOnly": true
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Access ip of nas",
+            "nullable": true,
+            "readOnly": true
+          },
+          "monitored": {
+            "description": "Send an email to customer if any issue is detected",
+            "type": "boolean"
+          },
+          "serviceName": {
+            "description": "The storage service name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "zpoolCapacity": {
+            "description": "percentage of nas space used in %",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "zpoolSize": {
+            "description": "the size of the nas",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.StorageWithIAM": {
+        "description": "Storage nas HA",
+        "properties": {
+          "canCreatePartition": {
+            "description": "True, if partition creation is allowed on this nas HA",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "customName": {
+            "description": "The name you give to the nas",
+            "nullable": true,
+            "type": "string"
+          },
+          "datacenter": {
+            "description": "area of nas",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "diskType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.DiskTypeEnum"
+              }
+            ],
+            "description": "the disk type of the nasHa",
+            "readOnly": true
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Access ip of nas",
+            "nullable": true,
+            "readOnly": true
+          },
+          "monitored": {
+            "description": "Send an email to customer if any issue is detected",
+            "type": "boolean"
+          },
+          "serviceName": {
+            "description": "The storage service name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "zpoolCapacity": {
+            "description": "percentage of nas space used in %",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "zpoolSize": {
+            "description": "the size of the nas",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.customSnap": {
+        "description": "Custom Snapshot",
+        "properties": {
+          "expiration": {
+            "description": "date and time at which snapshot will be automatically destroyed",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "name of the snapshot",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.nasha.options": {
+        "description": "Partition options",
+        "properties": {
+          "atime": {
+            "description": "atime setting",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ID",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "recordsize": {
+            "description": "ZFS recordsize",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sync": {
+            "description": "sync setting",
+            "readOnly": true,
+            "type": "string"
+          },
+          "templateName": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.TemplateUsageOptionsEnum"
+              }
+            ],
+            "description": "the template name",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.storage.AclTypeEnum": {
+        "description": "Acl Type",
+        "enum": [
+          "readonly",
+          "readwrite"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.AtimeEnum": {
+        "description": "Atime values",
+        "enum": [
+          "off",
+          "on"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.DiskTypeEnum": {
+        "description": "the disk type of the nasHa",
+        "enum": [
+          "hdd",
+          "nvme",
+          "ssd"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.MetricsTokenResult": {
+        "description": "A structure describing the metrics token result",
+        "properties": {
+          "endpoint": {
+            "description": "The url of the endpoint",
+            "type": "string"
+          },
+          "token": {
+            "description": "The token value",
+            "format": "password",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.storage.NasUsageTypeEnum": {
+        "description": "Available types for NAS usage",
+        "enum": [
+          "size",
+          "used",
+          "usedbysnapshots"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.PartitionUsageTypeEnum": {
+        "description": "Available types for NAS partition usage",
+        "enum": [
+          "size",
+          "used",
+          "usedbysnapshots"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.ProtocolEnum": {
+        "description": "Partition Protocol",
+        "enum": [
+          "CIFS",
+          "NFS",
+          "NFS_CIFS"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.RecordSizeEnum": {
+        "description": "Recordsize values",
+        "enum": [
+          "1048576",
+          "131072",
+          "16384",
+          "32768",
+          "4096",
+          "65536",
+          "8192"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.SnapshotEnum": {
+        "description": "Partition snapshot allowed ",
+        "enum": [
+          "day-1",
+          "day-2",
+          "day-3",
+          "day-7",
+          "hour-1",
+          "hour-6"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.SyncEnum": {
+        "description": "Sync values",
+        "enum": [
+          "always",
+          "disabled",
+          "standard"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.TaskFunctionEnum": {
+        "description": "Distincts task",
+        "enum": [
+          "backupRecursiveDestroy",
+          "clusterLeclercAclUpdate",
+          "clusterLeclercChangeServiceIp",
+          "clusterLeclercCustomSnapCreate",
+          "clusterLeclercCustomSnapDelete",
+          "clusterLeclercDeleteSnapshotDirectory",
+          "clusterLeclercDestroyNasContainer",
+          "clusterLeclercPartitionAdd",
+          "clusterLeclercPartitionDelete",
+          "clusterLeclercPartitionUpdate",
+          "clusterLeclercQuotaUpdate",
+          "clusterLeclercSetupNasContainer",
+          "clusterLeclercSnapshotUpdate",
+          "clusterLeclercZfsOptions",
+          "nasAclUpdate",
+          "nasDeleteSnapshotDirectory",
+          "nasPartitionAdd",
+          "nasPartitionDelete",
+          "nasPartitionUpdate",
+          "nasQuotaUpdate",
+          "remoteBackupRecursiveDestroy"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.TemplateUsageOptionsDetails": {
+        "description": "A structure describing the template usage result",
+        "properties": {
+          "description": {
+            "description": "The description of the template.",
+            "type": "string"
+          },
+          "name": {
+            "description": "The name of the template",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.storage.TemplateUsageOptionsEnum": {
+        "description": "The template enumeration available for your partition.",
+        "enum": [
+          "Databases",
+          "Default",
+          "File Systems (big files)",
+          "Virtual machines"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.RenewType": {
+        "description": "Map a possible renew for a specific service",
+        "properties": {
+          "automatic": {
+            "description": "The service is automatically renewed",
+            "type": "boolean"
+          },
+          "deleteAtExpiration": {
+            "description": "The service will be deleted at expiration",
+            "type": "boolean"
+          },
+          "forced": {
+            "description": "The service forced to be renewed",
+            "type": "boolean"
+          },
+          "manualPayment": {
+            "description": "The service needs to be manually renewed and paid",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "period": {
+            "description": "period of renew in month",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "service.RenewalTypeEnum": {
+        "description": "Detailed renewal type of a service",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "automaticV2024",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "service.TerminationFutureUseEnum": {
+        "description": "All future uses you can provide for a service termination",
+        "enum": [
+          "NOT_REPLACING_SERVICE",
+          "OTHER",
+          "SUBSCRIBE_AN_OTHER_SERVICE",
+          "SUBSCRIBE_OTHER_KIND_OF_SERVICE_WITH_COMPETITOR",
+          "SUBSCRIBE_SIMILAR_SERVICE_WITH_COMPETITOR"
+        ],
+        "type": "string"
+      },
+      "service.TerminationReasonEnum": {
+        "description": "All reasons you can provide for a service termination",
+        "enum": [
+          "FEATURES_DONT_SUIT_ME",
+          "LACK_OF_PERFORMANCES",
+          "MIGRATED_TO_ANOTHER_OVH_PRODUCT",
+          "MIGRATED_TO_COMPETITOR",
+          "NOT_ENOUGH_RECOGNITION",
+          "NOT_NEEDED_ANYMORE",
+          "NOT_RELIABLE",
+          "NO_ANSWER",
+          "OTHER",
+          "PRODUCT_DIMENSION_DONT_SUIT_ME",
+          "PRODUCT_TOOLS_DONT_SUIT_ME",
+          "TOO_EXPENSIVE",
+          "TOO_HARD_TO_USE",
+          "UNSATIFIED_BY_CUSTOMER_SUPPORT"
+        ],
+        "type": "string"
+      },
+      "services.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "canDeleteAtExpiration": {
+            "description": "Indicates that the service can be set up to be deleted at expiration",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "engagedUpTo": {
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "possibleRenewPeriod": {
+            "description": "All the possible renew period of your service in month",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewType"
+              }
+            ],
+            "description": "Way of handling the renew",
+            "nullable": true
+          },
+          "renewalType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewalTypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.ca.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.ca.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "3292275fce398e01",
+        "x-client-secret": "de32e5bf62d8a4192f2a38282b4f31de"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/dedicated/nasha": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.StorageWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dedicated.nasha.Storage"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Alter this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:put",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/changeContact": {
+      "post": {
+        "description": "Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "contactAdmin": {
+                    "description": "The contact to set as admin contact",
+                    "type": "string"
+                  },
+                  "contactBilling": {
+                    "description": "The contact to set as billing contact",
+                    "type": "string"
+                  },
+                  "contactTech": {
+                    "description": "The contact to set as tech contact",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Change service contacts",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:changeContact",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/confirmTermination": {
+      "post": {
+        "description": "Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "commentary": {
+                    "description": "Commentary about your termination request",
+                    "type": "string"
+                  },
+                  "futureUse": {
+                    "$ref": "#/components/schemas/service.TerminationFutureUseEnum",
+                    "description": "What next after your termination request"
+                  },
+                  "reason": {
+                    "$ref": "#/components/schemas/service.TerminationReasonEnum",
+                    "description": "Reason of your termination request"
+                  },
+                  "token": {
+                    "description": "The termination token sent by email to the admin contact",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Confirm service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:confirmTermination",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/metricsToken": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.storage.MetricsTokenResult"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Return a read token for manager mimir metrics",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:metricsToken/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get partition list",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "partitionDescription": {
+                    "description": "Partition description",
+                    "type": "string"
+                  },
+                  "partitionName": {
+                    "description": "Partition name",
+                    "type": "string"
+                  },
+                  "protocol": {
+                    "$ref": "#/components/schemas/dedicated.storage.ProtocolEnum",
+                    "description": "NFS|CIFS|NFS_CIFS"
+                  },
+                  "size": {
+                    "description": "Partition size",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "partitionName",
+                  "protocol",
+                  "size"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a new partition",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete this partition",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.Partition"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dedicated.nasha.Partition"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Alter this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/access": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipBlock"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "get ACL for this partition",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/access/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "aclDescription": {
+                    "description": "ACL description",
+                    "type": "string"
+                  },
+                  "ip": {
+                    "$ref": "#/components/schemas/ipBlock",
+                    "description": "Ip or block to add"
+                  },
+                  "type": {
+                    "$ref": "#/components/schemas/dedicated.storage.AclTypeEnum",
+                    "description": "ACL type"
+                  }
+                },
+                "required": [
+                  "ip"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Add a new ACL entry",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/access/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/access/{ip}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "the ip in root on storage",
+            "in": "path",
+            "name": "ip",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete an ACL entry",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/access/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "the ip in root on storage",
+            "in": "path",
+            "name": "ip",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.Access"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/access/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/authorizableBlocks": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipBlock"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get all RIPE/ARIN blocks that can be used in the ACL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/authorizableBlocks/get",
+            "required": true
+          },
+          {
+            "description": "Required on IP blocks to be authorized on the partition",
+            "name": "ip:apiovh:nasHA/allow",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/authorizableIps": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ip"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get all IPs that can be used in the ACL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/authorizableIps/get",
+            "required": true
+          },
+          {
+            "description": "Required on IPs to be authorized on the partition",
+            "name": "ip:apiovh:nasHA/allow",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/customSnapshot": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get custom snapshots for this partition",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/customSnapshot/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "expiration": {
+                    "description": "optional expiration date/time, in iso8601 format",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "the name of the snapshot",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a new snapshot",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/customSnapshot/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/customSnapshot/{name}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "name of the snapshot",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a given snapshot",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/customSnapshot/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "name of the snapshot",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.customSnap"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/customSnapshot/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/options": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.options"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/options/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "atime": {
+                    "$ref": "#/components/schemas/dedicated.storage.AtimeEnum",
+                    "description": "atime setting"
+                  },
+                  "recordsize": {
+                    "$ref": "#/components/schemas/dedicated.storage.RecordSizeEnum",
+                    "description": "ZFS recordsize"
+                  },
+                  "sync": {
+                    "$ref": "#/components/schemas/dedicated.storage.SyncEnum",
+                    "description": "sync setting"
+                  },
+                  "templateName": {
+                    "$ref": "#/components/schemas/dedicated.storage.TemplateUsageOptionsEnum",
+                    "description": "The name of the usage template to apply for this partition."
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Setup options",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/options/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/quota": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get quota for this partition",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/quota/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "size": {
+                    "description": "the size to set in MB",
+                    "type": "integer"
+                  },
+                  "uid": {
+                    "description": "the uid to set quota on",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "size",
+                  "uid"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Set a new quota",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/quota/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/quota/{uid}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the uid to set quota on",
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a given quota",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/quota/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the uid to set quota on",
+            "in": "path",
+            "name": "uid",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.Quota"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/quota/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dedicated.storage.SnapshotEnum"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get scheduled snapshot types for this partition",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/snapshot/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "snapshotType": {
+                    "$ref": "#/components/schemas/dedicated.storage.SnapshotEnum",
+                    "description": "Snapshot interval to add"
+                  }
+                },
+                "required": [
+                  "snapshotType"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Schedule a new snapshot type",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/snapshot/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/snapshot/{snapshotType}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the interval of snapshot",
+            "in": "path",
+            "name": "snapshotType",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.storage.SnapshotEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a given snapshot",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/snapshot/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the interval of snapshot",
+            "in": "path",
+            "name": "snapshotType",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.storage.SnapshotEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasha.Snapshot"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/snapshot/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/templateUsage": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dedicated.storage.TemplateUsageOptionsDetails"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get all the template usages options applicable to this partition.",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/templateUsage/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/partition/{partitionName}/use": {
+      "get": {
+        "parameters": [
+          {
+            "description": "the given name of partition",
+            "in": "path",
+            "name": "partitionName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The type of statistic to be fetched",
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.storage.PartitionUsageTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/complexType.UnitAndValue_double"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Return statistics about the partition",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:partition/use/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/task": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter the value of operation property (=)",
+            "in": "query",
+            "name": "operation",
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.storage.TaskFunctionEnum"
+            }
+          },
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter the value of status property (=)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.TaskStatusEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "View task list",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/task/{taskId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "id of the task",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.nasTask.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/terminate": {
+      "post": {
+        "description": "Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Request service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:terminate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/use": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The type of statistic to be fetched",
+            "in": "query",
+            "name": "type",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.storage.NasUsageTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/complexType.UnitAndValue_double"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Return statistics about the nas",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:use/get",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.ca.ovhcloud.com/v1"
+    }
+  ]
+}

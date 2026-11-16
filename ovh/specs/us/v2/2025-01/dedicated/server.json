@@ -1,0 +1,1478 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogKind": {
+        "description": "A kind of log a service can emit, which you can subscribe to and forward into a stream.",
+        "properties": {
+          "additionalReturnedFields": {
+            "description": "List of additional log fields managed in this log kind",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "createdAt": {
+            "description": "Creation date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "displayName": {
+            "description": "Log kind display name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kindId": {
+            "description": "Log kind ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Log kind name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscription": {
+        "description": "A live forwarding of one kind of log from a service into a Logs Data Platform stream.",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Log kind name of this subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResource"
+              }
+            ],
+            "description": "Subscribed resource, where the logs come from",
+            "readOnly": true
+          },
+          "serviceName": {
+            "description": "Name of the destination log service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Id of the destination log stream",
+            "readOnly": true,
+            "type": "string"
+          },
+          "subscriptionId": {
+            "description": "Unique identifier of the subscription, used to change or stop the forwarding.",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionCreation": {
+        "description": "Log subscription creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name to subscribe to",
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Customer log stream ID",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "streamId"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResource": {
+        "description": "The service a log subscription collects its logs from.",
+        "properties": {
+          "name": {
+            "description": "Name of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResponse": {
+        "description": "Asynchronous operation after subscribing or unsubscribing to a resource logs",
+        "properties": {
+          "operationId": {
+            "description": "Identifier of the operation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Operation owner's service name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogUrlCreation": {
+        "description": "Log temporary URL creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.TemporaryLogsLink": {
+        "description": "Temporary url information",
+        "properties": {
+          "expirationDate": {
+            "description": "Temporary url expiration date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "Temporary url",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server": {
+        "description": "Dedicated server resource",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the target spec (mutable params). Send it back on update. Rejected if another caller changed the target since your read",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.CurrentState"
+              }
+            ],
+            "description": "State observed on the server",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations currently running",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Service name of the dedicated server resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the dedicated server resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpec"
+              }
+            ],
+            "description": "Target specification last declared on the server",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.ActionEnum": {
+        "description": "Action a dedicated server resource can be asked to perform",
+        "enum": [
+          "ENABLE_ENCRYPTION_AT_REST"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.ActionReason": {
+        "description": "Reason that blocks an action",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.ActionReasonCodeEnum"
+              }
+            ],
+            "description": "Reason that blocks the action",
+            "readOnly": true
+          },
+          "details": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Subjects the reason names, such as operationId for EXCLUSIVE_OPERATION_RUNNING. Null when the reason names none",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "nature": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.ActionReasonNatureEnum"
+              }
+            ],
+            "description": "Whether the reason can clear by itself (TRANSIENT) or not (PERMANENT)",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.ActionReasonCodeEnum": {
+        "description": "Reason that blocks an action",
+        "enum": [
+          "EXCLUSIVE_OPERATION_RUNNING",
+          "NOT_ELIGIBLE"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.ActionReasonNatureEnum": {
+        "description": "Whether a reason that blocks an action can clear by itself",
+        "enum": [
+          "PERMANENT",
+          "TRANSIENT"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.ActionStatusEnum": {
+        "description": "Whether the server accepts an action. UNDETERMINED means nothing known blocks the action but a condition could not be checked",
+        "enum": [
+          "AVAILABLE",
+          "UNAVAILABLE",
+          "UNDETERMINED"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.AvailableAction": {
+        "description": "Whether the server accepts one action, and why it does not",
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.ActionEnum"
+              }
+            ],
+            "description": "Action whose availability this entry reports",
+            "readOnly": true
+          },
+          "blockedBy": {
+            "description": "All reasons that make the action unavailable. Null unless status is UNAVAILABLE",
+            "items": {
+              "$ref": "#/components/schemas/dedicated.server.ActionReason"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.ActionStatusEnum"
+              }
+            ],
+            "description": "Whether the server accepts the action now",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.CurrentState": {
+        "description": "Current state of the dedicated server resource",
+        "properties": {
+          "actions": {
+            "description": "Availability of each action the server can be asked to perform. Present only when the read asks for it with actions=true; absence means it was not asked for",
+            "items": {
+              "$ref": "#/components/schemas/dedicated.server.AvailableAction"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "features": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.Features"
+              }
+            ],
+            "description": "Features observed on the server",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.FeatureEncryptionAtRest": {
+        "description": "Encryption of the data at rest on the server disks",
+        "properties": {
+          "enabled": {
+            "description": "Whether the data at rest on the server disks is encrypted",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.Features": {
+        "description": "Features of the dedicated server resource",
+        "properties": {
+          "encryptionAtRest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.FeatureEncryptionAtRest"
+              }
+            ],
+            "description": "Encryption of the data at rest on the server disks. Reported on every server, with `enabled` false when the encryption is not in force",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.Payload": {
+        "description": "Dedicated server resource",
+        "properties": {
+          "checksum": {
+            "description": "Checksum echoed from the latest read of this resource",
+            "type": "string"
+          },
+          "id": {
+            "description": "Service name of the dedicated server resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpec"
+              }
+            ],
+            "description": "Whole target specification to declare on the server. It replaces the one last declared: every feature must be given"
+          }
+        },
+        "required": [
+          "checksum",
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "dedicated.server.PayloadPatch": {
+        "description": "Dedicated server resource",
+        "properties": {
+          "checksum": {
+            "description": "Checksum echoed from the latest read of this resource",
+            "type": "string"
+          },
+          "id": {
+            "description": "Service name of the dedicated server resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpecPatch"
+              }
+            ],
+            "description": "Part of the target specification to change. A feature it does not name is left as it is"
+          }
+        },
+        "required": [
+          "checksum",
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "dedicated.server.TargetSpec": {
+        "description": "Target specification of the dedicated server resource",
+        "properties": {
+          "features": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpecFeatures"
+              }
+            ],
+            "description": "Desired state of every feature of the server"
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "type": "object"
+      },
+      "dedicated.server.TargetSpecFeatureEncryptionAtRest": {
+        "description": "Desired encryption of the data at rest on the server disks",
+        "properties": {
+          "enabled": {
+            "description": "Whether the data at rest on the server disks must be encrypted",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "enabled"
+        ],
+        "type": "object"
+      },
+      "dedicated.server.TargetSpecFeatures": {
+        "description": "Desired feature state of the dedicated server resource",
+        "properties": {
+          "encryptionAtRest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpecFeatureEncryptionAtRest"
+              }
+            ],
+            "description": "Desired encryption of the data at rest on the server disks"
+          }
+        },
+        "required": [
+          "encryptionAtRest"
+        ],
+        "type": "object"
+      },
+      "dedicated.server.TargetSpecFeaturesPatch": {
+        "description": "Feature state changes of the dedicated server resource",
+        "properties": {
+          "encryptionAtRest": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpecFeatureEncryptionAtRest"
+              }
+            ],
+            "description": "Desired encryption of the data at rest on the server disks. Omit it or set it to null to leave it as it is",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.TargetSpecPatch": {
+        "description": "Changes to the target specification of the dedicated server resource",
+        "properties": {
+          "features": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpecFeaturesPatch"
+              }
+            ],
+            "description": "Features to change. At least one feature must be set to a non-null value"
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "type": "object"
+      },
+      "dedicated.serverWithIAM": {
+        "description": "Dedicated server resource",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the target spec (mutable params). Send it back on update. Rejected if another caller changed the target since your read",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.CurrentState"
+              }
+            ],
+            "description": "State observed on the server",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous operations currently running",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Service name of the dedicated server resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the dedicated server resource. A new target specification request will be accepted only in `READY` status",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.TargetSpec"
+              }
+            ],
+            "description": "Target specification last declared on the server",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/dedicated/server": {
+      "get": {
+        "description": "Get the list of all my dedicated server resources",
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dedicated.serverWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List dedicated server resources",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "Server@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/server/{serviceName}": {
+      "get": {
+        "description": "Get the details of the dedicated server resource",
+        "parameters": [
+          {
+            "description": "Also report, under currentState.actions, whether the server accepts each action it can be asked to perform",
+            "in": "query",
+            "name": "actions",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.serverWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::DedicatedServer": {
+                    "value": {
+                      "class": "Client::NotFound::DedicatedServer",
+                      "message": "Dedicated server resource {{.id}} not found"
+                    }
+                  },
+                  "Client::NotFound::DedicatedServerMultiple": {
+                    "value": {
+                      "class": "Client::NotFound::DedicatedServerMultiple",
+                      "message": "At least one of the dedicated server resource(s) requested was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get dedicated server resource",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "Server@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/server/{serviceName}/log/kind": {
+      "get": {
+        "description": "Get the list of log kinds available for subscription or live tail on a dedicated server resource",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available log kinds",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/kind/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/server/{serviceName}/log/kind/{name}": {
+      "get": {
+        "description": "Get the details of a specific log kind on a dedicated server resource",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogKind"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log kind",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/kind/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/dedicated/server/{serviceName}/log/subscription": {
+      "get": {
+        "description": "List the identifiers of all log forwarding subscriptions of a dedicated server resource",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on a specific kind",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "format": "uuid",
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List log forwarding subscriptions",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/subscription/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a persistent forwarding pipeline so that logs of the given kind are continuously written to the customer destination stream.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a log forwarding subscription",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/subscription",
+            "required": true
+          },
+          {
+            "description": "Required on the targeted LDP service",
+            "name": "ldp:apiovh:output/graylog/stream/forwardTo",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/server/{serviceName}/log/subscription/{subscriptionId}": {
+      "delete": {
+        "description": "Tear down the persistent forwarding pipeline of a subscription.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a log forwarding subscription",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/subscription/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Get the details of a specific log forwarding subscription of a dedicated server resource",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscription"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log forwarding subscription",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/subscription/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "subscriptionId"
+      }
+    },
+    "/dedicated/server/{serviceName}/log/url": {
+      "post": {
+        "description": "Generate an ephemeral signed URL granting read-only real-time access to the dedicated server resource logs of the given kind. No persistent infrastructure is created.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogUrlCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.TemporaryLogsLink"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Generate a live tail URL",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Dedicated Servers",
+            "System@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedServer:apiovh:log/url",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v2"
+    }
+  ]
+}

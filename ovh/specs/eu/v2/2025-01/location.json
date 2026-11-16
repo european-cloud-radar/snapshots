@@ -1,0 +1,604 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.LanguageEnum": {
+        "description": "Language and locale, as a language-country code",
+        "enum": [
+          "cs_CZ",
+          "de_DE",
+          "en_AS",
+          "en_AU",
+          "en_CA",
+          "en_GB",
+          "en_IE",
+          "en_IN",
+          "en_SG",
+          "en_US",
+          "en_WW",
+          "es_ES",
+          "es_SA",
+          "fi_FI",
+          "fr_CA",
+          "fr_FR",
+          "fr_MA",
+          "fr_SN",
+          "fr_TN",
+          "it_IT",
+          "lt_LT",
+          "nl_NL",
+          "pl_PL",
+          "pt_PT"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "location.Location": {
+        "description": "Region and its availability zones",
+        "properties": {
+          "availabilityZoneDatacenters": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "description": "List of datacenters by availability zone",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "availabilityZones": {
+            "description": "List of availability zones for the region",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "cardinalPoint": {
+            "description": "Localized cardinal direction where the region is located. The value depends on the language query parameter.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "cityCode": {
+            "description": "ISO code of the city",
+            "readOnly": true,
+            "type": "string"
+          },
+          "cityLatitude": {
+            "description": "Geographical latitude of the city",
+            "readOnly": true,
+            "type": "number"
+          },
+          "cityLongitude": {
+            "description": "Geographical longitude of the city",
+            "readOnly": true,
+            "type": "number"
+          },
+          "cityName": {
+            "description": "Full name of the city",
+            "readOnly": true,
+            "type": "string"
+          },
+          "code": {
+            "description": "Region's short code",
+            "readOnly": true,
+            "type": "string"
+          },
+          "countryCode": {
+            "description": "ISO code of the country",
+            "readOnly": true,
+            "type": "string"
+          },
+          "countryName": {
+            "description": "Full name of the country",
+            "readOnly": true,
+            "type": "string"
+          },
+          "geographyCode": {
+            "description": "Short code representing the geographical area",
+            "readOnly": true,
+            "type": "string"
+          },
+          "geographyName": {
+            "description": "Name of the geographical area",
+            "readOnly": true,
+            "type": "string"
+          },
+          "location": {
+            "description": "Location of the region",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the region",
+            "readOnly": true,
+            "type": "string"
+          },
+          "openingYear": {
+            "description": "Year the region was opened",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "services": {
+            "description": "List of services available in the region",
+            "items": {
+              "$ref": "#/components/schemas/location.ServicesEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "specificType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/location.SpecificTypeEnum"
+              }
+            ],
+            "description": "Specific typology of the region",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/location.StatusEnum"
+              }
+            ],
+            "description": "Operational status of the region",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/location.TypeEnum"
+              }
+            ],
+            "description": "General typology of the region",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "location.ServicesEnum": {
+        "description": "Services available in the region",
+        "enum": [
+          "OCC",
+          "PEERING"
+        ],
+        "type": "string"
+      },
+      "location.SpecificTypeEnum": {
+        "description": "Typology of the region for non-standard types",
+        "enum": [
+          "BACKUP",
+          "LZ",
+          "SNC",
+          "STANDARD"
+        ],
+        "type": "string"
+      },
+      "location.StatusEnum": {
+        "description": "Operational status of the region",
+        "enum": [
+          "NON_OPERATIONAL",
+          "OPERATIONAL"
+        ],
+        "type": "string"
+      },
+      "location.TypeEnum": {
+        "description": "Typology of the region",
+        "enum": [
+          "LOCAL-ZONE",
+          "REGION-1-AZ",
+          "REGION-3-AZ"
+        ],
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/location": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter by availability zone. Returns locations having this availability zone",
+            "in": "query",
+            "name": "availabilityZone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by city ISO code",
+            "in": "query",
+            "name": "cityCode",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by city name",
+            "in": "query",
+            "name": "cityName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by region code",
+            "in": "query",
+            "name": "code",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by country ISO code",
+            "in": "query",
+            "name": "countryCode",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by country name",
+            "in": "query",
+            "name": "countryName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by datacenter",
+            "in": "query",
+            "name": "datacenter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by geography code",
+            "in": "query",
+            "name": "geographyCode",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by geography name",
+            "in": "query",
+            "name": "geographyName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by region IDs",
+            "in": "query",
+            "name": "ids",
+            "schema": {
+              "items": {
+                "type": "integer"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Locale name for translation",
+            "in": "query",
+            "name": "language",
+            "schema": {
+              "$ref": "#/components/schemas/common.LanguageEnum"
+            }
+          },
+          {
+            "description": "Filter by region location",
+            "in": "query",
+            "name": "location",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by region name",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by services. Returns locations having at least one of the services in the list",
+            "in": "query",
+            "name": "services",
+            "schema": {
+              "$ref": "#/components/schemas/location.ServicesEnum"
+            }
+          },
+          {
+            "description": "Filter by specific region type",
+            "in": "query",
+            "name": "specificType",
+            "schema": {
+              "$ref": "#/components/schemas/location.SpecificTypeEnum"
+            }
+          },
+          {
+            "description": "Filter by status",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/location.StatusEnum"
+            }
+          },
+          {
+            "description": "Filter by general region type",
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "$ref": "#/components/schemas/location.TypeEnum"
+            }
+          },
+          {
+            "description": "also return NON_OPERATIONAL regions that are planned",
+            "in": "query",
+            "name": "withNonOperational",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/location.Location"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available regions and their availability zones",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Locations"
+          ]
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/location/{name}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get available region and its availability zones example": {
+                    "value": {
+                      "availabilityZoneDatacenters": {
+                        "eu-west-par-a": [
+                          "par1"
+                        ],
+                        "eu-west-par-b": [
+                          "par2"
+                        ],
+                        "eu-west-par-c": [
+                          "par3"
+                        ]
+                      },
+                      "availabilityZones": [
+                        "eu-west-par-a",
+                        "eu-west-par-b",
+                        "eu-west-par-c"
+                      ],
+                      "cardinalPoint": "WEST",
+                      "cityCode": "PAR",
+                      "cityLatitude": 48.85,
+                      "cityLongitude": 2.35,
+                      "cityName": "Paris",
+                      "code": "par",
+                      "countryCode": "FR",
+                      "countryName": "France",
+                      "geographyCode": "eu",
+                      "geographyName": "Europe",
+                      "location": "Europe (France - Paris)",
+                      "name": "eu-west-par",
+                      "openingYear": 2023,
+                      "services": [
+                        "OCC",
+                        "PEERING"
+                      ],
+                      "specificType": "BACKUP",
+                      "status": "OPERATIONAL",
+                      "type": "REGION-3-AZ"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/location.Location"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get available region and its availability zones",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Account & Billing",
+            "Locations"
+          ]
+        ],
+        "x-response-identifier": "name"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.eu.ovhcloud.com/v2"
+    }
+  ]
+}
