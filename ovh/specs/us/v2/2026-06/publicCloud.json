@@ -7376,7 +7376,7 @@
             "type": "string"
           },
           "volumes": {
-            "description": "Observed block volumes attached to the instance, with details (name, size). See InstanceVolume.",
+            "description": "Observed block volumes attached to the instance, with details (name, size) and their role for the instance (role). See InstanceVolume.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceVolume"
             },
@@ -7683,7 +7683,7 @@
                 "$ref": "#/components/schemas/publicCloud.instance.InstanceImageRef"
               }
             ],
-            "description": "Reference to the image the instance boots from. Carries only the image id. Changing the referenced image on PUT triggers a rebuild of the instance from the new image. Null for boot-from-volume instances, which have no backing image.",
+            "description": "Reference to the image the instance boots from. Carries only the image id. Changing the referenced image on PUT triggers a rebuild of the instance from the new image. Null for boot-from-volume instances, which have no backing image: their boot volume is the entry of volumes with role BOOT.",
             "nullable": true,
             "readOnly": true
           },
@@ -7745,7 +7745,7 @@
             "type": "string"
           },
           "volumes": {
-            "description": "Declarative list of block volumes attached to the instance, each referencing a volume by id (see InstanceVolumeRef). Attach/detach is driven by diffing this list on PUT. There is no imperative attach/detach sub-route. Adding a volume reference attaches that volume. Removing one detaches it.",
+            "description": "Declarative list of block volumes attached to the instance, each referencing a volume by id (see InstanceVolumeRef). For a boot-from-volume instance, the boot volume has role BOOT. For one created outside this API, every volume is DATA until its boot volume has been identified. Attach/detach is driven by diffing this list on PUT. There is no imperative attach/detach sub-route. Adding a volume reference attaches that volume. Removing one detaches it. The boot volume cannot be detached.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceVolumeRef"
             },
@@ -7841,7 +7841,7 @@
                 "$ref": "#/components/schemas/publicCloud.instance.InstanceImageRef"
               }
             ],
-            "description": "Reference to the image the instance boots from. Carries only the image id. Changing the referenced image on PUT triggers a rebuild of the instance from the new image.",
+            "description": "Reference to the image the instance boots from. Carries only the image id. The instance needs exactly one boot source: either this image, or one volume of the volumes list with role BOOT. Omit image (or set it to null) to boot from that volume. Setting both, or neither, is rejected. Changing the referenced image on PUT triggers a rebuild of the instance from the new image. An instance booted from a volume cannot be given an image later.",
             "nullable": true
           },
           "location": {
@@ -7900,7 +7900,7 @@
             "type": "string"
           },
           "volumes": {
-            "description": "Declarative list of block volumes attached to the instance, each referencing a volume by id (see InstanceVolumeRef). Attach/detach is driven by diffing this list on PUT. There is no imperative attach/detach sub-route. Adding a volume reference attaches that volume. Removing one detaches it.",
+            "description": "Declarative list of block volumes attached to the instance, each referencing a volume by id (see InstanceVolumeRef). At creation, at most one entry may have role BOOT, when image is omitted. The instance then boots from that volume, and the other volumes are attached once the instance is running. Attach/detach is driven by diffing this list on PUT. There is no imperative attach/detach sub-route. Adding a volume reference attaches that volume. Removing one detaches it. The boot volume cannot be detached.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceVolumeRef"
             },
@@ -7954,7 +7954,7 @@
                 "$ref": "#/components/schemas/publicCloud.instance.InstanceImageRef"
               }
             ],
-            "description": "Reference to the desired image. Carries only the image id. Sending a different image triggers a rebuild of the instance from the new image.",
+            "description": "Reference to the desired image. Carries only the image id. Sending a different image triggers a rebuild of the instance from the new image. Rejected on an instance booted from a volume, which has no image and cannot be rebuilt: leave image null for such an instance.",
             "nullable": true
           },
           "name": {
@@ -7995,12 +7995,12 @@
             "type": "array"
           },
           "userData": {
-            "description": "User data (cloud-init). Base64-encoded (strict standard encoding) cloud-init payload, at most 65535 bytes once base64-encoded. Write-only: never returned by GET/LIST. Not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service on boot/rebuild. Only a non-reversible fingerprint of the value is retained, for change detection. Tri-state: omitted or null keeps the current value unchanged. An empty string clears it. A non-empty value replaces it. Destructive: any change (clear or replace) REINSTALLS the instance — a Nova rebuild on the current image — wiping the root disk and all data on it.",
+            "description": "User data (cloud-init). Base64-encoded (strict standard encoding) cloud-init payload, at most 65535 bytes once base64-encoded. Write-only: never returned by GET/LIST. Not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service on boot/rebuild. Only a non-reversible fingerprint of the value is retained, for change detection. Tri-state: omitted or null keeps the current value unchanged. An empty string clears it. A non-empty value replaces it. Destructive: any change (clear or replace) REINSTALLS the instance — a Nova rebuild on the current image — wiping the root disk and all data on it. Rejected on an instance booted from a volume, which has no image to rebuild from.",
             "nullable": true,
             "type": "string"
           },
           "volumes": {
-            "description": "Declarative list of block volumes attached to the instance (see InstanceVolumeRef). Attach/detach is driven by diffing this list. Adding a reference attaches the volume, removing one detaches it. There is no imperative attach/detach sub-route.",
+            "description": "Declarative list of block volumes attached to the instance (see InstanceVolumeRef). Attach/detach is driven by diffing this list. Adding a reference attaches the volume, removing one detaches it. There is no imperative attach/detach sub-route. The boot volume of an instance booted from a volume must stay in the list, with role omitted or BOOT. It cannot be detached, and no other volume can become BOOT after creation.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceVolumeRef"
             },
@@ -8028,6 +8028,15 @@
             "readOnly": true,
             "type": "string"
           },
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceVolumeRoleEnum"
+              }
+            ],
+            "description": "Role of this volume for the instance: BOOT for the root volume of an instance booted from a volume, DATA for any other attached volume. For an instance booted from a volume but created outside this API, DATA on every volume until its boot volume has been identified.",
+            "readOnly": true
+          },
           "size": {
             "description": "Size of the attached volume in GB",
             "readOnly": true,
@@ -8037,18 +8046,35 @@
         "type": "object"
       },
       "publicCloud.instance.InstanceVolumeRef": {
-        "description": "User-controlled reference to a block volume attached to the instance, used within the declarative volumes list of targetSpec. It carries only the volume id. The full observed volume is exposed in currentState through InstanceVolume.",
+        "description": "User-controlled reference to a block volume attached to the instance, used within the declarative volumes list of targetSpec. It carries the volume id and its role for the instance, boot or data volume. The full observed volume is exposed in currentState through InstanceVolume.",
         "properties": {
           "id": {
             "description": "Identifier of the volume to attach. Adding this reference attaches the volume. Removing it from the volumes list detaches it.",
             "format": "uuid",
             "type": "string"
+          },
+          "role": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceVolumeRoleEnum"
+              }
+            ],
+            "description": "Role of this volume for the instance: BOOT when the instance boots from it instead of an image, DATA otherwise. When omitted or null, the role is DATA. At most one entry of the volumes list may be BOOT, and only when targetSpec.image is omitted. The boot volume must be bootable (see the bootable field of the block storage volume), available, not multi-attach, and in the region of the instance. The boot volume can only be chosen at creation: on update, it must stay in the volumes list, with role omitted or BOOT, and no other volume can become BOOT. The boot volume cannot be detached, and it is kept when the instance is deleted.",
+            "nullable": true
           }
         },
         "required": [
           "id"
         ],
         "type": "object"
+      },
+      "publicCloud.instance.InstanceVolumeRoleEnum": {
+        "description": "Role of a volume attached to an instance: BOOT when the instance boots from it instead of an image, DATA for any other attached volume",
+        "enum": [
+          "BOOT",
+          "DATA"
+        ],
+        "type": "string"
       },
       "publicCloud.instance.PowerStateEnum": {
         "description": "Power state of an instance as reported by OpenStack Nova, also used to express the desired power state when driving the instance. `ACTIVE`: The instance is running and powered on. `PAUSED`: The instance is paused: its state is frozen in the memory of the host, which keeps its resources allocated. `SHUTOFF`: The instance is powered off (stopped) but its resources remain allocated. `SHELVED`: The instance is shelved: it is powered off and its compute resources are released, so it can be unshelved later to resume it. `SUSPENDED`: The instance is suspended: its memory state is saved to disk and it stops running, but its resources remain allocated. `RESCUE`: The instance is booted in rescue mode from a rescue image.",
@@ -24319,7 +24345,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "### Create an instance\n\nProvisions a new instance from the supplied `targetSpec`. Creation is asynchronous: the resource starts in `CREATING` and becomes `READY` once the backend has booted it. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty.\n\n### Create-time-only fields (immutable afterward)\nSeveral fields can be set only at creation and can never be changed later:\n* `location` — the region (and optional availability zone) the instance is deployed in.\n* `sshKeyName` — the SSH key injected into the instance at boot.\n* `group` — placement / instance-group membership. It binds the instance to an existing instance group (Nova server group) for `AFFINITY` / `ANTI_AFFINITY` scheduling. Server-group membership is fixed by OpenStack at boot and cannot be added, removed, or changed afterward — there is no group `PUT`.\n\n### User data (cloud-init)\n`targetSpec.userData` is a base64-encoded (strict standard encoding) cloud-init payload handed to the instance at boot through the OpenStack metadata service / config drive, and interpreted by cloud-init inside the guest image. The encoded string must be at most 65535 bytes. It is write-only: the value is never returned by `GET`/`LIST`. It is also not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service. Only a non-reversible fingerprint of the value is retained, for change detection. Unlike the create-time-only fields above, `userData` can be changed later via `PUT`. See the `PUT` route for the destructive semantics of doing so.\n\n### Declarative `volumes`\n`targetSpec.volumes` is a declarative list of block-volume references attached to the instance. Supply the volumes to attach at boot. On a subsequent `PUT` the list is diffed to attach or detach volumes (see the `PUT` route). There is no imperative attach/detach endpoint.\n\n### Declarative `shares`\n`targetSpec.shares` is a declarative list of filesystem (Manila share) attachments. Each entry references a share plus an optional per-entry `accessLevel` (defaults to `READ_WRITE`). At creation, each attach creates a Manila IP access rule for the instance's interface on the share's network. The instance must have an interface on that network. As with volumes, the list is reconciled by diffing on `PUT`.\n\n### Declarative `networks` and public IPs\n`targetSpec.networks` is a declarative list of network interfaces. Each entry is `{id?, subnetId?, ip?, autoAssignPublicIp?}`, and the fields you set decide what it means:\n* `{\"autoAssignPublicIp\": true}` — a public (Ext-Net) interface with a platform-assigned public IP. At most one entry may set it.\n* `{\"ip\": \"...\"}` without a network `id` — a public IP the project already owns: either an existing additional IP (also known as a failover IP), or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several are allowed, and they may coexist with an `autoAssignPublicIp` entry.\n* `{\"id\": \"...\", \"subnetId\": \"...\"}` — a private interface whose fixed address is assigned by IPAM.\n* `{\"id\": \"...\", \"subnetId\": \"...\", \"ip\": \"...\"}` — a private interface where `ip` pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an existing floating IP to associate with that interface (the floating IP must already exist).\n\nAny entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action, including floating IP associations.\n\nIn `currentState.networks` the shape is different: there is one entry per network plus at most one id-less entry for the public (Ext-Net) interface, and every address is reported through that entry's `addresses` list. There is no scalar `ip`. Each address carries a `type`: `FIXED` for an address configured on the interface itself (a private fixed address, whether IPAM-assigned or pinned, and the Ext-Net address), `FLOATING` for a floating IP associated with the interface, and `ADDITIONAL` for an additional IP routed to the public interface (additional IPs no longer form their own entry). `autoAssignPublicIp` is never echoed back, because the backend cannot distinguish a platform-assigned address from a pinned one.",
+        "description": "### Create an instance\n\nProvisions a new instance from the supplied `targetSpec`. Creation is asynchronous: the resource starts in `CREATING` and becomes `READY` once the backend has booted it. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty.\n\n### Create-time-only fields (immutable afterward)\nSeveral fields can be set only at creation and can never be changed later:\n* `location` — the region (and optional availability zone) the instance is deployed in.\n* `sshKeyName` — the SSH key injected into the instance at boot.\n* `group` — placement / instance-group membership. It binds the instance to an existing instance group (Nova server group) for `AFFINITY` / `ANTI_AFFINITY` scheduling. Server-group membership is fixed by OpenStack at boot and cannot be added, removed, or changed afterward — there is no group `PUT`.\n\n### User data (cloud-init)\n`targetSpec.userData` is a base64-encoded (strict standard encoding) cloud-init payload handed to the instance at boot through the OpenStack metadata service / config drive, and interpreted by cloud-init inside the guest image. The encoded string must be at most 65535 bytes. It is write-only: the value is never returned by `GET`/`LIST`. It is also not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service. Only a non-reversible fingerprint of the value is retained, for change detection. Unlike the create-time-only fields above, `userData` can be changed later via `PUT`. See the `PUT` route for the destructive semantics of doing so.\n\n### Declarative `volumes`\n`targetSpec.volumes` is a declarative list of block-volume references attached to the instance. Supply the volumes to attach at boot. On a subsequent `PUT` the list is diffed to attach or detach volumes (see the `PUT` route). There is no imperative attach/detach endpoint.\n\n### Boot source: image or volume\nAn instance needs exactly one boot source:\n* `targetSpec.image` — the instance boots from that image on the local disk of its flavor.\n* one entry of `targetSpec.volumes` with `role: BOOT`, with `image` omitted — the instance boots from that existing block storage volume. The volume must be bootable, `available`, not multi-attach, and in the instance's region. A bootable volume can be created from an image with `createFrom.imageId` on the block storage volume route. At most one entry may be `BOOT`, and the other volumes of the list are attached once the instance is running.\n\nSetting both an image and a boot volume, or neither, is rejected. The boot volume is chosen at creation only: it cannot be detached or replaced afterward, and it is kept when the instance is deleted. An instance booted from a volume has `image` set to null and cannot be rebuilt: `PUT` rejects a new `image` or a change of `userData` for it.\n\n### Declarative `shares`\n`targetSpec.shares` is a declarative list of filesystem (Manila share) attachments. Each entry references a share plus an optional per-entry `accessLevel` (defaults to `READ_WRITE`). At creation, each attach creates a Manila IP access rule for the instance's interface on the share's network. The instance must have an interface on that network. As with volumes, the list is reconciled by diffing on `PUT`.\n\n### Declarative `networks` and public IPs\n`targetSpec.networks` is a declarative list of network interfaces. Each entry is `{id?, subnetId?, ip?, autoAssignPublicIp?}`, and the fields you set decide what it means:\n* `{\"autoAssignPublicIp\": true}` — a public (Ext-Net) interface with a platform-assigned public IP. At most one entry may set it.\n* `{\"ip\": \"...\"}` without a network `id` — a public IP the project already owns: either an existing additional IP (also known as a failover IP), or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several are allowed, and they may coexist with an `autoAssignPublicIp` entry.\n* `{\"id\": \"...\", \"subnetId\": \"...\"}` — a private interface whose fixed address is assigned by IPAM.\n* `{\"id\": \"...\", \"subnetId\": \"...\", \"ip\": \"...\"}` — a private interface where `ip` pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an existing floating IP to associate with that interface (the floating IP must already exist).\n\nAny entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action, including floating IP associations.\n\nIn `currentState.networks` the shape is different: there is one entry per network plus at most one id-less entry for the public (Ext-Net) interface, and every address is reported through that entry's `addresses` list. There is no scalar `ip`. Each address carries a `type`: `FIXED` for an address configured on the interface itself (a private fixed address, whether IPAM-assigned or pinned, and the Ext-Net address), `FLOATING` for a floating IP associated with the interface, and `ADDITIONAL` for an additional IP routed to the public interface (additional IPs no longer form their own entry). `autoAssignPublicIp` is never echoed back, because the backend cannot distinguish a platform-assigned address from a pinned one.",
         "operationId": "createInstance",
         "parameters": [
           {
@@ -24363,6 +24389,35 @@
                       "sshKeyName": "example-key",
                       "userData": "I2Nsb3VkLWNvbmZpZwpwYWNrYWdlX3VwZGF0ZTogdHJ1ZQ==",
                       "volumes": [
+                        {
+                          "id": "3809b388-066f-4c79-9d77-881a7cd19629"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "Create instance from a bootable volume": {
+                  "summary": "Create an instance that boots from an existing bootable volume instead of an image, with a second volume attached",
+                  "value": {
+                    "targetSpec": {
+                      "flavor": {
+                        "id": "068a57cf-b1b4-428f-9b17-4f32a526390c"
+                      },
+                      "location": {
+                        "region": "GRA1"
+                      },
+                      "name": "b2-7-gra1-volume",
+                      "networks": [
+                        {
+                          "autoAssignPublicIp": true
+                        }
+                      ],
+                      "sshKeyName": "example-key",
+                      "volumes": [
+                        {
+                          "id": "6c1f3a2e-9b4d-4e7a-8f05-2d3c1b9a7e46",
+                          "role": "BOOT"
+                        },
                         {
                           "id": "3809b388-066f-4c79-9d77-881a7cd19629"
                         }
@@ -24775,6 +24830,7 @@
                           {
                             "id": "3809b388-066f-4c79-9d77-881a7cd19629",
                             "name": "classic-GRA1.10GB",
+                            "role": "DATA",
                             "size": 10
                           }
                         ]
@@ -24886,7 +24942,7 @@
         "x-response-identifier": "id"
       },
       "put": {
-        "description": "### Update an instance\n\nThis is the single, declarative route for changing an instance. You do not call verb-specific endpoints. Instead you submit a new desired `targetSpec` and the API derives the operations to perform from the diff against the current specification. (Imperative power/lifecycle operations such as reboot, start, stop, and rescue live on the separate `.../instance/{instanceId}/action` route.)\n\n### Asynchronous, desired-state model\n1. You send the new `targetSpec`, optionally together with the `checksum` from your last `GET`.\n2. If accepted, you immediately get back the instance with the updated `targetSpec` and a new `checksum`. `resourceStatus` becomes `UPDATING`.\n3. One or more asynchronous tasks reconcile `currentState` toward `targetSpec`. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty to know the change has been applied.\n\n### Operations derived from the diff\n* Rename — changing `name` renames the instance.\n* Resize (flavor) — changing `flavor` migrates the instance to the new flavor.\n* Volume attach / detach — done declaratively by diffing the `volumes` list: adding a volume reference attaches that volume, removing one detaches it. There is no imperative attach/detach endpoint — the diff is the only mechanism.\n* Network attach / detach — done declaratively by diffing the `networks` list, whose entries are `{id?, subnetId?, ip?, autoAssignPublicIp?}`: a platform-assigned Ext-Net IP (`{\"autoAssignPublicIp\": true}`, at most one entry), a public IP the project already owns — additional IP or project Ext-Net IP in the instance's region — (`{\"ip\"}`, no network `id`), a private interface with an IPAM address (`{\"id\", \"subnetId\"}`), or a private interface with `ip` either pinning its fixed address (address inside the subnet CIDR) or associating an existing floating IP (address outside it). Any entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action.\n* Filesystem (share) attach / detach — done declaratively by diffing the `shares` list. Adding an entry attaches the share: it creates a Manila IP access rule for the instance's interface on the share's network, so the instance must already have an interface on that network or the attach errors. Removing an entry detaches the share: the matching access rule is removed, and the detach is idempotent. Each entry's `accessLevel` defaults to `READ_WRITE`. Caveat: managing per-share access rules directly on the share resource *and* attaching the same share instance-side here is unsupported — the share will report `OUT_OF_SYNC`.\n\n### Immutable fields (excluded from update)\n`location`, `sshKeyName`, and `group` are set only at creation and are not part of the update. In particular, placement-group (`group`) membership cannot change post-create. OpenStack/Nova server groups are immutable and there is deliberately no group `PUT`.\n\n### Destructive update (`userData`)\nChanging `targetSpec.userData` reinstalls the instance — a Nova rebuild on its current image — which wipes the root disk and all data on it. Semantics are tri-state: omitting the field (or sending `null`) keeps the current value unchanged, an empty string `\"\"` clears it, and any other value replaces it. Both the clear and the replace trigger the reinstall. An instance with no `image` (boot-from-volume) has nothing to rebuild onto, so a `userData` change on it is rejected with a `400 InvalidParameter`.\n\n### Optimistic concurrency (`checksum`)\nThe `checksum` guards against lost updates and is optional. When you send it, it must match the server-side value: if another request modified the instance since your last `GET`, the checksum no longer matches and the request is rejected with a checksum-mismatch error (`ChecksumMismatch`). Re-`GET` the instance and retry against the fresh state. When you omit it (or send an empty string), the check is skipped and the update is forced (last-write-wins).",
+        "description": "### Update an instance\n\nThis is the single, declarative route for changing an instance. You do not call verb-specific endpoints. Instead you submit a new desired `targetSpec` and the API derives the operations to perform from the diff against the current specification. (Imperative power/lifecycle operations such as reboot, start, stop, and rescue live on the separate `.../instance/{instanceId}/action` route.)\n\n### Asynchronous, desired-state model\n1. You send the new `targetSpec`, optionally together with the `checksum` from your last `GET`.\n2. If accepted, you immediately get back the instance with the updated `targetSpec` and a new `checksum`. `resourceStatus` becomes `UPDATING`.\n3. One or more asynchronous tasks reconcile `currentState` toward `targetSpec`. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty to know the change has been applied.\n\n### Operations derived from the diff\n* Rename — changing `name` renames the instance.\n* Resize (flavor) — changing `flavor` migrates the instance to the new flavor.\n* Volume attach / detach — done declaratively by diffing the `volumes` list: adding a volume reference attaches that volume, removing one detaches it. There is no imperative attach/detach endpoint — the diff is the only mechanism. The boot volume of an instance booted from a volume (`role: BOOT`) must stay in the list: it cannot be detached, and no other volume can become `BOOT`.\n* Network attach / detach — done declaratively by diffing the `networks` list, whose entries are `{id?, subnetId?, ip?, autoAssignPublicIp?}`: a platform-assigned Ext-Net IP (`{\"autoAssignPublicIp\": true}`, at most one entry), a public IP the project already owns — additional IP or project Ext-Net IP in the instance's region — (`{\"ip\"}`, no network `id`), a private interface with an IPAM address (`{\"id\", \"subnetId\"}`), or a private interface with `ip` either pinning its fixed address (address inside the subnet CIDR) or associating an existing floating IP (address outside it). Any entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action.\n* Filesystem (share) attach / detach — done declaratively by diffing the `shares` list. Adding an entry attaches the share: it creates a Manila IP access rule for the instance's interface on the share's network, so the instance must already have an interface on that network or the attach errors. Removing an entry detaches the share: the matching access rule is removed, and the detach is idempotent. Each entry's `accessLevel` defaults to `READ_WRITE`. Caveat: managing per-share access rules directly on the share resource *and* attaching the same share instance-side here is unsupported — the share will report `OUT_OF_SYNC`.\n\n### Immutable fields (excluded from update)\n`location`, `sshKeyName`, and `group` are set only at creation and are not part of the update. In particular, placement-group (`group`) membership cannot change post-create. OpenStack/Nova server groups are immutable and there is deliberately no group `PUT`. The boot source is fixed at creation too: an instance booted from a volume keeps `image` null, so a `PUT` carrying an `image` or changing `userData` is rejected for it, since both require a rebuild from an image.\n\n### Destructive update (`userData`)\nChanging `targetSpec.userData` reinstalls the instance — a Nova rebuild on its current image — which wipes the root disk and all data on it. Semantics are tri-state: omitting the field (or sending `null`) keeps the current value unchanged, an empty string `\"\"` clears it, and any other value replaces it. Both the clear and the replace trigger the reinstall. An instance with no `image` (boot-from-volume) has nothing to rebuild onto, so a `userData` change on it is rejected with a `400 InvalidParameter`.\n\n### Optimistic concurrency (`checksum`)\nThe `checksum` guards against lost updates and is optional. When you send it, it must match the server-side value: if another request modified the instance since your last `GET`, the checksum no longer matches and the request is rejected with a checksum-mismatch error (`ChecksumMismatch`). Re-`GET` the instance and retry against the fresh state. When you omit it (or send an empty string), the check is skipped and the update is forced (last-write-wins).",
         "operationId": "editInstance",
         "parameters": [
           {
@@ -46249,6 +46305,341 @@
         ]
       }
     },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/multipartUpload": {
+      "get": {
+        "description": "Returns the multipart uploads in progress in the bucket, meaning those not yet completed or aborted.",
+        "operationId": "getBucketMultipartUploads",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUpload"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List multipart uploads",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/multipartUpload/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Starts uploading a large object in several parts. Returns the upload identifier used by the next calls.",
+        "operationId": "createBucketMultipartUpload",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUploadCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUpload"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Start a multipart upload",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/multipartUpload/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/multipartUpload/{id}": {
+      "get": {
+        "description": "Returns the details of a multipart upload in progress.",
+        "operationId": "getBucketMultipartUpload",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUpload"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  },
+                  "Client::NotFound::ResourceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ResourceDoesNotExist",
+                      "message": "Resource not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a multipart upload",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/multipartUpload/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
     "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object": {
       "get": {
         "description": "Returns the objects of the bucket. Filter by key prefix, and group keys with a delimiter.",
@@ -46710,6 +47101,1191 @@
         "x-iam-actions": [
           {
             "name": "publicCloudProject:apiovh:storage/object/bucket/object/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/copy": {
+      "post": {
+        "description": "Copies the object to another key or bucket, optionally in another storage class. The current version is copied unless a versionId is given in the body.",
+        "operationId": "copyBucketObject",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectCopy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.S3Object"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Copy an object",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Object Management@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/copy",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/multipartUpload": {
+      "get": {
+        "description": "Returns the multipart uploads in progress for the object.",
+        "operationId": "getBucketObjectMultipartUploads",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUpload"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List object multipart uploads",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/multipartUpload/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/multipartUpload/{id}": {
+      "delete": {
+        "description": "Stops the upload and deletes the parts already uploaded. No object is created.",
+        "operationId": "abortBucketObjectMultipartUpload",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Abort a multipart upload",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/multipartUpload/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the details of a multipart upload in progress for the object.",
+        "operationId": "getBucketObjectMultipartUpload",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUpload"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  },
+                  "Client::NotFound::ResourceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ResourceDoesNotExist",
+                      "message": "Resource not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an object multipart upload",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/multipartUpload/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/multipartUpload/{id}/parts": {
+      "get": {
+        "description": "Returns the parts already uploaded for a multipart upload.",
+        "operationId": "getBucketObjectMultipartUploadParts",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.MultipartUploadParts"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  },
+                  "Client::NotFound::ResourceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ResourceDoesNotExist",
+                      "message": "Resource not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List multipart upload parts",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Multipart Upload@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/multipartUpload/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/restore": {
+      "post": {
+        "description": "Makes an archived object readable again for a given number of days. Works whether or not versioning is enabled on the bucket. The current version is restored unless a versionId is given in the body.",
+        "operationId": "restoreBucketObject",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectRestore"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.S3Object"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Restore an archived object",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Object Management@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/restore",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/version": {
+      "get": {
+        "description": "Returns all versions of the object. Versioning must be enabled on the bucket at creation.",
+        "operationId": "getBucketObjectVersions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectVersion"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List object versions",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Object Management@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/version/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "versionId"
+      }
+    },
+    "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object/{key}/version/{versionId}": {
+      "delete": {
+        "description": "Permanently deletes one version of the object, without adding a delete marker.",
+        "operationId": "deleteBucketObjectVersion",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Version ID",
+            "in": "path",
+            "name": "versionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectVersion"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete an object version",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Object Management@@@140"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/version/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the metadata of one version of the object.",
+        "operationId": "getBucketObjectVersion",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Version ID",
+            "in": "path",
+            "name": "versionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectVersion"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an object version",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Object Management@@@120"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/version/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "versionId"
+      },
+      "put": {
+        "description": "Sets the retention period or the legal hold of one version of the object.",
+        "operationId": "editBucketObjectVersion",
+        "parameters": [
+          {
+            "description": "Bucket name",
+            "in": "path",
+            "name": "bucketName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Key",
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Version ID",
+            "in": "path",
+            "name": "versionId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.object.S3ObjectVersion"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BucketDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::BucketDoesNotExist",
+                      "message": "S3 bucket not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update object version lock or legal hold",
+        "tags": [
+          "Storage",
+          "Object"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Object Storage",
+            "Object Management@@@130"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:storage/object/bucket/object/version/edit",
             "required": true
           }
         ]
