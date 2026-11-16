@@ -1,0 +1,5598 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future.",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.Task": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskProgress": {
+        "description": "Detailed information about an asynchronous operation progress steps",
+        "properties": {
+          "name": {
+            "description": "Progress step name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current status of the progress step",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskStatusEnum": {
+        "description": "Current status of a task",
+        "enum": [
+          "DONE",
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.TaskWithInputs_map[managedCMS.TaskInputsEnum]any": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "inputs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/any"
+            },
+            "type": "object"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "inputs"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.LogKind": {
+        "description": "A kind of log a service can emit, which you can subscribe to and forward into a stream",
+        "properties": {
+          "additionalReturnedFields": {
+            "description": "List of additional log fields managed in this log kind",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "createdAt": {
+            "description": "Creation date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "displayName": {
+            "description": "Log kind display name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kindId": {
+            "description": "Identifier of the log kind",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Log kind name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscription": {
+        "description": "A live forwarding of one kind of log from a service into a Logs Data Platform stream",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Log kind name of this subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResource"
+              }
+            ],
+            "description": "Subscribed resource, where the logs come from",
+            "readOnly": true
+          },
+          "serviceName": {
+            "description": "Name of the destination log service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Identifier of the destination log stream",
+            "readOnly": true,
+            "type": "string"
+          },
+          "subscriptionId": {
+            "description": "Unique identifier of the subscription, used to change or stop the forwarding",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionCreation": {
+        "description": "Log subscription creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name to subscribe to",
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Identifier of the customer log stream",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "streamId"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResource": {
+        "description": "The service a log subscription collects its logs from",
+        "properties": {
+          "name": {
+            "description": "Name of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResponse": {
+        "description": "Asynchronous operation after subscribing or unsubscribing to a resource logs",
+        "properties": {
+          "operationId": {
+            "description": "Identifier of the operation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Operation owner's service name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogUrlCreation": {
+        "description": "Log temporary URL creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.TemporaryLogsLink": {
+        "description": "Temporary url information",
+        "properties": {
+          "expirationDate": {
+            "description": "Temporary url expiration date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "Temporary url",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "managedCMS.ApplicationPassword": {
+        "description": "Application password created on a website or a dashboard. The password is not stored and cannot be retrieved again.",
+        "properties": {
+          "login": {
+            "description": "Login of the user the application password belongs to",
+            "readOnly": true,
+            "type": "string"
+          },
+          "password": {
+            "description": "Application password to authenticate as `login` on the CMS API, returned only in this response",
+            "format": "password",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.Backup": {
+        "description": "Backup of a website, covering its files and its database, with its download links",
+        "properties": {
+          "databaseDownloadURL": {
+            "description": "URL to download the database of the backup, null while the backup is being created",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiresAt": {
+            "description": "Date after which the backup is deleted, null while the backup is being created",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "filesDownloadURL": {
+            "description": "URL to download the files of the backup, null while the backup is being created",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the backup",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sizeBytes": {
+            "description": "Size of the backup, in bytes, null while the backup is being created",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "startedAt": {
+            "description": "Date the backup was triggered at",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.BackupStatusEnum"
+              }
+            ],
+            "description": "Status of the backup",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.BackupTypeEnum"
+              }
+            ],
+            "description": "Whether the backup was taken automatically or requested by the customer",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.BackupStatusEnum": {
+        "description": "Status of a backup",
+        "enum": [
+          "CREATING",
+          "READY"
+        ],
+        "type": "string"
+      },
+      "managedCMS.BackupTypeEnum": {
+        "description": "How a backup was triggered",
+        "enum": [
+          "AUTOMATIC",
+          "MANUAL"
+        ],
+        "type": "string"
+      },
+      "managedCMS.CMSEnum": {
+        "description": "Available content management systems",
+        "enum": [
+          "WORDPRESS"
+        ],
+        "type": "string"
+      },
+      "managedCMS.CMSSpecific.WebsiteCreationTargetSpecCreation": {
+        "description": "Parameters specific to the chosen content management system",
+        "properties": {
+          "wordpress": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteCreationTargetSpecCreation"
+              }
+            ],
+            "description": "Specific parameters to create a WordPress website",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WebsiteImportCheckResult": {
+        "description": "Data specific to the website's content management system",
+        "properties": {
+          "wordpress": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteImportCheckResult"
+              }
+            ],
+            "description": "Data specific to a WordPress website import check",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WebsiteTargetSpecCreation": {
+        "description": "Parameters specific to the chosen content management system",
+        "properties": {
+          "wordpress": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteTargetSpecCreation"
+              }
+            ],
+            "description": "Specific parameters to create a WordPress website",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WebsiteTargetSpecImport": {
+        "description": "Data specific to the website's content management system",
+        "properties": {
+          "wordpress": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteTargetSpecImport"
+              }
+            ],
+            "description": "Data specific to a WordPress website import",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.LanguageEnum": {
+        "description": "Available languages for WordPress websites",
+        "enum": [
+          "de_DE",
+          "en_GB",
+          "en_US",
+          "es_ES",
+          "fr_CA",
+          "fr_FR",
+          "it_IT",
+          "pl_PL",
+          "pt_PT"
+        ],
+        "type": "string"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteCreationTargetSpecCreation": {
+        "description": "Part of target specification to create a WordPress website",
+        "properties": {
+          "language": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.LanguageEnum"
+              }
+            ],
+            "description": "Language to configure the website with",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteImportCheckResult": {
+        "description": "Data specific to a WordPress website import check",
+        "properties": {
+          "plugins": {
+            "description": "Plugins installed on the source website",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteImportPlugin"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "themes": {
+            "description": "Themes installed on the source website",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteImportTheme"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteImportPlugin": {
+        "description": "Information about a WordPress plugin",
+        "properties": {
+          "enabled": {
+            "description": "Whether the plugin is enabled or not",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the plugin",
+            "readOnly": true,
+            "type": "string"
+          },
+          "version": {
+            "description": "Version of the plugin",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteImportSelection": {
+        "description": "Selection of elements to import from a source WordPress website",
+        "properties": {
+          "comments": {
+            "description": "Import comments",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "media": {
+            "description": "Import medias",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "pages": {
+            "description": "Import pages",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "plugins": {
+            "description": "Plugins to import",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteImportPlugin"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "posts": {
+            "description": "Import posts",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "tags": {
+            "description": "Import tags, categories, etc.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "themes": {
+            "description": "Themes to import",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteImportTheme"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "users": {
+            "description": "Import users",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "wholeDatabase": {
+            "description": "Import the whole database",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteImportTheme": {
+        "description": "Information about a WordPress theme",
+        "properties": {
+          "active": {
+            "description": "Whether the theme is active or not",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the theme",
+            "readOnly": true,
+            "type": "string"
+          },
+          "version": {
+            "description": "Version of the theme",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteTargetSpecCreation": {
+        "description": "Part of target specification of a website describing current WordPress creation",
+        "properties": {
+          "language": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.LanguageEnum"
+              }
+            ],
+            "description": "Which language to configure on the website",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CMSSpecific.WordPress.WebsiteTargetSpecImport": {
+        "description": "Data specific to a WordPress website import",
+        "properties": {
+          "selection": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WordPress.WebsiteImportSelection"
+              }
+            ],
+            "description": "Selection of elements to import",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CustomerApproval": {
+        "description": "Customer approval given for an operation on a target resource",
+        "properties": {
+          "approvalCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CustomerApprovalCodeEnum"
+              }
+            ],
+            "description": "Code identifying the operation the customer approves",
+            "readOnly": true
+          },
+          "approved": {
+            "description": "Whether the customer approved the operation",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "createdAt": {
+            "description": "Date when the customer approval was registered",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the customer approval",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceId": {
+            "description": "Identifier of the resource the approval targets",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CustomerApprovalResourceTypeEnum"
+              }
+            ],
+            "description": "Type of the resource the approval targets",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.CustomerApprovalCodeEnum": {
+        "description": "Customer approval code enum",
+        "enum": [
+          "TECH_ACCESS_DISCLAIMER"
+        ],
+        "type": "string"
+      },
+      "managedCMS.CustomerApprovalPostPayload": {
+        "description": "Customer approval post payload",
+        "properties": {
+          "approvalCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CustomerApprovalCodeEnum"
+              }
+            ],
+            "description": "Code identifying the operation the customer approves"
+          },
+          "approved": {
+            "description": "Whether the customer approves the operation",
+            "type": "boolean"
+          },
+          "resourceId": {
+            "description": "Identifier of the resource the approval targets",
+            "type": "string"
+          },
+          "resourceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CustomerApprovalResourceTypeEnum"
+              }
+            ],
+            "description": "Type of the resource the approval targets"
+          }
+        },
+        "required": [
+          "approvalCode",
+          "approved",
+          "resourceId",
+          "resourceType"
+        ],
+        "type": "object"
+      },
+      "managedCMS.CustomerApprovalResourceTypeEnum": {
+        "description": "Customer approval resource type enum",
+        "enum": [
+          "RESOURCE"
+        ],
+        "type": "string"
+      },
+      "managedCMS.DashboardApplicationPasswordCreation": {
+        "description": "Body to create an application password on a dashboard of a service",
+        "properties": {
+          "cms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSEnum"
+              }
+            ],
+            "description": "CMS of the dashboard"
+          }
+        },
+        "required": [
+          "cms"
+        ],
+        "type": "object"
+      },
+      "managedCMS.Domain": {
+        "description": "A domain of a website",
+        "properties": {
+          "fqdn": {
+            "description": "Fully Qualified Domain Name of the domain",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.Language": {
+        "description": "A language a CMS can be configured with",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.LanguageEnum"
+              }
+            ],
+            "description": "Code to send when setting the language of a CMS",
+            "readOnly": true
+          },
+          "name": {
+            "description": "Name of the language as displayed in the interfaces",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.LanguageEnum": {
+        "description": "Available languages for websites",
+        "enum": [
+          "de_DE",
+          "en_GB",
+          "en_US",
+          "es_ES",
+          "fr_CA",
+          "fr_FR",
+          "it_IT",
+          "pl_PL",
+          "pt_PT"
+        ],
+        "type": "string"
+      },
+      "managedCMS.ResetTechnicalPasswordBody": {
+        "description": "Body to reset a technical (SFTP or PhpMyAdmin) password of a website",
+        "properties": {
+          "password": {
+            "description": "New password (9-30 alphanumeric characters, with at least one uppercase, one lowercase and one digit)",
+            "format": "password",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password"
+        ],
+        "type": "object"
+      },
+      "managedCMS.Service": {
+        "description": "A Managed CMS service",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceCurrentState"
+              }
+            ],
+            "description": "Current state of the service",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the service",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the service",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Service readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceCurrentState": {
+        "description": "Current state of a Managed CMS service",
+        "properties": {
+          "createdAt": {
+            "description": "Date of creation of the service",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dashboards": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceDashboards"
+              }
+            ],
+            "description": "URLs of the service's dashboards",
+            "readOnly": true
+          },
+          "plan": {
+            "description": "Plan of the subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quotas": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceQuotas"
+              }
+            ],
+            "description": "Information about the service's quotas",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceDashboards": {
+        "description": "URLs of a service's dashboards",
+        "properties": {
+          "wordpress": {
+            "description": "URL of the dashboard allowing to manage WordPress websites",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceDiskQuota": {
+        "description": "Information about a service's disk quota",
+        "properties": {
+          "additionalQuotaBytes": {
+            "description": "Disk quota offered by the service's disk quota add-on, if exists, in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "planQuotaBytes": {
+            "description": "Disk quota offered by the service's plan in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalQuotaBytes": {
+            "description": "Total disk quota of the service in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalUsageBytes": {
+            "description": "Total current disk usage of the service's websites in bytes",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceEditionBody": {
+        "description": "Body to edit a service",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceEditionTargetSpec"
+              }
+            ],
+            "description": "Target specification to edit a service"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceEditionTargetSpec": {
+        "description": "Target specification to edit a service",
+        "properties": {
+          "flushCDNDate": {
+            "description": "Modify this to trigger a flush of CDN of all websites attached to the service",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceQuotas": {
+        "description": "Information about a service's quotas",
+        "properties": {
+          "disk": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceDiskQuota"
+              }
+            ],
+            "description": "Information about the service's disk quota",
+            "readOnly": true
+          },
+          "visits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceVisitsQuota"
+              }
+            ],
+            "description": "Information about the service's visits quota",
+            "readOnly": true
+          },
+          "websites": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceWebsitesQuota"
+              }
+            ],
+            "description": "Information about the service's websites quota",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceVisitsQuota": {
+        "description": "Information about a service's visits quota",
+        "properties": {
+          "boosts": {
+            "description": "List of visits boost currently existing on the service",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.VisitsBoost"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "planQuota": {
+            "description": "Monthly visits quota offered by the service's plan",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalAdditionalQuota": {
+            "description": "Total additional monthly visits quota offered by the service's visits boosts",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalQuota": {
+            "description": "Total monthly visits quota of the service, including additional quota",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalUsage": {
+            "description": "Total visits on the service's websites during the current month",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceWebsitesQuota": {
+        "description": "Information about a service's websites quota",
+        "properties": {
+          "additionalQuota": {
+            "description": "Websites quota offered by the service's websites quota add-on, if exists",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "planQuota": {
+            "description": "Websites quota offered by the service's plan",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalQuota": {
+            "description": "Total websites quota of the service",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalUsage": {
+            "description": "Number of the websites currently existing on the service",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.ServiceWithIAM": {
+        "description": "A Managed CMS service",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests. Here, it represents the current target specification value.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.ServiceCurrentState"
+              }
+            ],
+            "description": "Current state of the service",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the service",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the service",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Service readiness in the system",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.TaskInputsEnum": {
+        "description": "Inputs which can be provided to a task",
+        "enum": [
+          "import.cmsSpecific.wordpress.selection"
+        ],
+        "type": "string"
+      },
+      "managedCMS.UpdateCurrentState": {
+        "description": "Current state of an update",
+        "properties": {
+          "cmsVersion": {
+            "description": "Target CMS version of the update",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "dryRun": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.UpdateCurrentStateDryRun"
+              }
+            ],
+            "description": "Current State of the dry run",
+            "nullable": true,
+            "readOnly": true
+          },
+          "plannedAt": {
+            "description": "Planned date for the version update",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "runtimeVersion": {
+            "description": "Target runtime version of the update",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.UpdateStatusEnum"
+              }
+            ],
+            "description": "Status of the update",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.UpdateCurrentStateDryRun": {
+        "description": "Current State of the dry run",
+        "properties": {
+          "date": {
+            "description": "Date of the dry run",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "description": "Message associated with the update, for example error or progress",
+            "readOnly": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "Temporary URL of the website clone in case of dry run failure",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.UpdateStatusEnum": {
+        "description": "Status of an update",
+        "enum": [
+          "TEST_DOING",
+          "TEST_DONE",
+          "TEST_FAILED",
+          "TEST_IMPOSSIBLE",
+          "UPDATE_DOING",
+          "UPDATE_DONE"
+        ],
+        "type": "string"
+      },
+      "managedCMS.UpdateTargetSpec": {
+        "description": "Target specification of an update",
+        "properties": {
+          "cmsVersion": {
+            "description": "Target CMS version of the update",
+            "nullable": true,
+            "type": "string"
+          },
+          "dryRun": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.UpdateTargetSpecDryRun"
+              }
+            ],
+            "description": "Target specification of the dry run",
+            "nullable": true
+          },
+          "plannedAt": {
+            "description": "Planned date for the version update",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "runtimeVersion": {
+            "description": "Target runtime version of the update",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.UpdateTargetSpecDryRun": {
+        "description": "Target specification to dry run a website update",
+        "properties": {
+          "date": {
+            "description": "Date of the dry run",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.VisitsBoost": {
+        "description": "Information about a visits boost",
+        "properties": {
+          "createdAt": {
+            "description": "Date of creation of the boost",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentAmount": {
+            "description": "Current remaining amount of visits offered by the boost",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "expiresAt": {
+            "description": "Date of expiration of the boost",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "initialAmount": {
+            "description": "Initial amount of visits offered by the boost",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.Website": {
+        "description": "Information about a website",
+        "properties": {
+          "checksum": {
+            "description": "Computed hash used to control concurrent modification requests",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCurrentState"
+              }
+            ],
+            "description": "Current state of the website",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Ongoing asynchronous tasks related to the website",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the website",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Website readiness in the system",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteTargetSpec"
+              }
+            ],
+            "description": "Target specification of the website",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteCreationBody": {
+        "description": "Body to create, import or clone a website",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCreationTargetSpec"
+              }
+            ],
+            "description": "Target specification of the website"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "managedCMS.WebsiteCreationTargetSpec": {
+        "description": "Target specification to create, import or clone a website",
+        "properties": {
+          "clone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCreationTargetSpecClone"
+              }
+            ],
+            "description": "Target specification to clone an existing website of the same service",
+            "nullable": true
+          },
+          "creation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCreationTargetSpecCreation"
+              }
+            ],
+            "description": "Target specification to create a website",
+            "nullable": true
+          },
+          "import": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCreationTargetSpecImport"
+              }
+            ],
+            "description": "Target specification to import a website",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteCreationTargetSpecClone": {
+        "description": "Part of target specification to clone a website",
+        "properties": {
+          "sourceWebsiteId": {
+            "description": "Identifier of the website to clone, which must belong to the same service",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "sourceWebsiteId"
+        ],
+        "type": "object"
+      },
+      "managedCMS.WebsiteCreationTargetSpecCreation": {
+        "description": "Part of target specification to create a website",
+        "properties": {
+          "adminLogin": {
+            "description": "Login to set when creating the administrator user",
+            "type": "string"
+          },
+          "adminPassword": {
+            "description": "Password to set when creating the administrator user",
+            "format": "password",
+            "type": "string"
+          },
+          "cms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSEnum"
+              }
+            ],
+            "description": "Which content management system to install"
+          },
+          "cmsSpecific": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WebsiteCreationTargetSpecCreation"
+              }
+            ],
+            "description": "Parameters specific to the chosen content management system",
+            "nullable": true
+          },
+          "phpVersion": {
+            "description": "Which PHP version to use, latest by default. The set grows as new PHP releases are supported: retrieve the current one with GET /managedCMS/reference/supportedPHPVersions.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "adminLogin",
+          "adminPassword",
+          "cms"
+        ],
+        "type": "object"
+      },
+      "managedCMS.WebsiteCreationTargetSpecImport": {
+        "description": "Part of target specification to import a website",
+        "properties": {
+          "adminLogin": {
+            "description": "Login of the source website's admin interface",
+            "type": "string"
+          },
+          "adminPassword": {
+            "description": "Password of the source website's admin interface",
+            "format": "password",
+            "type": "string"
+          },
+          "adminURL": {
+            "description": "URL of the source website's admin interface",
+            "type": "string"
+          },
+          "cms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSEnum"
+              }
+            ],
+            "description": "Content management system of the source website"
+          }
+        },
+        "required": [
+          "adminLogin",
+          "adminPassword",
+          "adminURL",
+          "cms"
+        ],
+        "type": "object"
+      },
+      "managedCMS.WebsiteCurrentState": {
+        "description": "Current state of a website",
+        "properties": {
+          "backups": {
+            "description": "Backups of the website, automatic and manual, being created or available, most recent first. Expired backups and backups being deleted are not listed. Download links are returned by the backupDownload route of the website. Null while the website is being created.",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.WebsiteCurrentStateBackup"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "cms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSEnum"
+              }
+            ],
+            "description": "Content management system of the website",
+            "nullable": true,
+            "readOnly": true
+          },
+          "cmsVersion": {
+            "description": "CMS version used by the website",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Date of creation of the website",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "databaseHost": {
+            "description": "Database hostname to connect to the website's database",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "databasePort": {
+            "description": "Database port to connect to the website's database",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "defaultFQDN": {
+            "description": "Default technical FQDN of the website",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "diskUsageBytes": {
+            "description": "Current disk usage of the website in bytes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "domains": {
+            "description": "Domains currently attached to the website, including the ones being detached",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.Domain"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "import": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCurrentStateImport"
+              }
+            ],
+            "description": "Information about the current website import, if exists",
+            "nullable": true,
+            "readOnly": true
+          },
+          "phpMyAdminURL": {
+            "description": "PhpMyAdmin URL to manage the website's database",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "phpMyAdminUsername": {
+            "description": "PhpMyAdmin login used to manage the website's database",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "phpVersion": {
+            "description": "PHP version used by the website",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "plannedUpdate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.UpdateCurrentState"
+              }
+            ],
+            "description": "Current state of the planned update on the website, if any",
+            "nullable": true,
+            "readOnly": true
+          },
+          "primaryFQDN": {
+            "description": "Primary FQDN of the website",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceId": {
+            "description": "Unique identifier of the service the website belongs to",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sftpHost": {
+            "description": "SFTP hostname to connect to the website's files",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "sftpPort": {
+            "description": "SFTP port to connect to the website's files",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sftpUsername": {
+            "description": "SFTP login used to connect to the website's files",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteCurrentStateBackup": {
+        "description": "Backup of a website, covering its files and its database",
+        "properties": {
+          "expiresAt": {
+            "description": "Date after which the backup is deleted, null while the backup is being created",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the backup",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "sizeBytes": {
+            "description": "Size of the backup, in bytes, null while the backup is being created",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "startedAt": {
+            "description": "Date the backup was triggered at",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.BackupStatusEnum"
+              }
+            ],
+            "description": "Status of the backup",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.BackupTypeEnum"
+              }
+            ],
+            "description": "Whether the backup was taken automatically or requested by the customer",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteCurrentStateImport": {
+        "description": "Current state of a website import",
+        "properties": {
+          "checkResult": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteImportCheckResult"
+              }
+            ],
+            "description": "Result of the import check",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteEditionBody": {
+        "description": "Body to edit a website",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteEditionTargetSpec"
+              }
+            ],
+            "description": "Target specification to edit a website"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteEditionTargetSpec": {
+        "description": "Target specification to edit a website",
+        "properties": {
+          "createBackupDate": {
+            "description": "Modify this to trigger a manual backup of the website, files and database. Cannot be combined with any other field.",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "deleteBackup": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteEditionTargetSpecDeleteBackup"
+              }
+            ],
+            "description": "Set this to delete a manual backup of the website. Automatic backups cannot be deleted. Cannot be combined with any other field.",
+            "nullable": true
+          },
+          "domains": {
+            "description": "Domains attached to the website",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.Domain"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "flushCDNDate": {
+            "description": "Modify this to trigger a flush of CDN of the website",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "phpMyAdminPassword": {
+            "description": "Set this to reset the website's PhpMyAdmin password (9-30 alphanumeric characters, with at least one uppercase, one lowercase and one digit)",
+            "format": "password",
+            "nullable": true,
+            "type": "string"
+          },
+          "plannedUpdate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.UpdateTargetSpec"
+              }
+            ],
+            "description": "Modify this to trigger an update on the website, if any",
+            "nullable": true
+          },
+          "primaryFQDN": {
+            "description": "Modify the primary FQDN of the website",
+            "nullable": true,
+            "type": "string"
+          },
+          "resetDatabasePasswordDate": {
+            "description": "Modify this to trigger a reset of the website's database password",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "restoreBackup": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteEditionTargetSpecRestoreBackup"
+              }
+            ],
+            "description": "Set this to restore a backup on the website, files and database together. Cannot be combined with any other field.",
+            "nullable": true
+          },
+          "sftpPassword": {
+            "description": "Set this to reset the website's SFTP password (9-30 alphanumeric characters, with at least one uppercase, one lowercase and one digit)",
+            "format": "password",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteEditionTargetSpecDeleteBackup": {
+        "description": "Part of target specification to delete a backup of a website",
+        "properties": {
+          "backupId": {
+            "description": "Identifier of the backup to delete, which must be a manual backup of this website",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "backupId"
+        ],
+        "type": "object"
+      },
+      "managedCMS.WebsiteEditionTargetSpecRestoreBackup": {
+        "description": "Part of target specification to restore a backup on a website",
+        "properties": {
+          "backupId": {
+            "description": "Identifier of the backup to restore, which must be a READY backup of this website",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "backupId"
+        ],
+        "type": "object"
+      },
+      "managedCMS.WebsiteImportCheckResult": {
+        "description": "Result of a website import check",
+        "properties": {
+          "cmsSpecific": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WebsiteImportCheckResult"
+              }
+            ],
+            "description": "Data specific to the website's content management system",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteTargetSpec": {
+        "description": "Target specification of a website",
+        "properties": {
+          "clone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteTargetSpecClone"
+              }
+            ],
+            "description": "Target specification of the clone this website originates from, if any",
+            "nullable": true,
+            "readOnly": true
+          },
+          "creation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteTargetSpecCreation"
+              }
+            ],
+            "description": "Target specification of the current website creation, if exists",
+            "nullable": true,
+            "readOnly": true
+          },
+          "domains": {
+            "description": "Domains targeted for the website: the ones already attached plus the ones being attached, excluding the ones being detached",
+            "items": {
+              "$ref": "#/components/schemas/managedCMS.Domain"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "import": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteTargetSpecImport"
+              }
+            ],
+            "description": "Target specification of the current website import, if exists",
+            "nullable": true,
+            "readOnly": true
+          },
+          "plannedUpdate": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.UpdateTargetSpec"
+              }
+            ],
+            "description": "Current state of the planned update on the website, if any",
+            "nullable": true,
+            "readOnly": true
+          },
+          "restoreBackup": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.WebsiteTargetSpecRestoreBackup"
+              }
+            ],
+            "description": "Backup being restored on the website, if any",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteTargetSpecClone": {
+        "description": "Part of target specification of a website describing the clone it originates from",
+        "properties": {
+          "sourceWebsiteId": {
+            "description": "Identifier of the website this one was cloned from",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteTargetSpecCreation": {
+        "description": "Part of target specification of a website describing current creation",
+        "properties": {
+          "adminLogin": {
+            "description": "Login to set when creating the administrator user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "cms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSEnum"
+              }
+            ],
+            "description": "Which content management system to install",
+            "readOnly": true
+          },
+          "cmsSpecific": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WebsiteTargetSpecCreation"
+              }
+            ],
+            "description": "Parameters specific to the chosen content management system",
+            "nullable": true,
+            "readOnly": true
+          },
+          "phpVersion": {
+            "description": "Which PHP version to use, latest by default. The set grows as new PHP releases are supported: retrieve the current one with GET /managedCMS/reference/supportedPHPVersions.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteTargetSpecImport": {
+        "description": "Part of target specification of a website describing current import",
+        "properties": {
+          "adminLogin": {
+            "description": "Login of the source website's admin interface",
+            "readOnly": true,
+            "type": "string"
+          },
+          "adminURL": {
+            "description": "URL of the source website's admin interface'",
+            "readOnly": true,
+            "type": "string"
+          },
+          "cms": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSEnum"
+              }
+            ],
+            "description": "Content management system of the source website",
+            "readOnly": true
+          },
+          "cmsSpecific": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/managedCMS.CMSSpecific.WebsiteTargetSpecImport"
+              }
+            ],
+            "description": "Data specific to the website's content management system",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "managedCMS.WebsiteTargetSpecRestoreBackup": {
+        "description": "Part of target specification of a website describing the backup being restored",
+        "properties": {
+          "backupId": {
+            "description": "Identifier of the backup being restored on the website",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/managedCMS/customerApproval": {
+      "get": {
+        "description": "Returns the customer approvals of the account. Filter them by approval code, resource type or resource ID.",
+        "operationId": "getAllManagedCmsCustomerApprovals",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Code identifying the operation the customer approves",
+            "in": "query",
+            "name": "approvalCode",
+            "schema": {
+              "$ref": "#/components/schemas/managedCMS.CustomerApprovalCodeEnum"
+            }
+          },
+          {
+            "description": "Identifier of the resource the approval targets",
+            "in": "query",
+            "name": "resourceId",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Type of the resource the approval targets",
+            "in": "query",
+            "name": "resourceType",
+            "schema": {
+              "$ref": "#/components/schemas/managedCMS.CustomerApprovalResourceTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/managedCMS.CustomerApproval"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List customer approvals",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:managedCMS/customerApproval/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Registers whether the customer approves an operation on a resource.",
+        "operationId": "createManagedCmsCustomerApproval",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.CustomerApprovalPostPayload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.CustomerApproval"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Register a customer approval",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:managedCMS/customerApproval/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/customerApproval/{customerApprovalId}": {
+      "get": {
+        "description": "Returns the approved operation, the target resource, the decision and the registration date.",
+        "operationId": "getManagedCmsCustomerApproval",
+        "parameters": [
+          {
+            "description": "Customer approval ID",
+            "in": "path",
+            "name": "customerApprovalId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.CustomerApproval"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a customer approval",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:managedCMS/customerApproval/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/managedCMS/reference/availableCMS": {
+      "get": {
+        "description": "Returns the content management systems a website can be created with.",
+        "operationId": "getManagedCmsAvailableCms",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/managedCMS.CMSEnum"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available CMS",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@20"
+          ]
+        ]
+      }
+    },
+    "/managedCMS/reference/availableLanguages": {
+      "get": {
+        "description": "Returns the languages a website can be configured with at creation, with their display name. Filter them by CMS.",
+        "operationId": "getManagedCmsAvailableLanguages",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "For which content management system",
+            "in": "query",
+            "name": "cms",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/managedCMS.CMSEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/managedCMS.Language"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available languages",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@30"
+          ]
+        ]
+      }
+    },
+    "/managedCMS/reference/supportedPHPVersions": {
+      "get": {
+        "description": "Returns the PHP versions a website can use. Filter them by CMS.",
+        "operationId": "getManagedCmsSupportedPhpVersions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "For which content management system",
+            "in": "query",
+            "name": "cms",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/managedCMS.CMSEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List supported PHP versions",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@40"
+          ]
+        ]
+      }
+    },
+    "/managedCMS/resource": {
+      "get": {
+        "description": "Returns the Managed CMS services of the account.",
+        "operationId": "getAllManagedCmsServices",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/managedCMS.ServiceWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List services",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}": {
+      "get": {
+        "description": "Returns the plan, dashboard URLs and disk, visits and websites quotas of the service, with its running tasks.",
+        "operationId": "getManagedCmsService",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.ServiceWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a service",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Updates the service. Set flushCDNDate to a new date to flush the CDN of all its websites.",
+        "operationId": "editManagedCmsService",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.ServiceEditionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::CurrentTaskAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::CurrentTaskAlreadyExists",
+                      "message": "A similar task is already running, please wait for it to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a service",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/dashboard/applicationPassword": {
+      "post": {
+        "description": "Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration.",
+        "operationId": "createManagedCmsDashboardApplicationPassword",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.DashboardApplicationPasswordCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.ApplicationPassword"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::DashboardNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::DashboardNotFound",
+                      "message": "Service dashboard was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create an application password on a dashboard of the service",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:dashboard/applicationPassword/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/flushCDN": {
+      "post": {
+        "description": "Flushes the CDN cache of all the websites of the service and returns the task. Fails if a task is already running on the service.",
+        "operationId": "flushManagedCmsServiceCdn",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.CurrentTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::CurrentTaskAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::CurrentTaskAlreadyExists",
+                      "message": "A similar task is already running, please wait for it to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Flush the CDN of all websites",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:cdn/flush",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/log/kind": {
+      "get": {
+        "description": "Returns the names of the log kinds the service emits, which can be forwarded to a stream.",
+        "operationId": "getAllManagedCmsLogKinds",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dbaas.logs.LogKind"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List log kinds",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/kind/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/managedCMS/resource/{serviceId}/log/kind/{name}": {
+      "get": {
+        "description": "Returns a log kind and the additional fields its logs carry.",
+        "operationId": "getManagedCmsLogKind",
+        "parameters": [
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogKind"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log kind",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/kind/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/managedCMS/resource/{serviceId}/log/subscription": {
+      "get": {
+        "description": "Returns the identifiers of the log subscriptions of the service. Filter them by log kind with the kind parameter.",
+        "operationId": "getAllManagedCmsLogSubscriptions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on a specific kind, for example access",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dbaas.logs.LogSubscription"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List log subscriptions",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/subscription/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "subscriptionId"
+      },
+      "post": {
+        "description": "Forwards the logs of one kind to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the operation identifier.",
+        "operationId": "createManagedCmsLogSubscription",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a log subscription",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/subscription/create",
+            "required": true
+          },
+          {
+            "description": "Required on the targeted LDP service",
+            "name": "ldp:apiovh:output/graylog/stream/forwardTo",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/log/subscription/{subscriptionId}": {
+      "delete": {
+        "description": "Stops forwarding logs to the stream. The deletion runs asynchronously and the response returns the operation identifier.",
+        "operationId": "deleteManagedCmsLogSubscription",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a log subscription",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/subscription/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the log kind and the destination stream of a subscription.",
+        "operationId": "getManagedCmsLogSubscription",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscription"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log subscription",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/subscription/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "subscriptionId"
+      }
+    },
+    "/managedCMS/resource/{serviceId}/log/url": {
+      "post": {
+        "description": "Generates a temporary URL to read the logs of one kind. Returns the URL and its expiration date.",
+        "operationId": "createManagedCmsLogUrl",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogUrlCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.TemporaryLogsLink"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Generate a temporary log URL",
+        "tags": [
+          "Observability"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Observability@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:log/url/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/task": {
+      "get": {
+        "description": "Returns the current and recent tasks of the service.",
+        "operationId": "getAllManagedCmsTasks",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List tasks",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Operations@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/managedCMS/resource/{serviceId}/task/{taskId}": {
+      "get": {
+        "description": "Returns the details and status of the task.",
+        "operationId": "getManagedCmsTask",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::TaskNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::TaskNotFound",
+                      "message": "This task was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Operations@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Sends the input a task waits for. For a WordPress import, sends the elements to import: content, users, plugins, themes or the whole database. At least one active theme must be selected.",
+        "operationId": "editManagedCmsTask",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/common.TaskWithInputs_map[managedCMS.TaskInputsEnum]any"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::IncompatibleArguments": {
+                    "value": {
+                      "class": "Client::BadRequest::IncompatibleArguments",
+                      "message": "Some of the parameters you provided are incompatible with each other"
+                    }
+                  },
+                  "Client::BadRequest::NoActiveThemeSelected": {
+                    "value": {
+                      "class": "Client::BadRequest::NoActiveThemeSelected",
+                      "message": "At least one theme must be active in your selection of elements to import"
+                    }
+                  },
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Provide task input",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "Operations@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:task/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website": {
+      "get": {
+        "description": "Returns the websites of the service.",
+        "operationId": "getAllManagedCmsWebsites",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/managedCMS.Website"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List websites",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates a WordPress website, imports one from its admin URL and credentials, or clones a website of the same service. The admin login of a created website must be an email address. Creation is asynchronous: follow its task in currentTasks.",
+        "operationId": "createManagedCmsWebsite",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.WebsiteCreationBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::CreationAdminLoginMustBeEmail": {
+                    "value": {
+                      "class": "Client::BadRequest::CreationAdminLoginMustBeEmail",
+                      "message": "The admin login must be an email address"
+                    }
+                  },
+                  "Client::BadRequest::IncompatibleArguments": {
+                    "value": {
+                      "class": "Client::BadRequest::IncompatibleArguments",
+                      "message": "Some of the parameters you provided are incompatible with each other"
+                    }
+                  },
+                  "Client::BadRequest::InvalidImportAdminURL": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidImportAdminURL",
+                      "message": "The URL of the source website's admin interface you provided is not a valid URL"
+                    }
+                  },
+                  "Client::BadRequest::InvalidPHPVersion": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidPHPVersion",
+                      "message": "The PHP version you provided is not supported, retrieve the current list with GET /managedCMS/reference/supportedPHPVersions before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WebsitesQuotaReached": {
+                    "value": {
+                      "class": "Client::BadRequest::WebsitesQuotaReached",
+                      "message": "You reached the maximum quota of websites that you can create on this service, please upgrade or order an add-on before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}": {
+      "delete": {
+        "description": "Permanently deletes the website, with its files and database.",
+        "operationId": "deleteManagedCmsWebsite",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the CMS and PHP versions, domains, SFTP and database access, disk usage and planned update of the website.",
+        "operationId": "getManagedCmsWebsite",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the domains, primary FQDN or planned update of the website. It can also flush its CDN, or reset its database, SFTP or PhpMyAdmin password.",
+        "operationId": "editManagedCmsWebsite",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.WebsiteEditionBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.Website"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::AutomaticBackupNotDeletable": {
+                    "value": {
+                      "class": "Client::BadRequest::AutomaticBackupNotDeletable",
+                      "message": "Automatic backups cannot be deleted, only manual backups can"
+                    }
+                  },
+                  "Client::BadRequest::DiskQuotaReached": {
+                    "value": {
+                      "class": "Client::BadRequest::DiskQuotaReached",
+                      "message": "There is not enough disk space left on the service to restore this backup, please free some space before retrying"
+                    }
+                  },
+                  "Client::BadRequest::IncompatibleArguments": {
+                    "value": {
+                      "class": "Client::BadRequest::IncompatibleArguments",
+                      "message": "Some of the parameters you provided are incompatible with each other"
+                    }
+                  },
+                  "Client::BadRequest::WrongBackupStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongBackupStatus",
+                      "message": "The backup is not in a suitable status to perform this action, please wait for its creation to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BackupNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::BackupNotFound",
+                      "message": "This backup was not found"
+                    }
+                  },
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::CurrentTaskAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::CurrentTaskAlreadyExists",
+                      "message": "A similar task is already running, please wait for it to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/applicationPassword": {
+      "post": {
+        "description": "Each call creates a new application password on the existing administrator user. The previous ones stay valid. They can be revoked from the CMS administration.",
+        "operationId": "createManagedCmsWebsiteApplicationPassword",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.ApplicationPassword"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create an application password on the website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@100"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/applicationPassword/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/backupDownload": {
+      "get": {
+        "description": "Returns a backup of the website with its download links, one for its files and one for its database, available once the backup is READY. Backups are listed in the current state of the website.",
+        "operationId": "getManagedCmsWebsiteBackupDownload",
+        "parameters": [
+          {
+            "description": "Identifier of the backup, as listed in the current state of the website",
+            "in": "query",
+            "name": "backupId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/managedCMS.Backup"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::BackupNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::BackupNotFound",
+                      "message": "This backup was not found"
+                    }
+                  },
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the download links of a backup of a website",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@85"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/backup/download",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/flushCDN": {
+      "post": {
+        "description": "Flushes the CDN cache of the website and returns the task.",
+        "operationId": "flushManagedCmsWebsiteCdn",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.CurrentTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::CurrentTaskAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::CurrentTaskAlreadyExists",
+                      "message": "A similar task is already running, please wait for it to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Flush the website CDN",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/cdn/flush",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/resetDatabasePassword": {
+      "post": {
+        "description": "Generates a new database password and sets it on the database and in the WordPress configuration. Use it to revoke a leaked password: the new password is not returned.",
+        "operationId": "resetManagedCmsWebsiteDatabasePassword",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.CurrentTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset the database password",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/database/resetPassword",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/resetPhpMyAdminPassword": {
+      "post": {
+        "description": "Sets a new PhpMyAdmin password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit.",
+        "operationId": "resetManagedCmsWebsitePhpMyAdminPassword",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.ResetTechnicalPasswordBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.CurrentTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset the PhpMyAdmin password",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/phpMyAdmin/resetPassword",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/resetSftpPassword": {
+      "post": {
+        "description": "Sets a new SFTP password for the website and returns the task. The password needs 9 to 30 alphanumeric characters, with at least one uppercase letter, one lowercase letter and one digit.",
+        "operationId": "resetManagedCmsWebsiteSftpPassword",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/managedCMS.ResetTechnicalPasswordBody"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.CurrentTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset the SFTP password",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/sftp/resetPassword",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/managedCMS/resource/{serviceId}/website/{websiteId}/snapshot": {
+      "post": {
+        "description": "Exports a full backup of the website, files and database, and returns the task. The download links are sent by email.",
+        "operationId": "createManagedCmsWebsiteSnapshot",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Website ID",
+            "in": "path",
+            "name": "websiteId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.CurrentTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::WrongServiceStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongServiceStatus",
+                      "message": "The service is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  },
+                  "Client::BadRequest::WrongWebsiteStatus": {
+                    "value": {
+                      "class": "Client::BadRequest::WrongWebsiteStatus",
+                      "message": "The website is not in a suitable status to perform this action, please wait for other on-going tasks to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::WebsiteNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::WebsiteNotFound",
+                      "message": "This website was not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::CurrentTaskAlreadyExists": {
+                    "value": {
+                      "class": "Client::Conflict::CurrentTaskAlreadyExists",
+                      "message": "A similar task is already running, please wait for it to be finished before retrying"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Export a website backup",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Alpha version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Managed WordPress",
+            "My sites@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "managedCMS:apiovh:website/snapshot/create",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Missing description",
+      "name": "Observability",
+      "x-tag-expanded": false
+    }
+  ]
+}

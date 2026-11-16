@@ -1,0 +1,3529 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "connectivity.OperatorEnum": {
+        "description": "Operator",
+        "enum": [
+          "AXIONE",
+          "BOUYGUES",
+          "KOSC",
+          "ORANGE",
+          "OVH",
+          "SFR"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.ActivationTypeEnum": {
+        "description": "Activation type, for copper only",
+        "enum": [
+          "activate",
+          "create",
+          "createNeighbour"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.Address": {
+        "description": "Address",
+        "properties": {
+          "building": {
+            "description": "Name of the building, if any",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "city": {
+            "description": "City name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "door": {
+            "description": "Identifier of the door, if any",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "floor": {
+            "description": "Identifier of the floor, if any",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "housingComplex": {
+            "description": "Name of the housing complex, if any",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "inseeCode": {
+            "description": "INSEE code",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ownerName": {
+            "description": "Owner name, this information can be restricted",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "stairs": {
+            "description": "Identifier of the stair, if any",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Street code, an unique identifier of the street, hidden for unlisted number",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetName": {
+            "description": "Street name, hidden for unlisted number",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number, usually a number and an indication if applicable (B for bis, T for ter, etc...) and hidden for unlisted number",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "zipCode": {
+            "description": "ZIP code",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.AddressWithCoordinates": {
+        "description": "Address with GPS coordinates",
+        "properties": {
+          "buildingName": {
+            "description": "Building name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "buildingReference": {
+            "description": "Building reference",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "city": {
+            "description": "City name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "distance": {
+            "description": "Distance from original source, if applicable",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "inseeCode": {
+            "description": "INSEE code",
+            "readOnly": true,
+            "type": "string"
+          },
+          "latitude": {
+            "description": "Latitude",
+            "readOnly": true,
+            "type": "string"
+          },
+          "longitude": {
+            "description": "Longitude",
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Street code, an unique identifier of the street",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetName": {
+            "description": "Street name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number, usually a number and an indication if applicable (B for bis, T for ter, etc...) and hidden for unlisted number",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "zipCode": {
+            "description": "ZIP code",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.Building": {
+        "description": "Details of a Building",
+        "properties": {
+          "name": {
+            "description": "Building name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "nro": {
+            "description": "Building NRO (Optical main distribution frame)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "reference": {
+            "description": "Identifier which refer to a building uniquely",
+            "readOnly": true,
+            "type": "string"
+          },
+          "stairs": {
+            "description": "Stairs for this building",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.BuildingStair"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.BuildingTypeEnum"
+              }
+            ],
+            "description": "Building type",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.BuildingStair": {
+        "description": "Stair details of a Building",
+        "properties": {
+          "floors": {
+            "description": "List of floor indentifier, \"_NA_\" if no identifier is available",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "stair": {
+            "description": "Stair identifier, \"_NA_\" if no identifier is available",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.BuildingTypeEnum": {
+        "description": "Building type",
+        "enum": [
+          "BUILDING",
+          "HOUSE"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.City": {
+        "description": "Represent a city",
+        "properties": {
+          "city": {
+            "description": "Name of the city",
+            "readOnly": true,
+            "type": "string"
+          },
+          "inseeCode": {
+            "description": "INSEE code of the city",
+            "readOnly": true,
+            "type": "string"
+          },
+          "locality": {
+            "description": "Locality (subset of a city)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "zipCode": {
+            "description": "Zip code of the city",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.CopperInfo": {
+        "description": "Copper information",
+        "properties": {
+          "availablePairs": {
+            "description": "Number of available pairs. This is given only for an eligibility test.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "maxAvailablePairs": {
+            "description": "Number of maximun available pairs using desaturation. This is given only for an eligibility test.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "nra": {
+            "description": "NRA (\"Nœud de raccordement abonné\" in french) is an identifier of the building where is the Main Distribution Frames for the copper line. This is given only for an eligibility test.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "sectionsLengths": {
+            "description": "Sections lengths of the copper line. This is given only for an eligibility test.",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.SectionLength"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.LineStatusEnum"
+              }
+            ],
+            "description": "Line status",
+            "readOnly": true
+          },
+          "underConstruction": {
+            "description": "Is the line under construction ? This is given only for an eligibility test.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "unlistedNumber": {
+            "description": "Is the number unlisted ? (\"sur liste rouge\" in french)",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.EligibilityRecall": {
+        "description": "Eligibility recall",
+        "properties": {
+          "completed": {
+            "description": "Is the recall completed ?",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "completedDate": {
+            "description": "Completed date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "creationDate": {
+            "description": "Creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "customer": {
+            "description": "customer ID",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dedicatedfiberRequest": {
+            "description": "Check for Dedicated Fiber FTTO/FTTE eligibility ?",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "profiberRequest": {
+            "description": "Check for Pro Fiber FTTH eligibility ?",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "reference": {
+            "description": "Reference",
+            "readOnly": true,
+            "type": "string"
+          },
+          "referenceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.ReferenceTypeEnum"
+              }
+            ],
+            "description": "Reference type",
+            "readOnly": true
+          },
+          "updatedDate": {
+            "description": "Updated date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.EligibilityRecall.post": {
+        "description": "Eligibility recall POST request body",
+        "properties": {
+          "dedicatedfiberRequest": {
+            "description": "Check for Dedicated Fiber FTTO/FTTE eligibility ?",
+            "type": "boolean"
+          },
+          "profiberRequest": {
+            "description": "Check for Pro Fiber FTTH eligibility ?",
+            "type": "boolean"
+          },
+          "reference": {
+            "description": "Reference",
+            "type": "string"
+          },
+          "referenceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.ReferenceTypeEnum"
+              }
+            ],
+            "description": "Reference type"
+          }
+        },
+        "required": [
+          "reference",
+          "referenceType"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.EligibilityTest": {
+        "description": "Eligibility test results",
+        "properties": {
+          "eligibilityReference": {
+            "description": "Eligibility unique reference",
+            "readOnly": true,
+            "type": "string"
+          },
+          "endpoint": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.Endpoint"
+              }
+            ],
+            "description": "Endpoint information",
+            "readOnly": true
+          },
+          "offers": {
+            "description": "Offers information",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Offer"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.Endpoint": {
+        "description": "Endpoint information",
+        "properties": {
+          "address": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.Address"
+              }
+            ],
+            "description": "Address",
+            "nullable": true,
+            "readOnly": true
+          },
+          "copperInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.CopperInfo"
+              }
+            ],
+            "description": "Copper information",
+            "nullable": true,
+            "readOnly": true
+          },
+          "fiberInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.FiberInfo"
+              }
+            ],
+            "description": "Fiber information",
+            "nullable": true,
+            "readOnly": true
+          },
+          "portability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.Portability"
+              }
+            ],
+            "description": "Portability details of the line number",
+            "nullable": true,
+            "readOnly": true
+          },
+          "reference": {
+            "description": "Reference of the endpoint",
+            "readOnly": true,
+            "type": "string"
+          },
+          "referenceType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.EndpointReferenceTypeEnum"
+              }
+            ],
+            "description": "Endpoint reference type",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.EndpointReferenceTypeEnum": {
+        "description": "Endpoint reference type",
+        "enum": [
+          "address",
+          "building",
+          "hexacle",
+          "lineNumber",
+          "otp"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.FiberInfo": {
+        "description": "Fiber information",
+        "properties": {
+          "buildingName": {
+            "description": "Building name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "buildingReference": {
+            "description": "Building unique identifier",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "buildingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.BuildingTypeEnum"
+              }
+            ],
+            "description": "Building type",
+            "readOnly": true
+          },
+          "latitude": {
+            "description": "Latitude",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "longitude": {
+            "description": "Longitude",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "nro": {
+            "description": "NRO (\"Nœud de raccordement optique\" in french) is an identifier of the building where is the Optical Distribution Frame (ODF) of the fiber",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "operatorCode": {
+            "description": "Operator code",
+            "readOnly": true,
+            "type": "string"
+          },
+          "operatorName": {
+            "description": "Operator name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "pmReference": {
+            "description": "Reference of the mutualisation point (PM)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.InstallationTypeEnum": {
+        "description": "Installation type, for fiber only",
+        "enum": [
+          "activate",
+          "activate_undefined",
+          "create",
+          "multiOtp"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.Line": {
+        "description": "Copper line details",
+        "properties": {
+          "address": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.Address"
+              }
+            ],
+            "description": "Address",
+            "readOnly": true
+          },
+          "copperInfo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.CopperInfo"
+              }
+            ],
+            "description": "Copper information",
+            "readOnly": true
+          },
+          "lineNumber": {
+            "description": "Line number",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.LineStatusEnum": {
+        "description": "Line status",
+        "enum": [
+          "active",
+          "inactive"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.MeetingCapacities": {
+        "description": "Represents meeting booking options",
+        "properties": {
+          "eRdv": {
+            "description": "Whether or not it is possible to book a meeting online",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "phoneCall": {
+            "description": "Whether or not it is possible to be be called by phone to book a meeting",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.MeetingSlot": {
+        "description": "Represents a time slot for a meeting",
+        "properties": {
+          "endDate": {
+            "description": "End date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "slotId": {
+            "description": "Represent a meeting id for a fiber collect operator",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "startDate": {
+            "description": "Start date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "uiCode": {
+            "description": "An opaque string that represents an intervention unit",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.Meetings": {
+        "description": "List of available meeting time slots",
+        "properties": {
+          "canBookFakeMeeting": {
+            "description": "Whether or not it is possible to book a fake meeting",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "capacities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.MeetingCapacities"
+              }
+            ],
+            "description": "Represents meeting booking options",
+            "readOnly": true
+          },
+          "meetingSlots": {
+            "description": "A time slot",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.MeetingSlot"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.Message": {
+        "description": "Message",
+        "properties": {
+          "availabilityDate": {
+            "description": "Availability date of the offer (if code of non eligibility is COPPER_NOT_YET_AVAILABLE, FIBER_NOT_YET_AVAILABLE or PRODUCT_NOT_YET_AVAILABLE)",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.MessageCodeEnum"
+              }
+            ],
+            "description": "Message codes",
+            "readOnly": true
+          },
+          "message": {
+            "description": "Message",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.MessageCodeEnum": {
+        "description": "Message codes",
+        "enum": [
+          "2006",
+          "2011",
+          "2102",
+          "2103",
+          "2104",
+          "2105",
+          "3009",
+          "3011",
+          "3012",
+          "3013",
+          "3014",
+          "3031",
+          "3040",
+          "3041",
+          "3043",
+          "3044",
+          "3045",
+          "3046",
+          "3047",
+          "3048",
+          "3049",
+          "ATTENUATION_LIMIT",
+          "COMPATIBILITY_CHECK",
+          "COPPER_NOT_AVAILABLE",
+          "COPPER_NOT_YET_AVAILABLE",
+          "DELAY_30",
+          "DELAY_7",
+          "EXTERNAL_WS_UNREACHABLE",
+          "FIBER_NOT_AVAILABLE",
+          "FIBER_NOT_DEPLOYED_IN_BUILDING",
+          "FIBER_NOT_YET_AVAILABLE",
+          "FIBER_NOT_YET_DEPLOYED",
+          "INCOMPATIBLE_LOCAL_LOOP",
+          "NETWORK_SATURATED",
+          "ON_QUOTATION",
+          "OTP_NOT_CONNECTABLE",
+          "OTP_NOT_MARKETABLE",
+          "PAIRS_SATURATION",
+          "PRODUCT_NOT_AVAILABLE",
+          "PRODUCT_NOT_YET_AVAILABLE",
+          "TOO_MUCH_ATTENUATION",
+          "UNCERTAIN_DATA"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.Offer": {
+        "description": "Offer",
+        "properties": {
+          "eligibility": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.OfferEligibility"
+              }
+            ],
+            "description": "Offer eligibility",
+            "readOnly": true
+          },
+          "product": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.OfferProduct"
+              }
+            ],
+            "description": "Offer product",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.OfferEligibility": {
+        "description": "Offer eligibility",
+        "properties": {
+          "activationTypes": {
+            "description": "Activation type list, for copper only",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.ActivationTypeEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "eligible": {
+            "description": "Is the endpoint eligible to this offer ?",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "estimatedDownloadRate": {
+            "description": "Estimated download rate, for copper and non guaranteed offers only",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "estimatedUploadRate": {
+            "description": "Estimated upload rate, for copper and non guaranteed offers only",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "multiOtp": {
+            "description": "Is eligible to multiple Optical Termination Points (OTP) ? For fiber only",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "reasons": {
+            "description": "Reasons when not eligible, if any",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Message"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "underConditions": {
+            "description": "Warnings to consider when eligible, if any",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Message"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.OfferProduct": {
+        "description": "Offer product",
+        "properties": {
+          "code": {
+            "description": "Product code, an unique identifier for the product",
+            "readOnly": true,
+            "type": "string"
+          },
+          "downloadRate": {
+            "description": "Download rate in Mb",
+            "readOnly": true,
+            "type": "number"
+          },
+          "grt": {
+            "description": "GRT (Guaranteed Restoration Time) available list",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "guaranteed": {
+            "description": "Is the rates guaranteed ?",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "operator": {
+            "description": "Offer product provider",
+            "readOnly": true,
+            "type": "string"
+          },
+          "pairs": {
+            "description": "Number of copper pairs required, for copper only",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "provider": {
+            "description": "Offer product provider",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.OfferProductTypeEnum"
+              }
+            ],
+            "description": "Offer product type",
+            "readOnly": true
+          },
+          "unbundlingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.OfferProductUnbundlingTypeEnum"
+              }
+            ],
+            "description": "Offer product unbundling type",
+            "nullable": true,
+            "readOnly": true
+          },
+          "uploadRate": {
+            "description": "Upload rate in Mb",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.OfferProductTypeEnum": {
+        "description": "Offer product type",
+        "enum": [
+          "ADSL",
+          "FTTE",
+          "FTTH",
+          "FTTO",
+          "SDSL",
+          "VDSL"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.OfferProductUnbundlingTypeEnum": {
+        "description": "Offer product unbundling type",
+        "enum": [
+          "full",
+          "partial"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.Portability": {
+        "description": "Portability details of the line number",
+        "properties": {
+          "eligibility": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.PortabilityEligibility"
+              }
+            ],
+            "description": "Portability eligibility",
+            "readOnly": true
+          },
+          "quarantineEndDate": {
+            "description": "Date of the end of quarantine, if any",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.PortabilityTypeEnum"
+              }
+            ],
+            "description": "Portability type",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.PortabilityEligibility": {
+        "description": "Portability eligibility",
+        "properties": {
+          "eligible": {
+            "description": "Is the portability eligible for this line ?",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "reasons": {
+            "description": "Reasons when not eligible, if any",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Message"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "underConditions": {
+            "description": "Warnings to consider when eligible, if any",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Message"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.PortabilityTypeEnum": {
+        "description": "Portability type",
+        "enum": [
+          "portin",
+          "portinback",
+          "portout",
+          "subsequent",
+          "subsquentportin"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.ProductFamilyEnum": {
+        "description": "Product family to scope eligibility (defaults to ISP)",
+        "enum": [
+          "ISP",
+          "OCC"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.ReferenceTypeEnum": {
+        "description": "Reference type",
+        "enum": [
+          "address",
+          "building"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.SectionLength": {
+        "description": "Section length of a copper line",
+        "properties": {
+          "diameter": {
+            "description": "Diameter in millimeters of the copper line section",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "length": {
+            "description": "Lenght in meters of the copper line section",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.Street": {
+        "description": "Details of a street",
+        "properties": {
+          "streetAltCode": {
+            "description": "Street alternative code, a possible alternative identifier of the street",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Street code, an unique identifier of the street",
+            "readOnly": true,
+            "type": "string"
+          },
+          "streetName": {
+            "description": "Street name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.StreetNumberDetails": {
+        "description": "Details of a street number struct",
+        "properties": {
+          "hexacle": {
+            "description": "Hexacle is a French unique identifier of the address",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "Street number",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.TechnicalVisitTypeEnum": {
+        "description": "Technical Visit type",
+        "enum": [
+          "complex",
+          "simple"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.search.Cities": {
+        "description": "Search cities",
+        "properties": {
+          "zipCode": {
+            "description": "Zip code",
+            "type": "string"
+          }
+        },
+        "required": [
+          "zipCode"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.addresses.post": {
+        "description": "connectivity.eligibility.search.addresses.post",
+        "properties": {
+          "distance": {
+            "description": "Distance in meters to search for from initial location (default is 10 meters)",
+            "type": "integer"
+          },
+          "latitude": {
+            "description": "Latitude",
+            "type": "string"
+          },
+          "longitude": {
+            "description": "Longitude",
+            "type": "string"
+          }
+        },
+        "required": [
+          "latitude",
+          "longitude"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.buildingDetails.post": {
+        "description": "Building details",
+        "properties": {
+          "building": {
+            "description": "Building identifier, that can be found using /connectivity/eligibility/search/building* methods",
+            "type": "string"
+          },
+          "forceProvider": {
+            "description": "If possible, force to use a particular provider repository",
+            "type": "string"
+          }
+        },
+        "required": [
+          "building"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.buildings.post": {
+        "description": "connectivity.eligibility.search.buildings.post",
+        "properties": {
+          "hexacle": {
+            "description": "Hexacle is a French unique identifier of the address (you can get it with POST /connectivity/eligibility/search/streetNumbers/details)",
+            "type": "string"
+          },
+          "streetAltCode": {
+            "description": "A possible alternative identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Unique identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.search.buildingsByLine.post": {
+        "description": "connectivity.eligibility.search.buildingsByLine.post",
+        "properties": {
+          "lineNumber": {
+            "description": "Line number",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.LineStatusEnum"
+              }
+            ],
+            "description": "Line status"
+          }
+        },
+        "required": [
+          "lineNumber",
+          "status"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.lines.post": {
+        "description": "connectivity.eligibility.search.lines.post",
+        "properties": {
+          "ownerName": {
+            "description": "Owner name, at least the first three chars",
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Street code, that can be found using /connectivity/eligibility/search/streets method",
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number, that can be found using /connectivity/eligibility/search/streetNumbers method",
+            "type": "string"
+          }
+        },
+        "required": [
+          "streetCode",
+          "streetNumber"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.meetings.post": {
+        "description": "connectivity.eligibility.search.meetings.post",
+        "properties": {
+          "eligibilityReference": {
+            "description": "Eligibility test reference",
+            "type": "string"
+          },
+          "installationType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.InstallationTypeEnum"
+              }
+            ],
+            "description": "Installation type, for fiber only"
+          },
+          "otp": {
+            "description": "Fill in this field with your OTP reference if you have one",
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Offer plan code",
+            "type": "string"
+          },
+          "productCode": {
+            "description": "Choosen offer product code",
+            "type": "string"
+          },
+          "siteCompanyName": {
+            "description": "Site company name, please use the name and firstname for an individual",
+            "type": "string"
+          },
+          "technicalVisit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.TechnicalVisitTypeEnum"
+              }
+            ],
+            "description": "Special case to ask a technical visit on Fiber installation"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.OfferProductTypeEnum"
+              }
+            ],
+            "description": "Offer product type"
+          },
+          "unbundlingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.OfferProductUnbundlingTypeEnum"
+              }
+            ],
+            "description": "Offer product unbundling type"
+          }
+        },
+        "required": [
+          "eligibilityReference"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.streetNumbers.details.post": {
+        "description": "connectivity.eligibility.search.streetNumbers.details.post",
+        "properties": {
+          "streetAltCode": {
+            "description": "Street alternative code, a possible alternative identifier of the street",
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Street code, an unique identifier of the street",
+            "type": "string"
+          }
+        },
+        "required": [
+          "streetCode"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.streetNumbers.post": {
+        "description": "connectivity.eligibility.search.streetNumbers.post",
+        "properties": {
+          "streetAltCode": {
+            "description": "Street alternative code, a possible alternative identifier of the street",
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Street code, an unique identifier of the street",
+            "type": "string"
+          }
+        },
+        "required": [
+          "streetCode"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.search.streets.post": {
+        "description": "connectivity.eligibility.search.streets.post",
+        "properties": {
+          "inseeCode": {
+            "description": "French INSEE identifier (you can get it with POST /connectivity/eligibility/search/cities)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "inseeCode"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.test.address.partners.post": {
+        "description": "connectivity.eligibility.test.address.partners.post",
+        "properties": {
+          "hexacle": {
+            "description": "A Hexacle is a French unique identifier of the address",
+            "type": "string"
+          },
+          "productFamily": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.ProductFamilyEnum"
+              }
+            ],
+            "description": "Product family to scope eligibility (defaults to ISP)"
+          },
+          "streetAltCode": {
+            "description": "A possible alternative identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Unique identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.test.address.post": {
+        "description": "connectivity.eligibility.test.address.post",
+        "properties": {
+          "hexacle": {
+            "description": "A Hexacle is a French unique identifier of the address",
+            "type": "string"
+          },
+          "productFamily": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.ProductFamilyEnum"
+              }
+            ],
+            "description": "Product family to scope eligibility (defaults to ISP)"
+          },
+          "streetAltCode": {
+            "description": "A possible alternative identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetCode": {
+            "description": "Unique identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.test.building.partners.post": {
+        "description": "connectivity.eligibility.test.building.partners.post",
+        "properties": {
+          "building": {
+            "description": "Building identifier, that can be found using /connectivity/eligibility/search/building* methods",
+            "type": "string"
+          },
+          "productFamily": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.ProductFamilyEnum"
+              }
+            ],
+            "description": "Product family to scope eligibility (defaults to ISP)"
+          }
+        },
+        "required": [
+          "building"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.test.building.post": {
+        "description": "connectivity.eligibility.test.building.post",
+        "properties": {
+          "building": {
+            "description": "Building identifier, that can be found using /connectivity/eligibility/search/building* methods",
+            "type": "string"
+          },
+          "productFamily": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.ProductFamilyEnum"
+              }
+            ],
+            "description": "Product family to scope eligibility (defaults to ISP)"
+          }
+        },
+        "required": [
+          "building"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.test.line.partners.post": {
+        "description": "connectivity.eligibility.test.line.partners.post",
+        "properties": {
+          "lineNumber": {
+            "description": "Line number",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.LineStatusEnum"
+              }
+            ],
+            "description": "Line status"
+          },
+          "streetCode": {
+            "description": "Unique identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lineNumber",
+          "status"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.test.line.post": {
+        "description": "connectivity.eligibility.test.line.post",
+        "properties": {
+          "lineNumber": {
+            "description": "Line number",
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.LineStatusEnum"
+              }
+            ],
+            "description": "Line status"
+          },
+          "streetCode": {
+            "description": "Unique identifier of the street (you can get it with POST /connectivity/eligibility/search/streets)",
+            "type": "string"
+          },
+          "streetNumber": {
+            "description": "Street number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "lineNumber",
+          "status"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.test.otp.partners.post": {
+        "description": "connectivity.eligibility.test.otp.partners.post",
+        "properties": {
+          "otp": {
+            "description": "OTP (Optical Termination Panel) identifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "otp"
+        ],
+        "type": "object"
+      },
+      "connectivity.eligibility.test.otp.post": {
+        "description": "connectivity.eligibility.test.otp.post",
+        "properties": {
+          "otp": {
+            "description": "OTP (Optical Termination Panel) identifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "otp"
+        ],
+        "type": "object"
+      },
+      "connectivity.maintenance.InterventionTypeEnum": {
+        "description": "Intervention type",
+        "enum": [
+          "BACKBONE_MAINTENANCE",
+          "CARD_SWAP_WITH_IMPACT",
+          "CLUSTER_AN_ROUTER_MIGRATION",
+          "CORRECTIVE_MAINTENANCE",
+          "DSLAM_LINK_UPGRADE_WITHOUT_CARD_SWAP",
+          "DSLAM_UPGRADE_WITH_IMPACT",
+          "FIBER_CABLE_LINK_SWAP",
+          "FIBER_CONNECTION_WITH_IMPACT",
+          "FIBER_MAINTENANCE",
+          "FIBER_THIRD_PARTY_WORK_WITH_IMPACT",
+          "IP_BACKBONE_LINK_MIGRATION_WITH_IMPACT",
+          "IP_BACKBONE_SWITCH_UPGRADE_WITH_IMPACT",
+          "IP_MAINTENANCE",
+          "LEVEL2_DSLAM_MIGRATION",
+          "LINK_MIGRATION_WITH_DSL_IMPACT",
+          "LL_THIRD_PARTY_MAINTENANCE_WITH_IMPACT",
+          "LOOP_AN_ROUTER_MIGRATION",
+          "LOOP_AN_ROUTER_UPGRADE",
+          "MAINTENANCE",
+          "OPTIC_FIBER_WORK_WITH_OUTAGE_DURING_NON_WORKING_HOURS",
+          "PLANNED_CORRECTIVE_MAINTENANCE",
+          "SENSITIVE_LOOP_LINK_UPGRADE",
+          "TRANSMISSION_CORRECTIVE_MAINTENANCE",
+          "TRANSMISSION_CUSTOMER_TRANSFERT_MIGRATION_WITH_IMPACT",
+          "TRANSMISSION_FIBRE_MAINTENANCE",
+          "TRANSMISSION_LINK_COMMISSIONING_PRODUCTION_DECOMMISSIONING_WORK_WITH_IMPACT",
+          "TRANSMISSION_LINK_TRANSFERT_MIGRATION_WITH_IMPACT",
+          "TRANSMISSION_MAINTENANCE",
+          "TRANSMISSION_MOVING_WITH_IMPACT",
+          "TRANSMISSION_SWITCH_UPGRADE_WITH_IMPACT",
+          "WITH_IMPACT"
+        ],
+        "type": "string"
+      },
+      "connectivity.maintenance.WorkPlanned": {
+        "description": "Work Planned operation structure",
+        "properties": {
+          "dateBegin": {
+            "description": "Begin date, the work planned operation starts at this time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dateEnd": {
+            "description": "End date, the work planned operation finishes at the time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "departments": {
+            "description": "List of impacted department codes",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "description": {
+            "description": "Description of the work planned operation",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "duration": {
+            "description": "Duration of the work planned operation",
+            "format": "duration",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "fallback": {
+            "description": "Fallback planned for the operation",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "fallbackDateBegin": {
+            "description": "Fallback operation starts at this time",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "fallbackDateEnd": {
+            "description": "Fallback operation ends at this time",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Work Planned operation id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "impact": {
+            "description": "Impact of the work planned operation",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "interventionType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.maintenance.InterventionTypeEnum"
+              }
+            ],
+            "description": "Intervention type",
+            "readOnly": true
+          },
+          "nras": {
+            "description": "List of impacted NRA/NRO",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.OperatorEnum"
+              }
+            ],
+            "description": "Operator",
+            "readOnly": true
+          },
+          "technology": {
+            "description": "Technology impacted by the work planned operation",
+            "readOnly": true,
+            "type": "string"
+          },
+          "zone": {
+            "description": "Zone of the work planned operation",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.monitoring.GenericIncident": {
+        "description": "Generic incident structure",
+        "properties": {
+          "comment": {
+            "description": "Optional comment, that contains some information and updates about the generic incident",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "creationDate": {
+            "description": "Creation date, the generic incident has been detected",
+            "readOnly": true,
+            "type": "string"
+          },
+          "default": {
+            "description": "Type of fault",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "departments": {
+            "description": "List of impacted department codes",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "endDate": {
+            "description": "End date, the generic incident is resolved and closed",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "estimatedResolutionDate": {
+            "description": "Estimated resolution date for generic incident",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Generic incident id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "isNational": {
+            "description": "Identify a national generic incident",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "nature": {
+            "description": "Details about the consequence of the default",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "nra": {
+            "description": "List of impacted NRA/NRO",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "operators": {
+            "description": "List of impacted operators",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.OperatorEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.monitoring.GenericIncidentStatusEnum"
+              }
+            ],
+            "description": "Generic incident status",
+            "readOnly": true
+          },
+          "taskId": {
+            "description": "Task id",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "taskReference": {
+            "description": "Task reference created on Ovhcloud status web page",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "technologies": {
+            "description": "Impacted technologies",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.monitoring.GenericIncidentStatusEnum": {
+        "description": "Generic incident status",
+        "enum": [
+          "closed",
+          "detected",
+          "validated"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "xdsl.AsyncTaskArray_connectivity.eligibility.AddressWithCoordinates": {
+        "description": "xdsl.AsyncTaskArray_connectivity.eligibility.AddressWithCoordinates",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.AddressWithCoordinates"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskArray_connectivity.eligibility.Building": {
+        "description": "xdsl.AsyncTaskArray_connectivity.eligibility.Building",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Building"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskArray_connectivity.eligibility.City": {
+        "description": "xdsl.AsyncTaskArray_connectivity.eligibility.City",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.City"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskArray_connectivity.eligibility.Line": {
+        "description": "xdsl.AsyncTaskArray_connectivity.eligibility.Line",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Line"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskArray_connectivity.eligibility.Street": {
+        "description": "xdsl.AsyncTaskArray_connectivity.eligibility.Street",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Street"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskArray_connectivity.eligibility.StreetNumberDetails": {
+        "description": "xdsl.AsyncTaskArray_connectivity.eligibility.StreetNumberDetails",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.StreetNumberDetails"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskArray_string": {
+        "description": "xdsl.AsyncTaskArray_string",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTaskStatusEnum": {
+        "description": "AsyncTask status",
+        "enum": [
+          "error",
+          "ok",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "xdsl.AsyncTask_connectivity.eligibility.Building": {
+        "description": "xdsl.AsyncTask_connectivity.eligibility.Building",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.Building"
+              }
+            ],
+            "description": "Details of a Building",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTask_connectivity.eligibility.EligibilityTest": {
+        "description": "xdsl.AsyncTask_connectivity.eligibility.EligibilityTest",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.EligibilityTest"
+              }
+            ],
+            "description": "Eligibility test results",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.AsyncTask_connectivity.eligibility.Meetings": {
+        "description": "xdsl.AsyncTask_connectivity.eligibility.Meetings",
+        "properties": {
+          "error": {
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.Meetings"
+              }
+            ],
+            "description": "List of available meeting time slots",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "AsyncTask status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/connectivity/eligibility/recall": {
+      "get": {
+        "description": "Returns the eligibility recalls of the account, with their address or building reference, the requested fiber offers and whether each one is completed.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/connectivity.eligibility.EligibilityRecall"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligibility recalls",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Recall@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/recall/list",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates a recall on an address or building reference, to check again its eligibility to Pro Fiber FTTH or Dedicated Fiber FTTO/FTTE. Returns the created recall.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.EligibilityRecall.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connectivity.eligibility.EligibilityRecall"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create an eligibility recall",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Recall@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/recall/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/eligibility/recall/{id}": {
+      "delete": {
+        "description": "Deletes the eligibility recall of an address or building reference.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete an eligibility recall",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Recall@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/recall/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns an eligibility recall: its address or building reference, the fiber offers it checks (Pro Fiber FTTH, Dedicated Fiber FTTO/FTTE), and its creation, update and completion dates.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connectivity.eligibility.EligibilityRecall"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an eligibility recall",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Recall@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/recall/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the reference and the fiber offers to check of an eligibility recall. Returns the updated recall.",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.EligibilityRecall.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connectivity.eligibility.EligibilityRecall"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update an eligibility recall",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Recall@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/recall/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/addresses": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the addresses around a GPS location with their coordinates, street code, building reference and distance. The search radius is 10 meters by default.",
+        "operationId": "eligibilitySearchAddresses",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.addresses.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.AddressWithCoordinates"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the addresses near a location",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@10"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/buildingDetails": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the name, type, NRO and stairs of a building given by its identifier. Get the identifier with the search/buildings calls.",
+        "operationId": "getBuildingDetails",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.buildingDetails.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.Building"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the details of a building",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@20"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/buildings": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the buildings at an address with their reference, name, type, NRO and stairs. The address needs at least a street code and street number, or a Hexacle.",
+        "operationId": "getBuildings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.buildings.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.Building"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the buildings of an address",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@30"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/buildingsByLine": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the buildings linked to a line number and its status, with their reference, name, type, NRO and stairs.",
+        "operationId": "getBuildingsByLine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.buildingsByLine.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.Building"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the buildings of a line number",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@40"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/cities": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the cities and localities linked to a zip code with their INSEE code. Use the INSEE code to search the streets of a locality.",
+        "operationId": "getCities",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.Cities"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.City"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the localities of a zip code",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@50"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/lines": {
+      "post": {
+        "deprecated": true,
+        "description": "**Deprecated**: this endpoint is scheduled for deletion. Returns, as an asynchronous task, the inactive copper lines at an address, and the active ones when the owner name is given (at least its first three characters).",
+        "operationId": "getLines",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.lines.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.Line"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the lines at an address",
+        "x-badges": [
+          {
+            "color": "red",
+            "label": "Deprecated, will be removed"
+          }
+        ],
+        "x-deletion-date": "2026-07-08T00:00:00Z",
+        "x-deprecation-date": "2026-04-08T00:00:00Z",
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@60"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/meetings": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the available time slots for a copper line creation or a fiber installation meeting, for an eligibility test reference and a chosen offer.",
+        "operationId": "getMeetings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.meetings.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.Meetings"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the installation meeting slots",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@70"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/streetNumbers": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the available street numbers of a street given by its street code. Get the street code with search/streets.",
+        "operationId": "getStreetNumbers",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.streetNumbers.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the numbers of a street",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@80"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/streetNumbers/details": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the available street numbers of a street given by its street code, each with its Hexacle address identifier. Get the street code with search/streets.",
+        "operationId": "getStreetNumbersDetails",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.streetNumbers.details.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.StreetNumberDetails"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the numbers of a street with their details",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@90"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/search/streets": {
+      "post": {
+        "description": "Returns, as an asynchronous task, the streets of a locality given by its INSEE code, with their name, street code and alternative code. Get the INSEE code with search/cities.",
+        "operationId": "getStreets",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.search.streets.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTaskArray_connectivity.eligibility.Street"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Search the streets of a locality",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Search@@@100"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/test": {
+      "get": {
+        "description": "Returns the result of an eligibility test from its reference: the tested endpoint (address, copper or fiber details, portability) and the offers with their eligibility, estimated rates and reasons when not eligible.",
+        "operationId": "getEligibility",
+        "parameters": [
+          {
+            "description": "Eligibility reference",
+            "in": "query",
+            "name": "eligibilityReference",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get an eligibility test",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@10"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/address": {
+      "post": {
+        "description": "Starts an eligibility test on an address, given by its street code and street number or by its Hexacle. Get them with the search/streets and search/streetNumbers/details calls. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testAddressEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.address.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Test the eligibility of an address",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@20"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/address/partners": {
+      "post": {
+        "description": "Starts an eligibility test on an address, given by its street code and street number or by its Hexacle. Reserved for partners. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testPartnersAddressEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.address.partners.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Test the eligibility of an address for a partner",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/test/address/partners/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/building": {
+      "post": {
+        "description": "Starts an eligibility test on a building, for fiber only. Get the building identifier with the search/buildings calls. Set productFamily to scope the test (ISP by default). Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testBuildingEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.building.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Test the eligibility of a building",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@40"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/building/partners": {
+      "post": {
+        "description": "Starts an eligibility test on a building, for fiber only. Reserved for partners. Get the building identifier with the search/buildings calls. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testPartnersBuildingEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.building.partners.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Test the eligibility of a building for a partner",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/test/building/partners/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/line": {
+      "post": {
+        "description": "Starts an eligibility test on a line number, for copper only. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testLineEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.line.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Test the eligibility of a copper line",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@60"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/line/partners": {
+      "post": {
+        "description": "Starts an eligibility test on a line number, for copper only. Reserved for partners. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testPartnersLineEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.line.partners.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Test the eligibility of a copper line for a partner",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/test/line/partners/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/otp": {
+      "post": {
+        "description": "Starts an eligibility test on an Optical Termination Panel (OTP) identifier, for fiber only. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testOTPEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.otp.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Test the eligibility of an OTP",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@80"
+          ]
+        ]
+      }
+    },
+    "/connectivity/eligibility/test/otp/partners": {
+      "post": {
+        "description": "Starts an eligibility test on an Optical Termination Panel (OTP) identifier, for fiber only. Reserved for partners. Returns an asynchronous task, pending until its result holds the eligibility reference, the endpoint and the eligible offers.",
+        "operationId": "testPartnersOtpEligibility",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/connectivity.eligibility.test.otp.partners.post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/xdsl.AsyncTask_connectivity.eligibility.EligibilityTest"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Test the eligibility of an OTP for a partner",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Eligibility",
+            "Test@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/eligibility/test/otp/partners/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/maintenance/workPlanned/partners": {
+      "get": {
+        "description": "Returns the planned work operations of network operators, with their dates, duration, impact, impacted NRA/NRO and departments. Reserved for partners.",
+        "operationId": "getPartnersPlannedWork",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/connectivity.maintenance.WorkPlanned"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the work planned by operators for a partner",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Maintenance@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/maintenance/workPlanned/partners/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/maintenance/workPlanned/public": {
+      "get": {
+        "description": "Returns the planned work operations of network operators, with their dates, duration, impact, impacted NRA/NRO and departments. Filter on the begin and end dates.",
+        "operationId": "getPlannedWork",
+        "parameters": [
+          {
+            "description": "List only work planned started after this date",
+            "in": "query",
+            "name": "beginDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "List only work planned ending prior to this date",
+            "in": "query",
+            "name": "endDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/connectivity.maintenance.WorkPlanned"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "List the work planned by operators",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Maintenance@@@20"
+          ]
+        ]
+      }
+    },
+    "/connectivity/monitoring/genericIncident/partners": {
+      "get": {
+        "description": "Returns the detected, validated and recently closed generic incidents, with their impacted operators, technologies, NRA/NRO and departments, and their estimated resolution date. Reserved for partners.",
+        "operationId": "getPartnersGenericIncident",
+        "parameters": [
+          {
+            "description": "List only incidents created after this date",
+            "in": "query",
+            "name": "creationDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "List only incidents closed prior to this date",
+            "in": "query",
+            "name": "endDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by the status of the incident (detected, validated or closed)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/connectivity.monitoring.GenericIncidentStatusEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/connectivity.monitoring.GenericIncident"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the generic incidents for a partner",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Monitoring@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:connectivity/monitoring/genericIncident/partners/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/connectivity/monitoring/genericIncident/public": {
+      "get": {
+        "description": "Returns the validated and recently closed generic incidents, with their impacted operators, technologies, NRA/NRO and departments, and their estimated resolution date. Filter on the dates and the status.",
+        "operationId": "getGenericIncident",
+        "parameters": [
+          {
+            "description": "List only incidents created after this date",
+            "in": "query",
+            "name": "creationDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "List only incidents closed prior to this date",
+            "in": "query",
+            "name": "endDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by the status of the incident (validated or closed)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/connectivity.monitoring.GenericIncidentStatusEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/connectivity.monitoring.GenericIncident"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "List the generic incidents",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Monitoring@@@20"
+          ]
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v1"
+    }
+  ]
+}

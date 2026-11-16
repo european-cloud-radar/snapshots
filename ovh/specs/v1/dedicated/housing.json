@@ -1,0 +1,1847 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "complexType.SafeKeyValueCanBeNull_string": {
+        "description": "Key and value, with proper key strings",
+        "properties": {
+          "key": {
+            "nullable": true,
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "complexType.UnitAndValue_long": {
+        "description": "A numeric value tagged with its unit",
+        "properties": {
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.TaskFunctionEnum": {
+        "description": "different task operation",
+        "enum": [
+          "INFRA_002_VirtualNetworkInterface",
+          "INFRA_002_VirtualNetworkInterface_group",
+          "INFRA_002_VirtualNetworkInterface_ungroup",
+          "INFRA_ONE_NETWORK_ONEAPI_VirtualNetworkInterface_group",
+          "INFRA_ONE_NETWORK_ONEAPI_VirtualNetworkInterface_ungroup",
+          "INFRA_ONE_NETWORK_VirtualNetworkInterface_group",
+          "INFRA_ONE_NETWORK_VirtualNetworkInterface_ungroup",
+          "addVirtualMac",
+          "addWindowSplaFromExistingSerial",
+          "applyBackupFtpAcls",
+          "applyBackupFtpQuota",
+          "bypassAntiDDosGame",
+          "changePasswordBackupFTP",
+          "changeRipeOrg",
+          "checkAndReleaseIp",
+          "createBackupFTP",
+          "createOrUpdateRipeOrg",
+          "createPrivateNetwork",
+          "disableFirewall",
+          "enableFirewall",
+          "genericMoveFloatingIp",
+          "hardReboot",
+          "hardware_update",
+          "ipmi/configureSGX",
+          "migrateBackupFTP",
+          "moveFloatingIp",
+          "moveVirtualMac",
+          "reagregateBlock",
+          "rebootPower8To",
+          "reinstallServer",
+          "releaseIp",
+          "removeBackupFTP",
+          "removeVirtualMac",
+          "requestAccessIPMI",
+          "resetIPMI",
+          "resetIPMISession",
+          "testIPMIhttp",
+          "testIPMIpassword",
+          "testIPMIping",
+          "virtualMacAdd",
+          "virtualMacDelete"
+        ],
+        "type": "string"
+      },
+      "dedicated.TaskStatusEnum": {
+        "description": "different task status",
+        "enum": [
+          "cancelled",
+          "customerError",
+          "doing",
+          "done",
+          "init",
+          "ovhError",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "dedicated.housing.ApcOrderable": {
+        "description": "A structure describing informations for APC orderable for this housing bay",
+        "properties": {
+          "free": {
+            "description": "Is this APC free",
+            "type": "boolean"
+          },
+          "orderable": {
+            "description": "Is an APC is orderable for this housing bay",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.DatacenterEnum": {
+        "description": "Housing bay datacenters",
+        "enum": [
+          "gsw",
+          "pdc1"
+        ],
+        "type": "string"
+      },
+      "dedicated.housing.HaRoutingOfferEnum": {
+        "description": "Housing bay High Availablility offers",
+        "enum": [
+          "ha2x2",
+          "ha2x4"
+        ],
+        "type": "string"
+      },
+      "dedicated.housing.HaRoutingOrderable": {
+        "description": "A structure describing informations for High Availability routing service orderable for this housing bay",
+        "properties": {
+          "offer": {
+            "description": "High Availability routing service offers",
+            "items": {
+              "$ref": "#/components/schemas/dedicated.housing.HaRoutingOfferEnum"
+            },
+            "type": "array"
+          },
+          "orderable": {
+            "description": "Is a routing service is orderable for this housing bay",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.Housing": {
+        "description": "Housing bay",
+        "properties": {
+          "datacenter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.DatacenterEnum"
+              }
+            ],
+            "description": "Housing bay datacenter",
+            "nullable": true,
+            "readOnly": true
+          },
+          "name": {
+            "description": "The name you give to the bay",
+            "readOnly": true,
+            "type": "string"
+          },
+          "network": {
+            "description": "Housing bay network",
+            "items": {
+              "$ref": "#/components/schemas/dedicated.housing.NetworkInfo"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "options": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.Options"
+              }
+            ],
+            "description": "Housing bay options",
+            "readOnly": true
+          },
+          "rack": {
+            "description": "The bay's description",
+            "readOnly": true,
+            "type": "string"
+          },
+          "securityCode": {
+            "description": "Bay Security code",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.HousingWithIAM": {
+        "description": "Housing bay",
+        "properties": {
+          "datacenter": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.DatacenterEnum"
+              }
+            ],
+            "description": "Housing bay datacenter",
+            "nullable": true,
+            "readOnly": true
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "name": {
+            "description": "The name you give to the bay",
+            "readOnly": true,
+            "type": "string"
+          },
+          "network": {
+            "description": "Housing bay network",
+            "items": {
+              "$ref": "#/components/schemas/dedicated.housing.NetworkInfo"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "options": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.Options"
+              }
+            ],
+            "description": "Housing bay options",
+            "readOnly": true
+          },
+          "rack": {
+            "description": "The bay's description",
+            "readOnly": true,
+            "type": "string"
+          },
+          "securityCode": {
+            "description": "Bay Security code",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.IpInfo": {
+        "description": "A structure describing the Bay's network configuration",
+        "properties": {
+          "gateway": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Network gateway of the bay",
+            "nullable": true
+          },
+          "network": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Network address of the bay"
+          },
+          "reservedAddresses": {
+            "description": "Reserved addresses. You should not use them in your network",
+            "items": {
+              "$ref": "#/components/schemas/ip"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.LinkInfo": {
+        "description": "A structure describing the Bay`s link information",
+        "properties": {
+          "port": {
+            "description": "Router port number",
+            "type": "string"
+          },
+          "router": {
+            "description": "Router in charge of your network",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.NetworkInfo": {
+        "description": "A structure describing the Bay`s network configuration",
+        "properties": {
+          "ipv4": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.IpInfo"
+              }
+            ],
+            "description": "IPv4 network information",
+            "nullable": true
+          },
+          "ipv6": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.IpInfo"
+              }
+            ],
+            "description": "IPv6 network information",
+            "nullable": true
+          },
+          "link": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.LinkInfo"
+              }
+            ],
+            "description": "Router related information",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.Options": {
+        "description": "A structure describing current housing options",
+        "properties": {
+          "apcCount": {
+            "description": "Number of APC connected to this housing bay",
+            "type": "integer"
+          },
+          "handsneyes": {
+            "description": "Is this housing bay have handsneyes service",
+            "type": "boolean"
+          },
+          "highAvailabilityRouting": {
+            "description": "High Availability routing service offer",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.Task": {
+        "description": "Housing tasks",
+        "properties": {
+          "comment": {
+            "description": "Details of this task",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "doneDate": {
+            "description": "Completion date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "function": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.housing.TaskFunctionEnum"
+              }
+            ],
+            "description": "Function name",
+            "readOnly": true
+          },
+          "lastUpdate": {
+            "description": "last update",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "startDate": {
+            "description": "Task Creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.TaskStatusEnum"
+              }
+            ],
+            "description": "Task status",
+            "readOnly": true
+          },
+          "taskId": {
+            "description": "the id of the task",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.housing.TaskFunctionEnum": {
+        "description": "Distincts task",
+        "enum": [
+          "applyBackupFtpAcls",
+          "applyBackupFtpQuota",
+          "changePasswordBackupFTP",
+          "createBackupFTP",
+          "migrateBackupFTP",
+          "removeBackupFTP"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.BackupFtp": {
+        "description": "Backup Ftp assigned to this server",
+        "properties": {
+          "ftpBackupName": {
+            "description": "The backup FTP server name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quota": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/complexType.UnitAndValue_long"
+              }
+            ],
+            "description": "The disk space available in gigabytes",
+            "nullable": true,
+            "readOnly": true
+          },
+          "readOnlyDate": {
+            "description": "If not-null, gives the date since when your account was set in read-only mode because the quota was exceeded",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.server.BackupStorageTypeEnum"
+              }
+            ],
+            "description": "The backup FTP type",
+            "readOnly": true
+          },
+          "usage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/complexType.UnitAndValue_long"
+              }
+            ],
+            "description": "The disk space currently used on your backup FTP in percent",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.BackupFtpAcl": {
+        "description": "Backup Ftp ACL for this server and Backup Ftp",
+        "properties": {
+          "cifs": {
+            "description": "Whether to allow the CIFS (SMB) protocol for this ACL",
+            "type": "boolean"
+          },
+          "ftp": {
+            "description": "Whether to allow the FTP protocol for this ACL",
+            "type": "boolean"
+          },
+          "ipBlock": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "The IP Block specific to this ACL",
+            "readOnly": true
+          },
+          "isApplied": {
+            "description": "Whether the rule has been applied on the Backup Ftp",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "lastUpdate": {
+            "description": "Date of the last object modification",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "nfs": {
+            "description": "Whether to allow the NFS protocol for this ACL",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.server.BackupStorageTypeEnum": {
+        "description": "Different backup storage type",
+        "enum": [
+          "included",
+          "storage"
+        ],
+        "type": "string"
+      },
+      "dedicated.server.Task": {
+        "description": "Server tasks",
+        "properties": {
+          "changeUuid": {
+            "description": "UUID of the change linked to this task",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "comment": {
+            "description": "Details of this task",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "doneDate": {
+            "description": "Completion date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "function": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.TaskFunctionEnum"
+              }
+            ],
+            "description": "Function name",
+            "readOnly": true
+          },
+          "lastUpdate": {
+            "description": "last update",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "needSchedule": {
+            "description": "Whether this task need to be scheduled or not",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "note": {
+            "description": "Extra information about this task",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "plannedInterventionId": {
+            "description": "ID of the planned intervention for this task",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "startDate": {
+            "description": "Task Creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.TaskStatusEnum"
+              }
+            ],
+            "description": "Task status",
+            "readOnly": true
+          },
+          "tags": {
+            "description": "Task result tags output",
+            "items": {
+              "$ref": "#/components/schemas/complexType.SafeKeyValueCanBeNull_string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "taskId": {
+            "description": "the id of the task",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "ticketReference": {
+            "description": "Reference of the thread on the support tool",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.RenewType": {
+        "description": "Map a possible renew for a specific service",
+        "properties": {
+          "automatic": {
+            "description": "The service is automatically renewed",
+            "type": "boolean"
+          },
+          "deleteAtExpiration": {
+            "description": "The service will be deleted at expiration",
+            "type": "boolean"
+          },
+          "forced": {
+            "description": "The service forced to be renewed",
+            "type": "boolean"
+          },
+          "manualPayment": {
+            "description": "The service needs to be manually renewed and paid",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "period": {
+            "description": "period of renew in month",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "service.RenewalTypeEnum": {
+        "description": "Detailed renewal type of a service",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "automaticV2024",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "services.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "canDeleteAtExpiration": {
+            "description": "Indicates that the service can be set up to be deleted at expiration",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "engagedUpTo": {
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "possibleRenewPeriod": {
+            "description": "All the possible renew period of your service in month",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewType"
+              }
+            ],
+            "description": "Way of handling the renew",
+            "nullable": true
+          },
+          "renewalType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewalTypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/dedicated/housing": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.housing.HousingWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/features/backupFTP": {
+      "delete": {
+        "description": "Delete the backup FTP space. Terminates the backup FTP space and returns a task. All data stored on it is permanently deleted.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete the backup FTP space",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Get the backup FTP space. Returns the backup FTP space: its server name, type, available disk space and usage. readOnlyDate is set when the account was switched to read-only because the quota was exceeded.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.BackupFtp"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the backup FTP space",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create the backup FTP space. Creates the backup FTP space and returns a task. The IP blocks allowed to reach it, and their protocols, are managed with the access routes.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create the backup FTP space",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/features/backupFTP/access": {
+      "get": {
+        "description": "List backup FTP ACLs. Returns the IP blocks authorized on the backup FTP space. Get an ACL to see the protocols it allows: FTP, NFS and CIFS (SMB).",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipBlock"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List backup FTP ACLs",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/access/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a backup FTP ACL. Authorizes an IP block on the backup FTP space with the chosen protocols and returns a task. At least one of ftp, nfs and cifs must be enabled; ftp is false when omitted. authorizableBlocks lists the eligible blocks.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cifs": {
+                    "description": "Whether to allow the CIFS (SMB) protocol for this ACL",
+                    "type": "boolean"
+                  },
+                  "ftp": {
+                    "description": "Whether to allow the FTP protocol for this ACL",
+                    "type": "boolean"
+                  },
+                  "ipBlock": {
+                    "$ref": "#/components/schemas/ipBlock",
+                    "description": "The IP Block specific to this ACL. It musts belong to your server."
+                  },
+                  "nfs": {
+                    "description": "Whether to allow the NFS protocol for this ACL",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "cifs",
+                  "ipBlock",
+                  "nfs"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a backup FTP ACL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/access/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/features/backupFTP/access/{ipBlock}": {
+      "delete": {
+        "description": "Delete a backup FTP ACL. Revokes the access of the IP block to the backup FTP space and returns a task. The task carries the status of the revocation.",
+        "parameters": [
+          {
+            "description": "The IP Block specific to this ACL",
+            "in": "path",
+            "name": "ipBlock",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a backup FTP ACL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/access/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Get a backup FTP ACL. Returns the protocols allowed for the IP block (FTP, NFS, CIFS), whether the rule is applied on the backup FTP space and its last update date.",
+        "parameters": [
+          {
+            "description": "The IP Block specific to this ACL",
+            "in": "path",
+            "name": "ipBlock",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.BackupFtpAcl"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a backup FTP ACL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/access/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update a backup FTP ACL. Updates the protocols allowed for the IP block: ftp, nfs and cifs. The change is applied asynchronously: isApplied stays false until it is in effect.",
+        "parameters": [
+          {
+            "description": "The IP Block specific to this ACL",
+            "in": "path",
+            "name": "ipBlock",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipBlock"
+            }
+          },
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dedicated.server.BackupFtpAcl"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a backup FTP ACL",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/access/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/features/backupFTP/authorizableBlocks": {
+      "get": {
+        "description": "List authorizable IP blocks. Returns the IP blocks of the account that can be authorized in a backup FTP ACL. They include blocks routed to other services of the account, not only to this server.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ipBlock"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List authorizable IP blocks",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/authorizableBlocks/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/features/backupFTP/password": {
+      "post": {
+        "description": "Reset the backup FTP password. Resets the backup FTP password and returns a task. The response does not contain the new password.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.server.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset the backup FTP password",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:features/backupFTP/password/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/orderable/APC": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.housing.ApcOrderable"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Is an APC orderable for this housing bay",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:orderable/APC/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/task": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter the value of function property (=)",
+            "in": "query",
+            "name": "function",
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.housing.TaskFunctionEnum"
+            }
+          },
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter the value of status property (=)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/dedicated.TaskStatusEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "View task list",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/task/{taskId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the id of the task",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.housing.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:task/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/housing/{serviceName}/task/{taskId}/cancel": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The internal name of your Housing bay",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "the id of the task",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "this action stop the task progression if it's possible",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "dedicatedHousing:apiovh:task/cancel",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v1"
+    }
+  ]
+}

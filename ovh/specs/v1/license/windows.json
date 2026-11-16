@@ -1,0 +1,2134 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "license.ActionType": {
+        "description": "A short description of what does the Task on your license",
+        "enum": [
+          "addWindowFromExistingSerial",
+          "changeIp",
+          "changeOs",
+          "installLicense",
+          "optionUpgrade",
+          "releaseOption",
+          "versionUpgrade"
+        ],
+        "type": "string"
+      },
+      "license.LicenseTypeEnum": {
+        "description": "Possible values for license type",
+        "enum": [
+          "dedicated",
+          "dedicatedCloud",
+          "dedicatedFailover",
+          "failover",
+          "vm",
+          "vps",
+          "vps_ceph",
+          "vps_classic",
+          "vps_cloud",
+          "vps_cloud_2016",
+          "vps_ssd"
+        ],
+        "type": "string"
+      },
+      "license.Option": {
+        "description": "Your License options",
+        "properties": {
+          "amount": {
+            "description": "Quantity or corresponding label of the designated option enabled on your license",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "canBeDeleted": {
+            "description": "Specifies whether this option can be released or not",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "expirationDate": {
+            "description": "This option expiration date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "label": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.OptionLabel"
+              }
+            ],
+            "description": "This option designation",
+            "readOnly": true
+          },
+          "version": {
+            "description": "This option related version",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "license.OptionLabel": {
+        "description": "The name of an option currently enabled on your license",
+        "enum": [
+          "ANTISPAM_SPAMASSASSIN",
+          "ANTIVIRUS_DRWEB",
+          "ANTIVIRUS_KASPERSKY",
+          "DOMAINS",
+          "LANGUAGE_PACK",
+          "POWERPACK",
+          "SQL_SERVER",
+          "VIRTUOZZO_CONTAINERS"
+        ],
+        "type": "string"
+      },
+      "license.OrderableWindowsCompatibilityInfos": {
+        "description": "All SQL options available for Windows products",
+        "properties": {
+          "compliantSql": {
+            "items": {
+              "$ref": "#/components/schemas/license.WindowsSqlVersionEnum"
+            },
+            "type": "array"
+          },
+          "version": {
+            "$ref": "#/components/schemas/license.WindowsOsVersionEnum"
+          }
+        },
+        "type": "object"
+      },
+      "license.StateEnum": {
+        "description": "All states a license can be in",
+        "enum": [
+          "ok",
+          "released",
+          "terminated",
+          "toDeliver"
+        ],
+        "type": "string"
+      },
+      "license.Task": {
+        "description": "licenses Todos",
+        "properties": {
+          "action": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.ActionType"
+              }
+            ],
+            "description": "This Task description",
+            "readOnly": true
+          },
+          "doneDate": {
+            "description": "When was this Task done",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "lastUpdate": {
+            "description": "The last time this Task was updated",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "This Task name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.TaskStateEnum"
+              }
+            ],
+            "description": "Current Taks status",
+            "readOnly": true
+          },
+          "taskId": {
+            "description": "This Task id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "todoDate": {
+            "description": "When was this Task created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "license.TaskStateEnum": {
+        "description": "All states a license Task can be in",
+        "enum": [
+          "cancelled",
+          "doing",
+          "done",
+          "error",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "license.WindowsOrderConfiguration": {
+        "description": "Allowed windows versions and their compliant options per matching serviceTypes",
+        "properties": {
+          "orderableVersions": {
+            "items": {
+              "$ref": "#/components/schemas/license.OrderableWindowsCompatibilityInfos"
+            },
+            "type": "array"
+          },
+          "serviceType": {
+            "$ref": "#/components/schemas/license.LicenseTypeEnum"
+          }
+        },
+        "type": "object"
+      },
+      "license.WindowsOsVersionEnum": {
+        "description": "All versions for Windows products",
+        "enum": [
+          "WINDOWS_SERVER_2003_ENTERPRISE_EDITION",
+          "WINDOWS_SERVER_2003_ENTERPRISE_EDITION_2_CPU",
+          "WINDOWS_SERVER_2003_STANDARD_EDITION",
+          "WINDOWS_SERVER_2003_WEB_EDITION",
+          "WINDOWS_SERVER_2003_WEB_EDITION_2_CPU",
+          "WINDOWS_SERVER_2003_WEB_ENHANCED_EDITION",
+          "WINDOWS_SERVER_2003_WEB_STANDARD_EDITION",
+          "WINDOWS_SERVER_2003_WEB_STANDARD_EDITION_2_CPU",
+          "WINDOWS_SERVER_2008_DATACENTER_EDITION",
+          "WINDOWS_SERVER_2008_DATACENTER_EDITION_2_CPU",
+          "WINDOWS_SERVER_2008_DATACENTER_EDITION_4_CPU",
+          "WINDOWS_SERVER_2008_ENTERPRISE_EDITION",
+          "WINDOWS_SERVER_2008_ENTERPRISE_EDITION_2_CPU",
+          "WINDOWS_SERVER_2008_ENTERPRISE_EDITION_4_CPU",
+          "WINDOWS_SERVER_2008_STANDARD_EDITION",
+          "WINDOWS_SERVER_2008_STANDARD_EDITION_2_CPU",
+          "WINDOWS_SERVER_2008_STANDARD_EDITION_4_CPU",
+          "WINDOWS_SERVER_2008_WEB_EDITION",
+          "WINDOWS_SERVER_2008_WEB_EDITION_2_CPU",
+          "WINDOWS_SERVER_2008_WEB_EDITION_4_CPU",
+          "WINDOWS_SERVER_2008_WEB_STANDARD_EDITION",
+          "WINDOWS_SERVER_2012_DATACENTER_EDITION",
+          "WINDOWS_SERVER_2012_DATACENTER_EDITION_2_CPU",
+          "WINDOWS_SERVER_2012_DATACENTER_EDITION_4_CPU",
+          "WINDOWS_SERVER_2012_ENTERPRISE_EDITION",
+          "WINDOWS_SERVER_2012_ENTERPRISE_EDITION_2_CPU",
+          "WINDOWS_SERVER_2012_STANDARD_EDITION",
+          "WINDOWS_SERVER_2012_STANDARD_EDITION_2_CPU",
+          "WINDOWS_SERVER_2012_STANDARD_EDITION_4_CPU",
+          "WINDOWS_SERVER_2012_WEB_EDITION",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_10_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_12_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_14_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_16_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_18_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_20_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_22_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_24_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_32_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_48_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_64_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_1_CPU_8_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_10_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_12_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_14_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_16_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_18_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_20_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_22_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_24_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_32_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_2_CPU_8_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_10_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_12_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_14_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_16_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_18_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_20_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_22_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_24_CORES",
+          "WINDOWS_SERVER_2016_DATACENTER_EDITION_4_CPU_8_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_10_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_12_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_14_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_16_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_18_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_20_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_22_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_24_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_32_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_48_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_64_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_1_CPU_8_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_10_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_12_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_14_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_16_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_18_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_20_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_22_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_24_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_32_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_2_CPU_8_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_10_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_12_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_14_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_16_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_18_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_20_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_22_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_24_CORES",
+          "WINDOWS_SERVER_2016_STANDARD_EDITION_4_CPU_8_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_10_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_128_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_12_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_14_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_16_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_18_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_192_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_20_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_22_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_24_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_256_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_26_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_28_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_30_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_32_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_34_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_36_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_38_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_40_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_42_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_44_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_46_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_48_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_50_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_512_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_52_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_54_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_56_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_58_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_60_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_62_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_64_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_72_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_8_CORES",
+          "WINDOWS_SERVER_2019_DATACENTER_EDITION_96_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_10_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_128_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_12_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_14_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_16_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_18_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_192_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_20_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_22_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_24_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_256_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_26_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_28_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_30_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_32_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_34_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_36_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_38_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_40_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_42_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_44_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_46_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_48_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_50_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_512_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_52_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_54_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_56_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_58_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_60_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_62_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_64_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_72_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_8_CORES",
+          "WINDOWS_SERVER_2019_STANDARD_EDITION_96_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_10_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_128_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_12_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_14_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_16_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_18_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_192_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_20_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_22_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_24_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_256_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_26_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_28_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_30_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_32_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_34_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_36_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_38_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_40_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_42_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_44_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_46_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_48_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_50_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_512_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_52_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_54_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_56_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_58_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_60_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_62_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_64_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_72_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_8_CORES",
+          "WINDOWS_SERVER_2022_DATACENTER_EDITION_96_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_10_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_128_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_12_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_14_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_16_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_18_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_192_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_20_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_22_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_24_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_256_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_26_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_28_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_30_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_32_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_34_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_36_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_38_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_40_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_42_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_44_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_46_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_48_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_50_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_512_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_52_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_54_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_56_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_58_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_60_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_62_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_64_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_72_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_8_CORES",
+          "WINDOWS_SERVER_2022_STANDARD_EDITION_96_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_10_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_128_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_12_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_14_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_16_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_18_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_192_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_20_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_22_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_24_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_256_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_26_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_28_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_30_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_32_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_34_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_36_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_38_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_40_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_42_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_44_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_46_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_48_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_50_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_512_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_52_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_54_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_56_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_58_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_60_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_62_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_64_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_72_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_8_CORES",
+          "WINDOWS_SERVER_2025_DATACENTER_EDITION_96_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_10_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_128_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_12_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_14_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_16_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_18_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_192_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_20_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_22_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_24_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_256_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_26_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_28_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_30_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_32_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_34_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_36_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_38_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_40_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_42_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_44_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_46_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_48_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_50_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_512_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_52_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_54_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_56_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_58_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_60_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_62_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_64_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_72_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_8_CORES",
+          "WINDOWS_SERVER_2025_STANDARD_EDITION_96_CORES",
+          "windows-server-2008-license-datacenter-edition-1-cpu",
+          "windows-server-2008-license-datacenter-edition-2-cpu",
+          "windows-server-2008-license-datacenter-edition-4-cpu",
+          "windows-server-2008-license-enterprise-edition-1-cpu",
+          "windows-server-2008-license-enterprise-edition-2-cpu",
+          "windows-server-2008-license-enterprise-edition-4-cpu",
+          "windows-server-2008-license-standard-edition-1-cpu",
+          "windows-server-2008-license-standard-edition-2-cpu",
+          "windows-server-2008-license-standard-edition-4-cpu",
+          "windows-server-2008-license-web-edition-1-cpu",
+          "windows-server-2008-license-web-edition-2-cpu",
+          "windows-server-2008-license-web-edition-4-cpu",
+          "windows-server-2012-license-datacenter-edition-1-cpu",
+          "windows-server-2012-license-datacenter-edition-2-cpu",
+          "windows-server-2012-license-datacenter-edition-4-cpu",
+          "windows-server-2012-license-standard-edition-1-cpu",
+          "windows-server-2012-license-standard-edition-2-cpu",
+          "windows-server-2012-license-standard-edition-4-cpu",
+          "windows-server-2016-license-datacenter-edition-1-cpu-10-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-12-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-14-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-16-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-18-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-20-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-22-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-24-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-32-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-48-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-64-cores",
+          "windows-server-2016-license-datacenter-edition-1-cpu-8-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-10-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-12-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-14-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-16-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-18-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-20-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-22-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-24-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-32-cores",
+          "windows-server-2016-license-datacenter-edition-2-cpu-8-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-10-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-12-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-14-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-16-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-18-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-20-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-22-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-24-cores",
+          "windows-server-2016-license-datacenter-edition-4-cpu-8-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-10-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-12-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-14-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-16-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-18-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-20-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-22-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-24-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-32-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-48-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-64-cores",
+          "windows-server-2016-license-standard-edition-1-cpu-8-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-10-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-12-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-14-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-16-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-18-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-20-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-22-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-24-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-32-cores",
+          "windows-server-2016-license-standard-edition-2-cpu-8-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-10-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-12-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-14-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-16-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-18-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-20-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-22-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-24-cores",
+          "windows-server-2016-license-standard-edition-4-cpu-8-cores",
+          "windows-server-2019-license-datacenter-edition-10-cores",
+          "windows-server-2019-license-datacenter-edition-12-cores",
+          "windows-server-2019-license-datacenter-edition-128-cores",
+          "windows-server-2019-license-datacenter-edition-14-cores",
+          "windows-server-2019-license-datacenter-edition-16-cores",
+          "windows-server-2019-license-datacenter-edition-18-cores",
+          "windows-server-2019-license-datacenter-edition-192-cores",
+          "windows-server-2019-license-datacenter-edition-20-cores",
+          "windows-server-2019-license-datacenter-edition-22-cores",
+          "windows-server-2019-license-datacenter-edition-24-cores",
+          "windows-server-2019-license-datacenter-edition-256-cores",
+          "windows-server-2019-license-datacenter-edition-26-cores",
+          "windows-server-2019-license-datacenter-edition-28-cores",
+          "windows-server-2019-license-datacenter-edition-30-cores",
+          "windows-server-2019-license-datacenter-edition-32-cores",
+          "windows-server-2019-license-datacenter-edition-34-cores",
+          "windows-server-2019-license-datacenter-edition-36-cores",
+          "windows-server-2019-license-datacenter-edition-38-cores",
+          "windows-server-2019-license-datacenter-edition-40-cores",
+          "windows-server-2019-license-datacenter-edition-42-cores",
+          "windows-server-2019-license-datacenter-edition-44-cores",
+          "windows-server-2019-license-datacenter-edition-46-cores",
+          "windows-server-2019-license-datacenter-edition-48-cores",
+          "windows-server-2019-license-datacenter-edition-50-cores",
+          "windows-server-2019-license-datacenter-edition-512-cores",
+          "windows-server-2019-license-datacenter-edition-52-cores",
+          "windows-server-2019-license-datacenter-edition-54-cores",
+          "windows-server-2019-license-datacenter-edition-56-cores",
+          "windows-server-2019-license-datacenter-edition-58-cores",
+          "windows-server-2019-license-datacenter-edition-60-cores",
+          "windows-server-2019-license-datacenter-edition-62-cores",
+          "windows-server-2019-license-datacenter-edition-64-cores",
+          "windows-server-2019-license-datacenter-edition-72-cores",
+          "windows-server-2019-license-datacenter-edition-8-cores",
+          "windows-server-2019-license-datacenter-edition-96-cores",
+          "windows-server-2019-license-standard-edition-10-cores",
+          "windows-server-2019-license-standard-edition-12-cores",
+          "windows-server-2019-license-standard-edition-128-cores",
+          "windows-server-2019-license-standard-edition-14-cores",
+          "windows-server-2019-license-standard-edition-16-cores",
+          "windows-server-2019-license-standard-edition-18-cores",
+          "windows-server-2019-license-standard-edition-192-cores",
+          "windows-server-2019-license-standard-edition-20-cores",
+          "windows-server-2019-license-standard-edition-22-cores",
+          "windows-server-2019-license-standard-edition-24-cores",
+          "windows-server-2019-license-standard-edition-256-cores",
+          "windows-server-2019-license-standard-edition-26-cores",
+          "windows-server-2019-license-standard-edition-28-cores",
+          "windows-server-2019-license-standard-edition-30-cores",
+          "windows-server-2019-license-standard-edition-32-cores",
+          "windows-server-2019-license-standard-edition-34-cores",
+          "windows-server-2019-license-standard-edition-36-cores",
+          "windows-server-2019-license-standard-edition-38-cores",
+          "windows-server-2019-license-standard-edition-40-cores",
+          "windows-server-2019-license-standard-edition-42-cores",
+          "windows-server-2019-license-standard-edition-44-cores",
+          "windows-server-2019-license-standard-edition-46-cores",
+          "windows-server-2019-license-standard-edition-48-cores",
+          "windows-server-2019-license-standard-edition-50-cores",
+          "windows-server-2019-license-standard-edition-512-cores",
+          "windows-server-2019-license-standard-edition-52-cores",
+          "windows-server-2019-license-standard-edition-54-cores",
+          "windows-server-2019-license-standard-edition-56-cores",
+          "windows-server-2019-license-standard-edition-58-cores",
+          "windows-server-2019-license-standard-edition-60-cores",
+          "windows-server-2019-license-standard-edition-62-cores",
+          "windows-server-2019-license-standard-edition-64-cores",
+          "windows-server-2019-license-standard-edition-72-cores",
+          "windows-server-2019-license-standard-edition-8-cores",
+          "windows-server-2019-license-standard-edition-96-cores",
+          "windows-server-2022-license-datacenter-edition-10-cores",
+          "windows-server-2022-license-datacenter-edition-12-cores",
+          "windows-server-2022-license-datacenter-edition-128-cores",
+          "windows-server-2022-license-datacenter-edition-14-cores",
+          "windows-server-2022-license-datacenter-edition-16-cores",
+          "windows-server-2022-license-datacenter-edition-18-cores",
+          "windows-server-2022-license-datacenter-edition-192-cores",
+          "windows-server-2022-license-datacenter-edition-20-cores",
+          "windows-server-2022-license-datacenter-edition-22-cores",
+          "windows-server-2022-license-datacenter-edition-24-cores",
+          "windows-server-2022-license-datacenter-edition-256-cores",
+          "windows-server-2022-license-datacenter-edition-26-cores",
+          "windows-server-2022-license-datacenter-edition-28-cores",
+          "windows-server-2022-license-datacenter-edition-30-cores",
+          "windows-server-2022-license-datacenter-edition-32-cores",
+          "windows-server-2022-license-datacenter-edition-34-cores",
+          "windows-server-2022-license-datacenter-edition-36-cores",
+          "windows-server-2022-license-datacenter-edition-38-cores",
+          "windows-server-2022-license-datacenter-edition-40-cores",
+          "windows-server-2022-license-datacenter-edition-42-cores",
+          "windows-server-2022-license-datacenter-edition-44-cores",
+          "windows-server-2022-license-datacenter-edition-46-cores",
+          "windows-server-2022-license-datacenter-edition-48-cores",
+          "windows-server-2022-license-datacenter-edition-50-cores",
+          "windows-server-2022-license-datacenter-edition-512-cores",
+          "windows-server-2022-license-datacenter-edition-52-cores",
+          "windows-server-2022-license-datacenter-edition-54-cores",
+          "windows-server-2022-license-datacenter-edition-56-cores",
+          "windows-server-2022-license-datacenter-edition-58-cores",
+          "windows-server-2022-license-datacenter-edition-60-cores",
+          "windows-server-2022-license-datacenter-edition-62-cores",
+          "windows-server-2022-license-datacenter-edition-64-cores",
+          "windows-server-2022-license-datacenter-edition-72-cores",
+          "windows-server-2022-license-datacenter-edition-8-cores",
+          "windows-server-2022-license-datacenter-edition-96-cores",
+          "windows-server-2022-license-standard-edition-10-cores",
+          "windows-server-2022-license-standard-edition-12-cores",
+          "windows-server-2022-license-standard-edition-128-cores",
+          "windows-server-2022-license-standard-edition-14-cores",
+          "windows-server-2022-license-standard-edition-16-cores",
+          "windows-server-2022-license-standard-edition-18-cores",
+          "windows-server-2022-license-standard-edition-192-cores",
+          "windows-server-2022-license-standard-edition-20-cores",
+          "windows-server-2022-license-standard-edition-22-cores",
+          "windows-server-2022-license-standard-edition-24-cores",
+          "windows-server-2022-license-standard-edition-256-cores",
+          "windows-server-2022-license-standard-edition-26-cores",
+          "windows-server-2022-license-standard-edition-28-cores",
+          "windows-server-2022-license-standard-edition-30-cores",
+          "windows-server-2022-license-standard-edition-32-cores",
+          "windows-server-2022-license-standard-edition-34-cores",
+          "windows-server-2022-license-standard-edition-36-cores",
+          "windows-server-2022-license-standard-edition-38-cores",
+          "windows-server-2022-license-standard-edition-40-cores",
+          "windows-server-2022-license-standard-edition-42-cores",
+          "windows-server-2022-license-standard-edition-44-cores",
+          "windows-server-2022-license-standard-edition-46-cores",
+          "windows-server-2022-license-standard-edition-48-cores",
+          "windows-server-2022-license-standard-edition-50-cores",
+          "windows-server-2022-license-standard-edition-512-cores",
+          "windows-server-2022-license-standard-edition-52-cores",
+          "windows-server-2022-license-standard-edition-54-cores",
+          "windows-server-2022-license-standard-edition-56-cores",
+          "windows-server-2022-license-standard-edition-58-cores",
+          "windows-server-2022-license-standard-edition-60-cores",
+          "windows-server-2022-license-standard-edition-62-cores",
+          "windows-server-2022-license-standard-edition-64-cores",
+          "windows-server-2022-license-standard-edition-72-cores",
+          "windows-server-2022-license-standard-edition-8-cores",
+          "windows-server-2022-license-standard-edition-96-cores",
+          "windows-server-2025-license-datacenter-edition-10-cores",
+          "windows-server-2025-license-datacenter-edition-12-cores",
+          "windows-server-2025-license-datacenter-edition-128-cores",
+          "windows-server-2025-license-datacenter-edition-14-cores",
+          "windows-server-2025-license-datacenter-edition-16-cores",
+          "windows-server-2025-license-datacenter-edition-18-cores",
+          "windows-server-2025-license-datacenter-edition-192-cores",
+          "windows-server-2025-license-datacenter-edition-20-cores",
+          "windows-server-2025-license-datacenter-edition-22-cores",
+          "windows-server-2025-license-datacenter-edition-24-cores",
+          "windows-server-2025-license-datacenter-edition-256-cores",
+          "windows-server-2025-license-datacenter-edition-26-cores",
+          "windows-server-2025-license-datacenter-edition-28-cores",
+          "windows-server-2025-license-datacenter-edition-30-cores",
+          "windows-server-2025-license-datacenter-edition-32-cores",
+          "windows-server-2025-license-datacenter-edition-34-cores",
+          "windows-server-2025-license-datacenter-edition-36-cores",
+          "windows-server-2025-license-datacenter-edition-38-cores",
+          "windows-server-2025-license-datacenter-edition-40-cores",
+          "windows-server-2025-license-datacenter-edition-42-cores",
+          "windows-server-2025-license-datacenter-edition-44-cores",
+          "windows-server-2025-license-datacenter-edition-46-cores",
+          "windows-server-2025-license-datacenter-edition-48-cores",
+          "windows-server-2025-license-datacenter-edition-50-cores",
+          "windows-server-2025-license-datacenter-edition-512-cores",
+          "windows-server-2025-license-datacenter-edition-52-cores",
+          "windows-server-2025-license-datacenter-edition-54-cores",
+          "windows-server-2025-license-datacenter-edition-56-cores",
+          "windows-server-2025-license-datacenter-edition-58-cores",
+          "windows-server-2025-license-datacenter-edition-60-cores",
+          "windows-server-2025-license-datacenter-edition-62-cores",
+          "windows-server-2025-license-datacenter-edition-64-cores",
+          "windows-server-2025-license-datacenter-edition-72-cores",
+          "windows-server-2025-license-datacenter-edition-8-cores",
+          "windows-server-2025-license-datacenter-edition-96-cores",
+          "windows-server-2025-license-standard-edition-10-cores",
+          "windows-server-2025-license-standard-edition-12-cores",
+          "windows-server-2025-license-standard-edition-128-cores",
+          "windows-server-2025-license-standard-edition-14-cores",
+          "windows-server-2025-license-standard-edition-16-cores",
+          "windows-server-2025-license-standard-edition-18-cores",
+          "windows-server-2025-license-standard-edition-192-cores",
+          "windows-server-2025-license-standard-edition-20-cores",
+          "windows-server-2025-license-standard-edition-22-cores",
+          "windows-server-2025-license-standard-edition-24-cores",
+          "windows-server-2025-license-standard-edition-256-cores",
+          "windows-server-2025-license-standard-edition-26-cores",
+          "windows-server-2025-license-standard-edition-28-cores",
+          "windows-server-2025-license-standard-edition-30-cores",
+          "windows-server-2025-license-standard-edition-32-cores",
+          "windows-server-2025-license-standard-edition-34-cores",
+          "windows-server-2025-license-standard-edition-36-cores",
+          "windows-server-2025-license-standard-edition-38-cores",
+          "windows-server-2025-license-standard-edition-40-cores",
+          "windows-server-2025-license-standard-edition-42-cores",
+          "windows-server-2025-license-standard-edition-44-cores",
+          "windows-server-2025-license-standard-edition-46-cores",
+          "windows-server-2025-license-standard-edition-48-cores",
+          "windows-server-2025-license-standard-edition-50-cores",
+          "windows-server-2025-license-standard-edition-512-cores",
+          "windows-server-2025-license-standard-edition-52-cores",
+          "windows-server-2025-license-standard-edition-54-cores",
+          "windows-server-2025-license-standard-edition-56-cores",
+          "windows-server-2025-license-standard-edition-58-cores",
+          "windows-server-2025-license-standard-edition-60-cores",
+          "windows-server-2025-license-standard-edition-62-cores",
+          "windows-server-2025-license-standard-edition-64-cores",
+          "windows-server-2025-license-standard-edition-72-cores",
+          "windows-server-2025-license-standard-edition-8-cores",
+          "windows-server-2025-license-standard-edition-96-cores"
+        ],
+        "type": "string"
+      },
+      "license.WindowsSqlVersionEnum": {
+        "description": "All SQL Server versions for Windows products",
+        "enum": [
+          "SQL_SERVER_2008_STANDARD_EDITION",
+          "SQL_SERVER_2008_STANDARD_EDITION_2_CPU",
+          "SQL_SERVER_2008_WEB_EDITION",
+          "SQL_SERVER_2008_WEB_EDITION_2_CPU",
+          "SQL_SERVER_2012_STANDARD_EDITION",
+          "SQL_SERVER_2012_STANDARD_EDITION_12_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_16_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_18_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_20_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_24_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_2_CPU",
+          "SQL_SERVER_2012_STANDARD_EDITION_32_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_4_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_6_CORES",
+          "SQL_SERVER_2012_STANDARD_EDITION_8_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_12_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_16_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_18_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_20_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_24_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_32_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_4_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_6_CORES",
+          "SQL_SERVER_2012_WEB_EDITION_8_CORES"
+        ],
+        "type": "string"
+      },
+      "license.windows.Windows": {
+        "description": "Your Windows license",
+        "properties": {
+          "creation": {
+            "description": "This license creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "deleteAtExpiration": {
+            "description": "Shall we delete this on expiration ?",
+            "type": "boolean"
+          },
+          "domain": {
+            "description": "The internal name of your license",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4"
+              }
+            ],
+            "description": "The ip on which this license is attached",
+            "readOnly": true
+          },
+          "licenseId": {
+            "description": "The license id on license provider side",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.StateEnum"
+              }
+            ],
+            "description": "This license state",
+            "readOnly": true
+          },
+          "version": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.WindowsOsVersionEnum"
+              }
+            ],
+            "description": "This license version",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "license.windows.WindowsWithIAM": {
+        "description": "Your Windows license",
+        "properties": {
+          "creation": {
+            "description": "This license creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "deleteAtExpiration": {
+            "description": "Shall we delete this on expiration ?",
+            "type": "boolean"
+          },
+          "domain": {
+            "description": "The internal name of your license",
+            "readOnly": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4"
+              }
+            ],
+            "description": "The ip on which this license is attached",
+            "readOnly": true
+          },
+          "licenseId": {
+            "description": "The license id on license provider side",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.StateEnum"
+              }
+            ],
+            "description": "This license state",
+            "readOnly": true
+          },
+          "version": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/license.WindowsOsVersionEnum"
+              }
+            ],
+            "description": "This license version",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.RenewType": {
+        "description": "Map a possible renew for a specific service",
+        "properties": {
+          "automatic": {
+            "description": "The service is automatically renewed",
+            "type": "boolean"
+          },
+          "deleteAtExpiration": {
+            "description": "The service will be deleted at expiration",
+            "type": "boolean"
+          },
+          "forced": {
+            "description": "The service forced to be renewed",
+            "type": "boolean"
+          },
+          "manualPayment": {
+            "description": "The service needs to be manually renewed and paid",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "period": {
+            "description": "period of renew in month",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "service.RenewalTypeEnum": {
+        "description": "Detailed renewal type of a service",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "automaticV2024",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "service.TerminationFutureUseEnum": {
+        "description": "All future uses you can provide for a service termination",
+        "enum": [
+          "NOT_REPLACING_SERVICE",
+          "OTHER",
+          "SUBSCRIBE_AN_OTHER_SERVICE",
+          "SUBSCRIBE_OTHER_KIND_OF_SERVICE_WITH_COMPETITOR",
+          "SUBSCRIBE_SIMILAR_SERVICE_WITH_COMPETITOR"
+        ],
+        "type": "string"
+      },
+      "service.TerminationReasonEnum": {
+        "description": "All reasons you can provide for a service termination",
+        "enum": [
+          "FEATURES_DONT_SUIT_ME",
+          "LACK_OF_PERFORMANCES",
+          "MIGRATED_TO_ANOTHER_OVH_PRODUCT",
+          "MIGRATED_TO_COMPETITOR",
+          "NOT_ENOUGH_RECOGNITION",
+          "NOT_NEEDED_ANYMORE",
+          "NOT_RELIABLE",
+          "NO_ANSWER",
+          "OTHER",
+          "PRODUCT_DIMENSION_DONT_SUIT_ME",
+          "PRODUCT_TOOLS_DONT_SUIT_ME",
+          "TOO_EXPENSIVE",
+          "TOO_HARD_TO_USE",
+          "UNSATIFIED_BY_CUSTOMER_SUPPORT"
+        ],
+        "type": "string"
+      },
+      "services.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "canDeleteAtExpiration": {
+            "description": "Indicates that the service can be set up to be deleted at expiration",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "engagedUpTo": {
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "possibleRenewPeriod": {
+            "description": "All the possible renew period of your service in month",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewType"
+              }
+            ],
+            "description": "Way of handling the renew",
+            "nullable": true
+          },
+          "renewalType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewalTypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/license/windows": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/orderableVersions": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Your license Ip",
+            "in": "query",
+            "name": "ip",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/ipv4"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/license.WindowsOrderConfiguration"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the orderable Windows versions",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:licenseWindows/orderableVersions/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/license.windows.WindowsWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/license.windows.Windows"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Alter this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:put",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/confirmTermination": {
+      "post": {
+        "description": "Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.",
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "commentary": {
+                    "description": "Commentary about your termination request",
+                    "type": "string"
+                  },
+                  "futureUse": {
+                    "$ref": "#/components/schemas/service.TerminationFutureUseEnum",
+                    "description": "What next after your termination request"
+                  },
+                  "reason": {
+                    "$ref": "#/components/schemas/service.TerminationReasonEnum",
+                    "description": "Reason of your termination request"
+                  },
+                  "token": {
+                    "description": "The termination token sent by email to the admin contact",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Confirm service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:confirmTermination",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/option": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/license.OptionLabel"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "options attached to this license",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:option/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/option/{label}": {
+      "delete": {
+        "parameters": [
+          {
+            "description": "This option designation",
+            "in": "path",
+            "name": "label",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/license.OptionLabel"
+            }
+          },
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/license.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "release this Option",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:option/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "description": "This option designation",
+            "in": "path",
+            "name": "label",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/license.OptionLabel"
+            }
+          },
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/license.Option"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:option/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/sqlServer": {
+      "post": {
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "licenseId": {
+                    "description": "Your license serial number",
+                    "type": "string"
+                  },
+                  "version": {
+                    "$ref": "#/components/schemas/license.WindowsSqlVersionEnum",
+                    "description": "Your license version"
+                  }
+                },
+                "required": [
+                  "licenseId",
+                  "version"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/license.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Link your own sql server license to this Windows license",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:sqlServer/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/tasks": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter the value of action property (=)",
+            "in": "query",
+            "name": "action",
+            "schema": {
+              "$ref": "#/components/schemas/license.ActionType"
+            }
+          },
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter the value of status property (=)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/license.TaskStateEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "tasks linked to this license",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:tasks/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/tasks/{taskId}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "This Task id",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/license.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get this object properties",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:tasks/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/license/windows/{serviceName}/terminate": {
+      "post": {
+        "description": "Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.",
+        "parameters": [
+          {
+            "description": "The name of your Windows license",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Request service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Bare Metal Cloud",
+            "Licenses"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "licenseWindows:apiovh:terminate",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v1"
+    }
+  ]
+}

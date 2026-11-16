@@ -1,0 +1,6214 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "complexType.UnitAndValue_long": {
+        "description": "A numeric value tagged with its unit",
+        "properties": {
+          "unit": {
+            "type": "string"
+          },
+          "value": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.Building": {
+        "description": "Details of a Building",
+        "properties": {
+          "name": {
+            "description": "Building name",
+            "type": "string"
+          },
+          "nro": {
+            "description": "Building NRO (Optical main distribution frame)",
+            "nullable": true,
+            "type": "string"
+          },
+          "reference": {
+            "description": "Identifier which refer to a building uniquely",
+            "type": "string"
+          },
+          "stairs": {
+            "description": "Stairs for this building",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.BuildingStair"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/connectivity.eligibility.BuildingTypeEnum"
+              }
+            ],
+            "description": "Building type",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.BuildingStair": {
+        "description": "Stair details of a Building",
+        "properties": {
+          "floors": {
+            "description": "List of floor indentifier, \"_NA_\" if no identifier is available",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "stair": {
+            "description": "Stair identifier, \"_NA_\" if no identifier is available",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "connectivity.eligibility.BuildingTypeEnum": {
+        "description": "Building type",
+        "enum": [
+          "BUILDING",
+          "HOUSE"
+        ],
+        "type": "string"
+      },
+      "connectivity.eligibility.InstallationTypeEnum": {
+        "description": "Installation type, for fiber only",
+        "enum": [
+          "activate",
+          "activate_undefined",
+          "create",
+          "multiOtp"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "nichandle.CountryEnum": {
+        "description": "Countries a nichandle can choose",
+        "enum": [
+          "AC",
+          "AD",
+          "AE",
+          "AF",
+          "AG",
+          "AI",
+          "AL",
+          "AM",
+          "AO",
+          "AQ",
+          "AR",
+          "AS",
+          "AT",
+          "AU",
+          "AW",
+          "AX",
+          "AZ",
+          "BA",
+          "BB",
+          "BD",
+          "BE",
+          "BF",
+          "BG",
+          "BH",
+          "BI",
+          "BJ",
+          "BL",
+          "BM",
+          "BN",
+          "BO",
+          "BQ",
+          "BR",
+          "BS",
+          "BT",
+          "BW",
+          "BY",
+          "BZ",
+          "CA",
+          "CC",
+          "CD",
+          "CF",
+          "CG",
+          "CH",
+          "CI",
+          "CK",
+          "CL",
+          "CM",
+          "CN",
+          "CO",
+          "CR",
+          "CU",
+          "CV",
+          "CW",
+          "CX",
+          "CY",
+          "CZ",
+          "DE",
+          "DG",
+          "DJ",
+          "DK",
+          "DM",
+          "DO",
+          "DZ",
+          "EA",
+          "EC",
+          "EE",
+          "EG",
+          "EH",
+          "ER",
+          "ES",
+          "ET",
+          "FI",
+          "FJ",
+          "FK",
+          "FM",
+          "FO",
+          "FR",
+          "GA",
+          "GB",
+          "GD",
+          "GE",
+          "GF",
+          "GG",
+          "GH",
+          "GI",
+          "GL",
+          "GM",
+          "GN",
+          "GP",
+          "GQ",
+          "GR",
+          "GS",
+          "GT",
+          "GU",
+          "GW",
+          "GY",
+          "HK",
+          "HN",
+          "HR",
+          "HT",
+          "HU",
+          "IC",
+          "ID",
+          "IE",
+          "IL",
+          "IM",
+          "IN",
+          "IO",
+          "IQ",
+          "IR",
+          "IS",
+          "IT",
+          "JE",
+          "JM",
+          "JO",
+          "JP",
+          "KE",
+          "KG",
+          "KH",
+          "KI",
+          "KM",
+          "KN",
+          "KP",
+          "KR",
+          "KW",
+          "KY",
+          "KZ",
+          "LA",
+          "LB",
+          "LC",
+          "LI",
+          "LK",
+          "LR",
+          "LS",
+          "LT",
+          "LU",
+          "LV",
+          "LY",
+          "MA",
+          "MC",
+          "MD",
+          "ME",
+          "MF",
+          "MG",
+          "MH",
+          "MK",
+          "ML",
+          "MM",
+          "MN",
+          "MO",
+          "MP",
+          "MQ",
+          "MR",
+          "MS",
+          "MT",
+          "MU",
+          "MV",
+          "MW",
+          "MX",
+          "MY",
+          "MZ",
+          "NA",
+          "NC",
+          "NE",
+          "NF",
+          "NG",
+          "NI",
+          "NL",
+          "NO",
+          "NP",
+          "NR",
+          "NU",
+          "NZ",
+          "OM",
+          "PA",
+          "PE",
+          "PF",
+          "PG",
+          "PH",
+          "PK",
+          "PL",
+          "PM",
+          "PN",
+          "PR",
+          "PS",
+          "PT",
+          "PW",
+          "PY",
+          "QA",
+          "RE",
+          "RO",
+          "RS",
+          "RU",
+          "RW",
+          "SA",
+          "SB",
+          "SC",
+          "SD",
+          "SE",
+          "SG",
+          "SH",
+          "SI",
+          "SJ",
+          "SK",
+          "SL",
+          "SM",
+          "SN",
+          "SO",
+          "SR",
+          "SS",
+          "ST",
+          "SV",
+          "SX",
+          "SY",
+          "SZ",
+          "TA",
+          "TC",
+          "TD",
+          "TF",
+          "TG",
+          "TH",
+          "TJ",
+          "TK",
+          "TL",
+          "TM",
+          "TN",
+          "TO",
+          "TR",
+          "TT",
+          "TV",
+          "TW",
+          "TZ",
+          "UA",
+          "UG",
+          "UM",
+          "UNKNOWN",
+          "US",
+          "UY",
+          "UZ",
+          "VA",
+          "VC",
+          "VE",
+          "VG",
+          "VI",
+          "VN",
+          "VU",
+          "WF",
+          "WS",
+          "XK",
+          "YE",
+          "YT",
+          "ZA",
+          "ZM",
+          "ZW"
+        ],
+        "type": "string"
+      },
+      "order.Contract": {
+        "description": "A contract",
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.CurrencyCodeEnum": {
+        "enum": [
+          "AUD",
+          "CAD",
+          "CZK",
+          "EUR",
+          "GBP",
+          "INR",
+          "LTL",
+          "MAD",
+          "N/A",
+          "PLN",
+          "SGD",
+          "TND",
+          "USD",
+          "XOF",
+          "points"
+        ],
+        "type": "string"
+      },
+      "order.Price": {
+        "description": "Price with it's currency and textual representation",
+        "properties": {
+          "currencyCode": {
+            "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+          },
+          "text": {
+            "type": "string"
+          },
+          "value": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.AsyncTaskStatusEnum": {
+        "description": "AsyncTask status",
+        "enum": [
+          "error",
+          "ok",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.AsyncTask_long": {
+        "description": "Async task",
+        "properties": {
+          "error": {
+            "description": "Error",
+            "nullable": true,
+            "type": "string"
+          },
+          "result": {
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "Status of the call"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.AsyncTask_pack.xdsl.addressMove.MoveOfferResponse": {
+        "description": "Async task",
+        "properties": {
+          "error": {
+            "description": "Error",
+            "nullable": true,
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/pack.xdsl.addressMove.MoveOfferResponse"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "Status of the call"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.AsyncTask_pack.xdsl.migration.MigrationOfferResponse": {
+        "description": "Async task",
+        "properties": {
+          "error": {
+            "description": "Error",
+            "nullable": true,
+            "type": "string"
+          },
+          "result": {
+            "$ref": "#/components/schemas/pack.xdsl.migration.MigrationOfferResponse"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.AsyncTaskStatusEnum"
+              }
+            ],
+            "description": "Status of the call"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ContactInfos": {
+        "description": "Information about the contact",
+        "properties": {
+          "address": {
+            "description": "contact address",
+            "nullable": true,
+            "type": "string"
+          },
+          "city": {
+            "description": "contact city",
+            "nullable": true,
+            "type": "string"
+          },
+          "country": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nichandle.CountryEnum"
+              }
+            ],
+            "description": "contact country"
+          },
+          "email": {
+            "description": "contact email",
+            "type": "string"
+          },
+          "firstname": {
+            "description": "contact firstname",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "contact name",
+            "nullable": true,
+            "type": "string"
+          },
+          "organisation": {
+            "description": "contact organisation",
+            "nullable": true,
+            "type": "string"
+          },
+          "phone": {
+            "description": "contact phone",
+            "nullable": true,
+            "type": "string"
+          },
+          "phoneCountry": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/nichandle.CountryEnum"
+              }
+            ],
+            "description": "contact phoneCountry",
+            "nullable": true
+          },
+          "zip": {
+            "description": "contact zip",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.DomainActionEnum": {
+        "description": "Domain action",
+        "enum": [
+          "create",
+          "trade",
+          "transfer"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.ExchangeAccountService": {
+        "description": "Exchange 2013 service",
+        "properties": {
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "exchangeService": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "organizationName": {
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.HostedEmail.Account": {
+        "description": "HostedEmail account",
+        "properties": {
+          "antispamEnabled": {
+            "description": "Is the anti-spam enabled ?",
+            "type": "boolean"
+          },
+          "antivirusEnabled": {
+            "description": "Is the anti-virus enabled ?",
+            "type": "boolean"
+          },
+          "offer": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.HostedEmail.AccountOfferEnum"
+              }
+            ],
+            "description": "Offer name"
+          },
+          "primaryEmailAddress": {
+            "description": "Primary email address",
+            "type": "string"
+          },
+          "quota": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/complexType.UnitAndValue_long"
+              }
+            ],
+            "description": "Quota of the mailbox"
+          },
+          "size": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/complexType.UnitAndValue_long"
+              }
+            ],
+            "description": "Size of the maibox"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.HostedEmail.AccountOfferEnum": {
+        "description": "Available offers",
+        "enum": [
+          "individual"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.HostedEmail.Configuration": {
+        "description": "HostedEmail configuration",
+        "properties": {
+          "services": {
+            "description": "List of services configurations",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.HostedEmail.ConfigurationService"
+            },
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.HostedEmail.ConfigurationStatusEnum"
+              }
+            ],
+            "description": "Status"
+          },
+          "webmailUrl": {
+            "description": "Webmail url",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.HostedEmail.ConfigurationService": {
+        "description": "HostedEmail configuration service",
+        "properties": {
+          "host": {
+            "description": "Service host",
+            "type": "string"
+          },
+          "ip": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Service IP"
+          },
+          "port": {
+            "description": "Service port",
+            "type": "integer"
+          },
+          "service": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.HostedEmail.ConfigurationServiceEnum"
+              }
+            ],
+            "description": "Service name"
+          },
+          "smtpAuth": {
+            "description": "Does the service use SMTP AUTH ?",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "startTls": {
+            "description": "Does the service use STARTTLS ?",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.HostedEmail.ConfigurationServiceEnum": {
+        "description": "Available types of service",
+        "enum": [
+          "imap",
+          "imaps",
+          "pop3",
+          "pop3s",
+          "smtp",
+          "smtps",
+          "submission"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.HostedEmail.ConfigurationStatusEnum": {
+        "description": "Available configuration statuses",
+        "enum": [
+          "active",
+          "suspended"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.HostedEmailService": {
+        "description": "Hosted email services",
+        "properties": {
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ModemOptionEnum": {
+        "description": "modem type",
+        "enum": [
+          "no",
+          "recycled",
+          "yes"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.OrderFollowUpStep": {
+        "description": "Information about order follow up step",
+        "properties": {
+          "comments": {
+            "description": "Additional information about the step",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "doneDate": {
+            "description": "Date when the step has been done",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "durationUnit": {
+            "description": "Unit used for the expected duration step",
+            "type": "string"
+          },
+          "expectedDuration": {
+            "description": "Expected duration step",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Order follow up step name",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status of the step",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.PackAdsl": {
+        "description": "Pack of xDSL services",
+        "properties": {
+          "capabilities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.PackCapabilities"
+              }
+            ],
+            "description": "Capabilities of the pack",
+            "readOnly": true
+          },
+          "description": {
+            "description": "Customer pack description",
+            "nullable": true,
+            "type": "string"
+          },
+          "offerDescription": {
+            "description": "Name of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "offerPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of the offer",
+            "readOnly": true
+          },
+          "packName": {
+            "description": "Name of the xdsl pack",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.PackAdslWithIAM": {
+        "description": "Pack of xDSL services",
+        "properties": {
+          "capabilities": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.PackCapabilities"
+              }
+            ],
+            "description": "Capabilities of the pack",
+            "readOnly": true
+          },
+          "description": {
+            "description": "Customer pack description",
+            "nullable": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "offerDescription": {
+            "description": "Name of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "offerPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of the offer",
+            "readOnly": true
+          },
+          "packName": {
+            "description": "Name of the xdsl pack",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.PackCapabilities": {
+        "description": "Describe the capabilities of this pack",
+        "properties": {
+          "canChangeOffer": {
+            "description": "Whether or not this pack can change offer",
+            "type": "boolean"
+          },
+          "canMoveAddress": {
+            "description": "Whether or not this pack can move address",
+            "type": "boolean"
+          },
+          "isLegacyOffer": {
+            "description": "Whether or not this pack is from an old offer",
+            "type": "boolean"
+          },
+          "isResellerOffer": {
+            "description": "Whether or not this pack is a reseller offer",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.PackDetail": {
+        "description": "Information about pack xdsl",
+        "properties": {
+          "accessname": {
+            "description": "Reference of the access",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the access",
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of the line",
+            "type": "string"
+          },
+          "packname": {
+            "description": "Name of the pack",
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.DslTypeEnum"
+              }
+            ],
+            "description": "Type of the access"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ResiliationFollowUpDetail": {
+        "description": "Details about the resiliation",
+        "properties": {
+          "dateTodo": {
+            "description": "Date when the resiliation will take effect",
+            "format": "date-time",
+            "type": "string"
+          },
+          "needModemReturn": {
+            "description": "If the customer needs to return his modem",
+            "type": "boolean"
+          },
+          "registrationDate": {
+            "description": "Date when the resiliation was asked",
+            "format": "date-time",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status of the resiliation",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ResiliationReasonEnum": {
+        "description": "Reason of a resiliation",
+        "enum": [
+          "addressMove",
+          "billingProblems",
+          "cessationOfActivity",
+          "changeOfTerms",
+          "changeOperator",
+          "eligibilityFtth",
+          "ftth",
+          "goToCompetitor",
+          "other",
+          "price",
+          "technicalProblems"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.ResiliationSurvey": {
+        "description": "Information about the reason for the resiliation",
+        "properties": {
+          "comment": {
+            "description": "Comment about this resiliation",
+            "nullable": true,
+            "type": "string"
+          },
+          "subsidiary": {
+            "description": "Subsidiary response about this resiliation",
+            "nullable": true,
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.ResiliationReasonEnum"
+              }
+            ],
+            "description": "Type of reason for the resiliation"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ResiliationTerms": {
+        "description": "Show the resiliation terms",
+        "properties": {
+          "due": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price due at resiliationDate"
+          },
+          "engageDate": {
+            "description": "Date until which the customer is engaged",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "minResiliationDate": {
+            "description": "Minimum date at which the pack can be resiliated",
+            "format": "date-time",
+            "type": "string"
+          },
+          "resiliationDate": {
+            "description": "Date at which the pack will be resiliated",
+            "format": "date-time",
+            "type": "string"
+          },
+          "resiliationReasons": {
+            "description": "List of available resiliation reasons",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.ResiliationReasonEnum"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.Service": {
+        "description": "Service link to the pack",
+        "properties": {
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "readOnly": true,
+            "type": "number"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.ServiceNameEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ServiceInformation": {
+        "description": "Informations about a service",
+        "properties": {
+          "inCreation": {
+            "type": "integer"
+          },
+          "name": {
+            "$ref": "#/components/schemas/pack.xdsl.ServiceNameEnum"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "used": {
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ServiceNameEnum": {
+        "description": "Service name",
+        "enum": [
+          "domain",
+          "emailPro",
+          "exchangeAccount",
+          "exchangeIndividual",
+          "exchangeOrganization",
+          "grt10ho",
+          "grt20m10ho",
+          "grt20m4ho",
+          "grt4ho",
+          "grt5m10ho",
+          "grt5m4ho",
+          "grtAlt",
+          "grtDsp",
+          "grtFt",
+          "grtKosc",
+          "grtOvh",
+          "hostedEmail",
+          "modem",
+          "overTheBoxHardware",
+          "overTheBoxService",
+          "voipAlias",
+          "voipBillingAccount",
+          "voipEcoFax",
+          "voipLine",
+          "voipTrunk",
+          "xdslAccess"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.ShippingAddress": {
+        "description": "Shipping address",
+        "properties": {
+          "address": {
+            "type": "string"
+          },
+          "cityName": {
+            "type": "string"
+          },
+          "countryCode": {
+            "type": "string"
+          },
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "shippingId": {
+            "type": "string"
+          },
+          "zipCode": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.ShippingAddressContextEnum": {
+        "description": "Allowed contexts when looking for shipping addresses",
+        "enum": [
+          "migration",
+          "voipLine"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.Task": {
+        "description": "Describes the current status of a task",
+        "properties": {
+          "function": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.TaskStatusEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "updateDate": {
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.TaskStatusEnum": {
+        "description": "Status of a task.",
+        "enum": [
+          "cancelled",
+          "doing",
+          "done",
+          "error",
+          "problem",
+          "todo"
+        ],
+        "type": "string"
+      },
+      "pack.xdsl.UnpackTerms": {
+        "description": "Terms to unpack services",
+        "properties": {
+          "isAllowed": {
+            "description": "Tells whether or not the service can be unpacked",
+            "type": "boolean"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price bill on the unpack action"
+          },
+          "renewPeriod": {
+            "description": "Renew period in month of the service",
+            "type": "number"
+          },
+          "renewPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "The price it will cost when it will be renew"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.VoIPHardware": {
+        "description": "Hardware for VoIP line",
+        "properties": {
+          "deposit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "nullable": true
+          },
+          "fees": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "nullable": true
+          },
+          "image": {
+            "nullable": true,
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "max": {
+            "nullable": true,
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "needShipping": {
+            "type": "boolean"
+          },
+          "url": {
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.VoIPLineOrder": {
+        "description": "Represents an order of VoIP lines",
+        "properties": {
+          "needPayment": {
+            "description": "Whether or not this order need to be payed manually",
+            "type": "boolean"
+          },
+          "orderId": {
+            "type": "integer"
+          },
+          "orderUrl": {
+            "type": "string"
+          },
+          "taskIds": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.VoipLineService": {
+        "description": "VOIP line services",
+        "properties": {
+          "billingAccount": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.addressMove.MoveOffer": {
+        "description": "Address move offer",
+        "properties": {
+          "contracts": {
+            "description": "Contracts details for this offer",
+            "items": {
+              "$ref": "#/components/schemas/order.Contract"
+            },
+            "type": "array"
+          },
+          "customOntAddress": {
+            "description": "Tells if the custom ont address is available on the offer",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of the offer",
+            "type": "string"
+          },
+          "engageMonths": {
+            "description": "Number of months of engagement",
+            "nullable": true,
+            "type": "integer"
+          },
+          "engaged": {
+            "description": "Tells if the customer is still engaged",
+            "type": "boolean"
+          },
+          "modemOptions": {
+            "description": "List of modems for this offer",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.OfferModemOption"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "modemReferenceToReturn": {
+            "description": "Modem reference (Mac or Serial) to be returned",
+            "nullable": true,
+            "type": "string"
+          },
+          "needModem": {
+            "description": "Tells if the offer needs a modem",
+            "type": "boolean"
+          },
+          "needNewModem": {
+            "description": "Tells if the customer will have to change its modem",
+            "type": "boolean"
+          },
+          "offerName": {
+            "description": "Name of the offer",
+            "type": "string"
+          },
+          "operator": {
+            "description": "Collection operator (CO)",
+            "nullable": true,
+            "type": "string"
+          },
+          "options": {
+            "description": "Available options for the migration",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.OfferAvailableOption"
+            },
+            "type": "array"
+          },
+          "prices": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.PriceOffer"
+              }
+            ],
+            "description": "Prices detailed applicable for this offer"
+          },
+          "productCodes": {
+            "description": "List of product from provider available for an offer",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "subServicesToDelete": {
+            "description": "List of sub services to delete",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.SubServiceToDelete"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "URL of the offer",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.addressMove.MoveOfferResponse": {
+        "description": "List of available Move address offer",
+        "properties": {
+          "offers": {
+            "description": "Array of offers",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.addressMove.MoveOffer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.addressMove.Price": {
+        "description": "Price details for an offer",
+        "properties": {
+          "description": {
+            "description": "Description of the price",
+            "type": "string"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of the offer",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.addressMove.PriceOffer": {
+        "description": "Price details for an offer",
+        "properties": {
+          "creationLineFees": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Creation line fees"
+          },
+          "currentOfferPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Price of the current offer"
+          },
+          "due": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Upgrade offer price"
+          },
+          "firstYearPromo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Subscription price the first year"
+          },
+          "gtrComfortFees": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Install fee for GTR option comfort additional cost",
+            "nullable": true
+          },
+          "installFees": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Installation fees"
+          },
+          "modemRental": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Price for modem rental"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Price of the offer"
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.migrationAndAddressMove.Promotion"
+              }
+            ],
+            "description": "Promotion, if available",
+            "nullable": true
+          },
+          "providerAI": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Subscription price for provider AI additional cost",
+            "nullable": true
+          },
+          "providerOrange": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.addressMove.Price"
+              }
+            ],
+            "description": "Subscription price for provider ORANGE additional cost",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.MigrationOffer": {
+        "description": "Migration offer",
+        "properties": {
+          "contractList": {
+            "description": "DEPRECATED - List of contracts",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "contracts": {
+            "description": "List of contracts for this offer",
+            "items": {
+              "$ref": "#/components/schemas/order.Contract"
+            },
+            "type": "array"
+          },
+          "currentOfferPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of the current offer"
+          },
+          "customOntAddress": {
+            "description": "Tells if the custom ont address is available on the offer",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of the offer",
+            "type": "string"
+          },
+          "due": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price to make the migration",
+            "nullable": true
+          },
+          "engageMonths": {
+            "description": "Number of months of engagement",
+            "nullable": true,
+            "type": "integer"
+          },
+          "engaged": {
+            "description": "Tells if the customer is still engaged",
+            "type": "boolean"
+          },
+          "engagementMonths": {
+            "description": "List of number of months possible for engagement",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "firstYearPromo": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Subscription price the first year",
+            "nullable": true
+          },
+          "gtrComfortFees": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Install fee for GTR option comfort additional cost",
+            "nullable": true
+          },
+          "installFees": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Installation fees",
+            "nullable": true
+          },
+          "modemMacToReturn": {
+            "description": "Mac address of the modem to be returned",
+            "nullable": true,
+            "type": "string"
+          },
+          "modemOptions": {
+            "description": "List of modems for this offer",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.OfferModemOption"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "modemRental": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price for modem rental",
+            "nullable": true
+          },
+          "multiOtp": {
+            "description": "Tells if the multiOtp is possible on the address",
+            "type": "boolean"
+          },
+          "needModem": {
+            "description": "Tells if the offer needs a modem",
+            "type": "boolean"
+          },
+          "needNewModem": {
+            "description": "Tells if the customer will have to change its modem",
+            "type": "boolean"
+          },
+          "offerName": {
+            "description": "Name of the offer",
+            "type": "string"
+          },
+          "operator": {
+            "description": "Collection operator (CO)",
+            "nullable": true,
+            "type": "string"
+          },
+          "options": {
+            "description": "Available options for the migration",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.OfferAvailableOption"
+            },
+            "type": "array"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of the offer"
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.migrationAndAddressMove.Promotion"
+              }
+            ],
+            "description": "Promotion, if available",
+            "nullable": true
+          },
+          "providerAI": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Subscription price for provider AI additional cost",
+            "nullable": true
+          },
+          "providerOrange": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Subscription price for provider ORANGE additional cost",
+            "nullable": true
+          },
+          "subServicesToDelete": {
+            "description": "List of sub services to delete",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.SubServiceToDelete"
+            },
+            "type": "array"
+          },
+          "url": {
+            "description": "URL of the offer",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.MigrationOfferResponse": {
+        "description": "List of available Migration offer",
+        "properties": {
+          "buildings": {
+            "description": "Array of buildings",
+            "items": {
+              "$ref": "#/components/schemas/connectivity.eligibility.Building"
+            },
+            "type": "array"
+          },
+          "offers": {
+            "description": "Array of offers",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.MigrationOffer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.OfferAvailableOption": {
+        "description": "Available option for the offer",
+        "properties": {
+          "duration": {
+            "description": "Number of months paid for",
+            "type": "integer"
+          },
+          "included": {
+            "description": "Number of slots included by default in this offer",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the option",
+            "type": "string"
+          },
+          "optional": {
+            "description": "Number of optional slots that can be puchased",
+            "type": "integer"
+          },
+          "optionalPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of an additional slot. You pay this price everytime the duration is expired",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.OfferModemOption": {
+        "description": "Available modem option for the offer",
+        "properties": {
+          "name": {
+            "description": "Name of the modem",
+            "type": "string"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price of for this modem",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.OfferOption": {
+        "description": "Option of Offer",
+        "properties": {
+          "name": {
+            "description": "Name of the option",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Number of slots, couting included slots",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.OfferServiceToDelete": {
+        "description": "Option of Offer",
+        "properties": {
+          "service": {
+            "description": "Type of the service",
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.ServiceNameEnum"
+              }
+            ],
+            "description": "Type of the service to delete"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.OfferServiceToKeep": {
+        "description": "Option of Offer",
+        "properties": {
+          "service": {
+            "description": "Type of the service",
+            "type": "string"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.ServiceNameEnum"
+              }
+            ],
+            "description": "Type of the service to keep"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.SubServiceDetails": {
+        "description": "Sub service with unpack terms details",
+        "properties": {
+          "isAllowed": {
+            "description": "Tells whether or not the service can be unpacked",
+            "type": "boolean"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Price bill on the unpack action"
+          },
+          "renewPeriod": {
+            "description": "Renew period in month of the service",
+            "type": "number"
+          },
+          "renewPrice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "The price it will cost when it will be renewed"
+          },
+          "service": {
+            "description": "sub service name",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.SubServiceToDelete": {
+        "description": "Sub service to delete",
+        "properties": {
+          "numberToDelete": {
+            "description": "Number of services to be deleted",
+            "type": "integer"
+          },
+          "services": {
+            "description": "List of domains of sub services",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.ServiceNameEnum"
+              }
+            ],
+            "description": "Type of service to be deleted"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migration.SubServicesDetailsToDelete": {
+        "description": "Sub services to delete with unpack terms",
+        "properties": {
+          "numberToDelete": {
+            "description": "Number of services to be deleted",
+            "type": "integer"
+          },
+          "services": {
+            "description": "List of domains of sub services with unpack terms",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.migration.SubServiceDetails"
+            },
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.ServiceNameEnum"
+              }
+            ],
+            "description": "Type of service to be deleted"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migrationAndAddressMove.Promotion": {
+        "description": "Migration or address move offer promotion",
+        "properties": {
+          "endDate": {
+            "description": "Promotion end date, if applicable",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Identifier of the promotion",
+            "type": "string"
+          },
+          "installFee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.migrationAndAddressMove.PromotionDetails"
+              }
+            ],
+            "description": "Details of the promotion for the install fee",
+            "nullable": true
+          },
+          "startDate": {
+            "description": "Promotion start date, if applicable",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "subscription": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/pack.xdsl.migrationAndAddressMove.PromotionDetails"
+              }
+            ],
+            "description": "Details of the promotion for the subscription",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.migrationAndAddressMove.PromotionDetails": {
+        "description": "Migration or address move offer promotion details",
+        "properties": {
+          "discount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Promotion discount"
+          },
+          "duration": {
+            "description": "Duration of the promotion, if applicable (only for recurrent billing)",
+            "format": "duration",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.promotionCode.Capabilities": {
+        "description": "Informations about a promotion code",
+        "properties": {
+          "amount": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.Price"
+              }
+            ],
+            "description": "Amount of the promotion code"
+          },
+          "canGenerate": {
+            "description": "True if the promotion code generation is available",
+            "type": "boolean"
+          },
+          "engagement": {
+            "description": "Number of months of engagement",
+            "type": "integer"
+          },
+          "reasonCodes": {
+            "description": "Enum of the possible errors",
+            "items": {
+              "$ref": "#/components/schemas/pack.xdsl.promotionCode.ReasonCodes"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "pack.xdsl.promotionCode.ReasonCodes": {
+        "description": "Reasons why the promotion code can not be generated",
+        "enum": [
+          "noMoreAvailable",
+          "offerNotCompatible",
+          "serviceNotInOkState",
+          "stillEngaged",
+          "taskInProgress"
+        ],
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.RenewType": {
+        "description": "Map a possible renew for a specific service",
+        "properties": {
+          "automatic": {
+            "description": "The service is automatically renewed",
+            "type": "boolean"
+          },
+          "deleteAtExpiration": {
+            "description": "The service will be deleted at expiration",
+            "type": "boolean"
+          },
+          "forced": {
+            "description": "The service forced to be renewed",
+            "type": "boolean"
+          },
+          "manualPayment": {
+            "description": "The service needs to be manually renewed and paid",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "period": {
+            "description": "period of renew in month",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "service.RenewalTypeEnum": {
+        "description": "Detailed renewal type of a service",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "automaticV2024",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "services.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "canDeleteAtExpiration": {
+            "description": "Indicates that the service can be set up to be deleted at expiration",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "engagedUpTo": {
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "possibleRenewPeriod": {
+            "description": "All the possible renew period of your service in month",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewType"
+              }
+            ],
+            "description": "Way of handling the renew",
+            "nullable": true
+          },
+          "renewalType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewalTypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "xdsl.DslTypeEnum": {
+        "description": "Possible copper or fiber technologies",
+        "enum": [
+          "adsl",
+          "ftte",
+          "ftth",
+          "ftto",
+          "sdsl",
+          "vdsl"
+        ],
+        "type": "string"
+      },
+      "xdsl.eligibility.BookMeetingSlot": {
+        "description": "Parameters to book a time slot for a meeting",
+        "properties": {
+          "fakeMeeting": {
+            "description": "Whether or not to book a fake meeting slots (if no slots are available)",
+            "type": "boolean"
+          },
+          "meetingSlot": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/xdsl.eligibility.MeetingSlot"
+              }
+            ],
+            "description": "The time slot to book, null if fakeMeeting is true",
+            "nullable": true
+          },
+          "name": {
+            "description": "The name of the customer",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "xdsl.eligibility.MeetingSlot": {
+        "description": "Represents a time slot for a meeting",
+        "properties": {
+          "endDate": {
+            "description": "The end of the time slot",
+            "format": "date-time",
+            "type": "string"
+          },
+          "slotId": {
+            "description": "Represent a meeting id for a fiber collect operator",
+            "nullable": true,
+            "type": "string"
+          },
+          "startDate": {
+            "description": "The beginning of the time slot",
+            "format": "date-time",
+            "type": "string"
+          },
+          "uiCode": {
+            "description": "An opaque string that represents an intervention unit",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/pack/xdsl": {
+      "get": {
+        "description": "List xDSL packs. Returns the names of the xDSL packs of the account. Each name is the packName used by the other pack calls.",
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List xDSL packs",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}": {
+      "get": {
+        "description": "Get an xDSL pack. Returns the pack name, its offer description and price, the customer description and the pack capabilities.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.PackAdslWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update an xDSL pack. Changes the settings that can be modified: the customer description of the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/pack.xdsl.PackAdsl"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:put",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/addressMove/moveOffer": {
+      "post": {
+        "description": "Move an xDSL pack to another address. Starts the move to the new address with the chosen offer, modem, installation details and services to keep or delete. Returns an asynchronous task.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "acceptContracts": {
+                    "description": "You explicitly accept the terms of the contract corresponding to your new offer",
+                    "type": "boolean"
+                  },
+                  "building": {
+                    "description": "Building identifier, \"null\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "buildingReference": {
+                    "description": "Building reference for FTTH and FTTE offers",
+                    "type": "string"
+                  },
+                  "contactPhone": {
+                    "description": "Customer contact phone number",
+                    "type": "string"
+                  },
+                  "door": {
+                    "description": "Door identifier, \"null\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "eligibilityReference": {
+                    "description": "Eligibility reference",
+                    "type": "string"
+                  },
+                  "engageMonths": {
+                    "description": "Number of months of re-engagement",
+                    "type": "integer"
+                  },
+                  "floor": {
+                    "description": "Floor identifier, \"null\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "installationType": {
+                    "$ref": "#/components/schemas/connectivity.eligibility.InstallationTypeEnum",
+                    "description": "Installation type, only on FTTH technology"
+                  },
+                  "keepCurrentNumber": {
+                    "description": "Whether or not the current number should be kept",
+                    "type": "boolean"
+                  },
+                  "meeting": {
+                    "$ref": "#/components/schemas/xdsl.eligibility.BookMeetingSlot",
+                    "description": "Data to book a meeting slot"
+                  },
+                  "modem": {
+                    "$ref": "#/components/schemas/pack.xdsl.ModemOptionEnum",
+                    "description": "Modem option chosen for the new offer"
+                  },
+                  "mondialRelayId": {
+                    "description": "Mondial relay ID if a shipping is needed",
+                    "type": "integer"
+                  },
+                  "moveOutDate": {
+                    "description": "The date when the customer is no longer at the current address. Must be between now and +30 days. The default date will be the one in 30 days from now.",
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "nicShipping": {
+                    "description": "nicShipping if a shipping is needed",
+                    "type": "string"
+                  },
+                  "offerName": {
+                    "description": "Reference of the new offer",
+                    "type": "string"
+                  },
+                  "ontShippingContact": {
+                    "description": "Allows you to personalize a delivery address for the ONT. If empty, the address will be that of the installation",
+                    "type": "string"
+                  },
+                  "options": {
+                    "description": "Options wanted in the new offer",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferOption"
+                    },
+                    "type": "array"
+                  },
+                  "otp": {
+                    "description": "Whether an Optical Termination Point (OTP) is already installed at the address",
+                    "type": "boolean"
+                  },
+                  "otpReference": {
+                    "description": "Reference of the Optical Termination Point",
+                    "type": "string"
+                  },
+                  "productCode": {
+                    "description": "Product code, an unique identifier for the product from addressMove/offer",
+                    "type": "string"
+                  },
+                  "residence": {
+                    "description": "Residence identifier, \"null\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "stair": {
+                    "description": "Stair identifier, \"null\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "subServicesToDelete": {
+                    "description": "List of domains of services to delete if needed",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferServiceToDelete"
+                    },
+                    "type": "array"
+                  },
+                  "subServicesToKeep": {
+                    "description": "List of domains of services to keep if needed",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferServiceToKeep"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "acceptContracts",
+                  "eligibilityReference",
+                  "keepCurrentNumber",
+                  "modem",
+                  "offerName",
+                  "otp",
+                  "productCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.AsyncTask_long"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Move an xDSL pack to another address",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:addressMove/moveOffer",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/addressMove/offers": {
+      "post": {
+        "description": "Search the address move offers of an xDSL pack. Returns, as an asynchronous task, the offers available at the new address for the given eligibility reference.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "eligibilityReference": {
+                    "description": "Eligibility reference",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "eligibilityReference"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.AsyncTask_pack.xdsl.addressMove.MoveOfferResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Search the address move offers of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:addressMove/offers/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/addressMove/servicesToDeleteUnpackTerms": {
+      "post": {
+        "description": "List the services to delete to move an xDSL pack. Returns, by service type, the number of services to delete and their unpack terms for the offer at the new address.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "eligibilityReference": {
+                    "description": "Eligibility reference",
+                    "type": "string"
+                  },
+                  "offerName": {
+                    "description": "Reference of the new offer",
+                    "type": "string"
+                  },
+                  "options": {
+                    "description": "Options wanted in the new offer",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferOption"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "eligibilityReference",
+                  "offerName"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.migration.SubServicesDetailsToDelete"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the services to delete to move an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:addressMove/servicesToDeleteUnpackTerms/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/canCancelResiliation": {
+      "get": {
+        "description": "Get whether a pack resiliation can be canceled. Returns whether the ongoing resiliation of the xDSL pack can still be canceled.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get whether a pack resiliation can be canceled",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Lifecycle@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:canCancelResiliation/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/cancelResiliation": {
+      "post": {
+        "description": "Cancel the resiliation of an xDSL pack. Cancels the ongoing resiliation of the pack. Check first that it can be canceled with canCancelResiliation.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Cancel the resiliation of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Lifecycle@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:cancelResiliation/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/changeContact": {
+      "post": {
+        "description": "Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "contactAdmin": {
+                    "description": "The contact to set as admin contact",
+                    "type": "string"
+                  },
+                  "contactBilling": {
+                    "description": "The contact to set as billing contact",
+                    "type": "string"
+                  },
+                  "contactTech": {
+                    "description": "The contact to set as tech contact",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Change service contacts",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:changeContact",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/contactOwner": {
+      "get": {
+        "description": "Get the owner contact of an xDSL pack. Returns the name, organization, email, phone and postal address of the pack owner.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.ContactInfos"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the owner contact of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:contactOwner/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/domain/options/tlds": {
+      "get": {
+        "description": "List the TLDs for a domain order. Returns the top-level domains that can be ordered as a domain service of the xDSL pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the TLDs for a domain order",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:domain/options/tlds/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/domain/services": {
+      "get": {
+        "description": "List the domain services of an xDSL pack. Returns the domain names ordered or transferred as a service of the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the domain services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:domain/services/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a domain service in an xDSL pack. Orders, transfers or triggers the given action on a domain with its TLD, using the auth code for a transfer. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "action": {
+                    "$ref": "#/components/schemas/pack.xdsl.DomainActionEnum",
+                    "description": "Domain action"
+                  },
+                  "authInfo": {
+                    "description": "Needed for transfer from another registrar",
+                    "type": "string"
+                  },
+                  "domain": {
+                    "description": "Domain name",
+                    "type": "string"
+                  },
+                  "tld": {
+                    "description": "TLD of the domain",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "action",
+                  "domain",
+                  "tld"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a domain service in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:domain/services/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/emailPro/options/domains": {
+      "get": {
+        "description": "List the domains for an Email Pro activation. Returns the domains on which an Email Pro service of the xDSL pack can be activated.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the domains for an Email Pro activation",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:emailPro/options/domains/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/emailPro/options/isEmailAvailable": {
+      "get": {
+        "description": "Get whether an address is available for Email Pro. Returns whether the given email address can be used to activate an Email Pro service of the xDSL pack.",
+        "parameters": [
+          {
+            "description": "The email address",
+            "in": "query",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get whether an address is available for Email Pro",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:emailPro/options/isEmailAvailable/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/emailPro/services": {
+      "get": {
+        "description": "List the Email Pro services of an xDSL pack. Returns the domains of the Email Pro services activated with the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the Email Pro services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:emailPro/services/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create an Email Pro service in an xDSL pack. Activates an Email Pro account from an email address and a password. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "The email address",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "The password",
+                    "format": "password",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create an Email Pro service in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:emailPro/services/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/exchangeAccount/services": {
+      "get": {
+        "description": "List the Exchange 2013 account services of an xDSL pack. Returns the domains of the Exchange 2013 accounts activated with the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the Exchange 2013 account services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:exchangeAccount/services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/exchangeAccount/services/{domain}": {
+      "get": {
+        "description": "Get an Exchange 2013 account service of an xDSL pack. Returns the domain, organization and Exchange service of an account activated with the pack.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.ExchangeAccountService"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an Exchange 2013 account service of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:exchangeAccount/services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/exchangeIndividual/options/domains": {
+      "get": {
+        "description": "List the domains for an Exchange activation. Returns the domains on which an Exchange service of the xDSL pack can be activated.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the domains for an Exchange activation",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:exchangeIndividual/options/domains/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/exchangeIndividual/options/isEmailAvailable": {
+      "get": {
+        "description": "Get whether an address is available for Exchange. Returns whether the given email address can be used to activate an Exchange service of the xDSL pack.",
+        "parameters": [
+          {
+            "description": "Email",
+            "in": "query",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "boolean"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get whether an address is available for Exchange",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:exchangeIndividual/options/isEmailAvailable/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/exchangeOrganization/services": {
+      "get": {
+        "description": "List the Exchange 2013 organization services of an xDSL pack. Returns the domains of the Exchange 2013 organizations of the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the Exchange 2013 organization services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:exchangeOrganization/services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/hostedEmail/options/domains": {
+      "get": {
+        "description": "List the domains for a hosted email activation. Returns the domains on which a hosted email service of the xDSL pack can be activated.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the domains for a hosted email activation",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/options/domains/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/hostedEmail/services": {
+      "get": {
+        "description": "List the hosted email services of an xDSL pack. Returns the domains of the hosted email services activated with the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the hosted email services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a hosted email service in an xDSL pack. Activates a hosted email account from an email address and a password. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "Email address",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password",
+                    "format": "password",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "email",
+                  "password"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a hosted email service in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/hostedEmail/services/{domain}": {
+      "delete": {
+        "description": "Delete a hosted email service of an xDSL pack. Deletes the hosted email account and its mailbox from the pack.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a hosted email service of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Get a hosted email service of an xDSL pack. Returns the domain of a hosted email service activated with the pack.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.HostedEmailService"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a hosted email service of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/hostedEmail/services/{domain}/account": {
+      "get": {
+        "description": "Get the account of a hosted email service. Returns the primary address, offer, quota, mailbox size and the anti-spam and anti-virus status of the account.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.HostedEmail.Account"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the account of a hosted email service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/account/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/hostedEmail/services/{domain}/changePassword": {
+      "post": {
+        "description": "Change the password of a hosted email service. Sets a new password for the hosted email account of the xDSL pack.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "New password",
+                    "format": "password",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "password"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Change the password of a hosted email service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/changePassword",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/hostedEmail/services/{domain}/configuration": {
+      "get": {
+        "description": "Get the configuration of a hosted email service. Returns the webmail URL, the status and the configuration of each service of the hosted email account.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.HostedEmail.Configuration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the configuration of a hosted email service",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Email@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:hostedEmail/services/configuration/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/migration/migrate": {
+      "post": {
+        "description": "Migrate an xDSL pack to another offer. Starts the migration to the selected offer with its options, modem, installation details and services to keep or delete. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "acceptContracts": {
+                    "description": "You explicitly accept the terms of the contract corresponding to your new offer",
+                    "type": "boolean"
+                  },
+                  "buildingReference": {
+                    "description": "Building reference for FTTH and FTTE offers",
+                    "type": "string"
+                  },
+                  "contactPhone": {
+                    "description": "Customer contact phone number",
+                    "type": "string"
+                  },
+                  "engageMonths": {
+                    "description": "Number of months of re-engagement",
+                    "type": "integer"
+                  },
+                  "floor": {
+                    "description": "Floor identifier, \"_NA_\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "installationType": {
+                    "$ref": "#/components/schemas/connectivity.eligibility.InstallationTypeEnum",
+                    "description": "Installation type, only on FTTH technology"
+                  },
+                  "meeting": {
+                    "$ref": "#/components/schemas/xdsl.eligibility.BookMeetingSlot",
+                    "description": "Data to book a meeting slot"
+                  },
+                  "modem": {
+                    "$ref": "#/components/schemas/pack.xdsl.ModemOptionEnum",
+                    "description": "Modem option chosen for the new offer"
+                  },
+                  "mondialRelayId": {
+                    "description": "Mondial relay ID if a shipping is needed",
+                    "type": "integer"
+                  },
+                  "nicShipping": {
+                    "description": "nicShipping if a shipping is needed",
+                    "type": "string"
+                  },
+                  "offerName": {
+                    "description": "Reference of the new offer",
+                    "type": "string"
+                  },
+                  "ontShippingContact": {
+                    "description": "Allows you to personalize a delivery address for the ONT. If empty, the address will be that of the installation",
+                    "type": "string"
+                  },
+                  "options": {
+                    "description": "Options wanted in the new offer",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferOption"
+                    },
+                    "type": "array"
+                  },
+                  "otp": {
+                    "description": "Whether an Optical Termination Point (OTP) is already installed at the address",
+                    "type": "boolean"
+                  },
+                  "otpReference": {
+                    "description": "Reference of the Optical Termination Point",
+                    "type": "string"
+                  },
+                  "productCode": {
+                    "description": "Product code, an unique identifier to designate the chosen offer",
+                    "type": "string"
+                  },
+                  "stair": {
+                    "description": "Stair identifier, \"_NA_\" if no identifier is available",
+                    "type": "string"
+                  },
+                  "subServicesToDelete": {
+                    "description": "List of domains of services to delete if needed",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferServiceToDelete"
+                    },
+                    "type": "array"
+                  },
+                  "subServicesToKeep": {
+                    "description": "List of domains of services to keep if needed",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferServiceToKeep"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "acceptContracts",
+                  "modem",
+                  "offerName"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Migrate an xDSL pack to another offer",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:migration/migrate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/migration/offers": {
+      "post": {
+        "description": "Search the migration offers of an xDSL pack. Returns, as an asynchronous task, the offers the pack can migrate to and, for fiber, the buildings to choose from.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "buildingReference": {
+                    "description": "Building reference for FTTH and FTTE offers",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.AsyncTask_pack.xdsl.migration.MigrationOfferResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Search the migration offers of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:migration/offers/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/migration/servicesToDeleteUnpackTerms": {
+      "post": {
+        "description": "List the services to delete to migrate an xDSL pack. Returns, by service type, the number of services to delete and their unpack terms for the target offer.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "offerName": {
+                    "description": "Reference of the new offer",
+                    "type": "string"
+                  },
+                  "options": {
+                    "description": "Options wanted in the new offer",
+                    "items": {
+                      "$ref": "#/components/schemas/pack.xdsl.migration.OfferOption"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "offerName"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.migration.SubServicesDetailsToDelete"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the services to delete to migrate an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:migration/servicesToDeleteUnpackTerms/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/orderFollowUp": {
+      "get": {
+        "description": "Get the order follow-up of an xDSL pack. Returns the steps of the pack order with their status, expected duration, completion date and comments.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.OrderFollowUpStep"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the order follow-up of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Order & Installation@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:orderFollowUp/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/promotionCode/capabilities": {
+      "get": {
+        "description": "Get the promotion code capabilities of an xDSL pack. Returns whether a promotion code can be generated, its amount, the engagement it requires and the reasons when it cannot.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.promotionCode.Capabilities"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the promotion code capabilities of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:promotionCode/capabilities/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/promotionCode/generate": {
+      "post": {
+        "description": "Generate a promotion code for an xDSL pack. Creates a new promotion code for the pack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Generate a promotion code for an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:promotionCode/generate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/resiliate": {
+      "post": {
+        "description": "Resiliate an xDSL pack. Requests the resiliation of the pack at the given date with a resiliation survey, keeping the listed services. Returns the resiliation follow-up.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "resiliationDate": {
+                    "description": "Effective date of the resiliation",
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "resiliationSurvey": {
+                    "$ref": "#/components/schemas/pack.xdsl.ResiliationSurvey",
+                    "description": "Comment about resiliation reasons"
+                  },
+                  "servicesToKeep": {
+                    "description": "Ids of service you will keep on resiliation. (you can get it with /pack/xdsl/{packName}/subServices)",
+                    "items": {
+                      "type": "number"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "resiliationSurvey"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.ResiliationFollowUpDetail"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Resiliate an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Lifecycle@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:resiliate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/resiliationFollowUp": {
+      "get": {
+        "description": "Get the resiliation follow-up of an xDSL pack. Returns the status of the ongoing resiliation of the pack, its effective date and whether the modem must be returned.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.ResiliationFollowUpDetail"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the resiliation follow-up of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Lifecycle@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:resiliationFollowUp/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/resiliationTerms": {
+      "get": {
+        "description": "Get the resiliation terms of an xDSL pack. Returns, for a resiliation date, the amount due, the engagement end date, the minimum resiliation date and the resiliation reasons.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The desired resiliation date",
+            "in": "query",
+            "name": "resiliationDate",
+            "schema": {
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.ResiliationTerms"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the resiliation terms of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Lifecycle@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:resiliationTerms/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/serviceInfos": {
+      "get": {
+        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/services": {
+      "get": {
+        "description": "List the services of an xDSL pack with their usage. Returns, for each service type of the pack, the number used, the total and the number in creation.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.ServiceInformation"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the services of an xDSL pack with their usage",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/shippingAddresses": {
+      "get": {
+        "description": "List the shipping addresses of an xDSL pack. Returns the addresses allowed for the given context, such as a migration or a VoIP line order.",
+        "parameters": [
+          {
+            "description": "Context",
+            "in": "query",
+            "name": "context",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/pack.xdsl.ShippingAddressContextEnum"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.ShippingAddress"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the shipping addresses of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:shippingAddresses/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/subServices": {
+      "get": {
+        "description": "List the services contained in an xDSL pack. Returns the domains of the services of the pack. Get a service for its type and unpack terms.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the services contained in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:subServices/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/subServices/{domain}": {
+      "get": {
+        "description": "Get a service contained in an xDSL pack. Returns the ID, domain and type of a service of the pack. Its unpack terms come from keepServiceTerms.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a service contained in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:subServices/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/subServices/{domain}/keepServiceTerms": {
+      "get": {
+        "description": "Get the unpack terms of a service of an xDSL pack. Returns whether the service can be taken out of the pack, the price billed and its renewal price and period.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.UnpackTerms"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the unpack terms of a service of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Lifecycle@@@110"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:subServices/keepServiceTerms/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/tasks": {
+      "get": {
+        "description": "List the tasks of an xDSL pack. Returns the IDs of the tasks scheduled on the pack. Get a task for its function, status and last update date.",
+        "parameters": [
+          {
+            "description": "Filter the value of function property (=)",
+            "in": "query",
+            "name": "function",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter the value of status property (=)",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/pack.xdsl.TaskStatusEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the tasks of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:tasks/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/tasks/{id}": {
+      "get": {
+        "description": "Get a task of an xDSL pack. Returns the function, status and last update date of a task scheduled on the pack.",
+        "parameters": [
+          {
+            "description": "Id of the object",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:tasks/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipBillingAccount/services": {
+      "get": {
+        "description": "List the VoIP billing account services of an xDSL pack. Returns the domains of the VoIP billing accounts linked to the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the VoIP billing account services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipBillingAccount/services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipEcofax/services": {
+      "get": {
+        "description": "List the VoIP Ecofax services of an xDSL pack. Returns the domains of the VoIP Ecofax services activated with the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the VoIP Ecofax services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipEcofax/services/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a VoIP Ecofax service in an xDSL pack. Activates the VoIP Ecofax service included in the pack. Returns the task that performs it.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a VoIP Ecofax service in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipEcofax/services/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipLine/options/customShippingAddress": {
+      "post": {
+        "description": "Create a shipping address for a VoIP line order. Adds an address from a name, street address, zip code and city, and returns its shipping ID.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "address": {
+                    "description": "Address, including street name",
+                    "type": "string"
+                  },
+                  "cityName": {
+                    "description": "City name",
+                    "type": "string"
+                  },
+                  "firstName": {
+                    "description": "First name",
+                    "type": "string"
+                  },
+                  "lastName": {
+                    "description": "Last name",
+                    "type": "string"
+                  },
+                  "zipCode": {
+                    "description": "Zip code",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "address",
+                  "cityName",
+                  "firstName",
+                  "lastName",
+                  "zipCode"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a shipping address for a VoIP line order",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipLine/options/customShippingAddress/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipLine/options/hardwares": {
+      "get": {
+        "description": "List the hardware for a VoIP line order. Returns the phones available with a VoIP line of the xDSL pack, with their deposit, fees and shipping need.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.VoIPHardware"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the hardware for a VoIP line order",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipLine/options/hardwares/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipLine/options/shippingAddresses": {
+      "get": {
+        "description": "List the shipping addresses for a VoIP line order. Returns the addresses the hardware of a VoIP line of the xDSL pack can be shipped to.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/pack.xdsl.ShippingAddress"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the shipping addresses for a VoIP line order",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipLine/options/shippingAddresses/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipLine/services": {
+      "get": {
+        "description": "List the VoIP line services of an xDSL pack. Returns the domains of the VoIP line services activated with the pack.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the VoIP line services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipLine/services/get",
+            "required": true
+          }
+        ]
+      },
+      "post": {
+        "description": "Create a VoIP line service in an xDSL pack. Orders VoIP lines with the given hardware, shipped to a shipping address or a Mondial Relay point. Returns the order.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "hardwareNames": {
+                    "description": "List of names from hardwares call",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "mondialRelayId": {
+                    "description": "Mondial relay ID",
+                    "type": "string"
+                  },
+                  "shippingId": {
+                    "description": "Shipping ID for the order",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "hardwareNames"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.VoIPLineOrder"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a VoIP line service in an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipLine/services/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/voipLine/services/{domain}": {
+      "get": {
+        "description": "Get a VoIP line service of an xDSL pack. Returns the domain and the billing account of a VoIP line service activated with the pack.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/pack.xdsl.VoipLineService"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a VoIP line service of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "VoIP@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:voipLine/services/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/pack/xdsl/{packName}/xdslAccess/services": {
+      "get": {
+        "description": "List the xDSL access services of an xDSL pack. Returns the names of the xDSL accesses of the pack, each usable with the /xdsl calls.",
+        "parameters": [
+          {
+            "description": "The internal name of your pack",
+            "in": "path",
+            "name": "packName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the xDSL access services of an xDSL pack",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Internet",
+            "Pack",
+            "Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "packXdsl:apiovh:xdslAccess/services/get",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v1"
+    }
+  ]
+}

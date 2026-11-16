@@ -1,0 +1,6294 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value (defaults to 'EQ')",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "service.RenewType": {
+        "description": "Map a possible renew for a specific service",
+        "properties": {
+          "automatic": {
+            "description": "The service is automatically renewed",
+            "type": "boolean"
+          },
+          "deleteAtExpiration": {
+            "description": "The service will be deleted at expiration",
+            "type": "boolean"
+          },
+          "forced": {
+            "description": "The service forced to be renewed",
+            "type": "boolean"
+          },
+          "manualPayment": {
+            "description": "The service needs to be manually renewed and paid",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "period": {
+            "description": "period of renew in month",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "service.RenewalTypeEnum": {
+        "description": "Detailed renewal type of a service",
+        "enum": [
+          "automaticForcedProduct",
+          "automaticV2012",
+          "automaticV2014",
+          "automaticV2016",
+          "manual",
+          "oneShot",
+          "option"
+        ],
+        "type": "string"
+      },
+      "service.StateEnum": {
+        "description": "service.StateEnum",
+        "enum": [
+          "autorenewInProgress",
+          "expired",
+          "inCreation",
+          "ok",
+          "pendingDebt",
+          "unPaid"
+        ],
+        "type": "string"
+      },
+      "service.TerminationFutureUseEnum": {
+        "description": "All future uses you can provide for a service termination",
+        "enum": [
+          "NOT_REPLACING_SERVICE",
+          "OTHER",
+          "SUBSCRIBE_AN_OTHER_SERVICE",
+          "SUBSCRIBE_OTHER_KIND_OF_SERVICE_WITH_COMPETITOR",
+          "SUBSCRIBE_SIMILAR_SERVICE_WITH_COMPETITOR"
+        ],
+        "type": "string"
+      },
+      "service.TerminationReasonEnum": {
+        "description": "All reasons you can provide for a service termination",
+        "enum": [
+          "FEATURES_DONT_SUIT_ME",
+          "LACK_OF_PERFORMANCES",
+          "MIGRATED_TO_ANOTHER_OVH_PRODUCT",
+          "MIGRATED_TO_COMPETITOR",
+          "NOT_ENOUGH_RECOGNITION",
+          "NOT_NEEDED_ANYMORE",
+          "NOT_RELIABLE",
+          "NO_ANSWER",
+          "OTHER",
+          "PRODUCT_DIMENSION_DONT_SUIT_ME",
+          "PRODUCT_TOOLS_DONT_SUIT_ME",
+          "TOO_EXPENSIVE",
+          "TOO_HARD_TO_USE",
+          "UNSATIFIED_BY_CUSTOMER_SUPPORT"
+        ],
+        "type": "string"
+      },
+      "services.Service": {
+        "description": "Details about a Service",
+        "properties": {
+          "canDeleteAtExpiration": {
+            "description": "Indicates that the service can be set up to be deleted at expiration",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "contactAdmin": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactBilling": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "contactTech": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "creation": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "readOnly": true,
+            "type": "string"
+          },
+          "engagedUpTo": {
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiration": {
+            "format": "date",
+            "readOnly": true,
+            "type": "string"
+          },
+          "possibleRenewPeriod": {
+            "description": "All the possible renew period of your service in month",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "renew": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewType"
+              }
+            ],
+            "description": "Way of handling the renew",
+            "nullable": true
+          },
+          "renewalType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.RenewalTypeEnum"
+              }
+            ],
+            "readOnly": true
+          },
+          "serviceId": {
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.StateEnum"
+              }
+            ],
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "services.changeContact": {
+        "description": "Service change contact payload",
+        "properties": {
+          "contactAdmin": {
+            "description": "The contact to set as admin contact",
+            "type": "string"
+          },
+          "contactBilling": {
+            "description": "The contact to set as billing contact",
+            "type": "string"
+          },
+          "contactTech": {
+            "description": "The contact to set as tech contact",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "services.confirmTermination": {
+        "description": "Service confirm termination payload",
+        "properties": {
+          "commentary": {
+            "description": "Commentary about your termination request",
+            "type": "string"
+          },
+          "commentaryFutureUse": {
+            "description": "Commentary about your future use",
+            "type": "string"
+          },
+          "commentaryReason": {
+            "description": "Commentary about your reason for termination request",
+            "type": "string"
+          },
+          "futureUse": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.TerminationFutureUseEnum"
+              }
+            ],
+            "description": "All future uses you can provide for a service termination"
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/service.TerminationReasonEnum"
+              }
+            ],
+            "description": "All reasons you can provide for a service termination"
+          },
+          "token": {
+            "description": "The termination token sent by email to the admin contact",
+            "type": "string"
+          }
+        },
+        "required": [
+          "token"
+        ],
+        "type": "object"
+      },
+      "storage.MetricsToken": {
+        "description": "Metrics token",
+        "properties": {
+          "endpoint": {
+            "description": "Backend url",
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiry": {
+            "description": "Token expiration date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "token": {
+            "description": "Generated token",
+            "format": "password",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesFileSize": {
+        "description": "File size constraints",
+        "properties": {
+          "max": {
+            "description": "Maximum file size",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppSizeUnitEnum"
+              }
+            ],
+            "description": "File size unit",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesPerTiBLimit": {
+        "description": "A limit proportional to the provisioned size",
+        "properties": {
+          "perTiB": {
+            "description": "Limit value per TiB",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppPerformanceUnitEnum"
+              }
+            ],
+            "description": "Limit unit",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesPerformance": {
+        "description": "Performance capabilities",
+        "properties": {
+          "levels": {
+            "description": "Available performance levels",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppCapabilitiesPerformanceLevel"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesPerformanceLevel": {
+        "description": "A performance level",
+        "properties": {
+          "limits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesPerformanceLevelLimits"
+              }
+            ],
+            "description": "Performance level limits",
+            "readOnly": true
+          },
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServicePerformanceLevelEnum"
+              }
+            ],
+            "description": "Performance level name",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesPerformanceLevelLimits": {
+        "description": "Performance level limits",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesPerTiBLimit"
+              }
+            ],
+            "description": "Bandwidth limit",
+            "readOnly": true
+          },
+          "iops": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesPerTiBLimit"
+              }
+            ],
+            "description": "IOPS limit",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesProduct": {
+        "description": "NetApp product capabilities",
+        "properties": {
+          "performance": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesPerformance"
+              }
+            ],
+            "description": "Performance capabilities",
+            "readOnly": true
+          },
+          "service": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesService"
+              }
+            ],
+            "description": "Service capabilities",
+            "readOnly": true
+          },
+          "share": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesShare"
+              }
+            ],
+            "description": "Share capabilities",
+            "readOnly": true
+          },
+          "shareReplica": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesShareReplica"
+              }
+            ],
+            "description": "Share replica capabilities",
+            "readOnly": true
+          },
+          "snapshotPolicy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicy"
+              }
+            ],
+            "description": "Snapshot policy capabilities",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesService": {
+        "description": "Service capabilities",
+        "properties": {
+          "features": {
+            "description": "Available features",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppFeatureEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "networks": {
+            "description": "Supported network types",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppCapabilitiesServiceNetwork"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "protocols": {
+            "description": "Supported protocols",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppCapabilitiesServiceProtocol"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "size": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSizeRange"
+              }
+            ],
+            "description": "Service size constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesServiceNetwork": {
+        "description": "Network capabilities",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppNetworkEnum"
+              }
+            ],
+            "description": "Network type",
+            "readOnly": true
+          },
+          "vRackServices": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesServiceNetworkVRackServices"
+              }
+            ],
+            "description": "vRack Services constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesServiceNetworkVRackServices": {
+        "description": "vRack Services constraints",
+        "properties": {
+          "max": {
+            "description": "Maximum number of vRack Services",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesServiceProtocol": {
+        "description": "Protocol capabilities",
+        "properties": {
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.ProtocolEnum"
+              }
+            ],
+            "description": "Protocol type",
+            "readOnly": true
+          },
+          "versions": {
+            "description": "Protocol versions",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesShare": {
+        "description": "Share capabilities",
+        "properties": {
+          "fileSize": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesFileSize"
+              }
+            ],
+            "description": "File size constraints",
+            "readOnly": true
+          },
+          "maxItemsPerTiB": {
+            "description": "Maximum number of shares per TiB of service size",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "size": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSizeRange"
+              }
+            ],
+            "description": "Share size constraints",
+            "readOnly": true
+          },
+          "snapshot": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesShareSnapshot"
+              }
+            ],
+            "description": "Share snapshot constraints",
+            "readOnly": true
+          },
+          "snapshotPolicy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesShareSnapshotPolicy"
+              }
+            ],
+            "description": "Share snapshot policy constraints",
+            "readOnly": true
+          },
+          "snapshotReserve": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesShareSnapshotReserve"
+              }
+            ],
+            "description": "Share snapshot reserve constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesShareReplica": {
+        "description": "Share replica capabilities",
+        "properties": {
+          "fileSize": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesFileSize"
+              }
+            ],
+            "description": "File size constraints",
+            "readOnly": true
+          },
+          "maxItemsPerTiB": {
+            "description": "Maximum number of share replicas per TiB of service size",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "size": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSizeRange"
+              }
+            ],
+            "description": "Share replica size constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesShareSnapshot": {
+        "description": "Share snapshot constraints",
+        "properties": {
+          "maxItems": {
+            "description": "Maximum number of snapshots per share",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesShareSnapshotPolicy": {
+        "description": "Share snapshot policy constraints",
+        "properties": {
+          "maxItems": {
+            "description": "Maximum number of snapshot policies per share",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesShareSnapshotReserve": {
+        "description": "Share snapshot reserve constraints",
+        "properties": {
+          "default": {
+            "description": "Default snapshot reserve percentage",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "max": {
+            "description": "Maximum snapshot reserve percentage",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "min": {
+            "description": "Minimum snapshot reserve percentage",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshotReserveUnitEnum"
+              }
+            ],
+            "description": "Snapshot reserve unit",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesSizeRange": {
+        "description": "Size constraints",
+        "properties": {
+          "granularity": {
+            "description": "Size granularity",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "max": {
+            "description": "Maximum size",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "min": {
+            "description": "Minimum size",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppSizeUnitEnum"
+              }
+            ],
+            "description": "Size unit",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesSnapshotPolicy": {
+        "description": "Snapshot policy capabilities",
+        "properties": {
+          "maxItems": {
+            "description": "Maximum number of snapshot policies",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "rules": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicyRules"
+              }
+            ],
+            "description": "Snapshot policy rules constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesSnapshotPolicyRules": {
+        "description": "Snapshot policy rules constraints",
+        "properties": {
+          "maxItems": {
+            "description": "Maximum number of rules per snapshot policy",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "minItems": {
+            "description": "Minimum number of rules per snapshot policy",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "schedule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicySchedule"
+              }
+            ],
+            "description": "Snapshot policy rule schedule constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesSnapshotPolicySchedule": {
+        "description": "Snapshot policy schedule constraints",
+        "properties": {
+          "days": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicyScheduleField"
+              }
+            ],
+            "description": "Days of the month constraints",
+            "readOnly": true
+          },
+          "hours": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicyScheduleField"
+              }
+            ],
+            "description": "Hours constraints",
+            "readOnly": true
+          },
+          "minutes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicyScheduleField"
+              }
+            ],
+            "description": "Minutes constraints",
+            "readOnly": true
+          },
+          "months": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicyScheduleField"
+              }
+            ],
+            "description": "Months constraints",
+            "readOnly": true
+          },
+          "timezone": {
+            "description": "Timezone in which the schedule is evaluated",
+            "readOnly": true,
+            "type": "string"
+          },
+          "weekdays": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesSnapshotPolicyScheduleField"
+              }
+            ],
+            "description": "Days of the week constraints",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesSnapshotPolicyScheduleField": {
+        "description": "Snapshot policy schedule field constraints",
+        "properties": {
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppCapabilitiesValueRange"
+              }
+            ],
+            "description": "Allowed value range of each item",
+            "readOnly": true
+          },
+          "maxItems": {
+            "description": "Maximum number of items",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "minItems": {
+            "description": "Minimum number of items",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "required": {
+            "description": "Whether the field is required",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppCapabilitiesValueRange": {
+        "description": "Value range",
+        "properties": {
+          "max": {
+            "description": "Maximum value",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "min": {
+            "description": "Minimum value",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppFeatureEnum": {
+        "description": "Available features",
+        "enum": [
+          "ovhBackup",
+          "shareCreateFromSnapshot",
+          "shareReplication",
+          "shareRevertFromSnapshot",
+          "shareSnapshot",
+          "shareSnapshotReserve",
+          "snapshotPolicy"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppNetwork": {
+        "description": "A network",
+        "properties": {
+          "id": {
+            "description": "Network ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppNetworkStatusEnum"
+              }
+            ],
+            "description": "Network status",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vRackServicesURN": {
+            "description": "vRack Services URN the network is attached to",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppNetworkEnum": {
+        "description": "Network types",
+        "enum": [
+          "vRack"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppNetworkStatusEnum": {
+        "description": "Network status",
+        "enum": [
+          "associated",
+          "associating",
+          "dissociating",
+          "to_configure"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppPerformanceUnitEnum": {
+        "description": "Performance unit",
+        "enum": [
+          "IOPS",
+          "MiB/s"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppService": {
+        "description": "A service",
+        "properties": {
+          "createdAt": {
+            "description": "Service creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Service ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Service name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "performanceLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServicePerformanceLevelEnum"
+              }
+            ],
+            "description": "Service performance level",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Product name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quota": {
+            "description": "Service quota in GiB",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.RegionEnum"
+              }
+            ],
+            "description": "Service region",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServiceStatusEnum"
+              }
+            ],
+            "description": "Service status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppServicePerformanceLevelEnum": {
+        "description": "Service performance level",
+        "enum": [
+          "premium"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppServiceProductUpdateOptions": {
+        "description": "Service product update options",
+        "properties": {
+          "downgradeOptions": {
+            "description": "Product downgrade option",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppServiceProductUpdateUpgradeOrDowngradeOption"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "upgradeOptions": {
+            "description": "Product upgrade option",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppServiceProductUpdateUpgradeOrDowngradeOption"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppServiceProductUpdateUpgradeOrDowngradeOption": {
+        "description": "Service product upgrade or downgrade options",
+        "properties": {
+          "constraints": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServiceProductUpdateUpgradeOrDowngradeOptionConstraints"
+              }
+            ],
+            "description": "Constraints associated with product update",
+            "readOnly": true
+          },
+          "performanceLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServicePerformanceLevelEnum"
+              }
+            ],
+            "description": "Service performance level",
+            "readOnly": true
+          },
+          "planCode": {
+            "description": "Plan code associated with product",
+            "readOnly": true,
+            "type": "string"
+          },
+          "productName": {
+            "description": "Product name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quota": {
+            "description": "Product quota in GiB",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppServiceProductUpdateUpgradeOrDowngradeOptionConstraints": {
+        "description": "Service product upgrade or downgrade option constraints",
+        "properties": {
+          "instantUpgrade": {
+            "description": "Instant upgrade",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppServiceStatusEnum": {
+        "description": "Service status",
+        "enum": [
+          "creating",
+          "deleted",
+          "deleting",
+          "reopening",
+          "running",
+          "suspended",
+          "suspending",
+          "updating"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppServiceSummary": {
+        "description": "A summarized representation of a service",
+        "properties": {
+          "id": {
+            "description": "Service ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Service name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppServiceUpdate": {
+        "description": "Service updatable properties",
+        "properties": {
+          "name": {
+            "description": "New service name. It must start with a letter and contain 2 to 64 letters, digits, spaces or the characters - _ / \\",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppServiceWithIAM": {
+        "description": "A service",
+        "properties": {
+          "createdAt": {
+            "description": "Service creation date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Service ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Service name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "performanceLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServicePerformanceLevelEnum"
+              }
+            ],
+            "description": "Service performance level",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Product name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "quota": {
+            "description": "Service quota in GiB",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.RegionEnum"
+              }
+            ],
+            "description": "Service region",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServiceStatusEnum"
+              }
+            ],
+            "description": "Service status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShare": {
+        "description": "A share",
+        "properties": {
+          "accessMode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareAccessModeEnum"
+              }
+            ],
+            "description": "Share access mode",
+            "nullable": true,
+            "readOnly": true
+          },
+          "createdAt": {
+            "description": "Share creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Share description",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Share ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "mountPointName": {
+            "description": "User-defined name used to generate human readable access path for the share",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Share name",
+            "nullable": true,
+            "type": "string"
+          },
+          "protocol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.ProtocolEnum"
+              }
+            ],
+            "description": "Share protocol",
+            "nullable": true
+          },
+          "size": {
+            "description": "Share size in GiB",
+            "nullable": true,
+            "type": "integer"
+          },
+          "snapshotID": {
+            "description": "Snapshot ID used to create the share",
+            "nullable": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareStatusEnum"
+              }
+            ],
+            "description": "Share status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "required": [
+          "protocol",
+          "size"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareACLPermissionEnum": {
+        "description": "ACL permission",
+        "enum": [
+          "ro",
+          "rw"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareACLRule": {
+        "description": "A share ACL rule",
+        "properties": {
+          "accessLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLPermissionEnum"
+              }
+            ],
+            "description": "Rule access level",
+            "nullable": true
+          },
+          "accessTo": {
+            "description": "Rule destination",
+            "nullable": true,
+            "type": "string"
+          },
+          "accessType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLTypeEnum"
+              }
+            ],
+            "description": "Rule access type",
+            "nullable": true,
+            "readOnly": true
+          },
+          "createdAt": {
+            "description": "Rule creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Rule ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLStatusEnum"
+              }
+            ],
+            "description": "Rule status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "required": [
+          "accessLevel",
+          "accessTo"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareACLStatusEnum": {
+        "description": "ACL status",
+        "enum": [
+          "active",
+          "applying",
+          "denying",
+          "error",
+          "queued_to_apply",
+          "queued_to_deny"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareACLTypeEnum": {
+        "description": "ACL type",
+        "enum": [
+          "ip"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareAccessModeEnum": {
+        "description": "Share access mode",
+        "enum": [
+          "ro",
+          "rw"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareAccessPath": {
+        "description": "A share access path",
+        "properties": {
+          "id": {
+            "description": "Access path ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Access path, in the form IP:/junction-path",
+            "readOnly": true,
+            "type": "string"
+          },
+          "preferred": {
+            "description": "Is this the preferred access path?",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareExtendOrShrink": {
+        "description": "A share",
+        "properties": {
+          "size": {
+            "description": "Share size in GiB",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareForShareReplication": {
+        "description": "A share used for share replication creation",
+        "properties": {
+          "description": {
+            "description": "Share description",
+            "type": "string"
+          },
+          "mountPointName": {
+            "description": "User-defined name used to generate human readable access path for the share",
+            "type": "string"
+          },
+          "name": {
+            "description": "Share name",
+            "type": "string"
+          },
+          "protocol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.ProtocolEnum"
+              }
+            ],
+            "description": "Share protocol"
+          },
+          "size": {
+            "description": "Share size in GiB",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "protocol",
+          "size"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareReplicaStateEnum": {
+        "description": "Share replica state",
+        "enum": [
+          "active",
+          "error",
+          "in_sync",
+          "out_of_sync"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareReplication": {
+        "description": "A share replication",
+        "properties": {
+          "createdAt": {
+            "description": "Share replication creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Share replication description",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "destination": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareReplicationDestination"
+              }
+            ],
+            "description": "Share replication destination information",
+            "readOnly": true
+          },
+          "id": {
+            "description": "Share replication ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Percentage of the source share’s data that has been successfully replicated to the destination share",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "replicaState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareReplicaStateEnum"
+              }
+            ],
+            "description": "Share replica state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "source": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareReplicationSource"
+              }
+            ],
+            "description": "Share replication source information",
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareReplicationStatusEnum"
+              }
+            ],
+            "description": "Share replication status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareReplicationAccept": {
+        "description": "A share replication acceptation",
+        "properties": {
+          "share": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareForShareReplication"
+              }
+            ],
+            "description": "Replication share"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareReplicationCreate": {
+        "description": "A share replication creation input",
+        "properties": {
+          "description": {
+            "description": "Share replication description",
+            "nullable": true,
+            "type": "string"
+          },
+          "destinationServiceId": {
+            "description": "Replication service ID (destination)",
+            "format": "uuid",
+            "type": "string"
+          },
+          "sourceShareId": {
+            "description": "Replication share ID (source)",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareReplicationDestination": {
+        "description": "A share replication destination",
+        "properties": {
+          "serviceID": {
+            "description": "Service ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "shareID": {
+            "description": "Share ID",
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareReplicationServicesCompatibility": {
+        "description": "Result of checking if a service can be a share replication destination",
+        "properties": {
+          "compatible": {
+            "description": "Whether service can be used as destination",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "reason": {
+            "description": "Indicates why service can't be used as destination if applicable",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "service": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppServiceSummary"
+              }
+            ],
+            "description": "Summarized properties of the checked service",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareReplicationSource": {
+        "description": "A share replication source",
+        "properties": {
+          "serviceID": {
+            "description": "Service ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "shareID": {
+            "description": "Share ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareReplicationStatusEnum": {
+        "description": "Share replication status",
+        "enum": [
+          "accepted",
+          "completed",
+          "cutover",
+          "cutting_over",
+          "deleted",
+          "deleting",
+          "error",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareRevertToSnapshot": {
+        "description": "A share",
+        "properties": {
+          "snapshotID": {
+            "description": "Latest share snapshot",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshotID"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareSnapshot": {
+        "description": "A share snapshot",
+        "properties": {
+          "createdAt": {
+            "description": "Snapshot creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Snapshot description",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Snapshot ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Snapshot name",
+            "nullable": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Snapshot path",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppSnapshotStatusEnum"
+              }
+            ],
+            "description": "Snapshot status",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppSnapshotTypeEnum"
+              }
+            ],
+            "description": "Snapshot type",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareSnapshotPolicy": {
+        "description": "A snapshot policy",
+        "properties": {
+          "id": {
+            "description": "Snapshot policy ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshotPolicyStatusEnum"
+              }
+            ],
+            "description": "Association status between the share and the snapshot policy",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareSnapshotPolicyStatusEnum": {
+        "description": "Association status between the share and the snapshot policy",
+        "enum": [
+          "active",
+          "error",
+          "updating"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareSnapshotPolicyUpdate": {
+        "description": "A snapshot policy",
+        "properties": {
+          "snapshotPolicyID": {
+            "description": "Snapshot policy ID",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshotPolicyID"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareSnapshotReserve": {
+        "description": "Snapshot reserve properties",
+        "properties": {
+          "percent": {
+            "description": "Share space percentage reserved for snapshots, 5 by default",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshotReserveStatusEnum"
+              }
+            ],
+            "description": "Status",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareSnapshotReserveStatusEnum": {
+        "description": "Snapshot reserve properties status",
+        "enum": [
+          "active",
+          "error",
+          "updating"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareSnapshotReserveUnitEnum": {
+        "description": "Share snapshot reserve unit",
+        "enum": [
+          "percent"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareSnapshotReserveUpdate": {
+        "description": "A snapshot policy",
+        "properties": {
+          "percent": {
+            "description": "Share space percentage reserved for snapshots",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "percent"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppShareSnapshotUpdate": {
+        "description": "Share snapshot updatable properties",
+        "properties": {
+          "description": {
+            "description": "New snapshot description",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "New snapshot name",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppShareStatusEnum": {
+        "description": "Share status",
+        "enum": [
+          "available",
+          "awaiting_replication",
+          "creating",
+          "creating_from_snapshot",
+          "deleted",
+          "deleting",
+          "error",
+          "error_deleting",
+          "extending",
+          "extending_error",
+          "inactive",
+          "manage_error",
+          "manage_starting",
+          "migrating",
+          "migrating_to",
+          "replication_change",
+          "reverting",
+          "reverting_error",
+          "shrinking",
+          "shrinking_error",
+          "shrinking_possible_data_loss_error",
+          "unmanage_error",
+          "unmanage_starting",
+          "unmanaged"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppShareUpdate": {
+        "description": "NetApp share updatable properties",
+        "properties": {
+          "description": {
+            "description": "New share description",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "New share name",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppSizeUnitEnum": {
+        "description": "Size unit",
+        "enum": [
+          "GiB",
+          "TiB"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppSnapshotPolicy": {
+        "description": "A snapshot policy",
+        "properties": {
+          "createdAt": {
+            "description": "Snapshot policy creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Snapshot policy description",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Snapshot policy ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "isDefault": {
+            "description": "Is this the default snapshot policy?",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Snapshot policy name",
+            "nullable": true,
+            "type": "string"
+          },
+          "rules": {
+            "description": "Snapshot policy rules, 1 to 4",
+            "items": {
+              "$ref": "#/components/schemas/storage.NetAppSnapshotPolicyRule"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppSnapshotPolicyStatusEnum"
+              }
+            ],
+            "description": "Snapshot policy status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "required": [
+          "rules"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppSnapshotPolicyRule": {
+        "description": "A snapshot policy rule",
+        "properties": {
+          "copies": {
+            "description": "Number of snapshot copies to keep",
+            "nullable": true,
+            "type": "integer"
+          },
+          "prefix": {
+            "description": "Prefix to use for snapshots, unique among the rules of the policy",
+            "nullable": true,
+            "type": "string"
+          },
+          "schedule": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppSnapshotPolicySchedule"
+              }
+            ],
+            "description": "Snapshot policy schedule",
+            "nullable": true
+          }
+        },
+        "required": [
+          "copies",
+          "prefix",
+          "schedule"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppSnapshotPolicySchedule": {
+        "description": "A snapshot policy schedule",
+        "properties": {
+          "days": {
+            "description": "The days of the month the schedule runs (1 through 31). Empty for all.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "hours": {
+            "description": "The hours of the day the schedule runs (0 through 23). Empty for all.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "minutes": {
+            "description": "The minutes the schedule runs (0 through 59). Required to have at least one value.",
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "months": {
+            "description": "The months of the year the schedule runs (1 through 12). Empty for all.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "weekdays": {
+            "description": "The days of the week the schedule runs (0 through 6, where 0 is Sunday and 6 is Saturday). Empty for all.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "minutes"
+        ],
+        "type": "object"
+      },
+      "storage.NetAppSnapshotPolicyStatusEnum": {
+        "description": "Snapshot policy status",
+        "enum": [
+          "available",
+          "creating",
+          "deleting",
+          "error",
+          "updating"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppSnapshotPolicyUpdate": {
+        "description": "Snapshot policy updatable properties",
+        "properties": {
+          "description": {
+            "description": "New snapshot policy description",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "New snapshot policy name",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.NetAppSnapshotStatusEnum": {
+        "description": "Snapshot status",
+        "enum": [
+          "available",
+          "creating",
+          "deleting",
+          "error",
+          "error_deleting",
+          "manage_error",
+          "manage_starting",
+          "restoring",
+          "unmanage_error",
+          "unmanage_starting"
+        ],
+        "type": "string"
+      },
+      "storage.NetAppSnapshotTypeEnum": {
+        "description": "Snapshot type",
+        "enum": [
+          "automatic",
+          "manual",
+          "system"
+        ],
+        "type": "string"
+      },
+      "storage.ProtocolEnum": {
+        "description": "Storage protocol",
+        "enum": [
+          "NFS"
+        ],
+        "type": "string"
+      },
+      "storage.RegionEnum": {
+        "description": "Region of customer's service",
+        "enum": [
+          "ca-east-bhs",
+          "eu-west-gra",
+          "eu-west-lim",
+          "eu-west-rbx",
+          "eu-west-sbg",
+          "us-east-vin"
+        ],
+        "type": "string"
+      },
+      "storage.nasha.ACLCreate": {
+        "description": "ACL creation payload",
+        "properties": {
+          "accessLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLPermissionEnum"
+              }
+            ],
+            "description": "Access level (e.g. rw, ro)"
+          },
+          "accessTo": {
+            "description": "Access destination: an IPv4 address or an IPv4 CIDR block (e.g. 192.0.2.1 or 192.0.2.0/24)",
+            "type": "string"
+          }
+        },
+        "required": [
+          "accessLevel",
+          "accessTo"
+        ],
+        "type": "object"
+      },
+      "storage.nasha.ACLRule": {
+        "description": "A share ACL rule",
+        "properties": {
+          "accessLevel": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLPermissionEnum"
+              }
+            ],
+            "description": "Rule access level",
+            "nullable": true,
+            "readOnly": true
+          },
+          "accessTo": {
+            "description": "Rule destination",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "accessType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLTypeEnum"
+              }
+            ],
+            "description": "Rule access type",
+            "nullable": true,
+            "readOnly": true
+          },
+          "createdAt": {
+            "description": "Rule creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "ACL rule ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareACLStatusEnum"
+              }
+            ],
+            "description": "Rule status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.nasha.AccessPath": {
+        "description": "A share access path (export location)",
+        "properties": {
+          "id": {
+            "description": "Access path ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Export path",
+            "readOnly": true,
+            "type": "string"
+          },
+          "preferred": {
+            "description": "Whether this path is preferred",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "storage.nasha.Network": {
+        "description": "A network",
+        "properties": {
+          "id": {
+            "description": "Network ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppNetworkStatusEnum"
+              }
+            ],
+            "description": "Network status",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vRackServicesURN": {
+            "description": "vRack Services URN the network is attached to",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "storage.nasha.Service": {
+        "description": "A NAS HA service",
+        "properties": {
+          "apiPath": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.nasha.ServiceApiPathEnum"
+              }
+            ],
+            "description": "API path under which the service is managed",
+            "readOnly": true
+          },
+          "createdAt": {
+            "description": "Service creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.nasha.ServiceStatusEnum"
+              }
+            ],
+            "description": "Service status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.nasha.ServiceApiPathEnum": {
+        "description": "API path under which a NAS-HA service is managed",
+        "enum": [
+          "/dedicated/nasha",
+          "/storage/nasha"
+        ],
+        "type": "string"
+      },
+      "storage.nasha.ServiceStatusEnum": {
+        "description": "Service status",
+        "enum": [
+          "creating",
+          "deleted",
+          "deleting",
+          "error",
+          "reopening",
+          "running",
+          "suspended",
+          "suspending"
+        ],
+        "type": "string"
+      },
+      "storage.nasha.ServiceWithIAM": {
+        "description": "A NAS HA service",
+        "properties": {
+          "apiPath": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.nasha.ServiceApiPathEnum"
+              }
+            ],
+            "description": "API path under which the service is managed",
+            "readOnly": true
+          },
+          "createdAt": {
+            "description": "Service creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.nasha.ServiceStatusEnum"
+              }
+            ],
+            "description": "Service status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.nasha.Share": {
+        "description": "A share",
+        "properties": {
+          "createdAt": {
+            "description": "Share creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "description": {
+            "description": "Share description",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Share ID",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Share name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "protocol": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.ProtocolEnum"
+              }
+            ],
+            "description": "Share protocol",
+            "nullable": true,
+            "readOnly": true
+          },
+          "size": {
+            "description": "Share size in GiB",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "snapshotId": {
+            "description": "Source snapshot ID used to create the share",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/storage.NetAppShareStatusEnum"
+              }
+            ],
+            "description": "Share status",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "storage.nasha.ShareUpdate": {
+        "description": "Share update payload",
+        "properties": {
+          "description": {
+            "description": "Share description",
+            "type": "string"
+          },
+          "name": {
+            "description": "Share name",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/storage/nasha": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Void",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/changeContact": {
+      "post": {
+        "description": "Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "contactAdmin": {
+                    "description": "The contact to set as admin contact",
+                    "type": "string"
+                  },
+                  "contactBilling": {
+                    "description": "The contact to set as billing contact",
+                    "type": "string"
+                  },
+                  "contactTech": {
+                    "description": "The contact to set as tech contact",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Change service contacts",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/changeContact",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/confirmTermination": {
+      "post": {
+        "description": "Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "commentary": {
+                    "description": "Commentary about your termination request",
+                    "type": "string"
+                  },
+                  "futureUse": {
+                    "$ref": "#/components/schemas/service.TerminationFutureUseEnum",
+                    "description": "What next after your termination request"
+                  },
+                  "reason": {
+                    "$ref": "#/components/schemas/service.TerminationReasonEnum",
+                    "description": "Reason of your termination request"
+                  },
+                  "token": {
+                    "description": "The termination token sent by email to the admin contact",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Confirm service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/confirmTermination",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/terminate": {
+      "post": {
+        "description": "Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Request service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/terminate",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppServiceWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List Enterprise File Storage services",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/capabilities/product": {
+      "get": {
+        "description": "Returns product capabilities such as features, supported protocols, and limits.",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppCapabilitiesProduct"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get product capabilities",
+        "tags": [
+          "capabilities"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Capabilities@@@10"
+          ]
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}": {
+      "get": {
+        "description": "Returns the service, including its region, performance level, quota and status.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppServiceWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an Enterprise File Storage service",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Updates the service name, the only property that can be changed. The change applies immediately, whatever the service status.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppServiceUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppService"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update an Enterprise File Storage service",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/changeContact": {
+      "post": {
+        "description": "Starts the change of the admin, tech or billing contact and returns the request IDs.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.changeContact"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Launch a contact change procedure",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:changeContact",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/confirmTermination": {
+      "post": {
+        "description": "Confirms the termination with the emailed token and records your reason.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.confirmTermination"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Confirm service termination",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:confirmTermination",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/metricsToken": {
+      "get": {
+        "description": "Returns a new token and the endpoint used to query the service metrics. Each call creates a new token, valid until the returned expiry date.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.MetricsToken"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a metrics token",
+        "tags": [
+          "monitoring"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Monitoring@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:metricsToken/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/network": {
+      "get": {
+        "description": "Returns the networks of the service, with only their IDs unless `detail` is true. A service on the public network has no network, so the list is empty.",
+        "parameters": [
+          {
+            "description": "Get detailed information about each network",
+            "in": "query",
+            "name": "detail",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppNetwork"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List networks",
+        "tags": [
+          "network"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Network@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:network/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/netapp/{serviceName}/network/{networkId}": {
+      "get": {
+        "description": "Returns the network status and the URN of the vRack Services it is attached to. The status moves to associated only after an endpoint is created on the vRack Services, and share access paths are returned only in that status.",
+        "parameters": [
+          {
+            "description": "Network ID",
+            "in": "path",
+            "name": "networkId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppNetwork"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a network",
+        "tags": [
+          "network"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Network@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:network/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/netapp/{serviceName}/productUpdateOptions": {
+      "get": {
+        "description": "Returns the product offers this service can change to (upgrade or downgrade), including plan code, quota, performance level, and the constraints that apply to the change.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppServiceProductUpdateOptions"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List upgrade and downgrade options",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:productUpdateOptions/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Returns contacts, creation and expiration dates, and renewal settings.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Changes how the service renews; `renew` is the only editable field.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share": {
+      "get": {
+        "description": "Returns the ID and name of each share of the service. Set `detail` to true to get all share properties.",
+        "parameters": [
+          {
+            "description": "Get detailed information about each share",
+            "in": "query",
+            "name": "detail",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "If specified, returns only shares with given mount point name",
+            "in": "query",
+            "name": "mountPointName",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppShare"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List shares",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates an NFS share, empty or from a manual snapshot, in which case the share must be at least the size of the snapshot. Creation is asynchronous: the share is returned with status creating, follow its status until available. The total size of the shares cannot exceed the service capacity.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShare"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShare"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a share",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}": {
+      "delete": {
+        "description": "Permanently deletes the share and its ACLs. Deletion is asynchronous. Delete the snapshots and replications of the share first.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a share",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the share properties, its status and its access mode. To get the paths used to mount the share, list its access paths.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShare"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a share",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the share name and description. To change the size, use *Extend a share* or *Shrink a share*.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShare"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a share",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/accessPath": {
+      "get": {
+        "description": "Returns the paths used to mount the share, with the preferred one first. The list stays empty until the network status of the service is associated.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppShareAccessPath"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List access paths",
+        "tags": [
+          "access control"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Access Control@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/accessPath/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/accessPath/{accessPathId}": {
+      "get": {
+        "description": "Returns the path used to mount the share. The preferred path goes through the storage node that hosts the share.",
+        "parameters": [
+          {
+            "description": "Access path ID",
+            "in": "path",
+            "name": "accessPathId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareAccessPath"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an access path",
+        "tags": [
+          "access control"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Access Control@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/accessPath/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/acl": {
+      "get": {
+        "description": "Returns the ACLs of the share, including those still being applied or removed. Check the status of each ACL to know whether it is in effect.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppShareACLRule"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List ACLs",
+        "tags": [
+          "access control"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Access Control@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/acl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Grants an IPv4 address or IPv4 CIDR block read-only or read-write access to the share. Creation is asynchronous: the ACL is returned with status queued_to_apply, follow its status until active. The call is rejected while the share is being created, resized, reverted or replicated.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareACLRule"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareACLRule"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create an ACL",
+        "tags": [
+          "access control"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Access Control@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/acl/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/acl/{aclRuleId}": {
+      "delete": {
+        "description": "Revokes access to the share. Clients already mounting the share using it lose access. Deletion is asynchronous: the ACL stays listed with status queued_to_deny or denying until it is removed.",
+        "parameters": [
+          {
+            "description": "Acl rule ID",
+            "in": "path",
+            "name": "aclRuleId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete an ACL",
+        "tags": [
+          "access control"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Access Control@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/acl/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the ACL and its status. An ACL in error is not applied to the share: delete it and create it again.",
+        "parameters": [
+          {
+            "description": "Acl rule ID",
+            "in": "path",
+            "name": "aclRuleId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareACLRule"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an ACL",
+        "tags": [
+          "access control"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Access Control@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/acl/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/extend": {
+      "post": {
+        "description": "Increases the share to the given size in GB, which must be greater than its current size. The share must be available, and the change is asynchronous: its status moves to extending, then back to available, or to extending_error if it fails.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareExtendOrShrink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Extend a share",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/extend",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/revert": {
+      "post": {
+        "description": "Restores the share content to the given snapshot, which must be the most recent snapshot of the share. Data written after this snapshot is permanently lost. The share and the snapshot must be available, and the revert is asynchronous: follow the share status until it is available, or reverting_error if it fails.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareRevertToSnapshot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Revert a share to its latest snapshot",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/revertToSnapshot",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/shrink": {
+      "post": {
+        "description": "Reduces the share to the given size in GB, which must be smaller than its current size. The share must be available, and the change is asynchronous: follow the share status until it is available again. If the new size is smaller than the space already used, the share keeps its current size.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareExtendOrShrink"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Shrink a share",
+        "tags": [
+          "share management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Management@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/shrink",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/snapshot": {
+      "get": {
+        "description": "Returns the ID and name of each snapshot of the share, including the snapshots taken automatically and by the system. Set `detail` to true to get all snapshot properties, such as their type and status.",
+        "parameters": [
+          {
+            "description": "Get detailed information about each snapshot",
+            "in": "query",
+            "name": "detail",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppShareSnapshot"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List snapshots",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshot/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates a manual snapshot of the share. Creation is asynchronous: the snapshot is returned with status creating, follow its status until available. The share must be in status available.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshot"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareSnapshot"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a snapshot",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshot/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}": {
+      "delete": {
+        "description": "Permanently deletes the snapshot. Deletion is asynchronous: follow the snapshot until it no longer exists. System snapshots cannot be deleted, and a manual snapshot must be in status available or error.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot ID",
+            "in": "path",
+            "name": "snapshotId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a snapshot",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshot/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the snapshot properties, its status and its type: manual, automatic when taken by the snapshot policy, or system. Holding an automatic snapshot turns it into a manual snapshot with a new ID.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot ID",
+            "in": "path",
+            "name": "snapshotId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareSnapshot"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a snapshot",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshot/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the snapshot name and description. Only manual snapshots can be updated: hold an automatic snapshot first.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot ID",
+            "in": "path",
+            "name": "snapshotId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshotUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareSnapshot"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a snapshot",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@80"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshot/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/snapshot/{snapshotId}/hold": {
+      "post": {
+        "description": "Converts an automatic snapshot into a manual snapshot with a new ID, which the snapshot policy no longer deletes. Holding is asynchronous: follow the status of the returned snapshot until it is available. A held snapshot will not be released and is kept until you delete it.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot ID",
+            "in": "path",
+            "name": "snapshotId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareSnapshot"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Hold an automatic snapshot",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshot/hold",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/snapshotPolicy": {
+      "get": {
+        "description": "Returns the snapshot policy applied to the share and the status of its assignment. A share that was never assigned a policy uses the default snapshot policy of the service.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareSnapshotPolicy"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the share snapshot policy",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshotPolicy/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Applies one of the snapshot policies of the service to the share. The share and the policy must be available, and the default policy cannot be assigned, so a share cannot be moved back to it. The update is asynchronous: follow the snapshot policy status of the share until active.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshotPolicyUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update the share snapshot policy",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshotPolicy/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/share/{shareId}/snapshotReserve": {
+      "get": {
+        "description": "Returns the percentage of the share size reserved for snapshots and the status of its last update.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareSnapshotReserve"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the snapshot reserve",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshotReserve/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Changes the percentage of the share size reserved for snapshots without changing the share size, so a higher reserve leaves less space for data. The share must be available. The update is asynchronous: follow the snapshot reserve status until it returns to active.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share ID",
+            "in": "path",
+            "name": "shareId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareSnapshotReserveUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update the snapshot reserve",
+        "tags": [
+          "snapshots"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshots@@@90"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:share/snapshotReserve/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/shareReplication": {
+      "get": {
+        "description": "Returns the share replications of the service, whether this service is the source or the destination.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppShareReplication"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List share replications",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplication/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates a share replication from a share of this service to the service given in `destinationServiceId`. It is returned with status pending, and the replication only starts after it is accepted on the destination service. To find a compatible destination, use *List compatible replication destinations*.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareReplicationCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareReplication"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a share replication",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplication/create",
+            "required": true
+          },
+          {
+            "name": "storageNetApp:apiovh:shareReplication/accept",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/shareReplication/{shareReplicationId}": {
+      "delete": {
+        "description": "Deletes the share replication. Deletion is asynchronous and blocked while the replication is in status cutting_over, deleting or error. If the replication was accepted, the destination share is deleted with it.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share replication ID",
+            "in": "path",
+            "name": "shareReplicationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a share replication",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplication/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the source, destination, status and progress of the replication, in percent.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share replication ID",
+            "in": "path",
+            "name": "shareReplicationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareReplication"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a share replication",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplication/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/storage/netapp/{serviceName}/shareReplication/{shareReplicationId}/accept": {
+      "post": {
+        "description": "Accepts the share replication and creates the destination share on this service, with the name, size and protocol given in the body. The replication must be in status pending. Acceptance is asynchronous: the replication is returned with status accepted, follow its progress until the replica state is in_sync.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share replication ID",
+            "in": "path",
+            "name": "shareReplicationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppShareReplicationAccept"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareReplication"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Accept a share replication",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplication/accept",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/shareReplication/{shareReplicationId}/cutover": {
+      "post": {
+        "description": "Cuts over the share replication: the destination share becomes the primary, the replication stops, and the source and destination data diverge after it, so the operation cannot be undone. The call must be made on the destination service, and the replication must be in status accepted. The cutover is asynchronous: follow the status of the share replication until it is completed.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Share replication ID",
+            "in": "path",
+            "name": "shareReplicationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppShareReplication"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Cut over a share replication",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplication/cutover",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/shareReplicationServicesCompatibility": {
+      "get": {
+        "description": "Returns, for each service on which you are allowed to accept share replications, whether it can be a destination for share replications from this service, and the reason when it cannot. A destination is compatible when it is in the same region as the source service, and when the source service uses a public network while the destination uses a vRack network. Set `compatibleOnly` to true to return only compatible destinations.",
+        "parameters": [
+          {
+            "description": "If set to true, only services compatible as share replication destinations for the given source are returned",
+            "in": "query",
+            "name": "compatibleOnly",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppShareReplicationServicesCompatibility"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List compatible replication destinations",
+        "tags": [
+          "share replication"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Share Replication@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:shareReplicationServicesCompatibility/get",
+            "required": true
+          },
+          {
+            "description": "Needed on a destination EFS service for it to be listed in the response body",
+            "name": "storageNetApp:apiovh:shareReplication/accept",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/snapshotPolicy": {
+      "get": {
+        "description": "Returns the snapshot policies, including the default one. Each item contains only the policy ID and name: get a snapshot policy to read its rules and status.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/storage.NetAppSnapshotPolicy"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List snapshot policies",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:snapshotPolicy/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Creates a policy made of rules, each with a schedule, a snapshot name prefix and a number of copies to keep. Creation is asynchronous: follow the snapshot policy status until it is available. The policy takes effect only once it is assigned to a share.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppSnapshotPolicy"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppSnapshotPolicy"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a snapshot policy",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:snapshotPolicy/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/snapshotPolicy/{snapshotPolicyId}": {
+      "delete": {
+        "description": "Deletes the snapshot policy and its schedules. A policy applied to a share cannot be deleted: apply another non-default policy to the share first. The default policy cannot be deleted, and deletion is asynchronous: follow the snapshot policy status until the policy is no longer found.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot policy ID",
+            "in": "path",
+            "name": "snapshotPolicyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a snapshot policy",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:snapshotPolicy/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the snapshot policy with its rules and status. A policy can be updated, deleted or assigned to a share only when its status is available.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot policy ID",
+            "in": "path",
+            "name": "snapshotPolicyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/storage.NetAppSnapshotPolicy"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a snapshot policy",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:snapshotPolicy/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "Updates the policy name and description. Rules cannot be changed: create a new policy instead. The policy must be available, and the default policy cannot be updated.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Snapshot policy ID",
+            "in": "path",
+            "name": "snapshotPolicyId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/storage.NetAppSnapshotPolicyUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a snapshot policy",
+        "tags": [
+          "snapshot policies"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Snapshot Policies@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:snapshotPolicy/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/netapp/{serviceName}/terminate": {
+      "post": {
+        "description": "Emails a termination token to the admin contact, to use with *Confirm service termination*.",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Ask for the termination of your service",
+        "tags": [
+          "service management"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "Enterprise File Storage",
+            "Service Management@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "storageNetApp:apiovh:terminate",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v1"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Set of operations used to manage share access paths and ACLs.",
+      "name": "access control",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "capabilities",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to access service metrics.",
+      "name": "monitoring",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to manage networks attached to the service.",
+      "name": "network",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to manage the service lifecycle, contacts and billing.",
+      "name": "service management",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to manage shares and their capacity.",
+      "name": "share management",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to migrate share data across different services.",
+      "name": "share replication",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to define snapshot policies and assign them to shares.",
+      "name": "snapshot policies",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Set of operations used to manage share snapshots and their reserve space.",
+      "name": "snapshots",
+      "x-tag-expanded": false
+    }
+  ]
+}

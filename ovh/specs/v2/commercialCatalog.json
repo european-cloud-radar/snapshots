@@ -1,0 +1,1391 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "commercialCatalog.Blob": {
+        "description": "Describes additional information of an offer, kept for transition from legacy model",
+        "properties": {
+          "content": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContent"
+              }
+            ],
+            "description": "Blob content",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContent": {
+        "description": "Describes blob content",
+        "properties": {
+          "technical": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnical"
+              }
+            ],
+            "description": "Technical information",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnical": {
+        "description": "Hardware and capacity characteristics of a commercial offer. Every field is optional: only the ones that make sense for the kind of product being described are set.",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalNetwork"
+              }
+            ],
+            "description": "Public network bandwidth included with the offer",
+            "nullable": true,
+            "readOnly": true
+          },
+          "connection": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalConnection"
+              }
+            ],
+            "description": "Characteristics of the network link the product is delivered on",
+            "nullable": true,
+            "readOnly": true
+          },
+          "connectionPerSeconds": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalPerSeconds"
+              }
+            ],
+            "description": "How many new connections per second the product is rated for",
+            "nullable": true,
+            "readOnly": true
+          },
+          "cpu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalCPU"
+              }
+            ],
+            "description": "Processor the product runs on: model, core count and frequency",
+            "nullable": true,
+            "readOnly": true
+          },
+          "ephemeralLocalStorage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalEphemeralStorage"
+              }
+            ],
+            "description": "Storage attached directly to the host, which does not survive the product being stopped or moved",
+            "nullable": true,
+            "readOnly": true
+          },
+          "gpu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalGPU"
+              }
+            ],
+            "description": "Graphics or compute accelerator included with the offer",
+            "nullable": true,
+            "readOnly": true
+          },
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalMemory"
+              }
+            ],
+            "description": "Amount and type of RAM included with the offer",
+            "nullable": true,
+            "readOnly": true
+          },
+          "name": {
+            "description": "Commercial name of the hardware configuration this describes",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "nodes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalNodes"
+              }
+            ],
+            "description": "How many nodes the offer is made of, for products delivered as a cluster",
+            "nullable": true,
+            "readOnly": true
+          },
+          "nvme": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalNvme"
+              }
+            ],
+            "description": "NVMe storage included with the offer, when it is listed separately from the main disks",
+            "nullable": true,
+            "readOnly": true
+          },
+          "os": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalOS"
+              }
+            ],
+            "description": "Operating system the product ships with",
+            "nullable": true,
+            "readOnly": true
+          },
+          "requestPerSeconds": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalPerSeconds"
+              }
+            ],
+            "description": "How many requests per second the product is rated for",
+            "nullable": true,
+            "readOnly": true
+          },
+          "storage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalStorage"
+              }
+            ],
+            "description": "Disks included with the offer, and how they are arranged",
+            "nullable": true,
+            "readOnly": true
+          },
+          "throughput": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalThroughput"
+              }
+            ],
+            "description": "Data throughput the product is rated for",
+            "nullable": true,
+            "readOnly": true
+          },
+          "volume": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalVolume"
+              }
+            ],
+            "description": "Block storage volume included with the offer",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vrack": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalNetwork"
+              }
+            ],
+            "description": "Private network (vRack) bandwidth included with the offer",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalCPU": {
+        "description": "Describes a CPU technical details",
+        "properties": {
+          "brand": {
+            "description": "CPU Brand",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "cores": {
+            "description": "Number of cores",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "frequency": {
+            "description": "Frequency of CPU in GHz",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "maxFrequency": {
+            "description": "Maximum frequency of CPU in GHz",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "model": {
+            "description": "Displayable name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "threads": {
+            "description": "Number of threads",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Type of CPU",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalConnection": {
+        "description": "Describes connection information",
+        "properties": {
+          "clients": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalConnectionClients"
+              }
+            ],
+            "description": "Connection information per client",
+            "readOnly": true
+          },
+          "total": {
+            "description": "Total of allowed connections",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalConnectionClients": {
+        "description": "Describes connection information for concurrent clients",
+        "properties": {
+          "concurrency": {
+            "description": "Number of allowed concurrent clients",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "number": {
+            "description": "Number of allowed concurrent connections per client",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalDisk": {
+        "description": "One kind of disk included with an offer",
+        "properties": {
+          "capacity": {
+            "description": "Capacity of a single disk of this kind, counted in sizeUnit. Read it as gigabytes when sizeUnit is not set.",
+            "readOnly": true,
+            "type": "number"
+          },
+          "interface": {
+            "description": "How the disk is attached, for example SATA or NVMe. Null when the offer does not state it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "iops": {
+            "description": "Disk operations per second this kind of disk is rated for. Null when the offer does not state it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "maximumCapacity": {
+            "description": "Largest capacity this kind of disk can be extended to, counted in sizeUnit. Null when it cannot be extended.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "number": {
+            "description": "How many disks of this kind are included. Null when the offer does not state it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sizeUnit": {
+            "description": "Unit that capacity and maximumCapacity are expressed in. Null means gigabytes.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "technology": {
+            "description": "Storage technology of the disk, for example SSD or HDD. Null when the offer does not state it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalEphemeralStorage": {
+        "description": "Describes ephemeral storage information",
+        "properties": {
+          "disks": {
+            "description": "Disk properties",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalDisk"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalGPU": {
+        "description": "Describes GPU information",
+        "properties": {
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalMemory"
+              }
+            ],
+            "description": "GPU memory size",
+            "readOnly": true
+          },
+          "model": {
+            "description": "GPU model",
+            "readOnly": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "GPU number",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "performance": {
+            "description": "GPU performance",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalMemory": {
+        "description": "Amount and type of RAM included with an offer",
+        "properties": {
+          "interface": {
+            "description": "Memory technology used, for example DDR4 or DDR5. Null when the offer does not state it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "How much RAM is included, counted in sizeUnit. Read it as gigabytes when sizeUnit is not set.",
+            "readOnly": true,
+            "type": "number"
+          },
+          "sizeUnit": {
+            "description": "Unit that size is expressed in. Null means gigabytes.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalNetwork": {
+        "description": "Network bandwidth included with an offer, whether public or private",
+        "properties": {
+          "guaranteed": {
+            "description": "Whether the stated bandwidth is held under load, rather than reached only when capacity is free",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "isMax": {
+            "description": "Whether level should be read as a ceiling the product may reach, rather than a rate it always gets",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "level": {
+            "description": "Bandwidth included with the offer, counted in unit",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "max": {
+            "description": "Highest bandwidth the product can reach in a burst, counted in maxUnit. Null when it cannot exceed level.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "maxUnit": {
+            "description": "Unit that max is expressed in",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "unit": {
+            "description": "Unit that level is expressed in",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "unlimited": {
+            "description": "Whether traffic is uncapped, so no volume limit applies however much is transferred",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalNodes": {
+        "description": "Describes node information",
+        "properties": {
+          "number": {
+            "description": "Number of nodes",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalNvme": {
+        "description": "Describes NVME storage information",
+        "properties": {
+          "disks": {
+            "description": "Disk properties",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalDisk"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalOS": {
+        "description": "Operating system an offer ships with",
+        "properties": {
+          "family": {
+            "description": "Operating system family installed on the product, for example Linux or Windows",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalPerSeconds": {
+        "description": "A per-second capacity figure of an offer, such as connections or requests it can serve",
+        "properties": {
+          "total": {
+            "description": "How many are handled per second, counted in unit",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unit": {
+            "description": "Unit that total is expressed in",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalStorage": {
+        "description": "Disks included with an offer, and how they are arranged",
+        "properties": {
+          "disks": {
+            "description": "Each kind of disk included with the offer, with its capacity and technology",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalDisk"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "raid": {
+            "description": "RAID arrangement the disks are delivered in, which determines usable capacity and redundancy. Null when the disks are not arranged in RAID.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalThroughput": {
+        "description": "Data throughput an offer is rated for",
+        "properties": {
+          "level": {
+            "description": "Throughput tier of the offer. A higher tier means more data can move through the product per second.",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalVolume": {
+        "description": "Describes volume information",
+        "properties": {
+          "capacity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalVolumeCapacity"
+              }
+            ],
+            "description": "Disk capacity details",
+            "readOnly": true
+          },
+          "iops": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.BlobContentTechnicalVolumeIops"
+              }
+            ],
+            "description": "Input/Output operations per second details",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalVolumeCapacity": {
+        "description": "Describes volume capacity",
+        "properties": {
+          "max": {
+            "description": "Maximum volume capacity in GB",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.BlobContentTechnicalVolumeIops": {
+        "description": "Disk operation rate a volume offer is rated for",
+        "properties": {
+          "guaranteed": {
+            "description": "Whether the rated level is held under load, rather than reached only when capacity is free",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "level": {
+            "description": "Rate of disk operations per second the volume is rated for, counted in unit",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "max": {
+            "description": "Highest rate the volume can reach in a burst, counted in maxUnit. Null when it cannot exceed its rated level.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "maxUnit": {
+            "description": "Unit that max is expressed in",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "unit": {
+            "description": "Unit that level is expressed in",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.Catalog": {
+        "description": "Identifies the catalog that generated an offer",
+        "properties": {
+          "id": {
+            "description": "Identifier of the catalog",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Catalog name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.CommercialProduct": {
+        "description": "Product sold by the offer it is attached to",
+        "properties": {
+          "code": {
+            "description": "Product code",
+            "readOnly": true,
+            "type": "string"
+          },
+          "descriptions": {
+            "description": "Description of the commercial product",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.Description"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.CommercialRatingValue": {
+        "description": "Defines the applicable rating values",
+        "properties": {
+          "invoiceLabels": {
+            "description": "Label of the invoice",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.InvoiceLabel"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "ratingValue": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.RatingValue"
+              }
+            ],
+            "description": "Rating value to link the offer to",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.CompositeOfferCommercialOffer": {
+        "description": "Describes offers composition",
+        "properties": {
+          "commercialOffer": {
+            "description": "Offer embedded in the composite offer, represented by its id",
+            "readOnly": true,
+            "type": "string"
+          },
+          "max": {
+            "description": "Maximum number of commercial offers which may compose the composite offer. min = max means the quantity is forced.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "min": {
+            "description": "Minimum number of commercial offers which may compose the composite offer",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "resourceDeliveryQuantity": {
+            "description": "Number of services the commercial offer is delivered as within the composite offer. Defaults to 1.",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.CurrencyCodeEnum": {
+        "description": "Currency code following ISO4217 format",
+        "enum": [
+          "AUD",
+          "CAD",
+          "CZK",
+          "EUR",
+          "GBP",
+          "INR",
+          "LTL",
+          "MAD",
+          "PLN",
+          "SGD",
+          "TND",
+          "USD",
+          "XOF"
+        ],
+        "type": "string"
+      },
+      "commercialCatalog.Description": {
+        "description": "Commercial wording of an offer in one language. The catalog returns one entry per language it is translated into.",
+        "properties": {
+          "language": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.LanguageEnum"
+              }
+            ],
+            "description": "Language this wording is written in",
+            "readOnly": true
+          },
+          "longLabel": {
+            "description": "Full commercial description of the offer, for a product page or a detailed view",
+            "readOnly": true,
+            "type": "string"
+          },
+          "shortLabel": {
+            "description": "Brief commercial name of the offer, for a list or a summary line",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.Engagement": {
+        "description": "Describes engagement information",
+        "properties": {
+          "autoReactivation": {
+            "description": "Whether the engagement reactivates itself",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "validDuration": {
+            "description": "Engagement duration following ISO8601 format",
+            "format": "duration",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.InvoiceLabel": {
+        "description": "Translated invoice label",
+        "properties": {
+          "label": {
+            "description": "Invoice label",
+            "readOnly": true,
+            "type": "string"
+          },
+          "language": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.LanguageEnum"
+              }
+            ],
+            "description": "Label language",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.Legacy": {
+        "description": "Describes legacy information, used for transition between offer models",
+        "properties": {
+          "blobs": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.Blob"
+              }
+            ],
+            "description": "Contains content from previous model",
+            "nullable": true,
+            "readOnly": true
+          },
+          "catalog": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.Catalog"
+              }
+            ],
+            "description": "Catalog used to generate the offer",
+            "nullable": true,
+            "readOnly": true
+          },
+          "plan": {
+            "description": "Previous model identifier",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.MerchantEnum": {
+        "description": "Merchants where offers are available",
+        "enum": [
+          "ASIA",
+          "AU",
+          "CA",
+          "DE",
+          "ES",
+          "FR",
+          "GB",
+          "IE",
+          "IN",
+          "IT",
+          "MA",
+          "NL",
+          "PL",
+          "PT",
+          "QC",
+          "SG",
+          "SN",
+          "TN",
+          "US",
+          "WE",
+          "WS"
+        ],
+        "type": "string"
+      },
+      "commercialCatalog.Offer": {
+        "description": "Defines a commercial catalog offer",
+        "properties": {
+          "code": {
+            "description": "Unique code for the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "commercialRatingValues": {
+            "description": "Applicable commercial rating values",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.CommercialRatingValue"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "descriptions": {
+            "description": "Offer description",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.Description"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "engagements": {
+            "description": "List of engagements available to subscribe the offer to",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.Engagement"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "legacy": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.Legacy"
+              }
+            ],
+            "description": "Offer information based on previous model used for migration to the new model",
+            "nullable": true,
+            "readOnly": true
+          },
+          "nature": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.OfferNatureEnum"
+              }
+            ],
+            "description": "Offer nature",
+            "readOnly": true
+          },
+          "offers": {
+            "description": "Sub offers when type is composite",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.CompositeOfferCommercialOffer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "product": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.OfferCommercialProduct"
+              }
+            ],
+            "description": "Product linked to the offer",
+            "nullable": true,
+            "readOnly": true
+          },
+          "technicalRequirements": {
+            "description": "List of technical requirements of the product linked to the offer",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.TechnicalRequirement"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.OfferTypeEnum"
+              }
+            ],
+            "description": "Offer type",
+            "readOnly": true
+          },
+          "validity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.Validity"
+              }
+            ],
+            "description": "Offer validity information",
+            "readOnly": true
+          },
+          "version": {
+            "description": "Offer version, increase on update",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.OfferCommercialProduct": {
+        "description": "Object to link a commercial product to an commercial offer",
+        "properties": {
+          "commercialProduct": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.CommercialProduct"
+              }
+            ],
+            "description": "Commercial product to be linked",
+            "readOnly": true
+          },
+          "max": {
+            "description": "Maximum number of product to be included in the offer",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "min": {
+            "description": "Minimum number of product to be included in the offer",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.OfferNatureEnum": {
+        "description": "Nature of a commercial catalog offer. It represents the commercial purpose of the offer. REGULAR represents an offer with standard pricing on product consumption. BILLING_PLAN represents an offer which allows savings on product consumption. STRUCTURAL represents an offer to hold a list of offers and information to share across them, which can't be purchased by itself.",
+        "enum": [
+          "BILLING_PLAN",
+          "PACK",
+          "REGULAR",
+          "STRUCTURAL"
+        ],
+        "type": "string"
+      },
+      "commercialCatalog.OfferStateEnum": {
+        "description": "Offer state. DEPRECATED means that offer is not sold anymore but services are still active.",
+        "enum": [
+          "ACTIVE",
+          "DEPRECATED"
+        ],
+        "type": "string"
+      },
+      "commercialCatalog.OfferTypeEnum": {
+        "description": "Type of a commercial catalog offer. An atomic offer is a basic commercial offer, for example C3-8 instance offer with 1 month commitment. A composite offer is a kind of offer composed by multiple atomic offers.",
+        "enum": [
+          "ATOMIC",
+          "COMPOSITE"
+        ],
+        "type": "string"
+      },
+      "commercialCatalog.Price": {
+        "description": "Price to apply on billing computation",
+        "properties": {
+          "amount": {
+            "description": "Price amount in microcentimes",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "currencyCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Price currency",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.RatingValue": {
+        "description": "Price or percentage to apply",
+        "properties": {
+          "prices": {
+            "description": "Price list",
+            "items": {
+              "$ref": "#/components/schemas/commercialCatalog.Price"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/commercialCatalog.RatingValueTypeEnum"
+              }
+            ],
+            "description": "Type of type rating value",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.RatingValueTypeEnum": {
+        "description": "Rating value type",
+        "enum": [
+          "PRICE"
+        ],
+        "type": "string"
+      },
+      "commercialCatalog.TechnicalRequirement": {
+        "description": "Technical requirement of the product linked to the offer",
+        "properties": {
+          "default": {
+            "description": "Value by default",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the configuration field",
+            "readOnly": true,
+            "type": "string"
+          },
+          "values": {
+            "description": "List of possible values the technical requirement may have",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "commercialCatalog.Validity": {
+        "description": "Describes offer validity",
+        "properties": {
+          "eolDate": {
+            "description": "End-of-life datetime of the offer upon which nor offer or service is active",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "eosDate": {
+            "description": "End-of-sale datetime of the offer upon which offer is not sold anymore but associated service stays active",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "startDate": {
+            "description": "Start datetime of the offer upon which offer and service is available",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.LanguageEnum": {
+        "description": "Language and locale, as a language-country code",
+        "enum": [
+          "cs_CZ",
+          "de_DE",
+          "en_AS",
+          "en_AU",
+          "en_CA",
+          "en_GB",
+          "en_IE",
+          "en_IN",
+          "en_SG",
+          "en_US",
+          "en_WW",
+          "es_ES",
+          "es_SA",
+          "fi_FI",
+          "fr_CA",
+          "fr_FR",
+          "fr_MA",
+          "fr_SN",
+          "fr_TN",
+          "it_IT",
+          "lt_LT",
+          "nl_NL",
+          "pl_PL",
+          "pt_PT"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/commercialCatalog/offers": {
+      "get": {
+        "operationId": "getAllCatalogOffers",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offer merchant",
+            "in": "query",
+            "name": "merchants",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/commercialCatalog.MerchantEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Offer nature",
+            "in": "query",
+            "name": "nature",
+            "schema": {
+              "$ref": "#/components/schemas/commercialCatalog.OfferNatureEnum"
+            }
+          },
+          {
+            "description": "Commercial product code",
+            "in": "query",
+            "name": "productCode",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Offer state",
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/commercialCatalog.OfferStateEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Offer config fields",
+            "in": "query",
+            "name": "technicalRequirements",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Offer type",
+            "in": "query",
+            "name": "type",
+            "schema": {
+              "$ref": "#/components/schemas/commercialCatalog.OfferTypeEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/commercialCatalog.Offer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List all offers",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Commercial Catalog"
+          ]
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/commercialCatalog/offers/{id}": {
+      "get": {
+        "operationId": "getCatalogOffer",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/commercialCatalog.Offer"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get details of an offer",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Commercial Catalog"
+          ]
+        ],
+        "x-response-identifier": "id"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://eu.api.ovh.com/v2"
+    }
+  ]
+}
