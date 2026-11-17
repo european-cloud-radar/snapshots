@@ -8729,6 +8729,603 @@
         ],
         "type": "string"
       },
+      "publicCloud.managedRegistry.ArtifactStorage": {
+        "description": "Artifact storage usage. Storage consumed by artifacts, compared with the limit of the plan.",
+        "properties": {
+          "limit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.ValueWithUnit"
+              }
+            ],
+            "description": "Limit. Maximum artifact storage of the current plan. Reported by the service. See ValueWithUnit.",
+            "readOnly": true
+          },
+          "used": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.ValueWithUnit"
+              }
+            ],
+            "description": "Used. Artifact storage currently consumed. Null until the first measurement is collected. Reported by the service. See ValueWithUnit.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Authentication": {
+        "description": "Registry authentication. Login method of the registry. `oidc` is required if and only if `type` is `OIDC`.",
+        "properties": {
+          "oidc": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.Oidc"
+              }
+            ],
+            "description": "OIDC configuration. External OpenID Connect provider users log in with. Required when `type` is `OIDC`, null otherwise. Mutable. See Oidc.",
+            "nullable": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.AuthenticationTypeEnum"
+              }
+            ],
+            "description": "Authentication type. Login method of the registry. Changing it deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept."
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.AuthenticationTypeEnum": {
+        "description": "Authentication type. How users log in to the Harbor web interface and API of the registry. `IAM`: Users log in with OVHcloud accounts, authorized through OVHcloud IAM policies. `LOCAL`: Users log in with accounts created in Harbor. `OIDC`: Users log in through an external OpenID Connect provider. Requires `oidc`.",
+        "enum": [
+          "IAM",
+          "LOCAL",
+          "OIDC"
+        ],
+        "type": "string"
+      },
+      "publicCloud.managedRegistry.AuthorizedIpRule": {
+        "description": "Authorized IP rule. CIDR block allowed on one or more scopes of the registry.",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipv4Block"
+              }
+            ],
+            "description": "CIDR. nIPv4 block allowed, for example `192.0.2.0/24`. Mutable."
+          },
+          "description": {
+            "description": "Description. Free text describing the rule, for example `VPN`. Null when not set. Mutable.",
+            "nullable": true,
+            "type": "string"
+          },
+          "scopes": {
+            "description": "Scopes. Parts of the registry the CIDR block is allowed on. Mutable.",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.managedRegistry.AuthorizedIpRuleScopeEnum"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "cidr",
+          "scopes"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.AuthorizedIpRuleScopeEnum": {
+        "description": "Authorized IP rule scope. Part of the registry an authorized IP rule applies to. `ADMINISTRATION`: Harbor web interface and management API. `ARTIFACT_OPERATIONS`: Registry endpoint used to push and pull artifacts, for example with `docker` or `helm`.",
+        "enum": [
+          "ADMINISTRATION",
+          "ARTIFACT_OPERATIONS"
+        ],
+        "type": "string"
+      },
+      "publicCloud.managedRegistry.AuthorizedIps": {
+        "description": "Authorized IPs. IP filtering of the registry. When `rules` is empty or null, any IP is allowed on every scope. Otherwise a scope accepts only the CIDR blocks of the rules that list it.",
+        "properties": {
+          "rules": {
+            "description": "Rules. CIDR blocks allowed to reach the registry, each on one or more scopes. When empty or null, any IP is allowed. The list is replaced as a whole on update. See AuthorizedIpRule.",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.managedRegistry.AuthorizedIpRule"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Credentials": {
+        "description": "Administrator credentials. Username and password of the Harbor administrator account of the registry.",
+        "properties": {
+          "password": {
+            "description": "New password of the administrator account. The previous password stops working. Returned by the reset call only.",
+            "format": "password",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the administrator account",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Oidc": {
+        "description": "OpenID Connect configuration. External OpenID Connect provider configured as the Harbor login method. Used when `authentication.type` is `OIDC`. Register `<currentState.url>/c/oidc/callback` as a redirect URI of the client in the provider. Each field maps a Harbor OIDC setting, described in the [Harbor documentation](https://goharbor.io/docs/latest/administration/configure-authentication/oidc-auth/).",
+        "properties": {
+          "adminGroup": {
+            "description": "Admin group. Group of the OIDC provider whose members get the Harbor system administrator role. When null, no group gets the role. Requires `groupsClaim`. Mutable.",
+            "nullable": true,
+            "type": "string"
+          },
+          "autoOnboard": {
+            "description": "Automatic onboarding. When `true`, a user logging in for the first time is created from the token claims, without the Harbor onboarding screen. When null, treated as `false`. Mutable.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "clientId": {
+            "description": "Client ID. Client identifier of the registry in the OIDC provider. Mutable.",
+            "type": "string"
+          },
+          "clientSecret": {
+            "description": "Client secret of the registry in the OIDC provider. Required at creation. On update, omit it to keep the current secret, or set it to replace it. Mutable. Write-only: never returned on read.",
+            "format": "password",
+            "nullable": true,
+            "type": "string"
+          },
+          "endpoint": {
+            "description": "Endpoint. Issuer URL of the OIDC provider, for example `https://keycloak.example.com/realms/mpr`. Its `/.well-known/openid-configuration` document must be reachable from the registry. Mutable.",
+            "type": "string"
+          },
+          "groupFilter": {
+            "description": "Group filter. Regular expression selecting the groups of `groupsClaim` that are imported into Harbor. It does not restrict who can log in. When null, every group is imported. Mutable.",
+            "nullable": true,
+            "type": "string"
+          },
+          "groupsClaim": {
+            "description": "Name of the token claim that lists the groups of the user. When null, groups are not read from the token. Mutable.",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the OIDC provider, displayed on the Harbor login button. Mutable.",
+            "type": "string"
+          },
+          "scope": {
+            "description": "Comma-separated OIDC scopes requested at login, for example `openid,profile,email,offline_access`. Must include `openid`. Include `offline_access` so the registry gets a refresh token. Mutable.",
+            "type": "string"
+          },
+          "userClaim": {
+            "description": "Name of the ID token claim used as the Harbor username. The claim must be present in the ID token, otherwise onboarding the user fails. When null, Harbor uses the `name` claim. Mutable.",
+            "nullable": true,
+            "type": "string"
+          },
+          "verifyCert": {
+            "description": "Verify certificate. When `true`, the TLS certificate of `endpoint` is verified. When null, treated as `true`. Set it to `false` only for a provider with a self-signed or untrusted certificate. Mutable.",
+            "nullable": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "clientId",
+          "endpoint",
+          "name",
+          "scope"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Plan": {
+        "description": "Managed Private Registry plan. Plan with its limits and features, as listed by the reference and capabilities routes.",
+        "properties": {
+          "features": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.PlanFeatures"
+              }
+            ],
+            "description": "Features included in the plan. See PlanFeatures.",
+            "readOnly": true
+          },
+          "limits": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.PlanLimits"
+              }
+            ],
+            "description": "Resource limits enforced by the plan. See PlanLimits.",
+            "readOnly": true
+          },
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.PlanEnum"
+              }
+            ],
+            "description": "Name of the plan, to use as `targetSpec.plan`",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.PlanEnum": {
+        "description": "Managed Private Registry plan name. Plan of a Managed Private Registry service. Limits and features of each plan are listed by `GET .../reference/managedRegistry/plan`. `LARGE`: Largest storage and request limits. `MEDIUM`: Intermediate storage and request limits. `SMALL`: Smallest storage and request limits.",
+        "enum": [
+          "LARGE",
+          "MEDIUM",
+          "SMALL"
+        ],
+        "type": "string"
+      },
+      "publicCloud.managedRegistry.PlanFeatures": {
+        "description": "Features included in a Managed Private Registry plan",
+        "properties": {
+          "vulnerabilityScanner": {
+            "description": "Whether the plan includes vulnerability scanning of stored artifacts",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.PlanLimits": {
+        "description": "Resource limits enforced by a Managed Private Registry plan",
+        "properties": {
+          "artifactStorage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.ValueWithUnit"
+              }
+            ],
+            "description": "Maximum storage available for artifacts. See ValueWithUnit.",
+            "readOnly": true
+          },
+          "parallelRequests": {
+            "description": "Maximum number of requests the registry serves concurrently",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Region": {
+        "description": "Region where a Managed Private Registry service can be created",
+        "properties": {
+          "name": {
+            "description": "Region name, to use as `targetSpec.region`, for example `EU-WEST-PAR`",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Registry": {
+        "description": "Managed Private Registry service. Harbor-based container registry. `targetSpec` holds the requested configuration and `currentState` the applied one. They differ while a task is running.",
+        "properties": {
+          "checksum": {
+            "description": "Checksum. Hash of the current `targetSpec`. Send it back in `PUT .../managedRegistry/{managedRegistryId}` to detect concurrent updates. Changes on every `targetSpec` update.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Creation date of the registry",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.RegistryCurrentState"
+              }
+            ],
+            "description": "Current state. Configuration applied to the registry. Reported by the service. See RegistryCurrentState.",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks. Asynchronous tasks running on the registry. Empty or null when none is running. Follow `link` to get a task. Reported by the service.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the registry",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Resource status. Readiness of the registry. A new `targetSpec` is accepted only when it is `READY`. Reported by the service.",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.RegistryTargetSpec"
+              }
+            ],
+            "description": "Target specification. Last configuration requested for the registry. Mutable through `PUT .../managedRegistry/{managedRegistryId}`. See RegistryTargetSpec.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date of the last update of the registry",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.RegistryCreation": {
+        "description": "Registry creation request. Request body of `POST .../managedRegistry`.",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.RegistryTargetSpec"
+              }
+            ],
+            "description": "Target specification. Configuration the registry is created with. Mutable through `PUT .../managedRegistry/{managedRegistryId}`, except `region`, which is immutable. See RegistryTargetSpec."
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.RegistryCurrentState": {
+        "description": "Observed registry state. Configuration applied to the registry, reported as `currentState`. It matches `targetSpec` once every task has completed.",
+        "properties": {
+          "authentication": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.Authentication"
+              }
+            ],
+            "description": "Login method applied to the registry. Reported by the service. See Authentication.",
+            "readOnly": true
+          },
+          "authorizedIps": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.AuthorizedIps"
+              }
+            ],
+            "description": "Authorized IPs. IP filtering applied to the registry. When `rules` is empty or null, any IP is allowed. Reported by the service. See AuthorizedIps.",
+            "readOnly": true
+          },
+          "name": {
+            "description": "Display name applied to the registry. Reported by the service.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "plan": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.PlanEnum"
+              }
+            ],
+            "description": "Plan applied to the registry. Reported by the service.",
+            "readOnly": true
+          },
+          "region": {
+            "description": "Region where the registry is deployed, for example `EU-WEST-PAR`. Reported by the service.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "URL of the Harbor web interface and registry endpoint, for example `https://xxxxxx.eu-west-par.container-registry.ovh.net`. Null until the registry is deployed. Reported by the service.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "usage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.Usage"
+              }
+            ],
+            "description": "Resources consumed by the registry. Reported by the service. See Usage.",
+            "readOnly": true
+          },
+          "version": {
+            "description": "Harbor version running on the registry, for example `2.14.2`. Reported by the service.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.RegistryTargetSpec": {
+        "description": "Desired registry specification. Configuration requested on `POST .../managedRegistry`, and returned as `targetSpec`.",
+        "properties": {
+          "authentication": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.Authentication"
+              }
+            ],
+            "description": "Login method of the registry. Changing `type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept. See Authentication. Defaults to `LOCAL` authentication.",
+            "nullable": true
+          },
+          "authorizedIps": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.AuthorizedIps"
+              }
+            ],
+            "description": "Authorized IPs. CIDR blocks allowed to reach the registry, per scope. When omitted or when `rules` is empty, any IP is allowed. The rule list is replaced as a whole. See AuthorizedIps.",
+            "nullable": true
+          },
+          "name": {
+            "description": "Display name of the registry. Not an identifier. Renaming has no effect on the registry URL.",
+            "type": "string"
+          },
+          "plan": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.PlanEnum"
+              }
+            ],
+            "description": "Plan of the registry, which sets its storage and request limits and its features. Plans are listed by `GET .../reference/managedRegistry/plan`. Changing it applies the limits and features of the new plan. Plans an existing registry can switch to are listed by `GET .../managedRegistry/{managedRegistryId}/capabilities/plan`."
+          },
+          "region": {
+            "description": "Region where the registry is deployed. Regions are listed by `GET .../reference/managedRegistry/region`. Immutable after creation. Create a new registry to change it.",
+            "type": "string"
+          },
+          "version": {
+            "description": "Harbor version to run, for example `2.14.2`. On `POST .../managedRegistry`, must be null or the latest available version: the registry is always created with the latest version. Mutable through `PUT .../managedRegistry/{managedRegistryId}`, which upgrades the registry.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "plan",
+          "region"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.RegistryUpdate": {
+        "description": "Registry update request. Request body of `PUT .../managedRegistry/{managedRegistryId}`.",
+        "properties": {
+          "checksum": {
+            "description": "Optimistic concurrency token. When set, it must match the `checksum` returned by `GET .../managedRegistry/{managedRegistryId}`, otherwise the request is rejected. When null or empty, the check is skipped and the update overwrites the current `targetSpec`.",
+            "nullable": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.RegistryUpdateTargetSpec"
+              }
+            ],
+            "description": "Target specification. New configuration of the registry, replacing the previous one as a whole. See RegistryUpdateTargetSpec."
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.RegistryUpdateTargetSpec": {
+        "description": "Desired registry specification (update). Configuration requested on `PUT .../managedRegistry/{managedRegistryId}`. It replaces the previous `targetSpec` as a whole, so unchanged fields are sent too. `region` is immutable and not part of it.",
+        "properties": {
+          "authentication": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.Authentication"
+              }
+            ],
+            "description": "Login method of the registry. Changing `type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept. See Authentication. Defaults to `LOCAL` authentication.",
+            "nullable": true
+          },
+          "authorizedIps": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.AuthorizedIps"
+              }
+            ],
+            "description": "Authorized IPs. CIDR blocks allowed to reach the registry, per scope. When omitted or when `rules` is empty, any IP is allowed. The rule list is replaced as a whole. See AuthorizedIps.",
+            "nullable": true
+          },
+          "name": {
+            "description": "Display name of the registry. Not an identifier. Renaming has no effect on the registry URL.",
+            "type": "string"
+          },
+          "plan": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.PlanEnum"
+              }
+            ],
+            "description": "Plan of the registry, which sets its storage and request limits and its features. Must be the current plan or one listed by `GET .../managedRegistry/{managedRegistryId}/capabilities/plan`. Changing it applies the limits and features of the new plan."
+          },
+          "version": {
+            "description": "Harbor version to run, for example `2.14.2`. Must be the current version or one listed by `GET .../managedRegistry/{managedRegistryId}/capabilities/version`. Changing it upgrades the registry.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "plan",
+          "version"
+        ],
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Usage": {
+        "description": "Registry usage. Resources consumed by the registry, compared with the limits of its plan. Reported as `currentState.usage`.",
+        "properties": {
+          "artifactStorage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.ArtifactStorage"
+              }
+            ],
+            "description": "Artifact storage consumed and its limit. Reported by the service. See ArtifactStorage.",
+            "readOnly": true
+          },
+          "measuredAt": {
+            "description": "Measured at. Time of the last usage measurement. Null until the first measurement is collected. Reported by the service.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.ValueWithUnit": {
+        "description": "Value with unit. Numeric quantity together with the unit it is expressed in.",
+        "properties": {
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.quota.QuotaUnitEnum"
+              }
+            ],
+            "description": "Unit the value is expressed in, for example `GiB`",
+            "readOnly": true
+          },
+          "value": {
+            "description": "Numeric value in `unit`",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.managedRegistry.Version": {
+        "description": "Harbor version an existing registry can be upgraded to, to use as `targetSpec.version` on `PUT .../managedRegistry/{managedRegistryId}`",
+        "properties": {
+          "changelogUrl": {
+            "description": "URL of the Harbor release notes of the version",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Harbor version, for example `2.14.2`",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "publicCloud.network.Network": {
         "description": "A Public Cloud network",
         "properties": {
@@ -27128,6 +27725,1689 @@
         ]
       }
     },
+    "/publicCloud/project/{projectId}/managedRegistry": {
+      "get": {
+        "operationId": "getAllManagedRegistries",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "checksum": "92a64df551425fcc55e4d42a148795d9f25f89d4",
+                        "createdAt": "2020-12-31T07:39:19Z",
+                        "currentState": {
+                          "authentication": {
+                            "oidc": null,
+                            "type": "LOCAL"
+                          },
+                          "authorizedIps": {
+                            "rules": [
+                              {
+                                "cidr": "198.51.100.1/32",
+                                "description": "My IP restriction",
+                                "scopes": [
+                                  "ADMINISTRATION",
+                                  "ARTIFACT_OPERATIONS"
+                                ]
+                              }
+                            ]
+                          },
+                          "name": "my_registry",
+                          "plan": "MEDIUM",
+                          "region": "EU-WEST-PAR",
+                          "url": "https://aaaaaa.bbbb.registry.ovhcloud.example",
+                          "usage": {
+                            "artifactStorage": {
+                              "limit": {
+                                "unit": "GiB",
+                                "value": 600
+                              },
+                              "used": {
+                                "unit": "MiB",
+                                "value": 250
+                              }
+                            },
+                            "measuredAt": "2020-12-31T07:39:19Z"
+                          },
+                          "version": "2.14.2"
+                        },
+                        "currentTasks": [],
+                        "id": "d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                        "resourceStatus": "READY",
+                        "targetSpec": {
+                          "authentication": {
+                            "oidc": null,
+                            "type": "LOCAL"
+                          },
+                          "authorizedIps": {
+                            "rules": [
+                              {
+                                "cidr": "198.51.100.1/32",
+                                "description": "My IP restriction",
+                                "scopes": [
+                                  "ADMINISTRATION",
+                                  "ARTIFACT_OPERATIONS"
+                                ]
+                              }
+                            ]
+                          },
+                          "name": "my_registry",
+                          "plan": "MEDIUM",
+                          "region": "EU-WEST-PAR"
+                        },
+                        "updatedAt": "2020-12-31T07:39:19Z"
+                      },
+                      {
+                        "checksum": "5e1f0c8a0d2b4a3e9c6f7d8b1a2c3e4f5a6b7c8d",
+                        "createdAt": "2020-12-31T13:37:46Z",
+                        "currentState": {
+                          "authentication": {
+                            "oidc": {
+                              "adminGroup": "harbor-admins",
+                              "autoOnboard": true,
+                              "clientId": "harbor",
+                              "endpoint": "https://keycloak.example.com/realms/mpr",
+                              "groupFilter": null,
+                              "groupsClaim": "groups",
+                              "name": "my-oidc",
+                              "scope": "openid,profile,email,offline_access",
+                              "userClaim": "preferred_username",
+                              "verifyCert": true
+                            },
+                            "type": "OIDC"
+                          },
+                          "authorizedIps": {
+                            "rules": []
+                          },
+                          "name": "registry2",
+                          "plan": "SMALL",
+                          "region": "EU-WEST-PAR",
+                          "url": "https://cccccc.bbbb.registry.ovhcloud.example",
+                          "usage": {
+                            "artifactStorage": {
+                              "limit": {
+                                "unit": "GiB",
+                                "value": 200
+                              },
+                              "used": {
+                                "unit": "MiB",
+                                "value": 120
+                              }
+                            },
+                            "measuredAt": "2020-12-31T07:39:19Z"
+                          },
+                          "version": "2.14.2"
+                        },
+                        "currentTasks": [
+                          {
+                            "id": "30017036-ddb2-40a8-ad56-6d765b059aab",
+                            "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/222ce105-a3f7-44c4-a7d3-dbb5983c045d/task/30017036-ddb2-40a8-ad56-6d765b059aab",
+                            "type": "REGISTRY_UPDATE"
+                          }
+                        ],
+                        "id": "222ce105-a3f7-44c4-a7d3-dbb5983c045d",
+                        "resourceStatus": "UPDATING",
+                        "targetSpec": {
+                          "authentication": {
+                            "oidc": {
+                              "adminGroup": "harbor-admins",
+                              "autoOnboard": true,
+                              "clientId": "harbor",
+                              "endpoint": "https://keycloak.example.com/realms/mpr",
+                              "groupFilter": null,
+                              "groupsClaim": "groups",
+                              "name": "my-oidc",
+                              "scope": "openid,profile,email,offline_access",
+                              "userClaim": "preferred_username",
+                              "verifyCert": true
+                            },
+                            "type": "OIDC"
+                          },
+                          "authorizedIps": {
+                            "rules": []
+                          },
+                          "name": "registry2",
+                          "plan": "SMALL",
+                          "region": "EU-WEST-PAR"
+                        },
+                        "updatedAt": "2020-12-31T13:40:46Z"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.managedRegistry.Registry"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List Managed Private Registry services",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "The registry runs the latest available Harbor version. Change it later with `targetSpec.version` on `PUT .../managedRegistry/{managedRegistryId}`.\n\n### Asynchronous creation\n\nThe registry is returned with `resourceStatus` `CREATING` and a `REGISTRY_CREATE` task in `currentTasks`. Poll `GET .../managedRegistry/{managedRegistryId}` until `resourceStatus` is `READY`. `currentState.url` and `currentState.usage` are null until then. Once the registry is `READY`, generate the administrator password with `POST .../managedRegistry/{managedRegistryId}/adminCredentials`.\n\n### Immutable fields\n\n`region` cannot change after creation. Create a new registry to change it.",
+        "operationId": "createManagedRegistry",
+        "parameters": [
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Create a registry (minimal parameters)": {
+                  "summary": "Create a registry (minimal parameters)",
+                  "value": {
+                    "targetSpec": {
+                      "name": "my_registry",
+                      "plan": "SMALL",
+                      "region": "EU-WEST-PAR"
+                    }
+                  }
+                },
+                "Create a registry with IP filtering": {
+                  "summary": "Create a registry with IP filtering",
+                  "value": {
+                    "targetSpec": {
+                      "authentication": {
+                        "oidc": null,
+                        "type": "LOCAL"
+                      },
+                      "authorizedIps": {
+                        "rules": [
+                          {
+                            "cidr": "192.0.2.0/24",
+                            "description": "Kubernetes cluster",
+                            "scopes": [
+                              "ARTIFACT_OPERATIONS"
+                            ]
+                          },
+                          {
+                            "cidr": "198.51.100.0/24",
+                            "description": "VPN",
+                            "scopes": [
+                              "ADMINISTRATION",
+                              "ARTIFACT_OPERATIONS"
+                            ]
+                          }
+                        ]
+                      },
+                      "name": "my_registry",
+                      "plan": "MEDIUM",
+                      "region": "EU-WEST-PAR"
+                    }
+                  }
+                },
+                "Create a registry with OIDC authentication": {
+                  "summary": "Create a registry with OIDC authentication",
+                  "value": {
+                    "targetSpec": {
+                      "authentication": {
+                        "oidc": {
+                          "adminGroup": "harbor-admins",
+                          "autoOnboard": true,
+                          "clientId": "harbor",
+                          "clientSecret": "my-client-secret",
+                          "endpoint": "https://keycloak.example.com/realms/mpr",
+                          "groupFilter": null,
+                          "groupsClaim": "groups",
+                          "name": "my-oidc",
+                          "scope": "openid,profile,email,offline_access",
+                          "userClaim": "preferred_username",
+                          "verifyCert": true
+                        },
+                        "type": "OIDC"
+                      },
+                      "name": "my_registry",
+                      "plan": "MEDIUM",
+                      "region": "EU-WEST-PAR"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.RegistryCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "checksum": "92a64df551425fcc55e4d42a148795d9f25f89d4",
+                      "createdAt": "2020-12-31T07:39:19Z",
+                      "currentState": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "192.0.2.0/24",
+                              "description": "Kubernetes cluster",
+                              "scopes": [
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            },
+                            {
+                              "cidr": "198.51.100.0/24",
+                              "description": "VPN",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR",
+                        "url": null,
+                        "usage": {
+                          "artifactStorage": {
+                            "limit": {
+                              "unit": "GiB",
+                              "value": 600
+                            },
+                            "used": null
+                          },
+                          "measuredAt": null
+                        },
+                        "version": "2.14.2"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "aad7c39d-ed0e-44c3-9624-096a0ef569f2",
+                          "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/d6b6579e-8d60-4487-bf08-8b4ddf98f7d3/task/aad7c39d-ed0e-44c3-9624-096a0ef569f2",
+                          "type": "REGISTRY_CREATE"
+                        }
+                      ],
+                      "id": "d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                      "resourceStatus": "CREATING",
+                      "targetSpec": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "192.0.2.0/24",
+                              "description": "Kubernetes cluster",
+                              "scopes": [
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            },
+                            {
+                              "cidr": "198.51.100.0/24",
+                              "description": "VPN",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR"
+                      },
+                      "updatedAt": "2020-12-31T07:39:19Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.managedRegistry.Registry"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "Invalid parameter in the request"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}": {
+      "delete": {
+        "description": "Deletion is asynchronous: the registry moves to `resourceStatus` `DELETING`, the response echoes it, and a `REGISTRY_DELETE` task then removes it. Poll `GET .../managedRegistry/{managedRegistryId}` until the registry is no longer returned. Every artifact stored in the registry is deleted and cannot be recovered.",
+        "operationId": "deleteManagedRegistry",
+        "parameters": [
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "checksum": "92a64df551425fcc55e4d42a148795d9f25f89d4",
+                      "createdAt": "2020-12-31T07:39:19Z",
+                      "currentState": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "198.51.100.1/32",
+                              "description": "My IP restriction",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR",
+                        "url": "https://aaaaaa.bbbb.registry.ovhcloud.example",
+                        "usage": {
+                          "artifactStorage": {
+                            "limit": {
+                              "unit": "GiB",
+                              "value": 600
+                            },
+                            "used": {
+                              "unit": "MiB",
+                              "value": 250
+                            }
+                          },
+                          "measuredAt": "2020-12-31T07:39:19Z"
+                        },
+                        "version": "2.14.2"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "6ffe3c08-3b65-4ede-a0e6-8b137e333e54",
+                          "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/d6b6579e-8d60-4487-bf08-8b4ddf98f7d3/task/6ffe3c08-3b65-4ede-a0e6-8b137e333e54",
+                          "type": "REGISTRY_DELETE"
+                        }
+                      ],
+                      "id": "d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                      "resourceStatus": "DELETING",
+                      "targetSpec": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "198.51.100.1/32",
+                              "description": "My IP restriction",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR"
+                      },
+                      "updatedAt": "2020-12-31T09:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.managedRegistry.Registry"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "operationId": "getManagedRegistry",
+        "parameters": [
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "checksum": "92a64df551425fcc55e4d42a148795d9f25f89d4",
+                      "createdAt": "2020-12-31T07:39:19Z",
+                      "currentState": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "198.51.100.1/32",
+                              "description": "My IP restriction",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR",
+                        "url": "https://aaaaaa.bbbb.registry.ovhcloud.example",
+                        "usage": {
+                          "artifactStorage": {
+                            "limit": {
+                              "unit": "GiB",
+                              "value": 600
+                            },
+                            "used": {
+                              "unit": "MiB",
+                              "value": 250
+                            }
+                          },
+                          "measuredAt": "2020-12-31T07:39:19Z"
+                        },
+                        "version": "2.14.2"
+                      },
+                      "id": "d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "198.51.100.1/32",
+                              "description": "My IP restriction",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR"
+                      },
+                      "updatedAt": "2020-12-31T07:39:19Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.managedRegistry.Registry"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "put": {
+        "description": "### Asynchronous update\n\nThe new `targetSpec` replaces the previous one, the registry moves to `resourceStatus` `UPDATING` and a `REGISTRY_UPDATE` task starts. Poll `GET .../managedRegistry/{managedRegistryId}` until `resourceStatus` is `READY` and `currentState` reflects the change.\n\n### Optimistic concurrency\n\nSend the `checksum` read from the last `GET`. When another update happened in between, the checksums differ and the request is rejected: read the registry again and retry. Omitting `checksum` skips the check.\n\n### Immutable fields\n\n`region` is set at creation and is not part of the update body. Create a new registry to change it.\n\n### Destructive updates\n\nChanging `authentication.type` deletes every existing Harbor user of the registry once the update task completes. Robot accounts are kept.\n\n### Rejected requests\n\nThe request is rejected when `resourceStatus` is not `READY`, or when `plan` or `version` is neither the current value nor listed by `GET .../managedRegistry/{managedRegistryId}/capabilities/plan` or `GET .../managedRegistry/{managedRegistryId}/capabilities/version`.",
+        "operationId": "editManagedRegistry",
+        "parameters": [
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Example": {
+                  "summary": "Example",
+                  "value": {
+                    "checksum": "92a64df551425fcc55e4d42a148795d9f25f89d4",
+                    "targetSpec": {
+                      "authentication": {
+                        "oidc": null,
+                        "type": "LOCAL"
+                      },
+                      "authorizedIps": {
+                        "rules": [
+                          {
+                            "cidr": "192.0.2.0/24",
+                            "description": "Kubernetes cluster",
+                            "scopes": [
+                              "ARTIFACT_OPERATIONS"
+                            ]
+                          },
+                          {
+                            "cidr": "198.51.100.0/24",
+                            "description": "VPN",
+                            "scopes": [
+                              "ADMINISTRATION",
+                              "ARTIFACT_OPERATIONS"
+                            ]
+                          }
+                        ]
+                      },
+                      "name": "my_registry",
+                      "plan": "LARGE",
+                      "version": "2.14.2"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.managedRegistry.RegistryUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "checksum": "3b8c1e9f2a7d4c6b8e0f1a2b3c4d5e6f7a8b9c0d",
+                      "createdAt": "2020-12-31T07:39:19Z",
+                      "currentState": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "198.51.100.1/32",
+                              "description": "My IP restriction",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "MEDIUM",
+                        "region": "EU-WEST-PAR",
+                        "url": "https://aaaaaa.bbbb.registry.ovhcloud.example",
+                        "usage": {
+                          "artifactStorage": {
+                            "limit": {
+                              "unit": "GiB",
+                              "value": 600
+                            },
+                            "used": {
+                              "unit": "MiB",
+                              "value": 250
+                            }
+                          },
+                          "measuredAt": "2020-12-31T07:39:19Z"
+                        },
+                        "version": "2.14.2"
+                      },
+                      "currentTasks": [
+                        {
+                          "id": "8e2478fa-af3b-4576-b344-af3546f52b5b",
+                          "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/d6b6579e-8d60-4487-bf08-8b4ddf98f7d3/task/8e2478fa-af3b-4576-b344-af3546f52b5b",
+                          "type": "REGISTRY_UPDATE"
+                        }
+                      ],
+                      "id": "d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                      "resourceStatus": "UPDATING",
+                      "targetSpec": {
+                        "authentication": {
+                          "oidc": null,
+                          "type": "LOCAL"
+                        },
+                        "authorizedIps": {
+                          "rules": [
+                            {
+                              "cidr": "192.0.2.0/24",
+                              "description": "Kubernetes cluster",
+                              "scopes": [
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            },
+                            {
+                              "cidr": "198.51.100.0/24",
+                              "description": "VPN",
+                              "scopes": [
+                                "ADMINISTRATION",
+                                "ARTIFACT_OPERATIONS"
+                              ]
+                            }
+                          ]
+                        },
+                        "name": "my_registry",
+                        "plan": "LARGE",
+                        "region": "EU-WEST-PAR"
+                      },
+                      "updatedAt": "2020-12-31T08:00:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.managedRegistry.Registry"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "Invalid parameter in the request"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ChecksumMismatch": {
+                    "value": {
+                      "class": "Client::Conflict::ChecksumMismatch",
+                      "message": "Checksum mismatch — a concurrent update was detected. Refresh the resource and retry"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}/adminCredentials": {
+      "post": {
+        "description": "Generates a new password for the Harbor administrator account and returns it. The previous password stops working immediately. The password is returned only in this response.",
+        "operationId": "resetManagedRegistryAdminCredentials",
+        "parameters": [
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "password": "u}m.ZBA'>g?!D3DD",
+                      "username": "harbor-admin"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.managedRegistry.Credentials"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset the administrator password of a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/adminCredentials/reset",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}/capabilities/plan": {
+      "get": {
+        "description": "Any `name` listed can be set as `targetSpec.plan` on `PUT .../managedRegistry/{managedRegistryId}`.",
+        "operationId": "getManagedRegistryPlans",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "features": {
+                          "vulnerabilityScanner": true
+                        },
+                        "limits": {
+                          "artifactStorage": {
+                            "unit": "TiB",
+                            "value": 5
+                          },
+                          "parallelRequests": 90
+                        },
+                        "name": "LARGE"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.managedRegistry.Plan"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List plans a Managed Private Registry service can switch to",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/capabilities/plan/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}/capabilities/version": {
+      "get": {
+        "description": "Only versions available as an upgrade from the version the registry currently runs are listed. To upgrade, set a listed `name` as `targetSpec.version` on `PUT .../managedRegistry/{managedRegistryId}`.",
+        "operationId": "getManagedRegistryVersions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "changelogUrl": "https://github.com/goharbor/harbor/releases/tag/v2.14.2",
+                        "name": "2.14.2"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.managedRegistry.Version"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List Harbor versions a Managed Private Registry service can be upgraded to",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/capabilities/version/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}/event": {
+      "get": {
+        "operationId": "getManagedRegistryEvents",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "createdAt": "2020-12-31T20:10:01Z",
+                        "kind": "REGISTRY_UPDATE",
+                        "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/d6b6579e-8d60-4487-bf08-8b4ddf98f7d3/task/8e2478fa-af3b-4576-b344-af3546f52b5b",
+                        "message": "Task started to update Registry",
+                        "type": "TASK_START"
+                      },
+                      {
+                        "createdAt": "2020-12-01T20:10:00Z",
+                        "kind": "REGISTRY_UPDATE",
+                        "message": "Registry target spec updated",
+                        "type": "TARGET_SPEC_UPDATE"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Event"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List events of a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/event/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}/task": {
+      "get": {
+        "operationId": "getAllManagedRegistryTasks",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "createdAt": "2020-12-01T20:00:00Z",
+                        "errors": [],
+                        "id": "6ffe3c08-3b65-4ede-a0e6-8b137e333e54",
+                        "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                        "message": "Cloud project a755273a123456788da6d6fcc71a95f3: update registry d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                        "progress": [
+                          {
+                            "name": "test",
+                            "status": "RUNNING"
+                          },
+                          {
+                            "name": "another step",
+                            "status": "DONE"
+                          },
+                          {
+                            "name": "yet another step",
+                            "status": "PENDING"
+                          }
+                        ],
+                        "startedAt": "2020-12-01T20:01:00Z",
+                        "status": "RUNNING",
+                        "type": "REGISTRY_UPDATE",
+                        "updatedAt": "2020-12-01T20:02:00Z"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List asynchronous tasks of a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/publicCloud/project/{projectId}/managedRegistry/{managedRegistryId}/task/{taskId}": {
+      "get": {
+        "operationId": "getManagedRegistryTask",
+        "parameters": [
+          {
+            "description": "Managed registry ID",
+            "in": "path",
+            "name": "managedRegistryId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "createdAt": "2020-12-01T20:00:00Z",
+                      "errors": [],
+                      "id": "6ffe3c08-3b65-4ede-a0e6-8b137e333e54",
+                      "link": "/v2/publicCloud/project/a755273a123456788da6d6fcc71a95f3/managedRegistry/d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                      "message": "Cloud project a755273a123456788da6d6fcc71a95f3: update registry d6b6579e-8d60-4487-bf08-8b4ddf98f7d3",
+                      "progress": [
+                        {
+                          "name": "test",
+                          "status": "RUNNING"
+                        },
+                        {
+                          "name": "another step",
+                          "status": "DONE"
+                        },
+                        {
+                          "name": "yet another step",
+                          "status": "PENDING"
+                        }
+                      ],
+                      "startedAt": "2020-12-01T20:01:00Z",
+                      "status": "RUNNING",
+                      "type": "REGISTRY_UPDATE",
+                      "updatedAt": "2020-12-01T20:02:00Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get an asynchronous task of a Managed Private Registry service",
+        "tags": [
+          "Managed Registry"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:managedRegistry/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
     "/publicCloud/project/{projectId}/network": {
       "get": {
         "description": "Returns the networks of the project. Filter by region with the `region` query parameter.",
@@ -31047,6 +33327,189 @@
         "x-iam-actions": [
           {
             "name": "publicCloudProject:apiovh:reference/managedKubernetes/version/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/reference/managedRegistry/plan": {
+      "get": {
+        "operationId": "getRegistryPlans",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "features": {
+                          "vulnerabilityScanner": false
+                        },
+                        "limits": {
+                          "artifactStorage": {
+                            "unit": "GiB",
+                            "value": 200
+                          },
+                          "parallelRequests": 15
+                        },
+                        "name": "SMALL"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.managedRegistry.Plan"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List plans available to create a Managed Private Registry service",
+        "tags": [
+          "Reference"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:reference/managedRegistry/plan/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/reference/managedRegistry/region": {
+      "get": {
+        "operationId": "getRegistryRegions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "name": "DE"
+                      },
+                      {
+                        "name": "EU-WEST-PAR"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.managedRegistry.Region"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List regions available to create a Managed Private Registry service",
+        "tags": [
+          "Reference"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Container",
+            "Managed Private Registry"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:reference/managedRegistry/region/get",
             "required": true
           }
         ]
@@ -42086,6 +44549,11 @@
     {
       "description": "Missing description",
       "name": "Managed Kubernetes Service",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Managed Registry",
       "x-tag-expanded": false
     },
     {
