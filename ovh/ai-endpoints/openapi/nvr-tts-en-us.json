@@ -1,0 +1,166 @@
+{
+  "components": {
+    "schemas": {
+      "RequestId": {
+        "description": "\nSpecifies the request ID of the request.",
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "SynthesizeHttpRequest": {
+        "properties": {
+          "encoding": {
+            "example": 1,
+            "format": "int32",
+            "type": "integer"
+          },
+          "language_code": {
+            "example": "en-US",
+            "type": "string"
+          },
+          "sample_rate_hz": {
+            "example": 16000,
+            "format": "int32",
+            "type": "integer"
+          },
+          "text": {
+            "example": "TTS stands for Text-to-Speech. It is a technology in AI (Artificial Intelligence) that converts written text into spoken words.",
+            "type": "string"
+          },
+          "voice_name": {
+            "example": "English-US.Male-1",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "language_code",
+          "encoding",
+          "sample_rate_hz",
+          "voice_name"
+        ],
+        "type": "object"
+      },
+      "SynthesizeSpeechResponse": {
+        "properties": {
+          "audio": {
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "id": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/RequestId",
+                "description": "The ID associated with the request"
+              }
+            ]
+          },
+          "meta": {
+            "oneOf": [
+              {
+                "type": "null"
+              },
+              {
+                "$ref": "#/components/schemas/SynthesizeSpeechResponseMetadata"
+              }
+            ]
+          }
+        },
+        "required": [
+          "audio"
+        ],
+        "type": "object"
+      },
+      "SynthesizeSpeechResponseMetadata": {
+        "properties": {
+          "predicted_durations": {
+            "items": {
+              "format": "float",
+              "type": "number"
+            },
+            "type": "array"
+          },
+          "processed_text": {
+            "type": "string"
+          },
+          "text": {
+            "description": "Currently experimental API addition that returns the input text\nafter preprocessing has been completed as well as the predicted\nduration for each token.\nNote: this message is subject to future breaking changes, and potential\nremoval.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text",
+          "processed_text",
+          "predicted_durations"
+        ],
+        "type": "object"
+      },
+      "ZeroShotData": {
+        "description": "Required for Zero Shot model",
+        "properties": {
+          "audio_prompt": {
+            "description": "Small (upto 5-seconds) audio prompt for Zero Shot model.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "encoding": {
+            "description": "Encoding of audio prompt, defaults to PCM.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "quality": {
+            "description": "The number of times user wants to pass audio through decoder. This ranges\nbetween 1-40. Defaults to 20.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "sample_rate_hz": {
+            "description": "Sample rate for input audio prompt. Current defaults to 22050.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "audio_prompt",
+          "sample_rate_hz",
+          "encoding",
+          "quality"
+        ],
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "description": "",
+    "license": {
+      "name": "Available here",
+      "url": "/doc/<model>/license"
+    },
+    "title": "Nvr TTS API",
+    "version": "0.1.40"
+  },
+  "openapi": "3.1.0",
+  "paths": {},
+  "tags": [
+    {
+      "description": "Text To Speech",
+      "name": "tts"
+    }
+  ]
+}
