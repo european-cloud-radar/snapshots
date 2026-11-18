@@ -286,6 +286,46 @@
             "nullable": true,
             "readOnly": true
           },
+          "keystoneUserCreatedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserCreatedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_CREATED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserDeletedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDeletedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_DELETED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserModifiedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserModifiedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_MODIFIED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneUserPasswordResetDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserPasswordResetDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_USER_PASSWORD_RESET events",
+            "nullable": true,
+            "readOnly": true
+          },
           "loginSuccessDetails": {
             "allOf": [
               {
@@ -617,6 +657,156 @@
             "description": "Group details before update",
             "nullable": true,
             "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneUserCreatedDetails": {
+        "description": "specific fields for KEYSTONE_USER_CREATED events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "description": "Keystone user's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details after creation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneUserDeletedDetails": {
+        "description": "specific fields for KEYSTONE_USER_DELETED events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "description": "Keystone user's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details before deletion",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneUserDetails": {
+        "description": "specific fields for KEYSTONE_USER events",
+        "properties": {
+          "description": {
+            "description": "Description of the Keystone user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiresAt": {
+            "description": "Keystone user's expiration date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneUserModifiedDetails": {
+        "description": "specific fields for KEYSTONE_USER_MODIFIED events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "description": "Keystone user's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details after update",
+            "nullable": true,
+            "readOnly": true
+          },
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneUserDetails"
+              }
+            ],
+            "description": "Keystone user details before update",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneUserPasswordResetDetails": {
+        "description": "specific fields for KEYSTONE_USER_PASSWORD_RESET events",
+        "properties": {
+          "keystoneUserCreatedAt": {
+            "description": "Keystone user's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user",
+            "readOnly": true,
+            "type": "string"
           }
         },
         "type": "object"
@@ -1203,6 +1393,10 @@
           "GROUP_CREATED",
           "GROUP_DELETED",
           "GROUP_MODIFIED",
+          "KEYSTONE_USER_CREATED",
+          "KEYSTONE_USER_DELETED",
+          "KEYSTONE_USER_MODIFIED",
+          "KEYSTONE_USER_PASSWORD_RESET",
           "LOGIN_SUCCESS",
           "POLICY_CREATED",
           "POLICY_DELETED",

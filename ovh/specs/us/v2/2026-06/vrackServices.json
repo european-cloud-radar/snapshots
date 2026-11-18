@@ -1,0 +1,432 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      },
+      "vrackServices.EligibleBgpAllowedPrefixes": {
+        "description": "List of eligible allowed IP prefixes for vRack Services, separated by IP version",
+        "properties": {
+          "ipv4": {
+            "description": "List of eligible IPv4 prefixes",
+            "items": {
+              "$ref": "#/components/schemas/ipv4Block"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "ipv6": {
+            "description": "List of eligible IPv6 prefixes",
+            "items": {
+              "$ref": "#/components/schemas/ipv6Block"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.EligibleDedicatedServerInterface": {
+        "description": "List of eligible dedicatedServerInterfaces for vRack Services, listed by availabilityZone",
+        "properties": {
+          "availabilityZone": {
+            "description": "The availabilityZone where the dedicatedServerInterfaces are located",
+            "readOnly": true,
+            "type": "string"
+          },
+          "dedicatedServerInterfaces": {
+            "description": "List of eligible dedicatedServerInterfaces",
+            "items": {
+              "$ref": "#/components/schemas/vrackServices.EligibleDedicatedServerInterfaceItem"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "vrackServices.EligibleDedicatedServerInterfaceItem": {
+        "description": "An eligible dedicatedServerInterface",
+        "properties": {
+          "serverName": {
+            "description": "Name of the dedicated server owning the dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          },
+          "uuid": {
+            "description": "UUID that identifies the dedicatedServerInterface",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://us.ovhcloud.com/auth/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://us.ovhcloud.com/auth/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "6976d569147cfaff",
+        "x-client-secret": "3586fea59c3ef4d3a829b398a865fb95"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/vrackServices/resource/{vrackServicesId}/eligibleBgpAllowedPrefixes": {
+      "get": {
+        "description": "Returns the Additional IPv4 and IPv6 blocks that can be used in the BGP Service of the vRack Services: blocks in the same region that are not used elsewhere.",
+        "operationId": "getVrackServiceEligibleBgpAllowedPrefixes",
+        "parameters": [
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": {
+                      "ipv4": [
+                        "56.56.56.0/24"
+                      ],
+                      "ipv6": []
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/vrackServices.EligibleBgpAllowedPrefixes"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligible IP prefixes for BGP Service",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "BGP Service@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/eligibleBgpAllowedPrefixes/get",
+            "required": true
+          },
+          {
+            "description": "Action on a vrack Services's BGP to add a public IP block (allowed prefix) in it",
+            "name": "vrackServices:apiovh:bgp/ip/additionalIp/move",
+            "required": false
+          },
+          {
+            "description": "Action on the public IP block (allowed prefix) to move it onto the vRack Services's BGP",
+            "name": "ip:apiovh:move",
+            "required": false
+          }
+        ]
+      }
+    },
+    "/vrackServices/resource/{vrackServicesId}/eligibleDedicatedServerInterfaces": {
+      "get": {
+        "description": "Returns, by availability zone, the dedicated server interfaces that can be added to the vRack Services, with the server each one belongs to.",
+        "operationId": "getVrackServiceEligibleDedicatedServerInterfaces",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Vrack services ID",
+            "in": "path",
+            "name": "vrackServicesId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Example": {
+                    "summary": "Example",
+                    "value": [
+                      {
+                        "availabilityZone": "eu-west-rbx-a",
+                        "dedicatedServerInterfaces": [
+                          {
+                            "serverName": "ns12345679.ip-1-2-4.eu",
+                            "uuid": "12345678-aaaa-eeee-ffff-1234567890ac"
+                          },
+                          {
+                            "serverName": "ns12345680.ip-1-2-5.eu",
+                            "uuid": "12345678-aaaa-eeee-ffff-1234567890ad"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/vrackServices.EligibleDedicatedServerInterface"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::VrackServicesDHCPRequiresVrack": {
+                    "value": {
+                      "class": "Client::BadRequest::VrackServicesDHCPRequiresVrack",
+                      "message": "VrackServices '{{.vrackServicesID}}' is not associated to a vRack: DHCP/netboot requires the vRack association"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::VrackServicesNotFound": {
+                    "value": {
+                      "class": "Client::NotFound::VrackServicesNotFound",
+                      "message": "VrackServices '{{.vrackServicesID}}' not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List eligible server interfaces",
+        "tags": [
+          "Resource"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "vRack Services",
+            "Services@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "vrackServices:apiovh:resource/eligibleDedicatedServerInterfaces/get",
+            "required": true
+          },
+          {
+            "description": "Action required on a vRack Services to attach a dedicated server network interface in it",
+            "name": "vrackServices:apiovh:dedicatedServer/vnicAttach",
+            "required": false
+          },
+          {
+            "description": "Action required on a dedicated server to attach its network interface into a vRack Services",
+            "name": "dedicatedServer:apiovh:vrackServices/vnicAttach",
+            "required": false
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.us.ovhcloud.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "This section contains reference data used across the vRack Services.",
+      "name": "Reference",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "A <b>resource</b> represents an available vRack Services.",
+      "name": "Resource",
+      "x-tag-expanded": false
+    }
+  ]
+}
