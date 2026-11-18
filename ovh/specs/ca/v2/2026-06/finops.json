@@ -413,6 +413,375 @@
         ],
         "type": "string"
       },
+      "finops.costExplorer.BreakdownCreation": {
+        "description": "Parameters of a cost breakdown computation",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.CurrencyEnum"
+              }
+            ],
+            "description": "Currency to keep, for example EUR: only the cost lines billed in this currency are kept. Needed only when the cost lines of the range hold a non-zero cost in more than one currency. Null keeps every currency. The computation then ends in ERROR when more than one currency is present, and the error message lists them.",
+            "nullable": true
+          },
+          "filters": {
+            "description": "Filters on the cost lines. A cost line is kept when it passes every filter, and a dimension without a filter keeps every value. Null or empty keeps every cost line.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.BreakdownFilter"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "from": {
+            "description": "Start of the range, included",
+            "format": "date-time",
+            "type": "string"
+          },
+          "granularity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.GranularityEnum"
+              }
+            ],
+            "description": "Finest width of a period. The computation uses a coarser one when the range holds more than 744 periods of this width."
+          },
+          "groupBy": {
+            "description": "Key of the dimension whose values split the cost into series, as GET /v2/finops/costExplorer/dimension lists it. Null groups by CATEGORY.",
+            "nullable": true,
+            "type": "string"
+          },
+          "to": {
+            "description": "End of the range, excluded. It must be after from.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "granularity",
+          "to"
+        ],
+        "type": "object"
+      },
+      "finops.costExplorer.BreakdownFilter": {
+        "description": "Keeps only the cost lines whose value of the dimension is one of the values",
+        "properties": {
+          "dimension": {
+            "description": "Key of the dimension to filter on, as GET /v2/finops/costExplorer/dimension lists it. Two filters of the same breakdown cannot name the same dimension.",
+            "type": "string"
+          },
+          "values": {
+            "description": "Values to keep, at least one, as POST /v2/finops/costExplorer/dimensionValue lists them. The comparison is exact and case-sensitive. An empty string keeps the cost lines that have no value for the dimension.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "dimension",
+          "values"
+        ],
+        "type": "object"
+      },
+      "finops.costExplorer.BreakdownResult": {
+        "description": "Cost of a range, split into periods and into series",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.CurrencyEnum"
+              }
+            ],
+            "description": "Currency of every amount, for example EUR. Null when the range holds no cost.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "from": {
+            "description": "Start of the range, included",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "granularity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.GranularityEnum"
+              }
+            ],
+            "description": "Width of the periods. It is the requested granularity, or a coarser one when the range holds more than 744 periods of the requested width.",
+            "readOnly": true
+          },
+          "periods": {
+            "description": "Cost of each period, in time order",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.Period"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "series": {
+            "description": "Values of the groupBy dimension present in the result, by total cost descending. Each one is a key of the amounts of every period and of totals. An empty string groups the cost lines that have no value for the dimension.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "timezone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.TimezoneEnum"
+              }
+            ],
+            "description": "IANA time zone that the periods align with. Always UTC for now.",
+            "readOnly": true
+          },
+          "to": {
+            "description": "End of the range, excluded",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "totals": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Cost of each series over all the periods, in the currency of the breakdown, keyed by the values of series",
+            "readOnly": true,
+            "type": "object"
+          },
+          "truncated": {
+            "description": "Whether cost data is missing for a part of the range, so the amounts of that part are incomplete",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.BreakdownTask": {
+        "description": "Asynchronous computation of a cost breakdown, and its result. The computation is kept for a limited time after its last update. It is then no longer found.",
+        "properties": {
+          "createdAt": {
+            "description": "Date when the computation was started",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that ended the computation. Empty unless the status is ERROR.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.TaskError"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the computation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/finops.costExplorer.BreakdownResult"
+              }
+            ],
+            "description": "Cost breakdown. Null unless the status is DONE.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Status of the computation: PENDING, RUNNING, DONE or ERROR. DONE and ERROR are final.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.CurrencyEnum": {
+        "description": "Currency of the cost lines: an ISO 4217 code, or POINTS",
+        "enum": [
+          "AUD",
+          "CAD",
+          "CZK",
+          "EUR",
+          "GBP",
+          "INR",
+          "LTL",
+          "MAD",
+          "PLN",
+          "POINTS",
+          "SGD",
+          "TND",
+          "USD",
+          "XOF"
+        ],
+        "type": "string"
+      },
+      "finops.costExplorer.Dimension": {
+        "description": "Attribute of the cost lines that a cost breakdown can filter on or group by",
+        "properties": {
+          "key": {
+            "description": "Identifier of the dimension, for example CATEGORY, as the groupBy and the filters of a cost breakdown take it",
+            "readOnly": true,
+            "type": "string"
+          },
+          "label": {
+            "description": "Display name of the dimension, in English, for example `Product category`",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.DimensionValueCreation": {
+        "description": "Parameters of a dimension values listing",
+        "properties": {
+          "from": {
+            "description": "Start of the range, included",
+            "format": "date-time",
+            "type": "string"
+          },
+          "to": {
+            "description": "End of the range, excluded. It must be after from.",
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "finops.costExplorer.DimensionValueList": {
+        "description": "Values of one dimension present in the cost lines of a range",
+        "properties": {
+          "dimension": {
+            "description": "Key of the dimension that the values belong to, as GET /v2/finops/costExplorer/dimension lists it",
+            "readOnly": true,
+            "type": "string"
+          },
+          "values": {
+            "description": "Distinct values of the dimension in the cost lines of the range, sorted. Each one can feed a filter of a cost breakdown. An empty string stands for the cost lines that have no value for the dimension.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.DimensionValueTask": {
+        "description": "Asynchronous listing of the values of every dimension in the cost lines of a range, and its result. The listing is kept for a limited time after its last update. It is then no longer found.",
+        "properties": {
+          "createdAt": {
+            "description": "Date when the listing was started",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that ended the listing. Empty unless the status is ERROR.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.TaskError"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the listing",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "result": {
+            "description": "Values of each dimension, in the order of GET /v2/finops/costExplorer/dimension. Null unless the status is DONE.",
+            "items": {
+              "$ref": "#/components/schemas/finops.costExplorer.DimensionValueList"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Status of the listing: PENDING, RUNNING, DONE or ERROR. DONE and ERROR are final.",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.GranularityEnum": {
+        "description": "Width of a period of a cost breakdown. Periods align with UTC hours, days or months.",
+        "enum": [
+          "DAY",
+          "HOUR",
+          "MONTH"
+        ],
+        "type": "string"
+      },
+      "finops.costExplorer.Period": {
+        "description": "Cost recognized during one period of a cost breakdown, split into series",
+        "properties": {
+          "amounts": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Cost of each series during the period, in the currency of the breakdown, keyed by the values of series. Every series has an entry.",
+            "readOnly": true,
+            "type": "object"
+          },
+          "end": {
+            "description": "End of the period, excluded, in UTC. The last period ends at the to of the range.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "start": {
+            "description": "Start of the period, included, in UTC. The first period starts at the from of the range.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.TaskError": {
+        "description": "Error that ended a cost explorer computation",
+        "properties": {
+          "class": {
+            "description": "Class of the error: - Client::BadRequest::CurrencyRequired: the cost spans several currencies. Start the breakdown again with one of those the message lists. - Server::ServiceUnavailable::Timeout: start again over a shorter range. - Server::ServiceUnavailable::Interrupted: start again. - Server::InternalServerError: unexpected failure.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Human-readable description of the error",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "finops.costExplorer.TimezoneEnum": {
+        "description": "IANA time zone that the periods of a cost breakdown align with",
+        "enum": [
+          "UTC"
+        ],
+        "type": "string"
+      },
       "internationalPhoneNumber": {
         "description": "International phone number",
         "format": "phone-number",
@@ -1323,6 +1692,539 @@
         "x-iam-actions": [
           {
             "name": "account:apiovh:finops/bucketExport/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/finops/costExplorer/breakdown": {
+      "post": {
+        "description": "Starts the asynchronous computation of the cost of the account over a range, split into periods of the granularity and into series of the groupBy dimension.\n\nThe amount of a period is the cost recognized during that period: the cost that first appears in the billing data during the period, not the cost of the usage of the period.\n\nThe granularity is the finest one used: when the range holds more than 744 periods of this width, the computation uses a coarser one, and the result gives the one used.\n\nRead the progress and the result with GET /v2/finops/costExplorer/breakdown/{breakdownId}.\n\nReturns 400 when:\n\n- from is not before to;\n- two filters name the same dimension;\n- groupBy or a filter names a dimension that GET /v2/finops/costExplorer/dimension does not list.\n\nReturns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.\n\nReturns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.",
+        "operationId": "createCostBreakdown",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Daily cost by category": {
+                  "summary": "Daily cost of the Compute and Storage categories over three days, in euros",
+                  "value": {
+                    "currency": "EUR",
+                    "filters": [
+                      {
+                        "dimension": "CATEGORY",
+                        "values": [
+                          "Compute",
+                          "Storage"
+                        ]
+                      }
+                    ],
+                    "from": "2026-10-01T00:00:00Z",
+                    "granularity": "DAY",
+                    "groupBy": "CATEGORY",
+                    "to": "2026-10-04T00:00:00Z"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/finops.costExplorer.BreakdownCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Pending breakdown": {
+                    "summary": "Computation just started",
+                    "value": {
+                      "createdAt": "2026-10-04T08:00:00Z",
+                      "errors": [],
+                      "id": "0b4d6e3a-2f6b-4c8e-9a1d-5e7f8a9b0c1d",
+                      "result": null,
+                      "status": "PENDING"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.costExplorer.BreakdownTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::DataUnavailable": {
+                    "value": {
+                      "class": "Client::BadRequest::DataUnavailable",
+                      "message": "No data is available in the requested range"
+                    }
+                  },
+                  "Client::BadRequest::FeatureUnavailable": {
+                    "value": {
+                      "class": "Client::BadRequest::FeatureUnavailable",
+                      "message": "Feature is not available"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Start the computation of a cost breakdown",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Cost Explorer@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/costExplorer/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/finops/costExplorer/breakdown/{breakdownId}": {
+      "get": {
+        "description": "Returns the status of a computation started with POST /v2/finops/costExplorer/breakdown. Poll this route until the status is DONE or ERROR. The result is set when the status is DONE.\n\nReturns 404 when:\n\n- the account has no computation with this identifier;\n- the computation has expired.",
+        "operationId": "getCostBreakdown",
+        "parameters": [
+          {
+            "description": "Breakdown ID",
+            "in": "path",
+            "name": "breakdownId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Breakdown in error": {
+                    "summary": "Breakdown that needs a currency",
+                    "value": {
+                      "createdAt": "2026-10-04T08:00:00Z",
+                      "errors": [
+                        {
+                          "class": "Client::BadRequest::CurrencyRequired",
+                          "message": "the data lists more than one currency: EUR, USD"
+                        }
+                      ],
+                      "id": "0b4d6e3a-2f6b-4c8e-9a1d-5e7f8a9b0c1d",
+                      "result": null,
+                      "status": "ERROR"
+                    }
+                  },
+                  "Done breakdown": {
+                    "summary": "Daily cost by category over three days",
+                    "value": {
+                      "createdAt": "2026-10-04T08:00:00Z",
+                      "errors": [],
+                      "id": "0b4d6e3a-2f6b-4c8e-9a1d-5e7f8a9b0c1d",
+                      "result": {
+                        "currency": "EUR",
+                        "from": "2026-10-01T00:00:00Z",
+                        "granularity": "DAY",
+                        "periods": [
+                          {
+                            "amounts": {
+                              "Compute": 42.5,
+                              "Storage": 7.25
+                            },
+                            "end": "2026-10-02T00:00:00Z",
+                            "start": "2026-10-01T00:00:00Z"
+                          },
+                          {
+                            "amounts": {
+                              "Compute": 43.1,
+                              "Storage": 7.25
+                            },
+                            "end": "2026-10-03T00:00:00Z",
+                            "start": "2026-10-02T00:00:00Z"
+                          },
+                          {
+                            "amounts": {
+                              "Compute": 40.9,
+                              "Storage": 7.3
+                            },
+                            "end": "2026-10-04T00:00:00Z",
+                            "start": "2026-10-03T00:00:00Z"
+                          }
+                        ],
+                        "series": [
+                          "Compute",
+                          "Storage"
+                        ],
+                        "timezone": "UTC",
+                        "to": "2026-10-04T00:00:00Z",
+                        "totals": {
+                          "Compute": 126.5,
+                          "Storage": 21.8
+                        },
+                        "truncated": false
+                      },
+                      "status": "DONE"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.costExplorer.BreakdownTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a cost breakdown computation and its result",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Cost Explorer@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/costExplorer/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/finops/costExplorer/dimension": {
+      "get": {
+        "operationId": "getCostDimensions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Dimensions": {
+                    "summary": "Every dimension, with its display name",
+                    "value": [
+                      {
+                        "key": "CATEGORY",
+                        "label": "Category"
+                      },
+                      {
+                        "key": "REGION",
+                        "label": "Region"
+                      },
+                      {
+                        "key": "UNIVERSE",
+                        "label": "Universe"
+                      },
+                      {
+                        "key": "PRODUCT_CATEGORY",
+                        "label": "Product category"
+                      },
+                      {
+                        "key": "PRODUCT",
+                        "label": "Product"
+                      },
+                      {
+                        "key": "PRODUCT_RANGE",
+                        "label": "Product range"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/finops.costExplorer.Dimension"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the dimensions that a cost breakdown can filter on or group by",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Cost Explorer@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/costExplorer/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/finops/costExplorer/dimensionValue": {
+      "post": {
+        "description": "Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.\n\nRead the progress and the result with GET /v2/finops/costExplorer/dimensionValue/{dimensionValueId}.\n\nReturns 400 when from is not before to.\n\nReturns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.\n\nReturns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.",
+        "operationId": "createCostDimensionValues",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Values over a month": {
+                  "summary": "Values of every dimension over October 2026",
+                  "value": {
+                    "from": "2026-10-01T00:00:00Z",
+                    "to": "2026-11-01T00:00:00Z"
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/finops.costExplorer.DimensionValueCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Pending listing": {
+                    "summary": "Listing just started",
+                    "value": {
+                      "createdAt": "2026-11-02T08:00:00Z",
+                      "errors": [],
+                      "id": "6c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                      "result": null,
+                      "status": "PENDING"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.costExplorer.DimensionValueTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::DataUnavailable": {
+                    "value": {
+                      "class": "Client::BadRequest::DataUnavailable",
+                      "message": "No data is available in the requested range"
+                    }
+                  },
+                  "Client::BadRequest::FeatureUnavailable": {
+                    "value": {
+                      "class": "Client::BadRequest::FeatureUnavailable",
+                      "message": "Feature is not available"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Start the listing of the values of every dimension in the cost lines of a range",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Cost Explorer@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/costExplorer/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/finops/costExplorer/dimensionValue/{dimensionValueId}": {
+      "get": {
+        "description": "Returns the status of a listing started with POST /v2/finops/costExplorer/dimensionValue. Poll this route until the status is DONE or ERROR. The result is set when the status is DONE.\n\nReturns 404 when:\n\n- the account has no listing with this identifier;\n- the listing has expired.",
+        "operationId": "getCostDimensionValues",
+        "parameters": [
+          {
+            "description": "Dimension value ID",
+            "in": "path",
+            "name": "dimensionValueId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Done listing": {
+                    "summary": "Values of every dimension over October 2026",
+                    "value": {
+                      "createdAt": "2026-11-02T08:00:00Z",
+                      "errors": [],
+                      "id": "6c1e2d3f-4a5b-4c6d-8e7f-9a0b1c2d3e4f",
+                      "result": [
+                        {
+                          "dimension": "CATEGORY",
+                          "values": [
+                            "Compute",
+                            "Networking",
+                            "Storage"
+                          ]
+                        },
+                        {
+                          "dimension": "REGION",
+                          "values": [
+                            "",
+                            "EU-WEST-GRA",
+                            "EU-WEST-SBG"
+                          ]
+                        }
+                      ],
+                      "status": "DONE"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/finops.costExplorer.DimensionValueTask"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a dimension values listing and its result",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Manage & Operate",
+            "Cost Center",
+            "Cost Explorer@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:finops/costExplorer/get",
             "required": true
           }
         ],
