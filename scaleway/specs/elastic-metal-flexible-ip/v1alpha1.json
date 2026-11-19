@@ -1,0 +1,1118 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.flexible_ip.v1alpha1.AttachFlexibleIPsResponse": {
+        "properties": {
+          "flexible_ips": {
+            "description": "List of flexible IPs in an updating state.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of flexible IPs that are being updated.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "flexible_ips"
+        ]
+      },
+      "scaleway.flexible_ip.v1alpha1.DetachFlexibleIPsResponse": {
+        "properties": {
+          "flexible_ips": {
+            "description": "List of flexible IPs in a detaching state.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of flexible IPs that are being detached.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "flexible_ips"
+        ]
+      },
+      "scaleway.flexible_ip.v1alpha1.FlexibleIP": {
+        "properties": {
+          "created_at": {
+            "description": "Date on which the flexible IP was created. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Flexible IP description.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the flexible IP.",
+            "type": "string"
+          },
+          "ip_address": {
+            "description": "IP of the flexible IP. (IP network)",
+            "example": "1.2.3.4/32",
+            "type": "string"
+          },
+          "mac_address": {
+            "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.MACAddress",
+            "description": "MAC address of the flexible IP."
+          },
+          "organization_id": {
+            "description": "ID of the Organization the flexible IP is attached to.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the Project the flexible IP is attached to.",
+            "type": "string"
+          },
+          "reverse": {
+            "description": "Reverse DNS value.",
+            "type": "string"
+          },
+          "server_id": {
+            "description": "ID of the server linked to the flexible IP.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "srn": {
+            "description": "The SRN of the flexible ip.",
+            "pattern": "^srn://flexible-ip\\.[^/]+/zones/[^/]+/flexible-ips/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP.Status",
+            "description": "Flexible IP status.\n- ready : flexible IP is created and ready to be attached to a server or to be associated with a virtual MAC.\n- updating: flexible IP is being attached to a server or a virtual MAC operation is ongoing\n- attached: flexible IP is attached to a server\n- error: a flexible IP operation resulted in an error\n- detaching: flexible IP is being detached from a server\n- locked: the resource of the flexible IP is locked."
+          },
+          "tags": {
+            "description": "Flexible IP tags.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Date on which the flexible IP was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Availability Zone of the flexible IP.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "organization_id",
+          "project_id",
+          "description",
+          "tags",
+          "updated_at",
+          "created_at",
+          "status",
+          "ip_address",
+          "mac_address",
+          "server_id",
+          "reverse",
+          "zone",
+          "srn"
+        ]
+      },
+      "scaleway.flexible_ip.v1alpha1.FlexibleIP.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "updating",
+          "attached",
+          "error",
+          "detaching",
+          "locked"
+        ],
+        "type": "string"
+      },
+      "scaleway.flexible_ip.v1alpha1.ListFlexibleIPsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.flexible_ip.v1alpha1.ListFlexibleIPsResponse": {
+        "properties": {
+          "flexible_ips": {
+            "description": "List of all flexible IPs.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching flexible IPs.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "flexible_ips"
+        ]
+      },
+      "scaleway.flexible_ip.v1alpha1.MACAddress": {
+        "properties": {
+          "created_at": {
+            "description": "Date on which the virtual MAC was created. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the flexible IP.",
+            "type": "string"
+          },
+          "mac_address": {
+            "description": "MAC address of the Virtual MAC.",
+            "type": "string"
+          },
+          "mac_type": {
+            "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.MACAddress.Type",
+            "description": "Type of virtual MAC."
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.MACAddress.Status",
+            "description": "Status of virtual MAC."
+          },
+          "updated_at": {
+            "description": "Date on which the virtual MAC was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "MAC address IP Availability Zone.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "mac_address",
+          "mac_type",
+          "status",
+          "updated_at",
+          "created_at",
+          "zone"
+        ]
+      },
+      "scaleway.flexible_ip.v1alpha1.MACAddress.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "updating",
+          "used",
+          "error",
+          "deleting"
+        ],
+        "type": "string"
+      },
+      "scaleway.flexible_ip.v1alpha1.MACAddress.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "vmware",
+          "xen",
+          "kvm"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Flexible IP addresses are additional public IP addresses that you can hold independently of any Elastic Metal server. They can either be IPv4 (single IP) or IPv6 (/64 IP block).\n\nFlexible IPs can be attached to and detached from any Elastic Metal server within the same zone. You can hold multiple flexible IPs in your account, and a given server can be linked to multiple flexible IPs. When you delete a flexible IP address, it is disassociated from your account.\n\nFlexible IPs can also be used to implement failovers. If any failure or maintenance issue occurs on a given Elastic Metal server, its flexible IP address can be transferred to another server.\n\n<Message type=\"important\">\n  This documentation refers to flexible IPs for Elastic Metal servers. Refer to the corresponding product documentation if you are looking for information about flexible IPs for other products.\n</Message>\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/elastic-metal/concepts/) to find definitions of the different terms referring to Elastic Metal and flexible IPs.\n\n## Quickstart\n\n1. **Configure your environment variables.**\n\n    ```bash\n    export SCW_ACCESS_KEY=\"<API access key>\"\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_ZONE=\"<Scaleway default zone>\"\n    ```\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the APIs. Refer to the Availability Zones section to verify which zones are available for use.\n   </Message>\n\n2. **Edit the POST request payload** that we will use in the next step to create a flexible IP.\n\n    ```json\n    {\n    \"project_id\": \"88f30nda-6768-9293-a89c-2b0b178628a6\",\n    \"description\": \"This is the description of my fIP\",\n    \"tags\": [\n        \"tag1\"\n    ],\n    \"server_id\": \"9dddd3sa-f13c-4351-9185-18f6b6d97t9w\",\n    \"reverse\": \"9dddd3se-f14c-4859-9185-18f6b6d78f8b.fr-par-1.baremetal.scw.cloud\",\n    \"is_ipv6\": true\n    }\n    ```\n\n   | Parameter      | Description                                                        |\n   |----------------|--------------------------------------------------------------------|\n   | `project_id`   | **REQUIRED** ID of the Project to create your flexible IP in.      |\n   | `description`  | A description for your flexible IP (max. 255 characters).          |\n   | `tags`         | One or several tags for your flexible IP (optional)                |\n   | `server_id`    | ID of the server on which to attach your newly created flexible IP.|\n   | `reverse`      | Value of the server's reverse DNS.                                 |\n   | `is_ipv6`      | **BOOLEAN** Defines whether the flexible IP has an IPv6 address.   |\n\n   <Message type=\"note\">\n   Except when specified, all values are nullable.\n   </Message>\n\n3. **Create a flexible IP**: run the following command to create a flexible IP, including the payload you edited in the previous step.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/flexible-ip/v1alpha1/zones/$SCW_DEFAULT_ZONE/fips\" \\\n      -d '{\n          \"project_id\": \"88f30nda-6768-9293-a89c-2b0b178628a6\",\n          \"description\": \"This is the description of my fIP\",\n          \"tags\": [\n              \"tag1\"\n          ],\n          \"server_id\": \"9dddd3sa-f13c-4351-9185-18f6b6d97t9w\",\n          \"reverse\": \"9dddd3se-f14c-4859-9185-18f6b6d78f8b.fr-par-1.baremetal.scw.cloud\",\n          \"is_ipv6\": true\n          }'\n    ```\n\n   You should get an output similar to the following one, providing details about your flexible IP:\n\n   <Message type=\"note\">\n   This is a response example, the UUIDs and IP address displayed are not real.\n   </Message>\n\n    ```bash\n    {\n        \"id\": \"058d9f12-c33d-523d-b216-da4c9d0f3d66\",\n        \"organization_id\": \"88f30nda-6768-9293-a89c-2b0b178628a6\",\n        \"project_id\": \"88f30nda-6768-9293-a89c-2b0b178628a6\",\n        \"description\": \"This is the description of my fIP\",\n        \"updated_at\": \"2023-04-04T13:34:19.058178830Z\",\n        \"created_at\": \"2023-01-31T16:30:54.017824Z\",\n        \"status\": \"updating\",\n        \"tags\": [\n            \"tag1\"\n        ],\n        \"ip_address\": \"1998:cb9:813:24f3::/75\",\n        \"server_id\": null,\n        \"reverse\": \"9dddd3se-f14c-4859-9185-18f6b6d78f8b.fr-par-1.baremetal.scw.cloud\",\n        \"mac_address\": null,\n        \"zone\": \"fr-par-1\"\n    }\n    ```\n\n4. **Get a list of your flexible IPs**: run the following command to get a list of all the flexible IPs in your account, with their details:\n\n    ```bash\n    curl -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/flexible-ip/v1alpha1/zones/$SCW_DEFAULT_ZONE/fips\"\n    ```\n\n5. **Generate a virtual MAC (Media Access Control) address**: run the following command to generate a virtual MAC address on a given flexible IP. Ensure that you replace `<FLEXIBLE-IP-ID>` in the URL with the ID of the flexible IP you want to create a virtual MAC address for.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/flexible-ip/v1alpha1/zones/$SCW_DEFAULT_ZONE/fips/<FLEXIBLE-IP-ID>/mac\" \\\n      -d '{\n        \"mac_type\": \"<MAC_TYPE>\"\n      }'\n    ```\n\n   **Payload value**\n\n    - **mac_type** (string): Choose the type of virtual MAC address you want to generate on your flexible IP: `vmware`, `xen` or `kvm` (with the default value being set to `unknown_type`). To get more information about the available virtual MAC addresses, refer to the \"Technical information\" part of this quickstart.\n\n6. **Duplicate a virtual MAC (Media Access Control) address**: run the following command to duplicate a Virtual MAC from a given flexible IP onto another flexible IP attached to the same server.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/flexible-ip/v1alpha1/zones/$SCW_DEFAULT_ZONE/fips/<fip_id> \\\n      -d '{\n        \"duplicate_from_fip_id\": \"<ID_OF_THE_FIP_TO_DUPLICATE_MAC_FROM>\"\n      }'\n    ```\n\n   **Payload values**\n\n    - **fip_id** (string): ID of the flexible IP on which to duplicate the Virtual MAC. Note that flexible IPs need to be attached to the same server for the operation to work.\n    - **duplicate_from_fip_id** (string): ID of the flexible IP to duplicate the Virtual MAC from.\n\n<Message type=\"requirement\">\nTo perform the following steps, you must first ensure that:\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have [created an API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has [sufficient IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Technical information\n\nA virtual MAC (Media Access Control) address can be generated on a flexible IP. Virtual MAC addresses are unique identifiers assigned to a virtual machine's network interface. This is particularly useful for virtualization technologies enabling multiple virtual machines to run on a single host machine (now called a hypervisor).\n\nFlexible IPs can have virtual MAC addresses assigned to them, and it is possible to duplicate these virtual MAC addresses between flexible IPs on the same server. When a virtual MAC address is duplicated onto another flexible IP, the two become part of the same virtual MAC group.\n\nWhen flexible IPs belong to a given MAC group, they cannot be moved separately to another server. Both must be transferred to the new server, as a group. Subsequently, a MAC group can be moved by providing a list of flexible IP IDs in Attach/Detach requests.\n\nNote that if you detach a single flexible IP from a MAC group, the virtual MAC address will be removed from the detached flexible IP.\n\n### Availability Zones\n\nFlexible IPs are available in the following Availability Zones:\n\n| Name      | API ID                           |\n|-----------|--------------------------------- |\n| Paris     | `fr-par-1` `fr-par-2`            |\n| Amsterdam | `nl-ams-1` `nl-ams-2`            |\n| Warsaw    | `pl-waw-2` `pl-waw-3`            |\n\n## Technical limitations\n\n- Flexible IPs exist for many resources (Instances, Load Balancers, etc). Note, however, that each of these sets of flexible IPs is independent and usable only with that product. This API concerns flexible IPs for Elastic Metal servers only.\n- There is a limit of 64 flexible IPs per server\n\n## Going further\n\nFor more help using flexible IPs, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/elastic-metal/)\n- Our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "Elastic Metal - Flexible IP API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/flexible-ip/v1alpha1/zones/{zone}/fips": {
+      "get": {
+        "description": "List all flexible IPs within a given zone.",
+        "operationId": "ListFlexibleIPs",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order of the returned flexible IPs.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.ListFlexibleIPsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of flexible IPs per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter by tag, only flexible IPs with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by status, only flexible IPs with this status will be returned.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP.Status"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by server IDs, only flexible IPs with these server IDs will be returned.",
+            "in": "query",
+            "name": "server_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by Organization ID, only flexible IPs from this Organization will be returned.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by Project ID, only flexible IPs from this Project will be returned.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.ListFlexibleIPsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List flexible IPs",
+        "tags": [
+          "Flexible IP"
+        ]
+      },
+      "post": {
+        "description": "Generate a new flexible IP within a given zone, specifying its configuration including Project ID and description.",
+        "operationId": "CreateFlexibleIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Flexible IP description (max. of 255 characters).",
+                    "type": "string"
+                  },
+                  "is_ipv6": {
+                    "description": "Defines whether the flexible IP has an IPv6 address.",
+                    "type": "boolean"
+                  },
+                  "project_id": {
+                    "description": "ID of the project to associate with the Flexible IP.",
+                    "type": "string"
+                  },
+                  "reverse": {
+                    "description": "Value of the reverse DNS.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "server_id": {
+                    "description": "ID of the server to which the newly created flexible IP will be attached.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags to associate to the flexible IP.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "description",
+                  "tags",
+                  "server_id",
+                  "reverse",
+                  "is_ipv6"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    },
+    "/flexible-ip/v1alpha1/zones/{zone}/fips/attach": {
+      "post": {
+        "description": "Attach an existing flexible IP to a specified Elastic Metal server.",
+        "operationId": "AttachFlexibleIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "fips_ids": {
+                    "description": "List of flexible IP IDs to attach to a server.\nMultiple IDs can be provided, but note that flexible IPs must belong to the same MAC group (see details about MAC groups).",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "server_id": {
+                    "description": "ID of the server on which to attach the flexible IPs.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "fips_ids",
+                  "server_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "fips_ids",
+                  "server_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.AttachFlexibleIPsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Attach an existing flexible IP to a server",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    },
+    "/flexible-ip/v1alpha1/zones/{zone}/fips/detach": {
+      "post": {
+        "description": "Detach an existing flexible IP from a specified Elastic Metal server.",
+        "operationId": "DetachFlexibleIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "fips_ids": {
+                    "description": "List of flexible IP IDs to detach from a server. Multiple IDs can be provided. Note that flexible IPs must belong to the same MAC group.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "fips_ids"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "fips_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.DetachFlexibleIPsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Detach an existing flexible IP from a server",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    },
+    "/flexible-ip/v1alpha1/zones/{zone}/fips/{fip_id}": {
+      "delete": {
+        "description": "Delete an existing flexible IP, specified by its ID and zone. Note that deleting a flexible IP is permanent and cannot be undone.",
+        "operationId": "DeleteFlexibleIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the flexible IP to delete.",
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      },
+      "get": {
+        "description": "Retrieve information about an existing flexible IP, specified by its ID and zone. Its full details, including Project ID, description and status, are returned in the response object.",
+        "operationId": "GetFlexibleIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the flexible IP.",
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an existing flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      },
+      "patch": {
+        "description": "Update the parameters of an existing flexible IP, specified by its ID and zone. These parameters include tags and description.",
+        "operationId": "UpdateFlexibleIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the flexible IP to update.",
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Flexible IP description (max. 255 characters).",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reverse": {
+                    "description": "Value of the reverse DNS.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags associated with the flexible IP.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "description",
+                  "tags",
+                  "reverse"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    },
+    "/flexible-ip/v1alpha1/zones/{zone}/fips/{fip_id}/mac": {
+      "delete": {
+        "description": "Detach a given MAC (Media Access Control) address from an existing flexible IP.",
+        "operationId": "DeleteMACAddr",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the flexible IP from which to delete the virtual MAC.\nIf the flexible IP belongs to a MAC group, the MAC will be removed from both the MAC group and flexible IP.",
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Detach a given virtual MAC address from an existing flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      },
+      "post": {
+        "description": "Generate a virtual MAC (Media Access Control) address on an existing flexible IP.",
+        "operationId": "GenerateMACAddr",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the flexible IP for which to generate a virtual MAC.",
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "mac_type": {
+                    "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.MACAddress.Type",
+                    "description": "TODO."
+                  }
+                },
+                "required": [
+                  "mac_type"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "mac_type"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Generate a virtual MAC address on an existing flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    },
+    "/flexible-ip/v1alpha1/zones/{zone}/fips/{fip_id}/mac/duplicate": {
+      "post": {
+        "description": "Duplicate a virtual MAC address from a given flexible IP to another flexible IP attached to the same server.",
+        "operationId": "DuplicateMACAddr",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the flexible IP on which to duplicate the virtual MAC.\nNote that the flexible IPs need to be attached to the same server.",
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "duplicate_from_fip_id": {
+                    "description": "ID of the flexible IP to duplicate the Virtual MAC from.\nNote that flexible IPs need to be attached to the same server.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "duplicate_from_fip_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "duplicate_from_fip_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Duplicate a virtual MAC address to another flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    },
+    "/flexible-ip/v1alpha1/zones/{zone}/fips/{fip_id}/mac/move": {
+      "post": {
+        "description": "Relocate a virtual MAC (Media Access Control) address from an existing flexible IP to a different flexible IP.",
+        "operationId": "MoveMACAddr",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "fip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "dst_fip_id": {
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "dst_fip_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.flexible_ip.v1alpha1.FlexibleIP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Relocate an existing virtual MAC address to a different flexible IP",
+        "tags": [
+          "Flexible IP"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A flexible IP can be attached to any Elastic Metal server within the same zone.\nMultiple flexible IPs can be attached to a server.\n",
+      "name": "Flexible IP"
+    }
+  ]
+}

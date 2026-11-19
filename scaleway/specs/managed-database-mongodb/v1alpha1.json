@@ -1,0 +1,2548 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.mongodb.v1alpha1.CreateInstanceRequest.VolumeDetails": {
+        "properties": {
+          "volume_size": {
+            "description": "Volume size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "volume_type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Volume.Type",
+            "description": "Type of volume where data is stored."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "volume_size",
+          "volume_type"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Endpoint": {
+        "properties": {
+          "dns_records": {
+            "description": "List of DNS records of the endpoint.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "UUID of the endpoint. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "ips": {
+            "description": "List of IPv4 addresses of the endpoint. (IP address)",
+            "example": [
+              "1.2.3.4"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "port": {
+            "description": "TCP port of the endpoint.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "private_network": {
+            "description": "Private Network endpoint details.\nPrecisely one of private_network, public can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Endpoint.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Public endpoint details.\nPrecisely one of private_network, public can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Endpoint.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "ips",
+          "dns_records",
+          "port",
+          "private_network",
+          "public"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Endpoint.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "UUID of the Private Network. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Endpoint.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.mongodb.v1alpha1.EndpointSpec": {
+        "properties": {
+          "private_network": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.EndpointSpec.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.EndpointSpec.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "public",
+          "private_network"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.EndpointSpec.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "UUID of the Private Network.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.EndpointSpec.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.mongodb.v1alpha1.Instance": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date (must follow the ISO 8601 format). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoints": {
+            "description": "List of Database Instance endpoints.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Endpoint"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "UUID of the Database Instance. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the Database Instance.",
+            "type": "string"
+          },
+          "node_number": {
+            "description": "Number of node in the Database Instance.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "node_type": {
+            "description": "Node type of the Database Instance.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID the Database Instance belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region the Database Instance is in.",
+            "type": "string"
+          },
+          "settings": {
+            "description": "Advanced settings of the Database Instance.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.InstanceSetting"
+            },
+            "type": "array"
+          },
+          "snapshot_schedule": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance.SnapshotSchedule",
+            "description": "Snapshot schedule configuration of the Database Instance."
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance.Status",
+            "description": "Status of the Database Instance."
+          },
+          "tags": {
+            "description": "List of tags applied to the Database Instance.",
+            "items": {
+              "pattern": "^[0-9A-Za-z_\\-=]+$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "version": {
+            "description": "MongoDB® engine version of the Database Instance.",
+            "type": "string"
+          },
+          "volume": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Volume",
+            "description": "Volumes of the Database Instance."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "project_id",
+          "status",
+          "version",
+          "tags",
+          "settings",
+          "node_number",
+          "node_type",
+          "volume",
+          "endpoints",
+          "created_at",
+          "snapshot_schedule",
+          "region"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Instance.SnapshotSchedule": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "frequency_hours": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "last_run": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "next_update": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retention_days": {
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "frequency_hours",
+          "retention_days",
+          "enabled",
+          "next_update",
+          "last_run"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Instance.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "provisioning",
+          "configuring",
+          "deleting",
+          "error",
+          "initializing",
+          "locked",
+          "snapshotting"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.InstanceSetting": {
+        "properties": {
+          "name": {
+            "description": "Name of the settings.",
+            "type": "string"
+          },
+          "value": {
+            "description": "Value of the settings.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "value"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.ListInstancesRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc",
+          "status_asc",
+          "status_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.ListInstancesResponse": {
+        "properties": {
+          "instances": {
+            "description": "List of all Database Instances available in an Organization or Project.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of Database Instances available in an Organization or Project.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "instances",
+          "total_count"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.ListNodeTypesResponse": {
+        "properties": {
+          "node_types": {
+            "description": "Types of the node.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.NodeType"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of node-types available.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_types",
+          "total_count"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.ListSnapshotsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc",
+          "expires_at_asc",
+          "expires_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.ListSnapshotsResponse": {
+        "properties": {
+          "snapshots": {
+            "description": "List of all database snapshots available in an Organization or Project.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of database snapshots available in a Organization or Project.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "snapshots",
+          "total_count"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.ListUsersRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.ListUsersResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of users present on a Database Instance.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "users": {
+            "description": "List of users in a Database Instance.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.User"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "users",
+          "total_count"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.ListVersionsResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of MongoDB® engine version available.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "versions": {
+            "description": "Available MongoDB® engine version.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Version"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "versions",
+          "total_count"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.NodeType": {
+        "properties": {
+          "available_volume_types": {
+            "description": "Available storage options for the node type.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.NodeType.VolumeType"
+            },
+            "type": "array"
+          },
+          "beta": {
+            "description": "The node type is currently in beta.",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Current specs of the offer.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "The node type is currently disabled.",
+            "type": "boolean"
+          },
+          "instance_range": {
+            "description": "Instance range associated with the node type offer.",
+            "type": "string"
+          },
+          "memory": {
+            "description": "Quantity of RAM. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Node type name identifier.",
+            "type": "string"
+          },
+          "stock_status": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.NodeType.Stock",
+            "description": "Current stock status for the node type."
+          },
+          "vcpus": {
+            "description": "Number of virtual CPUs.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "stock_status",
+          "description",
+          "vcpus",
+          "memory",
+          "available_volume_types",
+          "disabled",
+          "beta",
+          "instance_range"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.NodeType.Stock": {
+        "default": "unknown_stock",
+        "enum": [
+          "unknown_stock",
+          "low_stock",
+          "out_of_stock",
+          "available"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.NodeType.VolumeType": {
+        "properties": {
+          "chunk_size": {
+            "description": "Minimum increment level for a Block Storage volume size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "description": {
+            "description": "The description of the volume.",
+            "type": "string"
+          },
+          "max_size": {
+            "description": "Maximum size required for the volume. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "min_size": {
+            "description": "Minimum size required for the volume. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Volume.Type",
+            "description": "Volume Type."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "description",
+          "min_size",
+          "max_size",
+          "chunk_size"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.RestoreSnapshotRequest.VolumeDetails": {
+        "properties": {
+          "volume_type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Volume.Type",
+            "description": "Type of volume where data is stored."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "volume_type"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Setting": {
+        "properties": {
+          "default_value": {
+            "description": "Value set when not specified.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Setting description.",
+            "type": "string"
+          },
+          "float_max": {
+            "description": "Maximum value for float types.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "float_min": {
+            "description": "Minimum value for float types.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "hot_configurable": {
+            "description": "Setting can be applied without restarting.",
+            "type": "boolean"
+          },
+          "int_max": {
+            "description": "Maximum value for int types.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "int_min": {
+            "description": "Minimum value for int types.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Setting name from the database engine.",
+            "type": "string"
+          },
+          "property_type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Setting.PropertyType",
+            "description": "Setting type."
+          },
+          "string_constraint": {
+            "description": "Validation regex for string type settings.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unit": {
+            "description": "Setting base unit.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "default_value",
+          "hot_configurable",
+          "description",
+          "property_type",
+          "unit",
+          "string_constraint",
+          "int_min",
+          "int_max",
+          "float_min",
+          "float_max"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Setting.PropertyType": {
+        "default": "BOOLEAN",
+        "enum": [
+          "BOOLEAN",
+          "INT",
+          "STRING",
+          "FLOAT"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.Snapshot": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date (must follow the ISO 8601 format). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "description": "Expiration date (must follow the ISO 8601 format). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "UUID of the snapshot. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "instance_id": {
+            "description": "UUID of the Database Instance. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "instance_name": {
+            "description": "Name of the Database Instance of the snapshot.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the snapshot.",
+            "type": "string"
+          },
+          "node_type": {
+            "description": "Source node type.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the snapshot.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Size of the snapshot. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot.Status",
+            "description": "Status of the snapshot."
+          },
+          "updated_at": {
+            "description": "Updated date (must follow the ISO 8601 format). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "volume_type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot.VolumeType",
+            "description": "Type of volume where data is stored - sbs_5k or sbs_15k."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "instance_id",
+          "name",
+          "status",
+          "size",
+          "expires_at",
+          "created_at",
+          "updated_at",
+          "instance_name",
+          "node_type",
+          "volume_type",
+          "region"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Snapshot.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "ready",
+          "restoring",
+          "deleting",
+          "error",
+          "locked"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.Snapshot.VolumeType": {
+        "properties": {
+          "type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Volume.Type"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.User": {
+        "properties": {
+          "name": {
+            "description": "Name of the user (Length must be between 1 and 63 characters. First character must be an alphabet character (a-zA-Z). Only a-zA-Z0-9_$- characters are accepted).",
+            "type": "string"
+          },
+          "roles": {
+            "description": "List of roles assigned to the user, along with the corresponding database where each role is granted.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.UserRole"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "roles"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.UserRole": {
+        "properties": {
+          "any_database": {
+            "description": "Flag to enable the preset role in all databases.\nPrecisely one of database, any_database can be set.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-one-of": "scope"
+          },
+          "database": {
+            "description": "Name of the database on which the preset role will be used.\nPrecisely one of database, any_database can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "scope"
+          },
+          "role": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.UserRole.Role",
+            "description": "Name of the preset role."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "role",
+          "database",
+          "any_database"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.UserRole.Role": {
+        "default": "unknown_role",
+        "enum": [
+          "unknown_role",
+          "read",
+          "read_write",
+          "db_admin",
+          "sync"
+        ],
+        "type": "string"
+      },
+      "scaleway.mongodb.v1alpha1.Version": {
+        "properties": {
+          "available_settings": {
+            "description": "Instance settings available to be updated.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Setting"
+            },
+            "type": "array"
+          },
+          "end_of_life_at": {
+            "description": "Date of End of Life. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "MongoDB® engine version.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "version",
+          "end_of_life_at",
+          "available_settings"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Volume": {
+        "properties": {
+          "size": {
+            "description": "Volume size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Volume.Type",
+            "description": "Type of volume where data is stored."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "size"
+        ]
+      },
+      "scaleway.mongodb.v1alpha1.Volume.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "sbs_5k",
+          "sbs_15k"
+        ],
+        "type": "string"
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Managed MongoDB® Databases provide fully-managed document Database Instances, with MongoDB® as a database engine.\n\nDocument databases enable users to store and retrieve data in a document format, such as `json`. Compared to traditional relational databases where data is stored in a table-like format, document-type storage supports storing multiple nested keys and values in each document key.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/managed-mongodb-databases/concepts/) to find definitions of the different terms referring to Managed MongoDB®.\n\n## Quickstart\n\n1. Configure your environment variables.\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the APIs.\n   </Message>\n\n    ```bash\n    export SCW_ACCESS_KEY=\"<API access key>\"\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_REGION=\"<Scaleway region>\"\n    ```\n\n2. Edit the POST request payload you will use to create your Database Instance. Replace the parameters in the following example:\n\n    ```json\n      '{\n      \"project_id\": \"d8e65f2b-cce9-40b7-80fc-6a2902db6826\",\n      \"name\": \"myDB\",\n      \"node_number\": 1,\n      \"user_name\": \"my_initial_user\",\n      \"password\": \"thiZ_is_v0ry_s3cret\",\n      \"version\": \"7.0.12\",\n      \"tags\": [\"donnerstag\"],\n      \"node_type\": \"mgdb-pro2-l\",\n      \"volume\": [\n        {\n        \"volume_size\": 10000000000,\n        \"volume_type\": \"sbs_5k\"\n        },\n      ],\n      \"endpoints\": [\n        {\n          \"public\": {}\n        }\n      ]\n      }'\n    ```\n\n   | Parameter        | Description                                                        |\n   | :--------------- | :----------------------------------------------------------------- |\n   | `project_id`     | **REQUIRED** The ID of the Project you want to create your Database Instance in. To find your Project ID you can **[list the projects](/api/account#path-projects-list-all-projects-of-an-organization)** or consult the **[Scaleway console](https://console.scaleway.com/project/settings)**. |\n   | `name`           | **REQUIRED** Name of the Database Instance                                          |\n   | `node_number`           | **REQUIRED** Number of nodes in the Database Instance. You can select either 1 or 3.                             |\n   | `user_name`      | **REQUIRED** Identifier of the default user, which is created concurrently with the Database Instance |\n   | `password`       | **REQUIRED** Password for the default user |\n   | `version`         | **REQUIRED** Version ID of the MongoDB® engine. To check the list of available version you can use the following endpoint: `https://api.scaleway.com/mongodb/v1alpha1/regions/$SCW_REGION/versions`                                           |\n   | `tags`           | The list of tags `[\"tag1\", \"tag2\", ...]` that will be associated with the Database Instance. Tags can be appended to the query of the [List Database Instances](#path-instances-list-mongodbtm-database-instances) call to show results for only the Database Instances using a specific tag. You can also combine tags to list Database Instances that possess all the appended tags. |\n   | `node_type`      | **REQUIRED** The node type. To check the list of available node types you can use the following endpoint: `https://api.scaleway.com/mongodb/v1alpha1/regions/$SCW_REGION/node-types`                             |\n   | `volume_type`    | **REQUIRED** Type of volume where data is stored. You can specify either `sbs_5k` or `sbs_15k`. The default value is `sbs_5k` |\n   | `volume_size`    | **REQUIRED** Volume size expressed in bytes. For example 30GB is expressed as 30000000000 |\n   | `endpoints`    | **REQUIRED** Network connection point that allows you to access and interact with your managed Database Instance. You can leave this empty as it will be automatically generated. It takes on the following format: `{instance_id}.mgdb.{region}.scw.cloud\"`  |\n\n3. Create a Database Instance by running the following command. Make sure you include the payload you edited in the previous step.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"Content-Type: application/json\" \\\n      https://api.scaleway.com/mongodb/v1alpha1/regions/$SCW_REGION/instances \\\n      -d '{\n      \"project_id\": \"d8e65f2b-cce9-40b7-80fc-6a2902db6826\",\n      \"name\": \"myDB\",\n      \"node_number\": 1,\n      \"user_name\": \"my_initial_user\",\n      \"password\": \"thiZ_is_v0ry_s3cret\",\n      \"version\": \"7.0.12\",\n      \"tags\": [\"donnerstag\"],\n      \"node_type\": \"mgdb-pro2-l\",\n      \"volume\": [\n        {\n        \"volume_size\": 10000000000,\n        \"volume_type\": \"sbs_5k\"\n        }\n      ],\n      \"endpoints\":[\n        {\n          \"public\": {}\n        }\n      ],\n      }'\n    ```\n\n4. List your Database Instances.\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" https://api.scaleway.com/mongodb/v1alpha1/regions/$SCW_REGION/instances\n    ```\n\n   You should get a response like the following:\n\n   <Message type=\"note\">\n   This is a response example, the UUIDs and IP address displayed are not real.\n   </Message>\n\n    ```json\n    {\n      \"id\": \"ffc473a3-250a-40a1-8d12-0d8c47b2ac63\",\n      \"name\": \"cluster\",\n      \"project_id\": \"d8e65f2b-cce9-40b7-80fc-6a2902db6826\",\n      \"status\": \"provisioning\",\n      \"version\": \"7.0.12\",\n      \"tags\": [],\n      \"settings\": [],\n      \"node_number\": 1,\n      \"node_type\": \"mgdb-pro2-l\",\n      \"volume\": {\n        \"type\": \"sbs_5k\",\n        \"size\": 10000000000\n      },\n      \"endpoints\": [\n        {\n          \"id\": \"1210e327-5f6e-4757-834d-483729dcd330\",\n          \"ips\": [],\n          \"dns_records\": [\n            \"ffc473a3-250a-40a1-8d12-0d8c47b2ac63.mgdb.fr-par.scw.cloud\"\n          ],\n          \"port\": 27017,\n          \"public\": {}\n        }\n      ],\n      \"created_at\": \"2024-10-17T12:26:46.473753Z\",\n      \"region\": \"fr-par\"\n    }\n\n    ```\n\n5. Retrieve your Database Instance ID from the response.\n\n6. Get your TLS certificate in the console.\n\n7. Connect to your Database Instance with the `mongosh` client.\n\n    ```bash\n    mongosh \"mongodb+srv://{database_instance_id}.mgdb.{region}.scw.cloud\" --tlsCAFile {your_certificate.pem} -u {username}\n    ```\n\n   <Message type=\"note\">\n   Alternatively, you can connect using different clients. Refer to the [How to connect to a MongoDB Database Instance](https://www.scaleway.com/en/docs/managed-mongodb-databases/how-to/connect-database-instance/) documentation page for more information.\n   </Message>\n\n8. Enter the database password that you defined upon creation.\n\nYou are now connected to your Managed Database.\n\n<Message type=\"requirement\">\nTo perform the following steps, you must first ensure that:\n  - you have an account and are logged into the [Scaleway console](https://console.scaleway.com/organization)\n  - you have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page.\n  - you have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Technical Information\n\n### Regions\n\nScaleway's infrastructure is spread across different [regions and Availability Zones](https://www.scaleway.com/en/docs/account/reference-content/products-availability/).\n\nCurrently, Managed MongoDB® is available only in the Paris region, which is represented by the following path parameter:\n\n- `fr-par`\n\n### MongoDB® specifications\n\n#### User Management\n\n- Currently, a single user is created when you create your Database Instance. This user has an `admin` role.\n- Users with an `admin` role have access to all logical databases and can create new ones.\n\n## Going Further\n\nFor more information about Managed MongoDB®, you can check out the following pages:\n\n- [Managed MongoDB® Documentation](https://www.scaleway.com/en/docs/managed-mongodb-databases/)\n- [Scaleway Slack Community](https://scaleway-community.slack.com/) join the #database channel\n- [Contact our support team](https://console.scaleway.com/support/tickets).",
+    "title": "Managed MongoDB®",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/mongodb/v1alpha1/regions/{region}/endpoints": {
+      "post": {
+        "description": "Create a new endpoint for a MongoDB® Database Instance. You can add `public_network` or `private_network` specifications to the body of the request.",
+        "operationId": "CreateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "endpoint": {
+                    "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.EndpointSpec",
+                    "description": "EndpointSpec used to expose your Database Instance."
+                  },
+                  "instance_id": {
+                    "description": "UUID of the Database Instance.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "instance_id",
+                  "endpoint"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "instance_id",
+                  "endpoint"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new Instance endpoint",
+        "tags": [
+          "Instance Endpoints"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/endpoints/{endpoint_id}": {
+      "delete": {
+        "description": "Delete the endpoint of a Database Instance. You must specify the `endpoint_id` parameter of the endpoint you want to delete. Note that you might need to update any environment configurations that point to the deleted endpoint.",
+        "operationId": "DeleteEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Endpoint to delete.",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a Database Instance endpoint",
+        "tags": [
+          "Instance Endpoints"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances": {
+      "get": {
+        "description": "List all MongoDB® Database Instances in the specified region. By default, the MongoDB® Database Instances returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as `tags` and `name`. For the `name` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.",
+        "operationId": "ListInstances",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "List Database Instances that have a given tag.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "pattern": "^[0-9A-Za-z_\\-=]+$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Lists Database Instances that match a name pattern.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering Database Instance listings.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListInstancesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Organization ID of the Database Instance.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListInstancesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List MongoDB® Database Instances",
+        "tags": [
+          "Database Instances"
+        ]
+      },
+      "post": {
+        "description": "Create a new MongoDB® Database Instance.",
+        "operationId": "CreateInstance",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "endpoints": {
+                    "description": "One or multiple EndpointSpec used to expose your Database Instance.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.EndpointSpec"
+                    },
+                    "type": "array"
+                  },
+                  "name": {
+                    "description": "Name of the Database Instance.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "node_number": {
+                    "description": "Number of node to use for the Database Instance.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "node_type": {
+                    "description": "Type of node to use for the Database Instance.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password of the initial user.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "The Project ID on which the Database Instance will be created.",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "Tags to apply to the Database Instance.",
+                    "items": {
+                      "pattern": "^[0-9A-Za-z_\\-=]+$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "user_name": {
+                    "description": "Username created when the Database Instance is created.",
+                    "pattern": "^[a-zA-Z0-9_\\-]*$",
+                    "type": "string"
+                  },
+                  "version": {
+                    "description": "Version of the MongoDB® engine.",
+                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+                    "type": "string"
+                  },
+                  "volume": {
+                    "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.CreateInstanceRequest.VolumeDetails",
+                    "description": "Instance volume information."
+                  }
+                },
+                "required": [
+                  "version",
+                  "node_number",
+                  "node_type",
+                  "user_name",
+                  "password"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "version",
+                  "tags",
+                  "node_number",
+                  "node_type",
+                  "user_name",
+                  "password",
+                  "volume",
+                  "endpoints"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a MongoDB® Database Instance",
+        "tags": [
+          "Database Instances"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}": {
+      "delete": {
+        "description": "Delete a given MongoDB® Database Instance, specified by the `region` and `instance_id` parameters. Deleting a MongoDB® Database Instance is permanent, and cannot be undone. Note that upon deletion all your data will be lost.",
+        "operationId": "DeleteInstance",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance to delete.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a MongoDB® Database Instance",
+        "tags": [
+          "Database Instances"
+        ]
+      },
+      "get": {
+        "description": "Retrieve information about a given MongoDB® Database Instance, specified by the `region` and `instance_id` parameters. Its full details, including name, status, IP address and port, are returned in the response object.",
+        "operationId": "GetInstance",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a MongoDB® Database Instance",
+        "tags": [
+          "Database Instances"
+        ]
+      },
+      "patch": {
+        "description": "Update the parameters of a MongoDB® Database Instance.",
+        "operationId": "UpdateInstance",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance to update.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the Database Instance.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags of a Database Instance.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a MongoDB® Database Instance",
+        "tags": [
+          "Database Instances"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}/certificate": {
+      "get": {
+        "description": "Retrieve the certificate of a given Database Instance, specified by the `instance_id` parameter.",
+        "operationId": "GetInstanceCertificate",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the certificate of a Database Instance",
+        "tags": [
+          "Database Instances"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}/roles": {
+      "put": {
+        "description": "Apply preset roles for a user in a Database Instance.",
+        "operationId": "SetUserRole",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance the user belongs to.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "roles": {
+                    "description": "List of roles assigned to the user, along with the corresponding database where each role is granted.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.UserRole"
+                    },
+                    "type": "array"
+                  },
+                  "user_name": {
+                    "description": "Name of the database user.",
+                    "pattern": "^[a-zA-Z0-9_\\-]*$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "user_name",
+                  "roles"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Apply user roles",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}/snapshots": {
+      "post": {
+        "description": "Create a new snapshot of a Database Instance. You must define the `name` and `instance_id` parameters in the request.",
+        "operationId": "CreateSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance to snapshot.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "expires_at": {
+                    "description": "Expiration date of the snapshot (must follow the ISO 8601 format). (RFC 3339 format)",
+                    "example": "2022-03-22T12:34:56.123456Z",
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "expires_at"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a Database Instance snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}/upgrade": {
+      "post": {
+        "description": "Upgrade your current Database Instance specifications like volume size.",
+        "operationId": "UpgradeInstance",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance you want to upgrade.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "volume_size": {
+                    "description": "Increase your Block Storage volume size. (in bytes)\nPrecisely one of volume_size can be set.",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "upgrade_target"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "volume_size"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Upgrade a Database Instance",
+        "tags": [
+          "Database Instances"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}/users": {
+      "get": {
+        "description": "List all users of a given Database Instance.",
+        "operationId": "ListUsers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the user.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when requesting user listing.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListUsersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListUsersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List users of a Database Instance",
+        "tags": [
+          "Users"
+        ]
+      },
+      "post": {
+        "description": "Create an user on a Database Instance. You must define the `name`, `password` of the user and `instance_id` parameters in the request.",
+        "operationId": "CreateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance the user belongs to.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the database user.",
+                    "pattern": "^[a-zA-Z0-9_\\-]*$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password of the database user.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create an user on a Database Instance",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/instances/{instance_id}/users/{name}": {
+      "delete": {
+        "description": "Delete an existing user on a Database Instance.",
+        "operationId": "DeleteUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance the user belongs to.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the database user.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a user on a Database Instance",
+        "tags": [
+          "Users"
+        ]
+      },
+      "patch": {
+        "description": "Update the parameters of a user on a Database Instance. You can update the `password` parameter, but you cannot change the name of the user.",
+        "operationId": "UpdateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Database Instance the user belongs to.",
+            "in": "path",
+            "name": "instance_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the database user.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "Password of the database user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a user on a Database Instance",
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/node-types": {
+      "get": {
+        "operationId": "ListNodeTypes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Defines whether or not to include disabled types.",
+            "in": "query",
+            "name": "include_disabled_types",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListNodeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available node types",
+        "tags": [
+          "Node Types"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/snapshots": {
+      "get": {
+        "description": "List snapshots. You can include the `instance_id` or `project_id` in your query to get the list of snapshots for specific Database Instances and/or Projects. By default, the details returned in the list are ordered by creation date in ascending order, though this can be modified via the `order_by` field.",
+        "operationId": "ListSnapshots",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Instance ID the snapshots belongs to.",
+            "in": "query",
+            "name": "instance_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Lists database snapshots that match a name pattern.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering snapshot listings.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListSnapshotsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Organization ID the snapshots belongs to.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID to list the snapshots of.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListSnapshotsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List snapshots",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/snapshots/{snapshot_id}": {
+      "delete": {
+        "description": "Delete a given snapshot of a Database Instance. You must specify, in the endpoint, the `snapshot_id` parameter of the snapshot you want to delete.",
+        "operationId": "DeleteSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a Database Instance snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      },
+      "get": {
+        "description": "Retrieve information about a given snapshot of a Database Instance. You must specify, in the endpoint, the `snapshot_id` parameter of the snapshot you want to retrieve.",
+        "operationId": "GetSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a Database Instance snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      },
+      "post": {
+        "description": "Update the parameters of a snapshot of a Database Instance. You can update the `name` and `expires_at` parameters.",
+        "operationId": "UpdateSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "expires_at": {
+                    "description": "Expiration date of the snapshot (must follow the ISO 8601 format). (RFC 3339 format)",
+                    "example": "2022-03-22T12:34:56.123456Z",
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "expires_at"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a Database Instance snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/snapshots/{snapshot_id}/restore": {
+      "post": {
+        "description": "Restore a given snapshot of a Database Instance. You must specify, in the endpoint, the `snapshot_id` parameter of the snapshot you want to restore, the `instance_name` of the new Database Instance, `node_type` of the new Database Instance and `node_number` of the new Database Instance.",
+        "operationId": "RestoreSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "instance_name": {
+                    "description": "Name of the new Database Instance.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "node_number": {
+                    "description": "Number of nodes to use for the new Database Instance.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "node_type": {
+                    "description": "Node type to use for the new Database Instance.",
+                    "type": "string"
+                  },
+                  "volume": {
+                    "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.RestoreSnapshotRequest.VolumeDetails",
+                    "description": "Instance volume information."
+                  }
+                },
+                "required": [
+                  "instance_name",
+                  "node_type",
+                  "node_number",
+                  "volume"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "instance_name",
+                  "node_type",
+                  "node_number",
+                  "volume"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.Instance"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Restore a Database Instance snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/mongodb/v1alpha1/regions/{region}/versions": {
+      "get": {
+        "operationId": "ListVersions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mongodb.v1alpha1.ListVersionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available MongoDB® versions",
+        "tags": [
+          "MongoDB® Versions"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A Managed MongoDB® Database Instance is composed of one or multiple dedicated compute nodes running a single database engine.\n",
+      "name": "Database Instances"
+    },
+    {
+      "description": "Two node type ranges are available:\n\n* **Cost-Optimized:** a complete and highly reliable node range with shared resources that is made for scaling from development to production needs, at affordable prices.\n* **Production-Optimized:** database nodes with dedicated vCPU for the most demanding workloads and mission-critical applications.\n",
+      "name": "Node Types"
+    },
+    {
+      "description": "A database engine is the core software that handles the storage, retrieval, and management of data in your Database Instance.\n",
+      "name": "MongoDB® Versions"
+    },
+    {
+      "description": "A snapshot is a consistent, instantaneous copy of the Block Storage volume of your Database Instance at a certain point in time.\n",
+      "name": "Snapshots"
+    },
+    {
+      "description": "Users are profiles to which you can attribute database-level permissions. They allow you to define permissions specific to each type of database usage.\n",
+      "name": "Users"
+    },
+    {
+      "description": "Instance endpoints enable connection to your instance.\n",
+      "name": "Instance Endpoints"
+    }
+  ]
+}

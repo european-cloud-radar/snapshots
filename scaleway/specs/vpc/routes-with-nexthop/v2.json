@@ -1,0 +1,354 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.vpc.v2.ListRoutesWithNexthopRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "destination_asc",
+          "destination_desc",
+          "prefix_len_asc",
+          "prefix_len_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.vpc.v2.ListRoutesWithNexthopResponse": {
+        "properties": {
+          "routes": {
+            "description": "List of routes.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.vpc.v2.RouteWithNexthop"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of routes.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "routes",
+          "total_count"
+        ]
+      },
+      "scaleway.vpc.v2.Route": {
+        "properties": {
+          "created_at": {
+            "description": "Date the Route was created. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Route description.",
+            "type": "string"
+          },
+          "destination": {
+            "description": "Destination of the Route. (IP network)",
+            "example": "1.2.3.4/32",
+            "type": "string"
+          },
+          "id": {
+            "description": "Route ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_read_only": {
+            "description": "Defines whether the route can be modified or deleted by the user.",
+            "type": "boolean"
+          },
+          "nexthop_private_network_id": {
+            "description": "ID of the nexthop private network. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nexthop_resource_id": {
+            "description": "ID of the nexthop resource. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nexthop_vpc_connector_id": {
+            "description": "ID of the nexthop VPC connector. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "description": "Region of the Route.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the route.",
+            "pattern": "^srn://vpc\\.[^/]+/regions/[^/]+/routes/[^/]+$",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags of the Route.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.vpc.v2.RouteType",
+            "description": "Type of the Route."
+          },
+          "updated_at": {
+            "description": "Date the Route was last modified. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vpc_id": {
+            "description": "VPC the Route belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "description",
+          "tags",
+          "vpc_id",
+          "destination",
+          "nexthop_resource_id",
+          "nexthop_private_network_id",
+          "nexthop_vpc_connector_id",
+          "created_at",
+          "updated_at",
+          "is_read_only",
+          "type",
+          "region"
+        ]
+      },
+      "scaleway.vpc.v2.RouteType": {
+        "default": "unknown_route_type",
+        "enum": [
+          "unknown_route_type",
+          "subnet",
+          "default",
+          "custom",
+          "interlink",
+          "s2s_vpn"
+        ],
+        "type": "string"
+      },
+      "scaleway.vpc.v2.RouteWithNexthop": {
+        "properties": {
+          "nexthop_ip": {
+            "description": "IP of the route's next hop. (IP address)",
+            "example": "1.2.3.4",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nexthop_name": {
+            "description": "Name of the route's next hop.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "nexthop_resource_type": {
+            "$ref": "#/components/schemas/scaleway.vpc.v2.RouteWithNexthop.ResourceType",
+            "description": "Resource type of the route's next hop."
+          },
+          "route": {
+            "$ref": "#/components/schemas/scaleway.vpc.v2.Route",
+            "description": "Route."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "route",
+          "nexthop_ip",
+          "nexthop_name",
+          "nexthop_resource_type"
+        ]
+      },
+      "scaleway.vpc.v2.RouteWithNexthop.ResourceType": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "vpc_gateway_network",
+          "instance_private_nic",
+          "baremetal_private_nic",
+          "apple_silicon_private_nic",
+          "vpn_gateway"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "Routes With Nexthop API",
+    "version": "v2"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/vpc/v2/regions/{region}/routes-with-nexthop": {
+      "get": {
+        "operationId": "ListRoutesWithNexthop",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order of the returned routes.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.vpc.v2.ListRoutesWithNexthopRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of routes to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "VPC to filter for. Only routes within this VPC will be returned. (UUID format)",
+            "in": "query",
+            "name": "vpc_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Next hop resource ID to filter for. Only routes with a matching next hop resource ID will be returned. (UUID format)",
+            "in": "query",
+            "name": "nexthop_resource_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Next hop private network ID to filter for. Only routes with a matching next hop private network ID will be returned. (UUID format)",
+            "in": "query",
+            "name": "nexthop_private_network_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Next hop resource type to filter for. Only Routes with a matching next hop resource type will be returned.",
+            "in": "query",
+            "name": "nexthop_resource_type",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.vpc.v2.RouteWithNexthop.ResourceType"
+            }
+          },
+          {
+            "description": "Next hop VPC connector ID to filter for. Only routes with a matching next hop VPC connector ID will be returned. (UUID format)",
+            "in": "query",
+            "name": "nexthop_vpc_connector_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only routes whose destination is contained in this subnet will be returned. (IP network)",
+            "in": "query",
+            "name": "contains",
+            "schema": {
+              "example": "1.2.3.4/32",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tags to filter for, only routes with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Only routes with an IPv6 destination will be returned.",
+            "in": "query",
+            "name": "is_ipv6",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.vpc.v2.ListRoutesWithNexthopResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Return routes with associated next hop data"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ]
+}

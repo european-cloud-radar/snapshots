@@ -1,0 +1,794 @@
+{
+  "components": {
+    "schemas": {
+      "google.type.Money": {
+        "properties": {
+          "currency_code": {
+            "type": "string"
+          },
+          "nanos": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "units": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "currency_code",
+          "units",
+          "nanos"
+        ]
+      },
+      "scaleway.std.LanguageCode": {
+        "default": "unknown_language_code",
+        "enum": [
+          "unknown_language_code",
+          "en_US",
+          "fr_FR",
+          "de_DE"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.AutoConfigDomainDns": {
+        "properties": {
+          "all_records": {
+            "description": "Whether or not to synchronize all types of records. Takes priority over the other fields.",
+            "type": "boolean"
+          },
+          "mail_records": {
+            "description": "Whether or not to synchronize mail records.",
+            "type": "boolean"
+          },
+          "nameservers": {
+            "description": "Whether or not to synchronize domain nameservers.",
+            "type": "boolean"
+          },
+          "none": {
+            "description": "No automatic domain configuration. Users must configure their domain for the Web Hosting to work.",
+            "type": "boolean"
+          },
+          "web_records": {
+            "description": "Whether or not to synchronize web records.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "nameservers",
+          "web_records",
+          "mail_records",
+          "all_records",
+          "none"
+        ]
+      },
+      "scaleway.webhosting.v1.BillingMode": {
+        "default": "unknown_billing_mode",
+        "enum": [
+          "unknown_billing_mode",
+          "sample",
+          "purchase_order"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.CommitmentType": {
+        "default": "unknown_commitment_type",
+        "enum": [
+          "unknown_commitment_type",
+          "first_commitment",
+          "next_commitment"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.ControlPanel": {
+        "properties": {
+          "available": {
+            "description": "Define if the control panel type is available to order.",
+            "type": "boolean"
+          },
+          "available_languages": {
+            "description": "List of available languages for the control panel.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.std.LanguageCode"
+            },
+            "type": "array"
+          },
+          "logo_url": {
+            "description": "URL of the control panel's logo.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Control panel name.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "available",
+          "logo_url",
+          "available_languages"
+        ]
+      },
+      "scaleway.webhosting.v1.DnsRecords.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "valid",
+          "invalid"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.Domain.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "valid",
+          "invalid",
+          "validating",
+          "error"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "error": "The domain is in an error status, it should be checked in Domain&DNS.",
+            "invalid": "The domain is invalid, potentially due to incorrect settings or configuration issues.",
+            "unknown_status": "The status of the domain is unknown.",
+            "valid": "The domain is valid and operational.",
+            "validating": "The domain is in the process of being validated."
+          }
+        }
+      },
+      "scaleway.webhosting.v1.Hosting": {
+        "properties": {
+          "commitment": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.HostingCommitment",
+            "description": "Commitment details to which the hosting is engaged."
+          },
+          "created_at": {
+            "description": "Date on which the Web Hosting plan was created. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.DnsRecords.Status",
+            "deprecated": true,
+            "description": "DNS status of the Web Hosting plan (deprecated, use domain_info)."
+          },
+          "domain": {
+            "deprecated": true,
+            "description": "Main domain associated with the Web Hosting plan (deprecated, use domain_info).",
+            "type": "string"
+          },
+          "domain_info": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.HostingDomain",
+            "description": "Domain configuration block (subdomain, optional custom domain, and DNS settings)."
+          },
+          "domain_status": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Domain.Status",
+            "deprecated": true,
+            "description": "Main domain status of the Web Hosting plan (deprecated, use domain_info)."
+          },
+          "id": {
+            "description": "ID of the Web Hosting plan.",
+            "type": "string"
+          },
+          "ipv4": {
+            "description": "Current IPv4 address of the hosting. (IPv4 address)",
+            "example": "1.2.3.4",
+            "type": "string"
+          },
+          "offer": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Offer",
+            "description": "Details of the Web Hosting plan offer and options."
+          },
+          "platform": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Platform",
+            "description": "Details of the hosting platform."
+          },
+          "project_id": {
+            "description": "ID of the Scaleway Project the Web Hosting plan belongs to.",
+            "type": "string"
+          },
+          "protected": {
+            "description": "Whether the hosting is protected or not.",
+            "type": "boolean"
+          },
+          "provider": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Hosting.Provider",
+            "description": "Provider where the Web Hosting plan is managed (elements, dedibox)."
+          },
+          "region": {
+            "description": "Region where the Web Hosting plan is hosted.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the Web Hosting plan.",
+            "pattern": "^srn://webhosting\\.[^/]+/regions/[^/]+/hostings/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Hosting.Status",
+            "description": "Status of the Web Hosting plan."
+          },
+          "tags": {
+            "description": "List of tags associated with the Web Hosting plan.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Date on which the Web Hosting plan was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Hosting.User",
+            "description": "Details of the hosting user."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "project_id",
+          "updated_at",
+          "created_at",
+          "status",
+          "domain",
+          "offer",
+          "platform",
+          "tags",
+          "dns_status",
+          "ipv4",
+          "protected",
+          "user",
+          "domain_status",
+          "region",
+          "domain_info",
+          "commitment",
+          "provider"
+        ]
+      },
+      "scaleway.webhosting.v1.Hosting.Provider": {
+        "default": "unknown_provider",
+        "enum": [
+          "unknown_provider",
+          "elements",
+          "dedibox"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.Hosting.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "delivering",
+          "ready",
+          "deleting",
+          "error",
+          "locked",
+          "migrating",
+          "updating",
+          "payment_pending",
+          "payment_failed"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.Hosting.User": {
+        "properties": {
+          "contact_email": {
+            "description": "Contact email used for the hosting.",
+            "type": "string"
+          },
+          "one_time_password": {
+            "deprecated": true,
+            "description": "One-time-password used for the first login to the control panel, cleared after first use (deprecated, use password_b64 instead).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "one_time_password_b64": {
+            "description": "One-time-password used for the first login to the control panel, cleared after first use, encoded in base64.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "username": {
+            "description": "Main Web Hosting control panel username.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "username",
+          "one_time_password",
+          "contact_email",
+          "one_time_password_b64"
+        ]
+      },
+      "scaleway.webhosting.v1.HostingCommitment": {
+        "properties": {
+          "delete_hosting_at_end": {
+            "description": "Determines what happens at the end of the commitment period:.\nThe hosting may be deleted, automatically renewed, or switched to\nits configured post-commitment offer, which may have a different \nprice and billing period.",
+            "type": "boolean"
+          },
+          "end_at": {
+            "description": "Date and time the commitment ends. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "offer_commitment": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.OfferCommitment",
+            "description": "Offer commitment for the specified hosting."
+          },
+          "start_at": {
+            "description": "Date and time the commitment started. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "offer_commitment",
+          "start_at",
+          "end_at",
+          "delete_hosting_at_end"
+        ]
+      },
+      "scaleway.webhosting.v1.HostingDomain": {
+        "properties": {
+          "custom_domain": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.HostingDomain.CustomDomain",
+            "description": "Optional custom domain linked to the Web Hosting plan."
+          },
+          "subdomain": {
+            "description": "Optional free subdomain linked to the Web Hosting plan.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "subdomain",
+          "custom_domain"
+        ]
+      },
+      "scaleway.webhosting.v1.HostingDomain.CustomDomain": {
+        "properties": {
+          "auto_config_domain_dns": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.AutoConfigDomainDns",
+            "description": "Indicates whether to auto-configure DNS for this domain."
+          },
+          "dns_status": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.DnsRecords.Status",
+            "description": "Status of the DNS configuration for the custom domain."
+          },
+          "domain": {
+            "description": "Custom domain linked to the hosting plan.",
+            "type": "string"
+          },
+          "domain_status": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Domain.Status",
+            "description": "Status of the custom domain verification."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "domain",
+          "domain_status",
+          "dns_status",
+          "auto_config_domain_dns"
+        ]
+      },
+      "scaleway.webhosting.v1.Offer": {
+        "properties": {
+          "available": {
+            "description": "If a hosting_id was specified in the call, defines whether the offer is available for a specified hosting plan to migrate (update) to.",
+            "type": "boolean"
+          },
+          "billing_operation_path": {
+            "description": "Unique identifier used for billing.",
+            "type": "string"
+          },
+          "commitments": {
+            "description": "Lists available offer commitments for the specified offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.webhosting.v1.OfferCommitment"
+            },
+            "type": "array"
+          },
+          "control_panel_name": {
+            "description": "Name of the control panel.",
+            "type": "string"
+          },
+          "control_panels": {
+            "description": "Lists available control panels for the specified offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.webhosting.v1.ControlPanel"
+            },
+            "type": "array"
+          },
+          "end_of_life": {
+            "description": "Indicates if the offer has reached its end of life.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Offer ID.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Offer name.",
+            "type": "string"
+          },
+          "options": {
+            "description": "Options available for the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.webhosting.v1.Offer.Option"
+            },
+            "type": "array"
+          },
+          "price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the offer."
+          },
+          "quota_warning": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Offer.Option.Warning",
+            "description": "Defines a warning if the maximum value for an option in the offer is exceeded."
+          },
+          "region": {
+            "description": "Region where the offer is hosted.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "billing_operation_path",
+          "options",
+          "price",
+          "available",
+          "control_panel_name",
+          "end_of_life",
+          "quota_warning",
+          "control_panels",
+          "commitments",
+          "region"
+        ]
+      },
+      "scaleway.webhosting.v1.Offer.Option": {
+        "properties": {
+          "billing_operation_path": {
+            "description": "Unique identifier used for billing.",
+            "type": "string"
+          },
+          "current_value": {
+            "description": "If a hosting_id was specified in the call, defines the current value of the option in the hosting.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Option ID.",
+            "type": "string"
+          },
+          "max_value": {
+            "description": "Maximum value for the option in the offer.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "min_value": {
+            "description": "Minimum value for the option in the offer.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "name": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Offer.Option.Name",
+            "description": "Name of the option."
+          },
+          "price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the option for 1 value."
+          },
+          "quota_warning": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Offer.Option.Warning",
+            "description": "Defines a warning if the maximum value for the option has been reached."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "billing_operation_path",
+          "min_value",
+          "current_value",
+          "max_value",
+          "quota_warning",
+          "price"
+        ]
+      },
+      "scaleway.webhosting.v1.Offer.Option.Name": {
+        "default": "unknown_name",
+        "enum": [
+          "unknown_name",
+          "domain_count",
+          "email_count",
+          "storage_gb",
+          "vcpu_count",
+          "ram_gb",
+          "backup",
+          "dedicated_ip",
+          "email_storage_gb",
+          "database_count",
+          "support",
+          "additional_email"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.Offer.Option.Warning": {
+        "default": "unknown_warning",
+        "enum": [
+          "unknown_warning",
+          "quota_exceeded_warning",
+          "usage_low_warning"
+        ],
+        "type": "string"
+      },
+      "scaleway.webhosting.v1.OfferCommitment": {
+        "properties": {
+          "billing_mode": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.BillingMode",
+            "description": "Offer commitment name."
+          },
+          "billing_operation_path": {
+            "description": "Unique identifier used for billing.",
+            "type": "string"
+          },
+          "duration_in_month": {
+            "description": "Duration of the offer commitment in months.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Offer commitment ID.",
+            "type": "string"
+          },
+          "is_default": {
+            "description": "True if the commitment is the default one for that offer.",
+            "type": "boolean"
+          },
+          "next": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.OfferCommitment",
+            "description": "Next offer commitment."
+          },
+          "price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the offer commitment."
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.CommitmentType",
+            "description": "Offer commitment type."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "type",
+          "is_default",
+          "billing_mode",
+          "billing_operation_path",
+          "price",
+          "duration_in_month",
+          "next"
+        ]
+      },
+      "scaleway.webhosting.v1.Platform": {
+        "properties": {
+          "control_panel": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Platform.ControlPanel",
+            "description": "Details of the platform control panel."
+          },
+          "group_name": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Platform.PlatformGroup",
+            "description": "Group name of the hosting's host platform."
+          },
+          "hostname": {
+            "description": "Hostname of the host platform.",
+            "type": "string"
+          },
+          "ipv4": {
+            "description": "IPv4 address of the hosting's host platform. (IPv4 address)",
+            "example": "1.2.3.4",
+            "type": "string"
+          },
+          "ipv6": {
+            "description": "IPv6 address of the hosting's host platform. (IPv6 address)",
+            "example": "2001:0db8:85a3:0000:0000:8a2e:0370:7334",
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of the host platform.",
+            "format": "int32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "hostname",
+          "number",
+          "group_name",
+          "ipv4",
+          "ipv6",
+          "control_panel"
+        ]
+      },
+      "scaleway.webhosting.v1.Platform.ControlPanel": {
+        "properties": {
+          "name": {
+            "description": "Name of the control panel.",
+            "type": "string"
+          },
+          "urls": {
+            "$ref": "#/components/schemas/scaleway.webhosting.v1.Platform.ControlPanel.Urls",
+            "description": "URL to connect to control panel dashboard and to Webmail interface."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "urls"
+        ]
+      },
+      "scaleway.webhosting.v1.Platform.ControlPanel.Urls": {
+        "properties": {
+          "dashboard": {
+            "description": "URL to connect to the hosting control panel dashboard.",
+            "type": "string"
+          },
+          "webmail": {
+            "description": "URL to connect to the hosting Webmail interface.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "dashboard",
+          "webmail"
+        ]
+      },
+      "scaleway.webhosting.v1.Platform.PlatformGroup": {
+        "default": "unknown_group",
+        "enum": [
+          "unknown_group",
+          "default",
+          "premium"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "This API allows to migrate your Dedibox hostings to your Scaleway account.",
+    "title": "WebHosting Dedibox API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/webhosting/v1/regions/{region}/dedibox-hostings/{domain}/migrate": {
+      "post": {
+        "operationId": "MigrateDediboxHosting",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain linked with the Dedibox hosting.",
+            "in": "path",
+            "name": "domain",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "Email provided while generating the token.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Project ID to which the new migrated hosting will be attached.",
+                    "type": "string"
+                  },
+                  "token": {
+                    "description": "Token generated by the Dedibox console to validate the hosting migration.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "email",
+                  "token"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.webhosting.v1.Hosting"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Migrate a hosting from Dedibox to Scaleway account",
+        "tags": [
+          "DediboxHostings"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A Dedibox web hosting associated with a domain name.\n",
+      "name": "DediboxHostings"
+    }
+  ]
+}

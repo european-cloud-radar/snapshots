@@ -1,0 +1,1872 @@
+{
+  "components": {
+    "schemas": {
+      "google.type.Money": {
+        "properties": {
+          "currency_code": {
+            "type": "string"
+          },
+          "nanos": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "units": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "currency_code",
+          "units",
+          "nanos"
+        ]
+      },
+      "scaleway.block.v1.CreateVolumeRequest.FromEmpty": {
+        "properties": {
+          "size": {
+            "description": "Volume size in bytes, with a granularity of 1 GB (10^9 bytes).\nMust be compliant with the minimum (1 GB) and maximum (10 TB) allowed size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "size"
+        ]
+      },
+      "scaleway.block.v1.CreateVolumeRequest.FromSnapshot": {
+        "properties": {
+          "size": {
+            "description": "Volume size in bytes, with a granularity of 1 GB (10^9 bytes).\nMust be compliant with the minimum (1 GB) and maximum (10 TB) allowed size.\nSize is optional and is used only if a resize of the volume is requested, otherwise original snapshot size will be used. (in bytes)",
+            "format": "uint64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "snapshot_id": {
+            "description": "Source snapshot from which volume will be created.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "size",
+          "snapshot_id"
+        ]
+      },
+      "scaleway.block.v1.ListSnapshotsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order)",
+            "created_at_desc": "Order by creation date (descending chronological order)",
+            "name_asc": "Order by name (ascending order)",
+            "name_desc": "Order by name (descending order)"
+          }
+        }
+      },
+      "scaleway.block.v1.ListSnapshotsResponse": {
+        "properties": {
+          "snapshots": {
+            "description": "Paginated returned list of snapshots.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.block.v1.Snapshot"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of snapshots in the project.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "snapshots",
+          "total_count"
+        ]
+      },
+      "scaleway.block.v1.ListVolumeTypesResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total number of volume-types currently available in stock.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "volume_types": {
+            "description": "Returns paginated list of volume-types.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.block.v1.VolumeType"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "volume_types",
+          "total_count"
+        ]
+      },
+      "scaleway.block.v1.ListVolumesRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order)",
+            "created_at_desc": "Order by creation date (descending chronological order)",
+            "name_asc": "Order by name (ascending order)",
+            "name_desc": "Order by name (descending order)"
+          }
+        }
+      },
+      "scaleway.block.v1.ListVolumesResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total number of volumes in the project.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "volumes": {
+            "description": "Paginated returned list of volumes.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.block.v1.Volume"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "volumes",
+          "total_count"
+        ]
+      },
+      "scaleway.block.v1.Reference": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the reference. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "UUID of the reference. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "product_resource_id": {
+            "description": "UUID of the product resource it refers to (according to the product_resource_type). (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "product_resource_type": {
+            "description": "Type of resource to which the reference is associated.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.block.v1.Reference.Status",
+            "description": "Status of the reference. Statuses include `attaching`, `attached`, and `detaching`."
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.block.v1.Reference.Type",
+            "description": "Type of reference (link, exclusive, read_only)."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "product_resource_type",
+          "product_resource_id",
+          "created_at",
+          "type",
+          "status"
+        ]
+      },
+      "scaleway.block.v1.Reference.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "attaching",
+          "attached",
+          "detaching",
+          "detached",
+          "creating",
+          "error"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "attached": "When the reference attached to a volume",
+            "attaching": "When the reference is being attached (transient)",
+            "creating": "Reference under creation which can be rolled back if an error occurs (transient)",
+            "detached": "When the reference is detached from a volume - the reference ceases to exist",
+            "detaching": "When the reference is being detached (transient)",
+            "error": "Error status",
+            "unknown_status": "If unspecified, the status of the reference is unknown by default"
+          }
+        }
+      },
+      "scaleway.block.v1.Reference.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "link",
+          "exclusive",
+          "read_only"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "exclusive": "Exclusive reference that can be associated to a volume (for volumes only)",
+            "link": "Reference linked to a snapshot (for snapshots only)",
+            "read_only": "Access to the volume or snapshot in a read-only mode, without storage write access to the resource",
+            "unknown_type": "If unspecified, the reference type is unknown by default"
+          }
+        }
+      },
+      "scaleway.block.v1.Snapshot": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/scaleway.block.v1.StorageClass",
+            "description": "Storage class of the snapshot."
+          },
+          "created_at": {
+            "description": "Creation date of the snapshot. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "UUID of the snapshot. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "kms_key_id": {
+            "description": "KMS Key used for securing the parent volume's encryption. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the snapshot.",
+            "type": "string"
+          },
+          "parent_volume": {
+            "$ref": "#/components/schemas/scaleway.block.v1.Snapshot.ParentVolume",
+            "description": "Information about the parent volume.\nIf the parent volume was deleted, value is null."
+          },
+          "project_id": {
+            "description": "UUID of the project the snapshot belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "public": {
+            "description": "True if the snapshot can be used by anyone to create a volume from.",
+            "type": "boolean"
+          },
+          "references": {
+            "description": "List of the references to the snapshot.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.block.v1.Reference"
+            },
+            "type": "array"
+          },
+          "size": {
+            "description": "Size in bytes of the snapshot. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "The SRN of the snapshot.",
+            "pattern": "^srn://block\\.[^/]+/zones/[^/]+/snapshots/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.block.v1.Snapshot.Status",
+            "description": "Current status of the snapshot (available, in_use, ...)."
+          },
+          "tags": {
+            "description": "List of tags assigned to the volume.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last modification date of the properties of a snapshot. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Snapshot zone.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "parent_volume",
+          "size",
+          "project_id",
+          "created_at",
+          "updated_at",
+          "references",
+          "status",
+          "tags",
+          "zone",
+          "class",
+          "public",
+          "kms_key_id",
+          "srn"
+        ]
+      },
+      "scaleway.block.v1.Snapshot.ParentVolume": {
+        "properties": {
+          "id": {
+            "description": "Parent volume UUID (volume from which the snapshot originates). (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the parent volume.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.block.v1.Volume.Status",
+            "description": "Current status the parent volume."
+          },
+          "type": {
+            "description": "Volume type of the parent volume.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "type",
+          "status"
+        ]
+      },
+      "scaleway.block.v1.Snapshot.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "available",
+          "error",
+          "deleting",
+          "deleted",
+          "in_use",
+          "locked",
+          "exporting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "available": "Snapshot exists and is not attached to any reference",
+            "creating": "The snapshot is under creation (transient)",
+            "deleted": "Snapshot was deleted",
+            "deleting": "Snapshot is being deleted (transient)",
+            "error": "Snapshot in an error status",
+            "in_use": "Snapshot attached to one or more references",
+            "unknown_status": "If unspecified, the snapshot status is unknown by default"
+          }
+        }
+      },
+      "scaleway.block.v1.StorageClass": {
+        "default": "unknown_storage_class",
+        "enum": [
+          "unknown_storage_class",
+          "unspecified",
+          "bssd",
+          "sbs"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "bssd": "Classic storage",
+            "sbs": "Performance storage with lower latency",
+            "unknown_storage_class": "If unspecified, the Storage Class is unknown by default",
+            "unspecified": "No specific Storage Class selected"
+          }
+        }
+      },
+      "scaleway.block.v1.Volume": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the volume. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "UUID of the volume. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "kms_key_id": {
+            "description": "KMS Key used for securing the volume's encryption. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_detached_at": {
+            "description": "Last time the volume was detached. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the volume.",
+            "type": "string"
+          },
+          "parent_snapshot_id": {
+            "description": "When a volume is created from a snapshot, is the UUID of the snapshot from which the volume has been created. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "description": "UUID of the project to which the volume belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "references": {
+            "description": "List of the references to the volume.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.block.v1.Reference"
+            },
+            "type": "array"
+          },
+          "size": {
+            "description": "Volume size in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "specs": {
+            "$ref": "#/components/schemas/scaleway.block.v1.VolumeSpecifications",
+            "description": "Specifications of the volume."
+          },
+          "srn": {
+            "description": "The SRN of the volume.",
+            "pattern": "^srn://block\\.[^/]+/zones/[^/]+/volumes/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.block.v1.Volume.Status",
+            "description": "Current status of the volume (available, in_use, ...)."
+          },
+          "tags": {
+            "description": "List of tags assigned to the volume.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "description": "Volume type.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last update of the properties of a volume. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Volume zone.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "type",
+          "size",
+          "project_id",
+          "created_at",
+          "updated_at",
+          "references",
+          "parent_snapshot_id",
+          "status",
+          "tags",
+          "zone",
+          "specs",
+          "last_detached_at",
+          "kms_key_id",
+          "srn"
+        ]
+      },
+      "scaleway.block.v1.Volume.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "available",
+          "in_use",
+          "deleting",
+          "deleted",
+          "resizing",
+          "error",
+          "snapshotting",
+          "locked",
+          "updating"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "available": "The volume exists and is not attached to any reference",
+            "creating": "The volume is under creation (transient)",
+            "deleting": "The volume undergoing deletion (transient)",
+            "error": "The volume is an error status",
+            "in_use": "The volume exists and is already attached to a reference",
+            "resizing": "The volume is being increased (transient)",
+            "snapshotting": "The volume is undergoing snapshotting operation (transient)",
+            "unknown_status": "If unspecified, the volume status is unknown by default",
+            "updating": "The volume is being updated (transient)"
+          }
+        }
+      },
+      "scaleway.block.v1.VolumeSpecifications": {
+        "properties": {
+          "class": {
+            "$ref": "#/components/schemas/scaleway.block.v1.StorageClass",
+            "description": "The storage class of the volume."
+          },
+          "perf_iops": {
+            "description": "The maximum IO/s expected, according to the different options available in stock (`5000 | 15000`).",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "perf_iops",
+          "class"
+        ]
+      },
+      "scaleway.block.v1.VolumeType": {
+        "properties": {
+          "pricing": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the volume billed in GB/hour."
+          },
+          "snapshot_pricing": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the snapshot billed in GB/hour."
+          },
+          "specs": {
+            "$ref": "#/components/schemas/scaleway.block.v1.VolumeSpecifications",
+            "description": "Volume specifications of the volume type."
+          },
+          "srn": {
+            "description": "The SRN of the volume type.",
+            "pattern": "^srn://block\\.[^/]+/zones/[^/]+/volume-types/[^/]+$",
+            "type": "string"
+          },
+          "type": {
+            "description": "Volume type.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Zone of the volume type.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "pricing",
+          "snapshot_pricing",
+          "specs",
+          "zone",
+          "srn"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway Block Storage provides network-attached storage that can be plugged in and out of cloud products such as Instances like a virtual hard-drive. Block Storage devices are independent from the local storage of Instances, and the fact that they are accessed over a network connection makes it easy to move them between Instances in the same Availability Zone.\n\n<Message type=\"important\">\nThis page includes the API reference documentation for all Block Storage Low Latency offers. If you wish to use the Basic Block Storage offers, refer to the [Instances API documentation page](/api/instance/#path-volume-types-list-volume-types).\n</Message>\n\n## Quickstart\n\n1. Configure your environment variables.\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the Block Storage API. See [Availability Zones](#availability-zones) below for help choosing an Availability Zone. You can find your Project ID in the [Scaleway console](https://console.scaleway.com/project/settings).\n   </Message>\n\n   ```bash\n   export SCW_SECRET_KEY=\"<API secret key>\"\n   export SCW_DEFAULT_ZONE=\"<Scaleway Availability Zone>\"\n   export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n   ```\n\n   <Message type=\"important\">\n   Make sure that the Availability Zone (AZ) is the same as the one of your Instance. Block volumes can only be attached to Instances in the same AZ.\n   </Message>\n\n2. Edit the POST request payload you will use to create your Block volume. Replace the parameters in the following example:\n\n   ```json\n     '{\n     \"project_id\": \"d8e65f2b-cce9-40b7-80fc-6a2902db6826\",\n     \"name\": \"my-volume\",\n     \"perf_iops\": \"5000\",\n     \"tags\": [\"donnerstag\"],\n     \"from_empty\": {\n        \"size\": \"30000000000\"}\n     }'\n   ```\n\n   | Parameter    | Description                                                                                                                                                                                                                                                                                                                                                                          |\n   | :----------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |\n   | `project_id` | **REQUIRED** The ID of the Project you want to create your Block volume in. To find your Project ID you can **[list the projects](/api/account#path-projects-list-all-projects-of-an-organization)** or consult the **[Scaleway console](https://console.scaleway.com/project/settings)**.                                                                                           |\n   | `name`       | **REQUIRED** Name of the volume                                                                                                                                                                                                                                                                                                                                                      |\n   | `perf_iops`  | **REQUIRED** The maximum IO/s expected. This amount is a shared limit between write and read operations, it will be determined by your usage. You must specify either `5000`, or `15000`.                                                                                                                                                                                                                                     |\n   | `tags`       | The list of tags `[\"tag1\", \"tag2\", ...]` that will be associated with the Database Instance. Tags can be appended to the query of the [List Database Instances](#path-database-instances-list-database-instances) call to show results for only the Database Instances using a specific tag. You can also combine tags to list Database Instances that possess all the appended tags. |\n   | `from_empty` | When you create a brand new volume, as opposed to creating a volume from a snapshot, you must specify its size.                                                                                                                                                                                                                                                                     |\n   | `size`       | Volume size. The value should be expressed in bytes. For example 30GB is expressed as 30000000000                                                                                                                                                                                                                                                                                    |\n\n3. Create a Block volume by running the following command. Make sure you include the payload you edited in the previous step.\n\n   ```bash\n   curl -X POST \\\n     -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n     \"Content-Type: application/json\" \\\n     https://api.scaleway.com/block/v1/zone/$SCW_DEFAULT_ZONE/volumes \\\n     -d '{\n          \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n          \"name\": \"my-volume\",\n          \"perf_iops\": \"5000\",\n          \"tags\": [\"donnerstag\"],\n          \"from_empty\": {\n              \"size\": \"30000000000\"}\n        }'\n   ```\n\n   An output similar to the following displays :\n\n   ```json\n   '{\n      \"id\": \"e337a374-f19a-4b58-a45d-75076f75fbc5\",\n      \"name\": \"my-volume\",\n      \"type\": \"sbs_5k\",\n      \"size\": 30000000000,\n      \"project_id\": \"d8e65f2b-cce9-40b7-80fc-6a2902db6826\",\n      \"created_at\": \"2023-09-28T15:48:59.105240Z\",\n      \"updated_at\": \"2023-09-28T15:48:59.105240Z\",\n      \"references\": [],\n      \"parent_snapshot_id\": None,\n      \"status\": \"creating\",\n      \"tags\": [],\n      \"specs\": {\"perf_iops\": 5000, \"class\": \"sbs\"},\n      \"zone\": \"fr-par-1\"\n      }'\n   ```\n\n   <Message type=\"note\">\n   Make sure to save the `id` of your volume, as it will be required in the next step.\n   </Message>\n\n4. Attach your volume to your Instance using the Instance API [Update an Instance](/api/instance/#path-instances-update-an-instance) call.\n\n   <Message type=\"note\">\n   Make sure the Block volume is created and ready before attaching it to the Instance.\n   </Message>\n\n   <Message type=\"important\">\n   Make sure you include all your Instance's existing volumes in the payload, as the update can only be done to all or none of the volumes.\n\n   The payload should include a minimum of one key (`\"0\"`) with a value equivalent to the setting parameters for the volume.\n   Additional keys for additional volumes should increment by 1 each time. For example, the second volume is `\"1\"`, the third `\"2\"`, and so on.\n   </Message>\n\n   ```bash\n   curl -X PATCH \\\n     -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n     \"Content-Type: application/json\" \\\n     https://api.scaleway.com/instance/v1/zone/$SCW_DEFAULT_ZONE/servers/$INSTANCE_ID \\\n     -d '{\n         \"volumes\": {\n            \"0\": {\n               \"boot\": false,\n               \"id\": \"571c8a17-ba68-4c1d-b137-bbd5bc7af104\",\n               \"volume_type\": \"System volume\"\n            }\n            \"1\": {\n               \"boot\": false,\n               \"id\": \"e337a374-f19a-4b58-a45d-75076f75fbc5\",\n               \"volume_type\": \"sbs_volume\"\n            }\n         }'\n   ```\n\nYour Block volume is ready to be used with your Instance.\n\nRefer to the [How to mount and use your Block volume](https://www.scaleway.com/en/docs/block-storage/how-to/mount-a-volume/) documentation page to do so.\n\n<Message type=\"requirement\">\nTo perform the following steps, you must first ensure that:\n\n- you have an account and are logged into the [Scaleway console](https://console.scaleway.com/organization)\n- you have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page.\n- you have [installed `curl`](https://curl.se/download.html)\n- you have [created an Instance](/instance/#path-instances-create-an-instance).\n</Message>\n\n## Going further\n\nFor further information and assistance for Scaleway Block Storage, check out the following resources:\n\n- [Basic Block Storage Documentation](https://www.scaleway.com/en/docs/storage/block/)\n- [#block channel in the Scaleway Slack Community](scaleway-community.slack.com)\n- [How to open a support ticket](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "Block Storage API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/block/v1/zones/{zone}/snapshots": {
+      "get": {
+        "description": "List all available snapshots in a specified zone. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified via the `order_by` field.",
+        "operationId": "ListSnapshots",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering the list.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.block.v1.ListSnapshotsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter by Project ID.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by Organization ID.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, defines how many entries are returned in one page, must be lower or equal to 100.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter snapshots by the ID of the original volume.",
+            "in": "query",
+            "name": "volume_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter snapshots by their names.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags. Only snapshots with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Display deleted snapshots not erased yet.",
+            "in": "query",
+            "name": "include_deleted",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.ListSnapshotsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all snapshots",
+        "tags": [
+          "Snapshot"
+        ]
+      },
+      "post": {
+        "description": "To create a snapshot, the volume must be in the `in_use` or the `available` status.\nIf your volume is in a transient state, you need to wait until the end of the current operation.",
+        "operationId": "CreateSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the project to which the volume and the snapshot belong.",
+                    "type": "string"
+                  },
+                  "public": {
+                    "description": "Public snapshots can be used by anyone to create a volume from.\nSnapshots are private by default, public snapshots are mainly used to publish OS images.",
+                    "type": "boolean"
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the snapshot.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "volume_id": {
+                    "description": "UUID of the volume to snapshot.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "volume_id",
+                  "name",
+                  "project_id",
+                  "tags",
+                  "public"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a snapshot of a volume",
+        "tags": [
+          "Snapshot"
+        ]
+      }
+    },
+    "/block/v1/zones/{zone}/snapshots/import-from-object-storage": {
+      "post": {
+        "description": "The bucket must contain a QCOW2 image.\nThe bucket can be imported into any Availability Zone as long as it is in the same region as the bucket.",
+        "operationId": "ImportSnapshotFromObjectStorage",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bucket": {
+                    "description": "Scaleway Object Storage bucket where the object is stored.",
+                    "type": "string"
+                  },
+                  "key": {
+                    "description": "The object key inside the given bucket.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the Project to which the volume and the snapshot belong.",
+                    "type": "string"
+                  },
+                  "size": {
+                    "description": "Size of the snapshot. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the snapshot.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "bucket",
+                  "key",
+                  "name",
+                  "project_id",
+                  "tags",
+                  "size"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Import a snapshot from a Scaleway Object Storage bucket",
+        "tags": [
+          "Snapshot"
+        ]
+      }
+    },
+    "/block/v1/zones/{zone}/snapshots/{snapshot_id}": {
+      "delete": {
+        "description": "You must specify the `snapshot_id` of the snapshot you want to delete. The snapshot must not be in use.",
+        "operationId": "DeleteSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a snapshot",
+        "tags": [
+          "Snapshot"
+        ]
+      },
+      "get": {
+        "description": "Retrieve technical information about a specific snapshot. Details such as size, volume type, and status are returned in the response.",
+        "operationId": "GetSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a snapshot",
+        "tags": [
+          "Snapshot"
+        ]
+      },
+      "patch": {
+        "description": "Update the name or tags of the snapshot.",
+        "operationId": "UpdateSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "When defined, is the name of the snapshot.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "public": {
+                    "description": "Public snapshots can be used by anyone to create a volume from.\nSnapshots are private by default, public snapshots are mainly used to publish OS images.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the snapshot.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "public"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a snapshot",
+        "tags": [
+          "Snapshot"
+        ]
+      }
+    },
+    "/block/v1/zones/{zone}/snapshots/{snapshot_id}/export-to-object-storage": {
+      "post": {
+        "description": "The snapshot is exported in QCOW2 format.\nThe snapshot must not be in transient state.",
+        "operationId": "ExportSnapshotToObjectStorage",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot. (UUID format)",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bucket": {
+                    "description": "Scaleway Object Storage bucket where the object is stored.",
+                    "type": "string"
+                  },
+                  "key": {
+                    "description": "The object key inside the given bucket.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "bucket",
+                  "key"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Export a snapshot to a Scaleway Object Storage bucket",
+        "tags": [
+          "Snapshot"
+        ]
+      }
+    },
+    "/block/v1/zones/{zone}/volume-types": {
+      "get": {
+        "description": "List all available volume types in a specified zone. The volume types listed are ordered by name in ascending order.",
+        "operationId": "ListVolumeTypes",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, defines how many entries are returned in one page, must be lower or equal to 100.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.ListVolumeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List volume types",
+        "tags": [
+          "Volume Type"
+        ]
+      }
+    },
+    "/block/v1/zones/{zone}/volumes": {
+      "get": {
+        "description": "List all existing volumes in a specified zone. By default, the volumes listed are ordered by creation date in ascending order. This can be modified via the `order_by` field.",
+        "operationId": "ListVolumes",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering the list.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.block.v1.ListVolumesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter by Project ID.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by Organization ID.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size, defines how many entries are returned in one page, must be lower or equal to 100.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter the return volumes by their names.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by a product resource ID linked to this volume (such as an Instance ID).",
+            "in": "query",
+            "name": "product_resource_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags. Only volumes with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Display deleted volumes not erased yet.",
+            "in": "query",
+            "name": "include_deleted",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter by volume type.",
+            "in": "query",
+            "name": "volume_type",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by volume IDs.",
+            "in": "query",
+            "name": "volume_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.ListVolumesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List volumes",
+        "tags": [
+          "Volume"
+        ]
+      },
+      "post": {
+        "description": "To create a new volume from scratch, you must specify `from_empty` and the `size`.\nTo create a volume from an existing snapshot, specify `from_snapshot` and the `snapshot_id` in the request payload instead, size is optional and can be specified if you need to extend the original size. The volume will take on the same volume class and underlying IOPS limitations as the original snapshot.",
+        "operationId": "CreateVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "required": [
+                      "from_empty"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "from_snapshot"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "from_empty": {
+                    "description": "Specify the size of the new volume if creating a new one from scratch.\nOne of from_empty, from_snapshot is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.block.v1.CreateVolumeRequest.FromEmpty"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "from"
+                  },
+                  "from_snapshot": {
+                    "description": "Specify the snapshot ID of the original snapshot.\nOne of from_empty, from_snapshot is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.block.v1.CreateVolumeRequest.FromSnapshot"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "from"
+                  },
+                  "kms_key_id": {
+                    "description": "UUID of the KMS key used to protect the volume's encryption.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the volume.",
+                    "type": "string"
+                  },
+                  "perf_iops": {
+                    "description": "The maximum IO/s expected, according to the different options available in stock (`5000 | 15000`).\nPrecisely one of perf_iops can be set.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "requirements"
+                  },
+                  "project_id": {
+                    "description": "UUID of the project the volume belongs to.",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the volume.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "perf_iops",
+                  "project_id",
+                  "from_empty",
+                  "from_snapshot",
+                  "tags",
+                  "kms_key_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Volume"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a volume",
+        "tags": [
+          "Volume"
+        ]
+      }
+    },
+    "/block/v1/zones/{zone}/volumes/{volume_id}": {
+      "delete": {
+        "description": "You must specify the `volume_id` of the volume you want to delete. The volume must not be in the `in_use` status.",
+        "operationId": "DeleteVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the volume.",
+            "in": "path",
+            "name": "volume_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a detached volume",
+        "tags": [
+          "Volume"
+        ]
+      },
+      "get": {
+        "description": "Retrieve technical information about a specific volume. Details such as size, type, and status are returned in the response.",
+        "operationId": "GetVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the volume.",
+            "in": "path",
+            "name": "volume_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Volume"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a volume",
+        "tags": [
+          "Volume"
+        ]
+      },
+      "patch": {
+        "description": "Update the technical details of a volume, such as its name, tags, or its new size and `volume_type` (within the same Block Storage class).\nYou can only resize a volume to a larger size. It is currently not possible to change your Block Storage Class.",
+        "operationId": "UpdateVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the volume.",
+            "in": "path",
+            "name": "volume_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "When defined, is the new name of the volume.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "perf_iops": {
+                    "description": "The maximum IO/s expected, according to the different options available in stock (`5000 | 15000`).\nThe selected value must be available for the volume's current storage class.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "size": {
+                    "description": "Optional field for increasing the size of a volume (size must be equal or larger than the current one).\nSize in bytes of the volume, with a granularity of 1 GB (10^9 bytes). (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the volume.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "size",
+                  "tags",
+                  "perf_iops"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.block.v1.Volume"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a volume",
+        "tags": [
+          "Volume"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Block Storage volume types are determined by their storage class and their IOPS. There are two storage classes available: `bssd` and `sbs`. The IOPS can be chosen for volumes of the `sbs` storage class\n",
+      "name": "Volume Type"
+    },
+    {
+      "description": "A Block Storage volume is a logical storage drive on a network-connected storage system. It is exposed to Instances as if it were a physical disk, and can be attached and detached like a hard drive. Several Block volumes can be attached to one Instance at a time\n\nBlock volumes can be snapshotted, mounted or unmounted\n",
+      "name": "Volume"
+    },
+    {
+      "description": "A Block Storage snapshot is a read-only picture of a Block volume, taken at a specific time\nYou can then revert your data to the previous snapshot. You can also create a new read/write Block volume from a previous snapshot\n",
+      "name": "Snapshot"
+    }
+  ]
+}

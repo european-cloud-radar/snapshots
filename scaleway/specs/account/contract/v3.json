@@ -1,0 +1,533 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.account.v3.CheckContractSignatureResponse": {
+        "properties": {
+          "created": {
+            "description": "Whether a signature has been requested for this contract.",
+            "type": "boolean"
+          },
+          "validated": {
+            "description": "Whether the signature for this contract has been validated.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "created",
+          "validated"
+        ]
+      },
+      "scaleway.account.v3.Contract": {
+        "properties": {
+          "created_at": {
+            "description": "The creation date of the contract. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the contract. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "The name of the contract.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the contract.",
+            "pattern": "^srn://account\\.[^/]+/contracts/[^/]+$",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Contract.Type",
+            "description": "The type of the contract."
+          },
+          "updated_at": {
+            "description": "The last modification date of the contract. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "The version of the contract.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "type",
+          "name",
+          "version",
+          "created_at",
+          "updated_at",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.Contract.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "global",
+          "k8s",
+          "instance",
+          "container",
+          "baremetal",
+          "network",
+          "core",
+          "vps",
+          "storage",
+          "transactional_email"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "baremetal": "A contract specific to Baremetal products",
+            "container": "A contract specific to Container products",
+            "core": "A contract specific to Core products",
+            "global": "A global contract",
+            "instance": "A contract specific to the Instance product",
+            "k8s": "Deprecated. A contract specific to the Kubernetes product",
+            "network": "A contract specific to Network products",
+            "unknown_type": "Unknown type",
+            "vps": "A contract specific to VPS products"
+          }
+        }
+      },
+      "scaleway.account.v3.ContractSignature": {
+        "properties": {
+          "contract": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Contract",
+            "description": "The contract signed."
+          },
+          "created_at": {
+            "description": "The creation date of the contract signature. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "description": "The expiration date of the contract signature. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the contract signature. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "The Organization ID which signed the contract. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "signed_at": {
+            "description": "The signing date of the contract signature. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "organization_id",
+          "created_at",
+          "signed_at",
+          "expires_at",
+          "contract"
+        ]
+      },
+      "scaleway.account.v3.ListContractSignaturesRequest.OrderBy": {
+        "default": "signed_at_asc",
+        "enum": [
+          "signed_at_asc",
+          "signed_at_desc",
+          "expires_at_asc",
+          "expires_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "expires_at_asc": "Expiration date ascending",
+            "expires_at_desc": "Expiration date descending",
+            "name_asc": "Name ascending",
+            "name_desc": "Name descending",
+            "signed_at_asc": "Signing date ascending",
+            "signed_at_desc": "Signing date descending"
+          }
+        }
+      },
+      "scaleway.account.v3.ListContractSignaturesResponse": {
+        "properties": {
+          "contract_signatures": {
+            "description": "The paginated returned contract signatures.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.ContractSignature"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "The total number of contract signatures.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "contract_signatures"
+        ]
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      },
+      "scaleway.std.LanguageCode": {
+        "default": "unknown_language_code",
+        "enum": [
+          "unknown_language_code",
+          "en_US",
+          "fr_FR",
+          "de_DE"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "The Contract API allows you to manage contracts.",
+    "title": "Contract API",
+    "version": "v3"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/account/v3/contract-signatures": {
+      "get": {
+        "operationId": "ListContractSignatures",
+        "parameters": [
+          {
+            "description": "The page number for the returned contracts.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The maximum number of contracts per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "How the contracts are ordered in the response.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.account.v3.ListContractSignaturesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter on Organization ID. (UUID format)",
+            "in": "query",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ListContractSignaturesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List contract signatures for an Organization",
+        "tags": [
+          "Contract signatures"
+        ]
+      },
+      "post": {
+        "operationId": "CreateContractSignature",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "contract_name": {
+                    "description": "The name of the contract.",
+                    "type": "string"
+                  },
+                  "contract_type": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.Contract.Type",
+                    "description": "The type of the contract."
+                  },
+                  "organization_id": {
+                    "description": "ID of the Organization. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "validated": {
+                    "description": "Whether the contract is validated at creation.",
+                    "type": "boolean"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "contract_type",
+                  "contract_name",
+                  "validated",
+                  "organization_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ContractSignature"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a signature for your Organization for the latest version of the requested contract",
+        "tags": [
+          "Contract signatures"
+        ]
+      }
+    },
+    "/account/v3/contract-signatures/check": {
+      "post": {
+        "operationId": "CheckContractSignature",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "contract_name": {
+                    "description": "Filter on contract name.",
+                    "type": "string"
+                  },
+                  "contract_type": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.Contract.Type",
+                    "description": "Filter on contract type."
+                  },
+                  "organization_id": {
+                    "description": "ID of the Organization to check the contract signature for. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "contract_type",
+                  "contract_name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.CheckContractSignatureResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Check if a contract is signed for your Organization",
+        "tags": [
+          "Contract signatures"
+        ]
+      }
+    },
+    "/account/v3/contract-signatures/{contract_signature_id}/download": {
+      "get": {
+        "operationId": "DownloadContractSignature",
+        "parameters": [
+          {
+            "description": "The contract signature ID. (UUID format)",
+            "in": "path",
+            "name": "contract_signature_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The locale requested for the content of the contract.",
+            "in": "query",
+            "name": "locale",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.std.LanguageCode"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Download a contract content",
+        "tags": [
+          "Contract signatures"
+        ]
+      }
+    },
+    "/account/v3/contract-signatures/{contract_signature_id}/validate": {
+      "post": {
+        "operationId": "ValidateContractSignature",
+        "parameters": [
+          {
+            "description": "The contract linked to your Organization you want to sign. (UUID format)",
+            "in": "path",
+            "name": "contract_signature_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ContractSignature"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Sign a contract for your Organization",
+        "tags": [
+          "Contract signatures"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Methods to manage contract signatures.",
+      "name": "Contract signatures"
+    }
+  ]
+}

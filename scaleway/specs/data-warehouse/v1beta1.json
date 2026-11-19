@@ -1,0 +1,2046 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.datawarehouse.v1beta1.Database": {
+        "properties": {
+          "deployment_id": {
+            "description": "Identifier of the deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the database.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the deployment.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Size of the database. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "The SRN of the database.",
+            "pattern": "^srn://datawarehouse\\.[^/]+/regions/[^/]+/deployments/[^/]+/databases/[^/]+$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "size",
+          "deployment_id",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.Deployment": {
+        "properties": {
+          "cpu_max": {
+            "description": "Maximum CPU count for the deployment.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "cpu_min": {
+            "description": "Minimum CPU count for the deployment.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "Creation date of the deployment. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoints": {
+            "description": "List of endpoints associated with the deployment.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Endpoint"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "kms_key_id": {
+            "description": "ID of the Key Manager key encrypting the deployment data at rest. Empty if the deployment is not encrypted. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "move_factor": {
+            "description": "For the `tiered` storage policy, controls when data is moved from the hot volume (Block Storage) to the cold volume (Object Storage). Data is moved once free space on the hot volume drops below this fraction of its capacity. Value between 0 and 1 (default 0.1, i.e. data is moved when the hot volume is 90% full).",
+            "format": "double",
+            "type": "number"
+          },
+          "name": {
+            "description": "Name of the deployment.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "ram_per_cpu": {
+            "description": "RAM per CPU count for the deployment (in GB).",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "region": {
+            "description": "Region of the deployment.",
+            "type": "string"
+          },
+          "replica_count": {
+            "description": "Number of replicas for the deployment.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "shard_count": {
+            "description": "Number of shards for the deployment.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "The SRN of the deployment.",
+            "pattern": "^srn://datawarehouse\\.[^/]+/regions/[^/]+/deployments/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment.Status",
+            "description": "Status of the deployment."
+          },
+          "tags": {
+            "description": "List of tags applied to the deployment.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last modification date of the deployment. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "ClickHouse® version.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "organization_id",
+          "project_id",
+          "status",
+          "tags",
+          "created_at",
+          "updated_at",
+          "version",
+          "replica_count",
+          "shard_count",
+          "cpu_min",
+          "cpu_max",
+          "endpoints",
+          "ram_per_cpu",
+          "move_factor",
+          "kms_key_id",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.Deployment.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "creating",
+          "configuring",
+          "deleting",
+          "error",
+          "locked",
+          "locking",
+          "unlocking",
+          "deploying",
+          "stopping",
+          "starting",
+          "stopped"
+        ],
+        "type": "string"
+      },
+      "scaleway.datawarehouse.v1beta1.Endpoint": {
+        "properties": {
+          "dns_record": {
+            "description": "DNS record associated with the endpoint.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the endpoint. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "private_network": {
+            "description": "Private Network endpoint details.\nPrecisely one of private_network, public can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Public endpoint details.\nPrecisely one of private_network, public can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Endpoint.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "region": {
+            "description": "Region of the deployment.",
+            "type": "string"
+          },
+          "services": {
+            "description": "List of services associated with the endpoint.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Endpoint.Service"
+            },
+            "type": "array"
+          },
+          "srn": {
+            "description": "The SRN of the endpoint.",
+            "pattern": "^srn://datawarehouse\\.[^/]+/regions/[^/]+/endpoints/[^/]+$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "dns_record",
+          "services",
+          "private_network",
+          "public",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.Endpoint.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.datawarehouse.v1beta1.Endpoint.Service": {
+        "properties": {
+          "port": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Endpoint.Service.Protocol"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "protocol",
+          "port"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.Endpoint.Service.Protocol": {
+        "default": "unknown_protocol",
+        "enum": [
+          "unknown_protocol",
+          "tcp",
+          "https",
+          "mysql"
+        ],
+        "type": "string"
+      },
+      "scaleway.datawarehouse.v1beta1.EndpointSpec": {
+        "properties": {
+          "private_network": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.EndpointSpec.PrivateNetworkSummary"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.EndpointSpec.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "public",
+          "private_network"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.EndpointSpec.PrivateNetworkSummary": {
+        "properties": {
+          "private_network_id": {
+            "description": "UUID of the Private Network.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.EndpointSpec.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.datawarehouse.v1beta1.ListDatabasesRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc",
+          "size_asc",
+          "size_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.datawarehouse.v1beta1.ListDatabasesResponse": {
+        "properties": {
+          "databases": {
+            "description": "List of databases associated with the deployment.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Database"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of databases associated with the deployment.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "databases",
+          "total_count"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.ListDeploymentsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.datawarehouse.v1beta1.ListDeploymentsResponse": {
+        "properties": {
+          "deployments": {
+            "description": "List of all deployments available in an Organization or Project.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of deployments available in an Organization or Project.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "deployments",
+          "total_count"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.ListPresetsResponse": {
+        "properties": {
+          "presets": {
+            "description": "List of available presets.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Preset"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of presets available.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "presets",
+          "total_count"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.ListUsersRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.datawarehouse.v1beta1.ListUsersResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of users associated with the deployment.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "users": {
+            "description": "List of users associated with the deployment.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.User"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "users",
+          "total_count"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.ListVersionsResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of deployment version available.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "versions": {
+            "description": "Available deployment version.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Version"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "versions",
+          "total_count"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.NodePrivateNetworkDetails": {
+        "properties": {
+          "ip_address": {
+            "description": "Private static IP address of that node.",
+            "type": "string"
+          },
+          "node_name": {
+            "description": "Name  of the node.",
+            "type": "string"
+          },
+          "replica": {
+            "description": "The ClickHouse replica to which the node belongs to.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "shard": {
+            "description": "The ClickHouse shard to which the node belongs to.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_name",
+          "shard",
+          "replica",
+          "ip_address"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.Preset": {
+        "properties": {
+          "category": {
+            "description": "Category of the preset.",
+            "type": "string"
+          },
+          "cpu_max": {
+            "description": "Maximum CPU count for the preset.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "cpu_min": {
+            "description": "Minimum CPU count for the preset.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the preset.",
+            "type": "string"
+          },
+          "ram_per_cpu": {
+            "description": "RAM per CPU count for the preset (in GB).",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "replica_count": {
+            "description": "Number of replicas for the preset.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "shard_count": {
+            "description": "Number of shards for the preset.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "category",
+          "cpu_min",
+          "cpu_max",
+          "ram_per_cpu",
+          "replica_count",
+          "shard_count"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.PrivateNetworkDetails": {
+        "properties": {
+          "nodes": {
+            "description": "List of nodes belonging to this private network and their details.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.NodePrivateNetworkDetails"
+            },
+            "type": "array"
+          },
+          "private_network_id": {
+            "description": "UUID of the Private Network.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id",
+          "nodes"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.User": {
+        "properties": {
+          "deployment_id": {
+            "description": "Identifier of the deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_admin": {
+            "description": "Indicates if the user is an administrator.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the user.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the deployment.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the user.",
+            "pattern": "^srn://datawarehouse\\.[^/]+/regions/[^/]+/deployments/[^/]+/users/[^/]+$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "is_admin",
+          "deployment_id",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.datawarehouse.v1beta1.Version": {
+        "properties": {
+          "end_of_life_at": {
+            "description": "Date of End of Life. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "Deployment version.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "version",
+          "end_of_life_at"
+        ]
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Data Warehouse for ClickHouse® is a centralized repository to store large sets of structured data, to streamline analysis and reporting for data science and business intelligence.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/data-warehouse/concepts/) to find definitions of terms related to Data Warehouse for ClickHouse®.\n\n## Quickstart\n\n1. Configure your environment variables.\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the Data Warehouse API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_ZONE=\"<Scaleway default Availability Zone>\"\n    export SCW_DEFAULT_REGION=\"<Scaleway default region>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. **Create a deployment**: run the following command to create a deployment. You can customize the details in the payload to your needs, using the table below to help.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\n        \"cpu_max\": 1,\n        \"cpu_min\": 4,\n        \"name\": \"MyDeployment\",\n        \"password\": \"string\",\n        \"project_id\": $SCW_PROJECT_ID,\n      }' \\\n      \"https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments\"\n    ```\n\n3. **Get a list of your deployments**: run the following command to get a list of all the deployments in your account, with their details:\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments\"\n    ```\n\n4. **Delete your deployment**: run the following command to delete a deployment. Ensure that you replace `{resource-id}` in the URL with the ID of the deployment you want to delete.\n\n    ```bash\n    curl -X DELETE \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/datawarehouse/v1beta1/regions/fr-par/deployments/{resource-id}\"\n    ```\n\n<Message type=\"requirement\">\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Going further\n\nFor more help using Scaleway Data Warehouse for ClickHouse®, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/data-warehouse/)\n- The #data-warehouse-beta channel on our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "Data Warehouse API",
+    "version": "v1beta1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/datawarehouse/v1beta1/regions/{region}/deployments": {
+      "get": {
+        "description": "List all deployments in the specified region, for a given Scaleway Project. By default, the deployments returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as `tags` and `name`. For the `name` parameter, the value you provide will be checked against the whole name string to see if it includes the string you put in the parameter.",
+        "operationId": "ListDeployments",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "List deployments with a given tag.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Lists deployments that match a name pattern.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering deployment listings.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListDeploymentsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Organization ID the deployment belongs to. (UUID format)",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID the deployment belongs to. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListDeploymentsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List deployments",
+        "tags": [
+          "Deployments"
+        ]
+      },
+      "post": {
+        "description": "Create a new deployment.",
+        "operationId": "CreateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cpu_max": {
+                    "description": "Maximum CPU count for the deployment.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "cpu_min": {
+                    "description": "Minimum CPU count for the deployment.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "endpoints": {
+                    "description": "Endpoints to associate with the deployment.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.EndpointSpec"
+                    },
+                    "type": "array"
+                  },
+                  "kms_key_id": {
+                    "description": "ID of a Key Manager key of the Project, used to encrypt the deployment data at rest. The key must be enabled, with a symmetric encryption usage. Encryption can only be chosen at creation, it cannot be enabled, disabled or changed afterwards. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "move_factor": {
+                    "description": "For the `tiered` storage policy, controls when data is moved from the hot volume (Block Storage) to the cold volume (Object Storage). Data is moved once free space on the hot volume drops below this fraction of its capacity. Value between 0 and 1 (default 0.1, i.e. data is moved when the hot volume is 90% full).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "pattern": "^[A-Za-z0-9-_]+$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password for the initial user.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "The Project ID on which the deployment will be created.",
+                    "type": "string"
+                  },
+                  "ram_per_cpu": {
+                    "description": "RAM per CPU count for the deployment (in GB).",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "replica_count": {
+                    "description": "Number of replicas for the deployment.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "shard_count": {
+                    "description": "Number of shard for the deployment.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags to apply to the deployment.",
+                    "items": {
+                      "pattern": "^[0-9A-Za-z_\\-=]+$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "version": {
+                    "description": "ClickHouse® version to use for the deployment.",
+                    "pattern": "^v[0-9]+$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "version",
+                  "replica_count",
+                  "shard_count",
+                  "password",
+                  "cpu_min",
+                  "cpu_max",
+                  "endpoints",
+                  "ram_per_cpu",
+                  "move_factor",
+                  "kms_key_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}": {
+      "delete": {
+        "description": "Delete a given deployment, specified by the `region` and `deployment_id` parameters. Deleting a deployment is permanent, and cannot be undone. Upon deletion, all your data will be lost.",
+        "operationId": "DeleteDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment to delete.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      },
+      "get": {
+        "description": "Retrieve information about a given deployment, specified by the `region` and `deployment_id` parameters. Its full details, including name, status are returned in the response object.",
+        "operationId": "GetDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      },
+      "patch": {
+        "description": "Update the parameters of a deployment.",
+        "operationId": "UpdateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment to update.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cpu_max": {
+                    "description": "Maximum CPU count for the deployment.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "cpu_min": {
+                    "description": "Minimum CPU count for the deployment.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "move_factor": {
+                    "description": "For the `tiered` storage policy, controls when data is moved from the hot volume (Block Storage) to the cold volume (Object Storage). Data is moved once free space on the hot volume drops below this fraction of its capacity. Value between 0 and 1 (default 0.1, i.e. data is moved when the hot volume is 90% full).",
+                    "format": "double",
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "pattern": "^[A-Za-z0-9-_]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "replica_count": {
+                    "description": "Number of replicas for the deployment.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags of a deployment.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "cpu_min",
+                  "cpu_max",
+                  "replica_count",
+                  "move_factor"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/certificate": {
+      "get": {
+        "description": "Retrieve the TLS certificate associated with a deployment.",
+        "operationId": "GetDeploymentCertificate",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get deployment TLS certificate",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/databases": {
+      "get": {
+        "operationId": "ListDatabases",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the database to filter by.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-z][a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering database listings.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListDatabasesRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListDatabasesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List databases within a deployment",
+        "tags": [
+          "Database Management"
+        ]
+      },
+      "post": {
+        "operationId": "CreateDatabase",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the database.",
+                    "pattern": "^[a-z][a-zA-Z0-9_\\-]*$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Database"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new database within a deployment",
+        "tags": [
+          "Database Management"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/databases/{name}": {
+      "delete": {
+        "operationId": "DeleteDatabase",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the database to delete.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z][a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a database from a deployment",
+        "tags": [
+          "Database Management"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/start": {
+      "post": {
+        "description": "Start a stopped deployment.",
+        "operationId": "StartDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Start a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/stop": {
+      "post": {
+        "description": "Stop a running deployment.",
+        "operationId": "StopDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Stop a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/users": {
+      "get": {
+        "operationId": "ListUsers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the user to filter by.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering user listings.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListUsersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListUsersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List users associated with a deployment",
+        "tags": [
+          "User Management"
+        ]
+      },
+      "post": {
+        "operationId": "CreateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "is_admin": {
+                    "description": "Indicates if the user is an administrator.",
+                    "type": "boolean"
+                  },
+                  "name": {
+                    "description": "Name of the user.",
+                    "pattern": "^[a-z][a-zA-Z0-9_\\-]*$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password for the user.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "password",
+                  "is_admin"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new user for a deployment",
+        "tags": [
+          "User Management"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/deployments/{deployment_id}/users/{name}": {
+      "delete": {
+        "operationId": "DeleteUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the user to delete.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z][a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a user from a deployment",
+        "tags": [
+          "User Management"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the user.",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z][a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "is_admin": {
+                    "description": "Updates the user administrator permissions.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "password": {
+                    "description": "New password for the user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password",
+                  "is_admin"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing user for a deployment",
+        "tags": [
+          "User Management"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/endpoints": {
+      "post": {
+        "operationId": "CreateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "deployment_id": {
+                    "description": "UUID of the deployment.",
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.EndpointSpec",
+                    "description": "Endpoint specification."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "deployment_id",
+                  "endpoint"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new endpoint for a deployment",
+        "tags": [
+          "Endpoint Management"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/endpoints/{endpoint_id}": {
+      "delete": {
+        "operationId": "DeleteEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Endpoint to delete.",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an endpoint from a deployment",
+        "tags": [
+          "Endpoint Management"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/presets": {
+      "get": {
+        "operationId": "ListPresets",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListPresetsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available presets",
+        "tags": [
+          "Presets"
+        ]
+      }
+    },
+    "/datawarehouse/v1beta1/regions/{region}/versions": {
+      "get": {
+        "operationId": "ListVersions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "pattern": "^v[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.datawarehouse.v1beta1.ListVersionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available ClickHouse® versions",
+        "tags": [
+          "Deployment Versions"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A deployment is composed of one or multiple replicas.\n",
+      "name": "Deployments"
+    },
+    {
+      "description": "Data Warehouse preset to help you choose the best configuration.\n",
+      "name": "Presets"
+    },
+    {
+      "description": "ClickHouse® versions powering your deployment.\n",
+      "name": "Deployment Versions"
+    },
+    {
+      "description": "Manage users associated with a deployment.\n",
+      "name": "User Management"
+    },
+    {
+      "description": "Manage databases within a deployment.\n",
+      "name": "Database Management"
+    },
+    {
+      "description": "Manage endpoints associated with a deployment.\n",
+      "name": "Endpoint Management"
+    }
+  ]
+}

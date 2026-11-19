@@ -1,0 +1,284 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.marketplace.v2.FullImage": {
+        "properties": {
+          "categories": {
+            "description": "List of categories this image belongs to.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "created_at": {
+            "description": "Creation date of this image. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Text description of this image.",
+            "type": "string"
+          },
+          "id": {
+            "description": "UUID of this image. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "label": {
+            "description": "Label of this image.\nTypically an identifier for a distribution (ex. \"ubuntu_focal\").",
+            "type": "string"
+          },
+          "local_images": {
+            "description": "List of this image's local images.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.marketplace.v2.FullImage.LocalImage"
+            },
+            "type": "array"
+          },
+          "logo": {
+            "description": "URL of this image's logo.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the image.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Date of the last modification of this image. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "valid_until": {
+            "description": "Expiration date of this image. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "description",
+          "logo",
+          "categories",
+          "created_at",
+          "updated_at",
+          "valid_until",
+          "label",
+          "local_images"
+        ]
+      },
+      "scaleway.marketplace.v2.FullImage.LocalImage": {
+        "properties": {
+          "arch": {
+            "description": "Supported architecture for this local image.",
+            "type": "string"
+          },
+          "compatible_commercial_types": {
+            "description": "List of all commercial types that are compatible with this local image.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "UUID of this local image.\nVersion you will typically use to define an image in an API call. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.marketplace.v2.FullImage.LocalImage.Type",
+            "description": "The type of the image."
+          },
+          "zone": {
+            "description": "Availability Zone where this local image is available.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "compatible_commercial_types",
+          "arch",
+          "zone",
+          "type"
+        ]
+      },
+      "scaleway.marketplace.v2.FullImage.LocalImage.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "instance_local",
+          "instance_sbs",
+          "instance_local_snapshot",
+          "instance_sbs_snapshot"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "instance_local": "An image type that can be used to create volumes which are managed via the Instance API.",
+            "instance_local_snapshot": "An image referencing a public Local Storage snapshot.",
+            "instance_sbs": "An image type that can be used to create volumes which are managed via the Scaleway Block Storage (SBS) API.",
+            "instance_sbs_snapshot": "An image referencing a public Scaleway Block Storage (SBS) snapshot.",
+            "unknown_type": "Unspecified image type"
+          }
+        }
+      },
+      "scaleway.marketplace.v2.ListFullImagesRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc",
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.marketplace.v2.ListFullImagesResponse": {
+        "properties": {
+          "images": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.marketplace.v2.FullImage"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "images",
+          "total_count"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "Marketplace API",
+    "version": "v2"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/marketplace/v2/full-images": {
+      "get": {
+        "operationId": "ListFullImages",
+        "parameters": [
+          {
+            "description": "A positive integer to choose the page to display.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "A positive integer lower or equal to 100 to select the number of items to display.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Ordering to use.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.marketplace.v2.ListFullImagesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Choose for which machine architecture to return images.",
+            "in": "query",
+            "name": "arch",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Choose the category of images to get.",
+            "in": "query",
+            "name": "category",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Choose to include end-of-life images.",
+            "in": "query",
+            "name": "include_eol",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Filter images to only include those with local images in the specified zone.",
+            "in": "query",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter images to only include those compatible with a specific commercial type.",
+            "in": "query",
+            "name": "commercial_type",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.marketplace.v2.ListFullImagesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List marketplace images"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ]
+}

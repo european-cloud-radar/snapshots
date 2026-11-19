@@ -1,0 +1,1139 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.ipam.v1.CustomResource": {
+        "properties": {
+          "mac_address": {
+            "description": "MAC address of the custom resource.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the custom resource.\nWhen the resource is in a Private Network, a DNS record is available to resolve the resource name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "mac_address",
+          "name"
+        ]
+      },
+      "scaleway.ipam.v1.IP": {
+        "properties": {
+          "address": {
+            "description": "IPv4 or IPv6 address in CIDR notation. (IP network)",
+            "example": "1.2.3.4/32",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Date the IP was reserved. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "IP ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_ipv6": {
+            "description": "Defines whether the IP is an IPv6 (false = IPv4).",
+            "type": "boolean"
+          },
+          "project_id": {
+            "description": "Scaleway Project the IP belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the IP.",
+            "type": "string"
+          },
+          "resource": {
+            "$ref": "#/components/schemas/scaleway.ipam.v1.Resource",
+            "description": "Resource which the IP is attached to."
+          },
+          "reverses": {
+            "description": "Array of reverses associated with the IP.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.ipam.v1.Reverse"
+            },
+            "type": "array"
+          },
+          "source": {
+            "$ref": "#/components/schemas/scaleway.ipam.v1.Source",
+            "description": "Source pool where the IP was reserved in."
+          },
+          "srn": {
+            "description": "The SRN of the IP.",
+            "pattern": "^(srn://ipam\\.[^/]+/zones/[^/]+/ips/[^/]+|srn://ipam\\.[^/]+/regions/[^/]+/ips/[^/]+)$",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Tags for the IP.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Date the IP was last modified. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Zone of the IP, if zonal.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "address",
+          "project_id",
+          "is_ipv6",
+          "created_at",
+          "updated_at",
+          "source",
+          "resource",
+          "tags",
+          "reverses",
+          "region",
+          "zone"
+        ]
+      },
+      "scaleway.ipam.v1.ListIPsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc",
+          "attached_at_desc",
+          "attached_at_asc",
+          "ip_address_desc",
+          "ip_address_asc",
+          "mac_address_desc",
+          "mac_address_asc"
+        ],
+        "type": "string"
+      },
+      "scaleway.ipam.v1.ListIPsResponse": {
+        "properties": {
+          "ips": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "ips"
+        ]
+      },
+      "scaleway.ipam.v1.Resource": {
+        "properties": {
+          "id": {
+            "description": "ID of the resource the IP is attached to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "mac_address": {
+            "description": "MAC of the resource the IP is attached to.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the resource the IP is attached to.\nWhen the IP is in a Private Network, then a DNS record is available to resolve the resource name to this IP.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.ipam.v1.Resource.Type",
+            "description": "Type of resource the IP is attached to."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "id",
+          "mac_address",
+          "name"
+        ]
+      },
+      "scaleway.ipam.v1.Resource.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "custom",
+          "instance_server",
+          "instance_ip",
+          "instance_private_nic",
+          "lb_server",
+          "lb_ip",
+          "fip_ip",
+          "vpc_gateway",
+          "vpc_gateway_network",
+          "k8s_node",
+          "k8s_cluster",
+          "rdb_instance",
+          "redis_cluster",
+          "baremetal_server",
+          "baremetal_private_nic",
+          "llm_deployment",
+          "mgdb_instance",
+          "apple_silicon_server",
+          "apple_silicon_private_nic",
+          "serverless_container",
+          "serverless_function",
+          "serverless_job",
+          "vpn_gateway",
+          "ddl_datalab",
+          "kafka_cluster",
+          "bgp_endpoint",
+          "scbl_sedb_cluster",
+          "dtwh_deployment",
+          "sedb_cluster",
+          "msgq_cluster",
+          "edge_vpc_endpoint",
+          "dviz_cluster",
+          "nats_cluster"
+        ],
+        "type": "string"
+      },
+      "scaleway.ipam.v1.Reverse": {
+        "properties": {
+          "address": {
+            "description": "IP corresponding to the hostname. (IP address)",
+            "example": "1.2.3.4",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hostname": {
+            "description": "Reverse domain name.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "hostname",
+          "address"
+        ]
+      },
+      "scaleway.ipam.v1.Source": {
+        "properties": {
+          "private_network_id": {
+            "description": "Private Network the IP lives in if the IP is a private IP.\nThis source is specific.\nPrecisely one of zonal, private_network_id, subnet_id, vpc_id, regional can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "source"
+          },
+          "regional": {
+            "description": "Defines whether the IP is a public regional IP.\nThis source is global.\nPrecisely one of zonal, private_network_id, subnet_id, vpc_id, regional can be set.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-one-of": "source"
+          },
+          "subnet_id": {
+            "description": "Private Network subnet the IP lives in if the IP is a private IP in a Private Network.\nThis source is specific.\nPrecisely one of zonal, private_network_id, subnet_id, vpc_id, regional can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "source"
+          },
+          "vpc_id": {
+            "description": "Precisely one of zonal, private_network_id, subnet_id, vpc_id, regional can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "source"
+          },
+          "zonal": {
+            "description": "Zone the IP lives in if the IP is a public zoned IP.\nThis source is global.\nPrecisely one of zonal, private_network_id, subnet_id, vpc_id, regional can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "source"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "zonal",
+          "private_network_id",
+          "subnet_id",
+          "vpc_id",
+          "regional"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "IPAM is an **IP** **A**ddress **M**anagement tool for Scaleway's ecosystem.\n\nIt acts as a single source of truth for the IP addresses of Scaleway resources. You can use the IPAM API to list public IP addresses for products such as Instances, Databases and Load Balancer which are already using [IP mobility](https://www.scaleway.com/en/blog/ip-mobility-removing-nat/). More products will be integrated in the future.\n\nScaleway's IPAM also powers the addressing of resources of all resources in a VPC, simplifying management of IP allocations, conflicts and lifecycle. Private Networks' DHCP server hands out the static private IP addresses assigned by IPAM to resources attached to Private Networks.\n\nIPAM allows you to reserve IPs, to ensure they won't be allocated to some other resource. You can use these reserved IPs directly on custom environments (e.g. VMs on an Elastic Metal server). In the future, you will be also be able to specify a reserved IP to use when attaching a resource to a Private Network. In the meantime, when you attach a resource to a Private Network, its IP address is assigned by IPAM and then automatically attached by the product/resource.\n\nIPAM gives you a number of guarantees about IPs:\n\n- once reserved, the IP will never change\n- once attached to a resource, no other resource will be able to use the IP, ensuring unicity\n- once attached to a resource, the IP cannot be released unless detached from the resource\n\n## Concepts\n\n### Resource\n\nAn IPAM IP can be attached to a resource, which is identified by its type (e.g. an Instance Private NIC) and its UUID. Once attached, most operations on the IP are not available anymore: it must first be detached.\n\nOnce an IP is attached to a resource, it is not possible anymore to:\n\n- release the IP\n- detach the IP (without detaching the resource from the Private Network first)\n\nWhen an IP is attached to a resource, only the product managing the resource can detach the IP, by detaching the resource from the Private Network. This ensures that IPs cannot be reused and avoid mistakes.\n\n### Source\n\nAn IP can be reserved in several different sources, which can be understood as distinct pools of available IP.\n\nSources can be either **global** like the `zonal` source which is shared across all users, or **specific**, like the `private_network` source, that is identified by the Private Network ID, and will hand out IPs from a specific Private Network.\n\n## Quickstart\n\n**Requirements**:\n\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n\n1. Configure your environment variables.\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the IPAM API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_REGION=\"<Scaleway default Region>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    export SCW_PRIVATE_NETWORK_ID=\"<Scaleway Private Network ID>\"\n    ```\n\n2. Create an IP: run the following command to create an IP in a specified Private Network. You can customize the tags as you wish. The IP will not be attached to any resource.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/ipam/v1/regions/$SCW_DEFAULT_REGION/ips\" \\\n      --json '{\n        \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n        \"source\": {\"private_network_id\": \"'\"$SCW_PRIVATE_NETWORK_ID\"'\"},\n        \"tags\": [\"test\", \"another tag\"]\n      }'\n    ```\n\n3. **Get a list of your IPs**: run the following command to get a list of all the IPs in your account, with their details:\n\n    ```bash\n    curl -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/ipam/v1/regions/$SCW_DEFAULT_REGION/ips\"\n    ```\n\n4. **Get a list of your IPs in a Private Network**: run the following command to get a list of all the IPs in a Private Network, with their details:\n\n    ```bash\n    curl -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/ipam/v1/regions/$SCW_DEFAULT_REGION/ips?private_network_id=$SCW_PRIVATE_NETWORK_ID\"\n    ```\n\n5. **Release an IP**: run the following command to delete an IP, if it is not attached to a resource. Ensure that you replace `<IP-ID>` in the URL with the ID of the IP you want to release.\n\n    ```bash\n    curl -X DELETE \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/ipam/v1/regions/$SCW_DEFAULT_REGION/ips/<IP-ID>\"\n    ```\n\n<Message type=\"requirement\">\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Technical limitations\n\nScaleway's IPAM is a new tool. Not all Scaleway products are currently integrated in terms of public IP addressing, and not all functionalities are currently publicly available for the management of private IPs in a VPC (for example, not all products support specifying a reserved IP when attaching a resource to a Private Network). More features and functionalities will be added in due course. In the meantime, [read our blog post](https://www.scaleway.com/en/blog/ip-mobility-removing-nat/) to find out more about how we are tackling technical debt with IP mobility.\n\n## Going further\n\nFor more help using Scaleway IPAM and network products, check out the following resources:\n\n- Our [VPC documentation](https://www.scaleway.com/en/docs/vpc)\n- The #virtual-private-cloud channel on our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "IPAM API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/ipam/v1/regions/{region}/ip-sets/release": {
+      "post": {
+        "operationId": "ReleaseIPSet",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ip_ids": {
+                    "description": "(UUID format)",
+                    "example": [
+                      "6170692e-7363-616c-6577-61792e636f6d"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "ip_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/ipam/v1/regions/{region}/ips": {
+      "get": {
+        "description": "List existing IPs in the specified region using various filters. For example, you can filter for IPs within a specified Private Network, or for public IPs within a specified Project. By default, the IPs returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field.",
+        "operationId": "ListIPs",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order of the returned IPs.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.ipam.v1.ListIPsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of IPs to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Project ID to filter for. Only IPs belonging to this Project will be returned. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "VPC ID to filter for.\nOnly IPs owned by resources in this VPC will be returned.",
+            "in": "query",
+            "name": "vpc_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Defines whether to filter only for IPs which are attached to a resource.",
+            "in": "query",
+            "name": "attached",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Attached resource name to filter for, only IPs attached to a resource with this string within their name will be returned.",
+            "in": "query",
+            "name": "resource_name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Resource ID to filter for. Only IPs attached to this resource will be returned. (UUID format)",
+            "in": "query",
+            "name": "resource_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Resource IDs to filter for. Only IPs attached to at least one of these resources will be returned.",
+            "in": "query",
+            "name": "resource_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Resource type to filter for. Only IPs attached to this type of resource will be returned.",
+            "in": "query",
+            "name": "resource_type",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.ipam.v1.Resource.Type"
+            }
+          },
+          {
+            "description": "Resource types to filter for. Only IPs attached to these types of resources will be returned.",
+            "in": "query",
+            "name": "resource_types",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.ipam.v1.Resource.Type"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "MAC address to filter for. Only IPs attached to a resource with this MAC address will be returned.",
+            "in": "query",
+            "name": "mac_address",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Tags to filter for, only IPs with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Organization ID to filter for. Only IPs belonging to this Organization will be returned. (UUID format)",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Defines whether to filter only for IPv4s or IPv6s.",
+            "in": "query",
+            "name": "is_ipv6",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "IP IDs to filter for. Only IPs with these UUIDs will be returned.",
+            "in": "query",
+            "name": "ip_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Zone to filter for. Only IPs that are zonal, and in this zone, will be returned.\nPrecisely one of zonal, regional, private_network_id, subnet_id, source_vpc_id can be set.",
+            "in": "query",
+            "name": "zonal",
+            "schema": {
+              "type": "string",
+              "x-one-of": "source"
+            }
+          },
+          {
+            "description": "Filter on regional IPs only.\nPrecisely one of zonal, regional, private_network_id, subnet_id, source_vpc_id can be set.",
+            "in": "query",
+            "name": "regional",
+            "schema": {
+              "type": "boolean",
+              "x-one-of": "source"
+            }
+          },
+          {
+            "description": "Private Network to filter for.\nOnly IPs that are private, and in this Private Network, will be returned.\nPrecisely one of zonal, regional, private_network_id, subnet_id, source_vpc_id can be set.",
+            "in": "query",
+            "name": "private_network_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "source"
+            }
+          },
+          {
+            "description": "Subnet ID to filter for.\nOnly IPs inside this exact subnet will be returned.\nPrecisely one of zonal, regional, private_network_id, subnet_id, source_vpc_id can be set.",
+            "in": "query",
+            "name": "subnet_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "source"
+            }
+          },
+          {
+            "description": "Precisely one of zonal, regional, private_network_id, subnet_id, source_vpc_id can be set.",
+            "in": "query",
+            "name": "source_vpc_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "source"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.ListIPsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List existing IPs",
+        "tags": [
+          "IPs"
+        ]
+      },
+      "post": {
+        "description": "Reserve a new IP from the specified source. Currently IPs can only be reserved from a Private Network.",
+        "operationId": "BookIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "address": {
+                    "description": "Request this specific IP address in the specified source pool.\nThe requested address should not include the subnet mask (/suffix). Note that only the Private Network source allows you to pick a specific IP. If the requested IP is already reserved, then the call will fail. (IP address)",
+                    "example": "1.2.3.4",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "is_ipv6": {
+                    "description": "Request an IPv6 instead of an IPv4.",
+                    "type": "boolean"
+                  },
+                  "project_id": {
+                    "description": "Scaleway Project in which to create the IP.\nWhen creating an IP in a Private Network, the Project must match the Private Network's Project. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "resource": {
+                    "$ref": "#/components/schemas/scaleway.ipam.v1.CustomResource",
+                    "description": "Custom resource to attach to the IP being reserved. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this for attaching IP addresses to standard Scaleway resources, as it will fail - instead, see the relevant product API for an equivalent method."
+                  },
+                  "source": {
+                    "$ref": "#/components/schemas/scaleway.ipam.v1.Source",
+                    "description": "Source in which to reserve the IP. Not all sources are available for reservation."
+                  },
+                  "tags": {
+                    "description": "Tags for the IP.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "project_id",
+                  "source"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "source",
+                  "is_ipv6",
+                  "address",
+                  "tags",
+                  "resource"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Reserve a new IP",
+        "tags": [
+          "IPs"
+        ]
+      }
+    },
+    "/ipam/v1/regions/{region}/ips/{ip_id}": {
+      "delete": {
+        "description": "Release an IP not currently attached to a resource, and returns it to the available IP pool.",
+        "operationId": "ReleaseIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "IP ID. (UUID format)",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Release an IP",
+        "tags": [
+          "IPs"
+        ]
+      },
+      "get": {
+        "description": "Retrieve details of an existing IP, specified by its IP ID.",
+        "operationId": "GetIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "IP ID. (UUID format)",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an IP",
+        "tags": [
+          "IPs"
+        ]
+      },
+      "patch": {
+        "description": "Update parameters including tags of the specified IP.",
+        "operationId": "UpdateIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "IP ID. (UUID format)",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "reverses": {
+                    "description": "Array of reverse domain names associated with an IP in the subnet of the current IP.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.ipam.v1.Reverse"
+                    },
+                    "type": "array"
+                  },
+                  "tags": {
+                    "description": "Tags for the IP.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "tags",
+                  "reverses"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an IP",
+        "tags": [
+          "IPs"
+        ]
+      }
+    },
+    "/ipam/v1/regions/{region}/ips/{ip_id}/attach": {
+      "post": {
+        "description": "Attach an existing reserved private IP from a Private Network subnet to a custom, named resource via its MAC address. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this method for attaching IP addresses to standard Scaleway resources as it will fail - see the relevant product API for an equivalent method.",
+        "operationId": "AttachIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "IP ID. (UUID format)",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "resource": {
+                    "$ref": "#/components/schemas/scaleway.ipam.v1.CustomResource",
+                    "description": "Custom resource to be attached to the IP."
+                  }
+                },
+                "required": [
+                  "resource"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "resource"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Attach private IP to custom resource",
+        "tags": [
+          "IPs"
+        ]
+      }
+    },
+    "/ipam/v1/regions/{region}/ips/{ip_id}/detach": {
+      "post": {
+        "description": "Detach a private IP from a custom resource. An example of a custom resource is a virtual machine hosted on an Elastic Metal server. Do not use this method for detaching IP addresses from standard Scaleway resources (e.g. Instances, Load Balancers) as it will fail - see the relevant product API for an equivalent method.",
+        "operationId": "DetachIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "IP ID. (UUID format)",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "resource": {
+                    "$ref": "#/components/schemas/scaleway.ipam.v1.CustomResource",
+                    "description": "Custom resource currently attached to the IP."
+                  }
+                },
+                "required": [
+                  "resource"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "resource"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Detach private IP from a custom resource",
+        "tags": [
+          "IPs"
+        ]
+      }
+    },
+    "/ipam/v1/regions/{region}/ips/{ip_id}/move": {
+      "post": {
+        "description": "Move an existing reserved private IP from one custom resource (e.g. a virtual machine hosted on an Elastic Metal server) to another custom resource. This will detach it from the first resource, and attach it to the second. Do not use this method for moving IP addresses between standard Scaleway resources (e.g. Instances, Load Balancers) as it will fail - see the relevant product API for an equivalent method.",
+        "operationId": "MoveIP",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "it-mil",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "IP ID. (UUID format)",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "from_resource": {
+                    "$ref": "#/components/schemas/scaleway.ipam.v1.CustomResource",
+                    "description": "Custom resource currently attached to the IP."
+                  },
+                  "to_resource": {
+                    "$ref": "#/components/schemas/scaleway.ipam.v1.CustomResource",
+                    "description": "Custom resource to be attached to the IP."
+                  }
+                },
+                "required": [
+                  "from_resource"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "from_resource",
+                  "to_resource"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.ipam.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Move private IP to a custom resource",
+        "tags": [
+          "IPs"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "An IP address is the building block for network communications in a\nVPC or on the public Internet.\n",
+      "name": "IPs"
+    }
+  ]
+}

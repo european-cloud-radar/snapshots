@@ -1,0 +1,1700 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.messageq.v1alpha1.Deployment": {
+        "properties": {
+          "created_at": {
+            "description": "Date the deployment was created. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoints": {
+            "description": "Exposed endpoints.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Endpoint"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the deployment.",
+            "type": "string"
+          },
+          "node_count": {
+            "description": "Number of nodes.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "node_type": {
+            "description": "Node type used.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Organization containing the deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the Project containing the deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the deployment.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the deployment.",
+            "pattern": "^srn://messageq\\.[^/]+/regions/[^/]+/deployments/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment.Status",
+            "description": "Status of the deployment."
+          },
+          "tags": {
+            "description": "Tags of the deployment.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Date the deployment was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "MessageQ version of the deployment.",
+            "type": "string"
+          },
+          "volume": {
+            "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Volume",
+            "description": "Volume type and size."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "organization_id",
+          "project_id",
+          "status",
+          "tags",
+          "node_count",
+          "node_type",
+          "volume",
+          "endpoints",
+          "created_at",
+          "updated_at",
+          "version",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.Deployment.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "creating",
+          "initializing",
+          "upgrading",
+          "deleting",
+          "error",
+          "locked",
+          "locking",
+          "unlocking"
+        ],
+        "type": "string"
+      },
+      "scaleway.messageq.v1alpha1.Endpoint": {
+        "properties": {
+          "dns_record": {
+            "deprecated": true,
+            "description": "DNS record for service access. Now deprecated. Use the `url` field from `services` field instead.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the endpoint. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "private_network": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Endpoint.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Endpoint.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "region": {
+            "description": "Region of the endpoint.",
+            "type": "string"
+          },
+          "services": {
+            "description": "List of available services, their ports and URLs.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Endpoint.Service"
+            },
+            "type": "array"
+          },
+          "srn": {
+            "description": "The SRN of the endpoint.",
+            "pattern": "^srn://messageq\\.[^/]+/regions/[^/]+/endpoints/[^/]+$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "dns_record",
+          "services",
+          "region",
+          "srn",
+          "public",
+          "private_network"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.Endpoint.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.Endpoint.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.messageq.v1alpha1.Endpoint.Service": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "port": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "port",
+          "url"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.EndpointSpec": {
+        "properties": {
+          "private_network": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.EndpointSpec.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.EndpointSpec.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "public",
+          "private_network"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.EndpointSpec.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.EndpointSpec.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.messageq.v1alpha1.ListDeploymentsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.messageq.v1alpha1.ListDeploymentsResponse": {
+        "properties": {
+          "deployments": {
+            "description": "List of deployments.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of deployments in result set.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "deployments",
+          "total_count"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.ListNodeTypesRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc",
+          "vcpus_asc",
+          "vcpus_desc",
+          "memory_asc",
+          "memory_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.messageq.v1alpha1.ListNodeTypesResponse": {
+        "properties": {
+          "node_types": {
+            "description": "List of node types compatible.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.NodeType"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of node types in result set.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_types",
+          "total_count"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.ListUsersRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.messageq.v1alpha1.ListUsersResponse": {
+        "properties": {
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.User"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "users",
+          "total_count"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.ListVersionsRequest.OrderBy": {
+        "default": "version_asc",
+        "enum": [
+          "version_asc",
+          "version_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.messageq.v1alpha1.ListVersionsResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Number of versions in result set.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "versions": {
+            "description": "List of versions.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Version"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "versions",
+          "total_count"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.NodeType": {
+        "properties": {
+          "available_volume_types": {
+            "description": "Available storage options for the node type.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.NodeType.VolumeType"
+            },
+            "type": "array"
+          },
+          "beta": {
+            "description": "Defines whether the node type is in beta.",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of the node type.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "Defines whether the node type is disabled.",
+            "type": "boolean"
+          },
+          "instance_range": {
+            "description": "Instance range associated with the node type offer.",
+            "type": "string"
+          },
+          "memory_bytes": {
+            "description": "Amount of memory available. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the node type.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the node type.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the node type.",
+            "pattern": "^srn://messageq\\.[^/]+/regions/[^/]+/node-types/[^/]+$",
+            "type": "string"
+          },
+          "stock_status": {
+            "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.NodeType.StockStatus",
+            "description": "Stock status for the node type."
+          },
+          "vcpus": {
+            "description": "Number of vCPUs available.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "stock_status",
+          "name",
+          "description",
+          "vcpus",
+          "memory_bytes",
+          "disabled",
+          "beta",
+          "instance_range",
+          "available_volume_types",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.NodeType.StockStatus": {
+        "default": "unknown_stock",
+        "enum": [
+          "unknown_stock",
+          "low_stock",
+          "out_of_stock",
+          "available"
+        ],
+        "type": "string"
+      },
+      "scaleway.messageq.v1alpha1.NodeType.VolumeType": {
+        "properties": {
+          "chunk_size_bytes": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_size_bytes": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "min_size_bytes": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Volume.Type"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "description",
+          "min_size_bytes",
+          "max_size_bytes",
+          "chunk_size_bytes"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.User": {
+        "properties": {
+          "deployment_id": {
+            "description": "ID of the deployment.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the user.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the user.",
+            "pattern": "^srn://messageq\\.[^/]+/regions/[^/]+/deployments/[^/]+/users/[^/]+$",
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the deployment user.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "username",
+          "deployment_id",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.Version": {
+        "properties": {
+          "beta": {
+            "description": "Defines whether the version is in beta.",
+            "type": "boolean"
+          },
+          "disabled": {
+            "description": "Defines whether the version is disabled.",
+            "type": "boolean"
+          },
+          "end_of_life": {
+            "description": "Date the version support ends. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "description": "Region of the version.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the version.",
+            "pattern": "^srn://messageq\\.[^/]+/regions/[^/]+/versions/[^/]+$",
+            "type": "string"
+          },
+          "version": {
+            "description": "MessageQ version.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "version",
+          "end_of_life",
+          "disabled",
+          "beta",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.Volume": {
+        "properties": {
+          "size_bytes": {
+            "description": "Size of the Volume. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Volume.Type",
+            "description": "Type of the Volume."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "size_bytes"
+        ]
+      },
+      "scaleway.messageq.v1alpha1.Volume.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "sbs_5k",
+          "sbs_15k"
+        ],
+        "type": "string"
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Cloud Essentials for RabbitMQ is Scaleway's product to provide a managed infrastructure for your RabbitMQ deployment.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/rabbitmq/concepts/) to find definitions of the different terms referring to key building blocks of RabbitMQ.\n\n## Quickstart\n\n1. **Create a deployment**: Run the following command to create a deployment of three nodes with 5 GB of storage per node and a public endpoint.\n\n```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\n        \"project_id\": $SCW_PROJECT_ID,\n        \"name\":\"deployment-1\",\n        \"tags\":[],\n        \"node_amount\":1,\n        \"node_type\":\"MESSAGEQ-DEDICATED2-2C-8G\",\n        \"user_name\":\"awesomeUser\",\n        \"password\":\"MyAwesomeSecureP@ssword1\",\n        \"volume\":{\n            \"type\":\"sbs_5k\",\n            \"size_bytes\":5000000000\n        },\n        \"endpoints\": [{\"public\": {}}],\n        \"version\":\"2.0\"\n        }' \\\n      \"https://api.scaleway.com/messageq/v1alpha1/regions/fr-par/deployments\"\n\n```\n\n2. **Get a list of your deployments**: Run the following command to get a list of all the clusters in your account, with their details:\n\n```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/messageq/v1alpha1/regions/fr-par/deployments\"\n```\n\n3. **Delete your deployment**: Run the following command to delete a cluster. Ensure that you replace `{resource-id}` in the URL with the ID of the cluster you want to delete.\n\n```bash\n    curl -X DELETE \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/messageq/v1alpha1/regions/fr-par/deployments/{resource-id}\"\n```\n\n## Technical information\n\n### Regions\n\nScaleway's infrastructure spans different [regions and Availability Zones](https://www.scaleway.com/en/docs/account/reference-content/products-availability/).\n\nCloud Essentials for RabbitMQ is currently available in the Paris region, which is represented by the following path parameter:\n\n- `fr-par`\n\n## Going further\n\nFor more information about Cloud Essentials for RabbitMQ, you can check out the following pages:\n\n- [Cloud Essentials for RabbitMQ documentation](https://www.scaleway.com/en/docs/rabbitmq/)\n- [Contact our Support team](https://console.scaleway.com/support/tickets).",
+    "title": "MessageQ API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/messageq/v1alpha1/regions/{region}/deployments": {
+      "get": {
+        "operationId": "ListDeployments",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID to filter for, only deployments from this Organization will be returned.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID to filter for, only deployments from this Project will be returned.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order for deployments in the response.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListDeploymentsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of deployments to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Tags to filter for, only deployments with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Deployment name to filter for, only deployments with this string within their name will be returned.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListDeploymentsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a list of MessageQ deployments",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      },
+      "post": {
+        "operationId": "CreateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "endpoints": {
+                    "description": "Endpoints to access the deployment.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.EndpointSpec"
+                    },
+                    "type": "array"
+                  },
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "node_count": {
+                    "description": "Number of nodes.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "node_type": {
+                    "description": "Node type to use.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password for the deployment user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "project_id": {
+                    "description": "Project ID in which to create the deployment.",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "Tags.",
+                    "items": {
+                      "pattern": "^[0-9A-Za-z_\\-=]+$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "user_name": {
+                    "description": "Username for the deployment user.",
+                    "pattern": "^[a-zA-Z0-9_$-]*$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "version": {
+                    "description": "The MessageQ version to use.",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": "string"
+                  },
+                  "volume": {
+                    "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Volume",
+                    "description": "Volume for storing data."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "node_count",
+                  "node_type",
+                  "user_name",
+                  "password",
+                  "volume",
+                  "endpoints",
+                  "version"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new MessageQ deployment",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/deployments/{deployment_id}": {
+      "delete": {
+        "operationId": "DeleteDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a MessageQ deployment",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      },
+      "get": {
+        "operationId": "GetDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a specific MessageQ deployment",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "New name for the deployment.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags to update.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a MessageQ deployment",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/deployments/{deployment_id}/certificate-authority": {
+      "get": {
+        "operationId": "DownloadDeploymentCertificateAuthority",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/deployments/{deployment_id}/upgrade": {
+      "post": {
+        "operationId": "UpgradeDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "node_count": {
+                    "description": "Target number of nodes.\nPrecisely one of node_count, volume_size_bytes can be set.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "upgrade_target"
+                  },
+                  "volume_size_bytes": {
+                    "description": "Target volume size. (in bytes)\nPrecisely one of node_count, volume_size_bytes can be set.",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "upgrade_target"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "node_count",
+                  "volume_size_bytes"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Upgrade a MessageQ deployment",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/deployments/{deployment_id}/users": {
+      "get": {
+        "operationId": "ListUsers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListUsersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListUsersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a list of deployment users",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      },
+      "post": {
+        "operationId": "CreateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "Password of the deployment user.",
+                    "type": "string"
+                  },
+                  "username": {
+                    "description": "Username of the deployment user.",
+                    "pattern": "^[a-zA-Z0-9_$-]*$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "username",
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new user",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/deployments/{deployment_id}/users/{username}": {
+      "delete": {
+        "operationId": "DeleteUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Username of the deployment user.",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_$-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing user",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Username of the deployment user.",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_$-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "Password of the deployment user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing user",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/endpoints": {
+      "post": {
+        "operationId": "CreateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "deployment_id": {
+                    "description": "ID of the deployment.",
+                    "type": "string"
+                  },
+                  "endpoint_spec": {
+                    "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.EndpointSpec",
+                    "description": "Specification of the endpoint you want to create."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "deployment_id",
+                  "endpoint_spec"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new endpoint for a deployment",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/endpoints/{endpoint_id}": {
+      "delete": {
+        "operationId": "DeleteEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the endpoint.",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing endpoint",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/node-types": {
+      "get": {
+        "operationId": "ListNodeTypes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order for versions in the response.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListNodeTypesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of node types to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListNodeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a list of available node types",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    },
+    "/messageq/v1alpha1/regions/{region}/versions": {
+      "get": {
+        "operationId": "ListVersions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order for versions in the response.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListVersionsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of versions to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Engine version to filter for, only versions with this version will be returned.",
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.messageq.v1alpha1.ListVersionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available MessageQ versions",
+        "tags": [
+          "Cloud Essentials for RabbitMQ"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Manage your RabbitMQ engine",
+      "name": "Cloud Essentials for RabbitMQ"
+    }
+  ]
+}

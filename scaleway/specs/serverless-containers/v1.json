@@ -1,0 +1,3585 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.containers.v1.Container": {
+        "properties": {
+          "args": {
+            "description": "Container arguments.\nArguments passed to the command specified in the \"command\" field. These override the default arguments from the container image, and behave like command-line parameters.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "command": {
+            "description": "Container command.\nCommand executed when the container starts. This overrides the default command defined in the container image. This is usually the main executable, or ENTRYPOINT script to run.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "created_at": {
+            "description": "Container creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "default_public_endpoint_enabled": {
+            "description": "Whether default public endpoint is enabled or not.",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Container description.",
+            "type": "string"
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "description": "Environment variables of the container.",
+            "properties": {
+              "<environment_variableKey>": {
+                "description": "Environment variables of the container.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "error_message": {
+            "description": "Container last error message.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "https_connections_only": {
+            "description": "If true, it will allow only HTTPS connections to access your container to prevent it from being triggered by insecure connections (HTTP).",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Container unique ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "image": {
+            "description": "Image reference (e.g. with sample image: \"rg.fr-par.scw.cloud/serverless-catalog/sample-website:latest\").",
+            "type": "string"
+          },
+          "liveness_probe": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe",
+            "description": "Defines how to check if the container is running and healthy.\nIf the liveness probe fails, the container will be marked as unhealthy, and won't receive traffic anymore.\nIt is performed periodically during the container's lifetime. The liveness probe is not executed until the startup probe (if defined) is successful.\n\nPossible check types:\n- http: Perform HTTP check on the container with the specified path.\n- tcp: Perform TCP check on the container."
+          },
+          "local_storage_limit_bytes": {
+            "description": "Local storage limit of the container (in bytes). (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "max_scale": {
+            "description": "Maximum number of instances to scale the container to.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "memory_limit_bytes": {
+            "description": "Memory limit of the container in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "min_scale": {
+            "description": "Minimum number of instances to scale the container to.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "mvcpu_limit": {
+            "description": "CPU limit of the container in mvCPU.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Container name.",
+            "type": "string"
+          },
+          "namespace_id": {
+            "description": "Unique ID of the namespace the container belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "port": {
+            "description": "Port the container listens on.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "privacy": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.Privacy",
+            "description": "Privacy policy of the container."
+          },
+          "private_endpoint": {
+            "description": "Private URL of the container.\nThis endpoint is accessible from the Private Network the container is connected to, as well as from other Private Networks within the same VPC.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "private_network_id": {
+            "description": "ID of the Private Network the container is connected to.\nWhen connected to a Private Network, the container can access other Scaleway resources in this Private Network. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "protocol": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.Protocol",
+            "description": "Protocol the container uses."
+          },
+          "public_endpoint": {
+            "description": "Public URL of the container.\nThis is the default endpoint generated by Scaleway to access the container from the Internet.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the container exists.",
+            "type": "string"
+          },
+          "sandbox": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.Sandbox",
+            "description": "Execution environment of the container."
+          },
+          "scaling_option": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.ScalingOption",
+            "description": "Parameter used to decide when to scale up or down."
+          },
+          "secret_environment_variables": {
+            "additionalProperties": true,
+            "description": "Secret environment variables of the container.",
+            "properties": {
+              "<secret_environment_variableKey>": {
+                "description": "Secret environment variables of the container.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "srn": {
+            "description": "Container SRN.",
+            "pattern": "^srn://containers\\.[^/]+/regions/[^/]+/containers/[^/]+$",
+            "type": "string"
+          },
+          "startup_probe": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe",
+            "description": "Defines how to check if the container has started successfully.\nIf the startup probe fails, the container will be restarted.\nThis check is useful for applications that might take a long time to start. It is only performed when the container is starting.\n\nPossible check types:\n- http: Perform HTTP check on the container with the specified path.\n- tcp: Perform TCP check on the container."
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Container.Status",
+            "description": "Container status."
+          },
+          "tags": {
+            "description": "Tags of the Serverless Container.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "timeout": {
+            "description": "Processing time limit for the container. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "Container last update date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "name",
+          "namespace_id",
+          "description",
+          "status",
+          "error_message",
+          "created_at",
+          "updated_at",
+          "environment_variables",
+          "secret_environment_variables",
+          "min_scale",
+          "max_scale",
+          "memory_limit_bytes",
+          "mvcpu_limit",
+          "local_storage_limit_bytes",
+          "timeout",
+          "privacy",
+          "image",
+          "protocol",
+          "port",
+          "https_connections_only",
+          "sandbox",
+          "scaling_option",
+          "liveness_probe",
+          "startup_probe",
+          "tags",
+          "private_network_id",
+          "command",
+          "args",
+          "public_endpoint",
+          "private_endpoint",
+          "default_public_endpoint_enabled",
+          "region"
+        ]
+      },
+      "scaleway.containers.v1.Container.Privacy": {
+        "default": "unknown_privacy",
+        "enum": [
+          "unknown_privacy",
+          "public",
+          "private"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "private": "Container is private, and can only be accessed by providing an authentication token (IAM or legacy JWTs)",
+            "public": "Container is public, and can be accessed without authentication",
+            "unknown_privacy": "Unknown privacy"
+          }
+        }
+      },
+      "scaleway.containers.v1.Container.Probe": {
+        "oneOf": [
+          {
+            "required": [
+              "tcp"
+            ]
+          },
+          {
+            "required": [
+              "http"
+            ]
+          }
+        ],
+        "properties": {
+          "failure_threshold": {
+            "description": "Number of consecutive failures before considering the container as unhealthy.\nUnhealthy containers do not receive traffic from incoming requests.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "http": {
+            "description": "Perform HTTP check on the container.\nThe check is successful if an HTTP request to the specified path returns a successful status code (e.g. 2XX or 3XX) within the specified timeout.\nOne of tcp, http is required.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe.HTTPProbe"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "probe"
+          },
+          "interval": {
+            "description": "Time interval between checks. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tcp": {
+            "description": "Perform TCP check on the container.\nThe check is successful if a TCP connection can be established with the container within the specified timeout.\nOne of tcp, http is required.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe.TCPProbe"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "probe"
+          },
+          "timeout": {
+            "description": "Duration before the check times out. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "failure_threshold",
+          "interval",
+          "timeout",
+          "tcp",
+          "http"
+        ]
+      },
+      "scaleway.containers.v1.Container.Probe.HTTPProbe": {
+        "properties": {
+          "path": {
+            "description": "HTTP path to perform the check on.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "path"
+        ]
+      },
+      "scaleway.containers.v1.Container.Probe.TCPProbe": {
+        "type": "object"
+      },
+      "scaleway.containers.v1.Container.Protocol": {
+        "default": "unknown_protocol",
+        "enum": [
+          "unknown_protocol",
+          "http1",
+          "h2c"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "h2c": "HTTP/2 protocol. Useful for gRPC applications. Requires that the container explicitly supports HTTP/2 (e.g. Nginx's `listen 80 http2` directive).",
+            "http1": "HTTP/1 protocol. Recommended for most use cases",
+            "unknown_protocol": "Unknown protocol"
+          }
+        }
+      },
+      "scaleway.containers.v1.Container.Sandbox": {
+        "default": "unknown_sandbox",
+        "enum": [
+          "unknown_sandbox",
+          "v1",
+          "v2"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "unknown_sandbox": "Unknown sandbox",
+            "v1": "Legacy sandbox with slower cold starts. Fully supports the Linux system call interface",
+            "v2": "Recommended sandbox with faster cold starts"
+          }
+        }
+      },
+      "scaleway.containers.v1.Container.ScalingOption": {
+        "oneOf": [
+          {
+            "required": [
+              "concurrent_requests_threshold"
+            ]
+          },
+          {
+            "required": [
+              "cpu_usage_threshold"
+            ]
+          },
+          {
+            "required": [
+              "memory_usage_threshold"
+            ]
+          }
+        ],
+        "properties": {
+          "concurrent_requests_threshold": {
+            "description": "Scale depending on the number of concurrent requests being processed per container instance. The threshold value is the number of concurrent requests above which the container will be scaled up.\nOne of concurrent_requests_threshold, cpu_usage_threshold, memory_usage_threshold is required.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-one-of": "scaling_rule"
+          },
+          "cpu_usage_threshold": {
+            "description": "Scale depending on the CPU usage of a container instance. The threshold value is the percentage of CPU usage above which the container will be scaled up.\nOne of concurrent_requests_threshold, cpu_usage_threshold, memory_usage_threshold is required.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-one-of": "scaling_rule"
+          },
+          "memory_usage_threshold": {
+            "description": "Scale depending on the memory usage of a container instance. The threshold value is the percentage of memory usage above which the container will be scaled up.\nOne of concurrent_requests_threshold, cpu_usage_threshold, memory_usage_threshold is required.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-one-of": "scaling_rule"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "concurrent_requests_threshold",
+          "cpu_usage_threshold",
+          "memory_usage_threshold"
+        ]
+      },
+      "scaleway.containers.v1.Container.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "updating",
+          "deleting",
+          "locking",
+          "ready",
+          "error",
+          "locked",
+          "creating",
+          "upgrading"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "Creating status. Resource is being created",
+            "deleting": "Deleting status",
+            "error": "Error status",
+            "locked": "Locked status. Resource cannot be modified",
+            "locking": "Locking status",
+            "ready": "Ready status",
+            "unknown_status": "Unknown status",
+            "updating": "Updating status. Resource is being redeployed to match the desired configuration",
+            "upgrading": "Upgrading status. Resource is being upgraded as part of a planned maintenance. No downtime is expected"
+          }
+        }
+      },
+      "scaleway.containers.v1.CreateTriggerRequest.CronConfig": {
+        "properties": {
+          "body": {
+            "description": "Body to send to the container when the trigger is invoked.",
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": true,
+            "description": "Additional headers to send to the container when the trigger is invoked.",
+            "properties": {
+              "<headerKey>": {
+                "description": "Additional headers to send to the container when the trigger is invoked.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "schedule": {
+            "description": "UNIX cron schedule to run job (e.g., \"* * * * *\").",
+            "type": "string"
+          },
+          "timezone": {
+            "description": "Timezone for the cron schedule, in tz database format (e.g., \"Europe/Paris\").",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schedule",
+          "timezone"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone",
+          "body",
+          "headers"
+        ]
+      },
+      "scaleway.containers.v1.CreateTriggerRequest.DestinationConfig": {
+        "properties": {
+          "http_method": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.CreateTriggerRequest.DestinationConfig.HttpMethod",
+            "description": "The HTTP method to use when sending the request (e.g., get, post, put, patch, delete). Must be specified as lowercase."
+          },
+          "http_path": {
+            "description": "The HTTP path to send the request to (e.g., \"/my-webhook-endpoint\").",
+            "type": "string"
+          }
+        },
+        "required": [
+          "http_path",
+          "http_method"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "http_path",
+          "http_method"
+        ]
+      },
+      "scaleway.containers.v1.CreateTriggerRequest.DestinationConfig.HttpMethod": {
+        "default": "unknown_http_method",
+        "enum": [
+          "unknown_http_method",
+          "get",
+          "post",
+          "put",
+          "patch",
+          "delete"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.CreateTriggerRequest.NATSConfig": {
+        "properties": {
+          "credentials_file_content": {
+            "description": "The content of the NATS credentials file.\nThe credentials from this file will be used to authenticate with the NATS server and subscribe to the specified subject.",
+            "type": "string"
+          },
+          "server_urls": {
+            "description": "The URLs of the NATS server (e.g., \"nats://nats.mnq.fr-par.scaleway.com:4222\").",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "subject": {
+            "description": "NATS subject to subscribe to (e.g., \"my-subject\").",
+            "pattern": "^[^\\s]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "server_urls",
+          "subject",
+          "credentials_file_content"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "server_urls",
+          "subject",
+          "credentials_file_content"
+        ]
+      },
+      "scaleway.containers.v1.CreateTriggerRequest.SQSConfig": {
+        "properties": {
+          "access_key_id": {
+            "description": "The access key for accessing the SQS queue.",
+            "type": "string"
+          },
+          "endpoint": {
+            "description": "Endpoint URL to use to access SQS (e.g., \"https://sqs.mnq.fr-par.scaleway.com\").",
+            "type": "string"
+          },
+          "queue_url": {
+            "description": "The URL of the SQS queue to monitor for messages.",
+            "type": "string"
+          },
+          "region": {
+            "description": "The region where the SQS queue is hosted (e.g., \"fr-par\", \"nl-ams\").",
+            "type": "string"
+          },
+          "secret_access_key": {
+            "description": "The secret key for accessing the SQS queue.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "region",
+          "endpoint",
+          "access_key_id",
+          "secret_access_key",
+          "queue_url"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "region",
+          "endpoint",
+          "access_key_id",
+          "secret_access_key",
+          "queue_url"
+        ]
+      },
+      "scaleway.containers.v1.Domain": {
+        "properties": {
+          "container_id": {
+            "description": "Unique ID of the container the domain is assigned to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Domain creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error_message": {
+            "description": "Domain last error message.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hostname": {
+            "description": "Domain assigned to the container.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Domain unique ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the domain exists.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "Domain SRN.",
+            "pattern": "^srn://containers\\.[^/]+/regions/[^/]+/domains/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Domain.Status",
+            "description": "Domain status."
+          },
+          "tags": {
+            "description": "A list of arbitrary tags associated with the domain.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Domain last update date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "container_id",
+          "hostname",
+          "status",
+          "error_message",
+          "created_at",
+          "updated_at",
+          "tags",
+          "region"
+        ]
+      },
+      "scaleway.containers.v1.Domain.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "updating",
+          "deleting",
+          "ready",
+          "error",
+          "locked",
+          "locking",
+          "upgrading"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "Creating status. Resource is being created",
+            "deleting": "Deleting status",
+            "error": "Error status",
+            "locked": "Locked status. Resource cannot be modified",
+            "locking": "Locking status",
+            "ready": "Ready status",
+            "unknown_status": "Unknown status",
+            "updating": "Updating status. Resource is being redeployed to match the desired configuration",
+            "upgrading": "Upgrading status. Resource is being upgraded as part of a planned maintenance. No downtime is expected"
+          }
+        }
+      },
+      "scaleway.containers.v1.ListContainersRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.ListContainersResponse": {
+        "properties": {
+          "containers": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.Container"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "containers",
+          "total_count"
+        ]
+      },
+      "scaleway.containers.v1.ListDomainsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "hostname_asc",
+          "hostname_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.ListDomainsResponse": {
+        "properties": {
+          "domains": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.Domain"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "domains",
+          "total_count"
+        ]
+      },
+      "scaleway.containers.v1.ListNamespacesRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.ListNamespacesResponse": {
+        "properties": {
+          "namespaces": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.Namespace"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "namespaces",
+          "total_count"
+        ]
+      },
+      "scaleway.containers.v1.ListTriggersRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.ListTriggersResponse": {
+        "properties": {
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          },
+          "triggers": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.Trigger"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "triggers",
+          "total_count"
+        ]
+      },
+      "scaleway.containers.v1.Namespace": {
+        "properties": {
+          "created_at": {
+            "description": "Namespace creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Namespace description.",
+            "type": "string"
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "description": "Namespace environment variables.",
+            "properties": {
+              "<environment_variableKey>": {
+                "description": "Namespace environment variables.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "error_message": {
+            "description": "Namespace last error message.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Namespace unique ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Namespace name.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Unique ID of the Organization the namespace belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Unique ID of the Project the namespace belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the namespace will be created.",
+            "type": "string"
+          },
+          "secret_environment_variables": {
+            "additionalProperties": true,
+            "description": "Namespace secret environment variables.",
+            "properties": {
+              "<secret_environment_variableKey>": {
+                "description": "Namespace secret environment variables.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "srn": {
+            "description": "Namespace SRN.",
+            "pattern": "^srn://containers\\.[^/]+/regions/[^/]+/namespaces/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Namespace.Status",
+            "description": "Namespace status."
+          },
+          "tags": {
+            "description": "A list of arbitrary tags associated with the namespace.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Namespace last update date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "name",
+          "organization_id",
+          "project_id",
+          "description",
+          "status",
+          "error_message",
+          "environment_variables",
+          "secret_environment_variables",
+          "tags",
+          "created_at",
+          "updated_at",
+          "region"
+        ]
+      },
+      "scaleway.containers.v1.Namespace.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "updating",
+          "deleting",
+          "locking",
+          "ready",
+          "error",
+          "locked",
+          "creating",
+          "upgrading"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "Creating status. Resource is being created",
+            "deleting": "Deleting status",
+            "error": "Error status",
+            "locked": "Locked status. Resource cannot be modified",
+            "locking": "Locking status",
+            "ready": "Ready status",
+            "unknown_status": "Unknown status",
+            "updating": "Updating status. Resource is being redeployed to match the desired configuration",
+            "upgrading": "Upgrading status. Resource is being upgraded as part of a planned maintenance. No downtime is expected"
+          }
+        }
+      },
+      "scaleway.containers.v1.Trigger": {
+        "properties": {
+          "container_id": {
+            "description": "ID of the container to trigger. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Trigger creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cron_config": {
+            "description": "Configuration for a cron source.\nPrecisely one of cron_config, sqs_config, nats_config can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.CronConfig"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "source_config"
+          },
+          "description": {
+            "description": "Description of the trigger.",
+            "type": "string"
+          },
+          "destination_config": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.DestinationConfig",
+            "description": "Configuration of the destination to trigger."
+          },
+          "error_message": {
+            "description": "Trigger last error message.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Trigger unique ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the trigger.",
+            "type": "string"
+          },
+          "nats_config": {
+            "description": "Configuration for a NATS source.\nPrecisely one of cron_config, sqs_config, nats_config can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.NATSConfig"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "source_config"
+          },
+          "region": {
+            "description": "Region in which the trigger exists.",
+            "type": "string"
+          },
+          "source_type": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.SourceType",
+            "description": "Type of source that will trigger the container."
+          },
+          "sqs_config": {
+            "description": "Configuration for an SQS queue source.\nPrecisely one of cron_config, sqs_config, nats_config can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.SQSConfig"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "source_config"
+          },
+          "srn": {
+            "description": "Trigger SRN.",
+            "pattern": "^srn://containers\\.[^/]+/regions/[^/]+/triggers/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.Status",
+            "description": "Trigger status."
+          },
+          "tags": {
+            "description": "Tags of the trigger.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Trigger last update date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "name",
+          "description",
+          "tags",
+          "status",
+          "error_message",
+          "container_id",
+          "destination_config",
+          "source_type",
+          "cron_config",
+          "sqs_config",
+          "nats_config",
+          "created_at",
+          "updated_at",
+          "region"
+        ]
+      },
+      "scaleway.containers.v1.Trigger.CronConfig": {
+        "properties": {
+          "body": {
+            "description": "Body to send to the container when the trigger is invoked.",
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": true,
+            "description": "Additional headers to send to the container when the trigger is invoked.",
+            "properties": {
+              "<headerKey>": {
+                "description": "Additional headers to send to the container when the trigger is invoked.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "schedule": {
+            "description": "UNIX cron schedule to run job (e.g., \"* * * * *\").",
+            "type": "string"
+          },
+          "timezone": {
+            "description": "Timezone for the cron schedule, in tz database format (e.g., \"Europe/Paris\").",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone",
+          "body",
+          "headers"
+        ]
+      },
+      "scaleway.containers.v1.Trigger.DestinationConfig": {
+        "properties": {
+          "http_method": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.DestinationConfig.HttpMethod",
+            "description": "The HTTP method to use when sending the request (e.g., get, post, put, patch, delete). Must be specified as lowercase."
+          },
+          "http_path": {
+            "description": "The HTTP path to send the request to (e.g., \"/my-webhook-endpoint\").",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "http_path",
+          "http_method"
+        ]
+      },
+      "scaleway.containers.v1.Trigger.DestinationConfig.HttpMethod": {
+        "default": "unknown_http_method",
+        "enum": [
+          "unknown_http_method",
+          "get",
+          "post",
+          "put",
+          "patch",
+          "delete"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.Trigger.NATSConfig": {
+        "properties": {
+          "server_urls": {
+            "description": "The URLs of the NATS servers (e.g., \"nats://nats.mnq.fr-par.scaleway.com:4222\").",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "subject": {
+            "description": "NATS subject to subscribe to (e.g., \"my-subject\").",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "server_urls",
+          "subject"
+        ]
+      },
+      "scaleway.containers.v1.Trigger.SQSConfig": {
+        "properties": {
+          "access_key_id": {
+            "description": "The access key for accessing the SQS queue.",
+            "type": "string"
+          },
+          "endpoint": {
+            "description": "Endpoint URL to use to access SQS (e.g., \"https://sqs.mnq.fr-par.scaleway.com\").",
+            "type": "string"
+          },
+          "queue_url": {
+            "description": "The URL of the SQS queue to monitor for messages.",
+            "type": "string"
+          },
+          "region": {
+            "description": "The region where the SQS queue is hosted (e.g., \"fr-par\", \"nl-ams\").",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "region",
+          "endpoint",
+          "access_key_id",
+          "queue_url"
+        ]
+      },
+      "scaleway.containers.v1.Trigger.SourceType": {
+        "default": "unknown_source_type",
+        "enum": [
+          "unknown_source_type",
+          "cron",
+          "sqs",
+          "nats"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "cron": "Cron source type",
+            "nats": "NATS source type",
+            "sqs": "SQS source type",
+            "unknown_source_type": "Unknown source type"
+          }
+        }
+      },
+      "scaleway.containers.v1.Trigger.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "deleting",
+          "error",
+          "updating",
+          "creating",
+          "locking",
+          "locked",
+          "upgrading"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "Creating status. Resource is being created",
+            "deleting": "Deleting status",
+            "error": "Error status",
+            "locked": "Locked status. Resource cannot be modified",
+            "locking": "Locking status",
+            "ready": "Ready status",
+            "unknown_status": "Unknown status",
+            "updating": "Updating status. Resource is being redeployed to match the desired configuration",
+            "upgrading": "Upgrading status. Resource is being upgraded as part of a planned maintenance. No downtime is expected"
+          }
+        }
+      },
+      "scaleway.containers.v1.UpdateContainerRequest.Probe": {
+        "properties": {
+          "failure_threshold": {
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "http": {
+            "description": "Precisely one of http, tcp can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.UpdateContainerRequest.Probe.HTTPProbe"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "probe"
+          },
+          "interval": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tcp": {
+            "description": "Precisely one of http, tcp can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.containers.v1.UpdateContainerRequest.Probe.TCPProbe"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "probe"
+          },
+          "timeout": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "failure_threshold",
+          "interval",
+          "timeout",
+          "http",
+          "tcp"
+        ]
+      },
+      "scaleway.containers.v1.UpdateContainerRequest.Probe.HTTPProbe": {
+        "properties": {
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "path"
+        ]
+      },
+      "scaleway.containers.v1.UpdateContainerRequest.Probe.TCPProbe": {
+        "type": "object"
+      },
+      "scaleway.containers.v1.UpdateTriggerRequest.CronConfig": {
+        "properties": {
+          "body": {
+            "description": "Body to send to the container when the trigger is invoked.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "headers": {
+            "description": "Additional headers to send to the container when the trigger is invoked.",
+            "properties": {
+              "<key>": {
+                "type": "string"
+              }
+            },
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "schedule": {
+            "description": "UNIX cron schedule to run job (e.g., \"* * * * *\").",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "description": "Timezone for the cron schedule, in tz database format (e.g., \"Europe/Paris\").",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone",
+          "body",
+          "headers"
+        ]
+      },
+      "scaleway.containers.v1.UpdateTriggerRequest.DestinationConfig": {
+        "properties": {
+          "http_method": {
+            "$ref": "#/components/schemas/scaleway.containers.v1.UpdateTriggerRequest.DestinationConfig.HttpMethod",
+            "description": "The HTTP method to use when sending the request (e.g., get, post, put, patch, delete). Must be specified as lowercase."
+          },
+          "http_path": {
+            "description": "The HTTP path to send the request to (e.g., \"/my-webhook-endpoint\").",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "http_path",
+          "http_method"
+        ]
+      },
+      "scaleway.containers.v1.UpdateTriggerRequest.DestinationConfig.HttpMethod": {
+        "default": "unknown_http_method",
+        "enum": [
+          "unknown_http_method",
+          "get",
+          "post",
+          "put",
+          "patch",
+          "delete"
+        ],
+        "type": "string"
+      },
+      "scaleway.containers.v1.UpdateTriggerRequest.NATSConfig": {
+        "properties": {
+          "credentials_file_content": {
+            "description": "The content of the NATS credentials file.\nThe credentials from this file will be used to authenticate with the NATS server and subscribe to the specified subject.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "server_urls": {
+            "description": "The URLs of the NATS server (e.g., \"nats://nats.mnq.fr-par.scaleway.com:4222\").",
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "subject": {
+            "description": "NATS subject to subscribe to (e.g., \"my-subject\").",
+            "pattern": "^[^\\s]+$",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "server_urls",
+          "subject",
+          "credentials_file_content"
+        ]
+      },
+      "scaleway.containers.v1.UpdateTriggerRequest.SQSConfig": {
+        "properties": {
+          "access_key_id": {
+            "description": "The access key for accessing the SQS queue.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoint": {
+            "description": "Endpoint URL to use to access SQS (e.g., \"https://sqs.mnq.fr-par.scaleway.com\").",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "queue_url": {
+            "description": "The URL of the SQS queue to monitor for messages.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "description": "The region where the SQS queue is hosted (e.g., \"fr-par\", \"nl-ams\").",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secret_access_key": {
+            "description": "The secret key for accessing the SQS queue.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "region",
+          "endpoint",
+          "access_key_id",
+          "secret_access_key",
+          "queue_url"
+        ]
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway Serverless Containers is a «Container As A Service» product which gives users the ability to deploy atomic serverless workloads and only pay for resources used while containers are running.\n\nIt provides many advantages, such as:\n\n- Containers are only executed when an event is triggered, which allows users to save money while code is not running\n- Auto-Scalability:\n  - Automated `Scaling up and down` based on user configuration (e.g. min: 0, max: 50 replicas of my container).\n  - Automated `Scaling to zero` when a container is not executed, which is cost-effective for the user and saves computing resources for the cloud provider.\n- Endpoint-only scaling\n\n### Serverless Framework\n\nThis page explains how to use the Scaleway Containers API, including a quickstart and the full API documentation. However, you may prefer to use the\n[Serverless Framework plugin](https://github.com/scaleway/serverless-scaleway-functions) enabling users to deploy their serverless workloads\nmuch more easily with a single `serverless deploy` command.\n\nIf what you are looking for is an easy way to deploy your code, you may prefer Serverless Framework.\n\nBelow, you will find a step-by-step guide on how to create a `namespace`, configure and deploy `containers`, and trigger your `containers` via HTTP, CRON triggers, or messaging triggers.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/serverless-containers/concepts/) to find definitions of the different terms referring to Serverless Containers.\n\n## Technical information\n\nA **Container** in Scaleway Containers consists of multiple components:\n\n- **Environment variables**: Users may configure specific environment variables (Database host/credentials for example) which are safely encrypted in our Database, and will be mounted inside your containers. **Note** that environment variables set at `namespace` level will also be mounted (in every container). Environment variables written at `container` level override the ones set at `namespace` level (if two of them bear the same name for example).\n- **Docker image**: A Docker image contains all the elements required to run your software: code, a runtime environment, tools, scripts, libraries, etc.\n- **Resources**: Users may decide how much computing resource to allocate to each container -> `Memory Limit` (in MB). We will then allocate the right amount of `CPU` based on Memory Limit choice. The right choice for your container's resources is very important, as you will be billed based on compute usage over time and the number of Containers executions.\n\n### Product features\n\n- Fully isolated environments\n- Scaling to zero (saves money and computing resources while the code is not executed)\n- High availability and scalability (automated and configurable, each container may scale automatically according to incoming workloads)\n- Multiple event sources:\n  - HTTP (request on our gateway will execute the container)\n  - CRON (time-based job, runs according to configurable cron schedule)\n  - SQS messaging, compatible with [Scaleway Queues](https://www.scaleway.com/en/docs/queues/)\n  - NATS messaging, compatible with [Scaleway NATS](https://www.scaleway.com/en/docs/nats/)\n- Integrated to the Scaleway Container Registry product:\n  - Deploy any docker image from one of your registry namespace\n- Flexible resources: you can choose values separately for your memory and CPU within a range in respect with maximum and minimum allowed values in [Containers Limitation documentation](https://www.scaleway.com/en/docs/serverless-containers/reference-content/containers-limitations/).\n\n### Regions\n\nServerless Containers is available in the Paris, Amsterdam, Warsaw and Milan regions, which are represented by the following path parameters:\n\n- `fr-par`\n- `nl-ams`\n- `pl-waw`\n- `it-mil`\n\n### Authentication\n\nBy default new containers are `public` meaning that no credentials are required to invoke them.\n\nA container can be `private` or `public`. This can be configured through the `privacy` parameter.\n\nCalling a `private` container without authentication will return HTTP code `403`.\n\n### Logs\n\nContainers logs are sent to the project's [Cockpit](https://www.scaleway.com/en/developers/api/cockpit/regional-api/).\n\nThe **Serverless Containers Logs** dashboard in Grafana can be used to see containers logs. More complex queries can be done using the \"Explore\" section of Grafana, and LogQL queries:\n\n```logql\n{resource_type=\"serverless_container\"}\n```\n\nAdditionally, the logs can be retrieved programmatically. For instance, using the `logcli` utility. For more information, refer to our [dedicated documentation](https://www.scaleway.com/en/docs/cockpit/api-cli/querying-logs-with-logcli/).\n\n## Going further\n\nFor more help using Scaleway Serverless containers, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/serverless-containers/)\n- The #serverless-containers channel on our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "Serverless Containers API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/containers/v1/regions/{region}/containers": {
+      "get": {
+        "description": "By default, the containers listed are ordered by creation date in ascending order. This can be modified via the `order_by` field.\n\nAdditional parameters can be set in the query to filter, such as `organization_id`, `project_id`, and `name`.",
+        "operationId": "ListContainers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.ListContainersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "namespace_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.ListContainersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all containers the caller can access (read permission).",
+        "tags": [
+          "Containers"
+        ]
+      },
+      "post": {
+        "description": "Name must be unique inside the given namespace.",
+        "operationId": "CreateContainer",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "args": {
+                    "description": "Container arguments.\nArguments passed to the command specified in the \"command\" field. These override the default arguments from the container image, and behave like command-line parameters.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "command": {
+                    "description": "Container command.\nCommand executed when the container starts. This overrides the default command defined in the container image. This is usually the main executable, or ENTRYPOINT script to run.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "description": {
+                    "description": "Container description.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "enable_default_public_endpoint": {
+                    "description": "Whether default public endpoint is enabled or not.\nWhen not enabled (set to false), calling the Container through this endpoint will return a 404. Despite this, creating custom domains is still possible.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "enable_private_endpoint": {
+                    "description": "Whether to allow incoming traffic from the Private Networks within the VPC.\nWhen enabled, the container can receive traffic from resources connected to any Private Network within the same VPC.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "additionalProperties": true,
+                    "description": "Environment variables of the container.",
+                    "properties": {
+                      "<environment_variableKey>": {
+                        "description": "Environment variables of the container.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "https_connections_only": {
+                    "description": "If true, it will allow only HTTPS connections to access your container to prevent it from being triggered by insecure connections (HTTP).",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "image": {
+                    "description": "Image reference (e.g. with sample image: \"rg.fr-par.scw.cloud/serverless-catalog/sample-website:latest\").",
+                    "type": "string"
+                  },
+                  "liveness_probe": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe",
+                    "description": "Defines how to check if the container is running and healthy.\nIf the liveness probe fails, the container will be marked as unhealthy, and won't receive traffic anymore.\nIt is performed periodically during the container's lifetime. The liveness probe is not executed until the startup probe (if defined) is successful.\n\nPossible check types:\n- http: Perform HTTP check on the container with the specified path.\n- tcp: Perform TCP check on the container."
+                  },
+                  "local_storage_limit_bytes": {
+                    "description": "Local storage limit of the container (in bytes). (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "max_scale": {
+                    "description": "Maximum number of instances to scale the container to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_limit_bytes": {
+                    "description": "Memory limit of the container in bytes. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "min_scale": {
+                    "description": "Minimum number of instances to scale the container to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "mvcpu_limit": {
+                    "description": "CPU limit of the container in mvCPU.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Container name.",
+                    "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?$",
+                    "type": "string"
+                  },
+                  "namespace_id": {
+                    "description": "Unique ID of the namespace the container belongs to.",
+                    "type": "string"
+                  },
+                  "port": {
+                    "description": "Port the container listens on.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "privacy": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Privacy",
+                    "description": "Privacy policy of the container."
+                  },
+                  "private_network_id": {
+                    "description": "ID of the Private Network the container is connected to.\nWhen connected to a Private Network, the container can access other Scaleway resources in this Private Network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "protocol": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Protocol",
+                    "description": "Protocol the container uses."
+                  },
+                  "sandbox": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Sandbox",
+                    "description": "Execution environment of the container."
+                  },
+                  "scaling_option": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.ScalingOption",
+                    "description": "Parameter used to decide when to scale up or down."
+                  },
+                  "secret_environment_variables": {
+                    "additionalProperties": true,
+                    "description": "Secret environment variables of the container.",
+                    "properties": {
+                      "<secret_environment_variableKey>": {
+                        "description": "Secret environment variables of the container.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "startup_probe": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe",
+                    "description": "Defines how to check if the container has started successfully.\nIf the startup probe fails, the container will be restarted.\nThis check is useful for applications that might take a long time to start. It is only performed when the container is starting.\n\nPossible check types:\n- http: Perform HTTP check on the container with the specified path.\n- tcp: Perform TCP check on the container."
+                  },
+                  "tags": {
+                    "description": "Tags of the Serverless Container.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "timeout": {
+                    "description": "Processing time limit for the container. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "namespace_id",
+                  "name",
+                  "image"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "namespace_id",
+                  "name",
+                  "environment_variables",
+                  "secret_environment_variables",
+                  "min_scale",
+                  "max_scale",
+                  "memory_limit_bytes",
+                  "mvcpu_limit",
+                  "timeout",
+                  "privacy",
+                  "description",
+                  "image",
+                  "protocol",
+                  "port",
+                  "https_connections_only",
+                  "sandbox",
+                  "local_storage_limit_bytes",
+                  "scaling_option",
+                  "liveness_probe",
+                  "startup_probe",
+                  "tags",
+                  "private_network_id",
+                  "command",
+                  "args",
+                  "enable_private_endpoint",
+                  "enable_default_public_endpoint"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Container"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new container in a namespace.",
+        "tags": [
+          "Containers"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/containers/{container_id}": {
+      "delete": {
+        "description": "It also deletes in cascade any resource linked to the container (crons, tokens, etc.).\n\nThis action **cannot** be undone.",
+        "operationId": "DeleteContainer",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the container to delete.",
+            "in": "path",
+            "name": "container_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Container"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete the container associated with the specified ID.",
+        "tags": [
+          "Containers"
+        ]
+      },
+      "get": {
+        "operationId": "GetContainer",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the container to get.",
+            "in": "path",
+            "name": "container_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Container"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the container associated with the specified ID.",
+        "tags": [
+          "Containers"
+        ]
+      },
+      "patch": {
+        "description": "Only fields present in the request are updated; others are left untouched.",
+        "operationId": "UpdateContainer",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the container to update.",
+            "in": "path",
+            "name": "container_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "args": {
+                    "description": "Container arguments.\nArguments passed to the command specified in the \"command\" field. These override the default arguments from the container image, and behave like command-line parameters.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "command": {
+                    "description": "Container command.\nCommand executed when the container starts. This overrides the default command defined in the container image. This is usually the main executable, or ENTRYPOINT script to run.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "description": {
+                    "description": "Container description.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "enable_default_public_endpoint": {
+                    "description": "Whether default public endpoint is enabled or not.\nWhen not enabled (set to false), calling the Container through this endpoint will return a 404. Despite this, creating custom domains is still possible.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "enable_private_endpoint": {
+                    "description": "Whether to allow incoming traffic from the Private Networks within the VPC.\nWhen enabled, the container can receive traffic from resources connected to any Private Network within the same VPC.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the container.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "https_connection_only": {
+                    "description": "If true, it will allow only HTTPS connections to access your container to prevent it from being triggered by insecure connections (HTTP).",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "image": {
+                    "description": "Image reference (e.g. with sample image: \"rg.fr-par.scw.cloud/serverless-catalog/sample-website:latest\").",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "liveness_probe": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Probe",
+                    "description": "Defines how to check if the container is running and healthy.\nIf the liveness probe fails, the container will be marked as unhealthy, and won't receive traffic anymore.\nIt is performed periodically during the container's lifetime. The liveness probe is not executed until the startup probe (if defined) is successful.\n\nPossible check types:\n- http: Perform HTTP check on the container with the specified path.\n- tcp: Perform TCP check on the container."
+                  },
+                  "local_storage_limit_bytes": {
+                    "description": "Local storage limit of the container (in bytes). (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "max_scale": {
+                    "description": "Maximum number of instances to scale the container to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_limit_bytes": {
+                    "description": "Memory limit of the container in bytes. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "min_scale": {
+                    "description": "Minimum number of instances to scale the container to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "mvcpu_limit": {
+                    "description": "CPU limit of the container in mvCPU.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "port": {
+                    "description": "Port the container listens on.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "privacy": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Privacy",
+                    "description": "Privacy policy of the container."
+                  },
+                  "private_network_id": {
+                    "description": "ID of the Private Network the container is connected to.\nWhen connected to a Private Network, the container can access other Scaleway resources in this Private Network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "protocol": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Protocol",
+                    "description": "Protocol the container uses."
+                  },
+                  "sandbox": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.Sandbox",
+                    "description": "Execution environment of the container."
+                  },
+                  "scaling_option": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.Container.ScalingOption",
+                    "description": "Parameter used to decide when to scale up or down."
+                  },
+                  "secret_environment_variables": {
+                    "description": "Secret environment variables of the container.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "startup_probe": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.UpdateContainerRequest.Probe",
+                    "description": "Defines how to check if the container has started successfully.\nIf the startup probe fails, the container will be restarted.\nThis check is useful for applications that might take a long time to start. It is only performed when the container is starting.\n\nPossible check types:\n- http: Perform HTTP check on the container with the specified path.\n- tcp: Perform TCP check on the container."
+                  },
+                  "tags": {
+                    "description": "Tags of the Serverless Container.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "timeout": {
+                    "description": "Processing time limit for the container. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "environment_variables",
+                  "secret_environment_variables",
+                  "min_scale",
+                  "max_scale",
+                  "memory_limit_bytes",
+                  "mvcpu_limit",
+                  "timeout",
+                  "privacy",
+                  "description",
+                  "image",
+                  "protocol",
+                  "port",
+                  "https_connection_only",
+                  "sandbox",
+                  "local_storage_limit_bytes",
+                  "scaling_option",
+                  "liveness_probe",
+                  "startup_probe",
+                  "tags",
+                  "private_network_id",
+                  "command",
+                  "args",
+                  "enable_private_endpoint",
+                  "enable_default_public_endpoint"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Container"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update the container associated with the specified ID.",
+        "tags": [
+          "Containers"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/containers/{container_id}/redeploy": {
+      "post": {
+        "description": "Performs a rollout of the container by creating new instances with the latest image version and terminating the old instances.\nWhen using mutable registry image references (e.g. `my-registry-namespace/image:tag`), this endpoint can be used to force the container to use\nthe most recent image version available in the registry.",
+        "operationId": "RedeployContainer",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the container to redeploy.",
+            "in": "path",
+            "name": "container_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Container"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Redeploy a container",
+        "tags": [
+          "Containers"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/domains": {
+      "get": {
+        "description": "By default, the custom domains listed are ordered by creation date in ascending order. This can be modified via the `order_by` field.\n\nAdditional parameters can be set in the query to filter the output, such as `organization_id`, `project_id`, `namespace_id`, or `container_id`.",
+        "operationId": "ListDomains",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.ListDomainsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "namespace_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "container_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.ListDomainsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all custom domains the caller can access (read permission).",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "post": {
+        "operationId": "CreateDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "container_id": {
+                    "description": "Unique ID of the container the domain will be assigned to.",
+                    "type": "string"
+                  },
+                  "hostname": {
+                    "description": "Domain assigned to the container.",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "A list of arbitrary tags associated with the domain.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "container_id",
+                  "hostname"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "container_id",
+                  "hostname",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new custom domain for the container with the specified ID.",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/domains/{domain_id}": {
+      "delete": {
+        "operationId": "DeleteDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the domain to delete.",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete the custom domain associated with the specified ID.",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "get": {
+        "operationId": "GetDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the domain to get.",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the custom domain associated with the specified ID.",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "patch": {
+        "description": "Only fields present in the request are updated; others are left untouched.",
+        "operationId": "UpdateDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the domain to update.",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "tags": {
+                    "description": "A list of arbitrary tags associated with the domain.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update the domain associated with the specified ID.",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/namespaces": {
+      "get": {
+        "description": "By default, the namespaces listed are ordered by creation date in ascending order. This can be modified via the `order_by` field.\n\nAdditional parameters can be set in the query to filter, such as `organization_id`, `project_id`, and `name`.",
+        "operationId": "ListNamespaces",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.ListNamespacesRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.ListNamespacesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all namespaces the caller can access (read permission).",
+        "tags": [
+          "Namespaces"
+        ]
+      },
+      "post": {
+        "description": "Namespace name must be unique inside a project.",
+        "operationId": "CreateNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Namespace description.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "additionalProperties": true,
+                    "description": "Namespace environment variables.",
+                    "properties": {
+                      "<environment_variableKey>": {
+                        "description": "Namespace environment variables.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "name": {
+                    "description": "Namespace name.",
+                    "pattern": "^[a-zA-Z]([-a-zA-Z0-9]*[a-zA-Z0-9])$",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Unique ID of the Project the namespace belongs to.",
+                    "type": "string"
+                  },
+                  "secret_environment_variables": {
+                    "additionalProperties": true,
+                    "description": "Namespace secret environment variables.",
+                    "properties": {
+                      "<secret_environment_variableKey>": {
+                        "description": "Namespace secret environment variables.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "tags": {
+                    "description": "A list of arbitrary tags associated with the namespace.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "project_id",
+                  "name"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "description",
+                  "environment_variables",
+                  "secret_environment_variables",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new namespace.",
+        "tags": [
+          "Namespaces"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/namespaces/{namespace_id}": {
+      "delete": {
+        "description": "It also deletes in cascade any resource inside the namespace.\n\nThis action **cannot** be undone.",
+        "operationId": "DeleteNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespace to delete.",
+            "in": "path",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete the namespace associated with the specified ID.",
+        "tags": [
+          "Namespaces"
+        ]
+      },
+      "get": {
+        "operationId": "GetNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespace to get.",
+            "in": "path",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the namespace associated with the specified ID.",
+        "tags": [
+          "Namespaces"
+        ]
+      },
+      "patch": {
+        "description": "Only fields present in the request are updated; others are left untouched.",
+        "operationId": "UpdateNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespace to update.",
+            "in": "path",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Namespace description.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Namespace environment variables.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "secret_environment_variables": {
+                    "description": "Namespace secret environment variables.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "A list of arbitrary tags associated with the namespace.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "description",
+                  "environment_variables",
+                  "secret_environment_variables",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update the namespace associated with the specified ID.",
+        "tags": [
+          "Namespaces"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/private-endpoint-ca": {
+      "get": {
+        "description": "When enabling private endpoints for your containers, you need to trust this CA to establish HTTPS connections to them.",
+        "operationId": "GetPrivateEndpointCertificateAuthority",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the private endpoint certificate authority."
+      }
+    },
+    "/containers/v1/regions/{region}/triggers": {
+      "get": {
+        "description": "By default, the triggers listed are ordered by creation date in ascending order. This can be modified via the `order_by` field.\n\nAdditional parameters can be set in the query to filter, such as `organization_id`, `project_id`, `namespace_id`, `container_id` or `trigger_type`.",
+        "operationId": "ListTriggers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.ListTriggersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "namespace_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "container_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trigger_type",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.containers.v1.Trigger.SourceType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.ListTriggersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all triggers the caller can access (read permission).",
+        "tags": [
+          "Triggers"
+        ]
+      },
+      "post": {
+        "operationId": "CreateTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "required": [
+                      "cron_config"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "sqs_config"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "nats_config"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "container_id": {
+                    "description": "ID of the container to trigger.",
+                    "type": "string"
+                  },
+                  "cron_config": {
+                    "description": "Configuration for a cron source.\nOne of cron_config, sqs_config, nats_config is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.containers.v1.CreateTriggerRequest.CronConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "source_config"
+                  },
+                  "description": {
+                    "description": "Description of the trigger.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "destination_config": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.CreateTriggerRequest.DestinationConfig",
+                    "description": "Configuration of the destination to trigger."
+                  },
+                  "name": {
+                    "description": "Name of the trigger.",
+                    "pattern": "^[a-zA-Z0-9]([-_a-zA-Z0-9]*[a-zA-Z0-9])$",
+                    "type": "string"
+                  },
+                  "nats_config": {
+                    "description": "Configuration for a NATS source.\nOne of cron_config, sqs_config, nats_config is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.containers.v1.CreateTriggerRequest.NATSConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "source_config"
+                  },
+                  "sqs_config": {
+                    "description": "Configuration for an SQS queue source.\nOne of cron_config, sqs_config, nats_config is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.containers.v1.CreateTriggerRequest.SQSConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "source_config"
+                  },
+                  "tags": {
+                    "description": "Tags of the trigger.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "container_id",
+                  "name"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "container_id",
+                  "name",
+                  "description",
+                  "tags",
+                  "destination_config",
+                  "cron_config",
+                  "sqs_config",
+                  "nats_config"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new trigger for the container with the specified ID.",
+        "tags": [
+          "Triggers"
+        ]
+      }
+    },
+    "/containers/v1/regions/{region}/triggers/{trigger_id}": {
+      "delete": {
+        "description": "This action **cannot** be undone.",
+        "operationId": "DeleteTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the trigger to delete.",
+            "in": "path",
+            "name": "trigger_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete the trigger associated with the specified ID.",
+        "tags": [
+          "Triggers"
+        ]
+      },
+      "get": {
+        "operationId": "GetTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the trigger to get.",
+            "in": "path",
+            "name": "trigger_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the trigger associated with the specified ID.",
+        "tags": [
+          "Triggers"
+        ]
+      },
+      "patch": {
+        "description": "When updating a trigger, you cannot specify a different source type than the one already set.\nOnly fields present in the request are updated; others are left untouched.",
+        "operationId": "UpdateTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw",
+                "it-mil"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the trigger to update.",
+            "in": "path",
+            "name": "trigger_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cron_config": {
+                    "description": "Configuration for a cron source.\nPrecisely one of cron_config, sqs_config, nats_config can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.containers.v1.UpdateTriggerRequest.CronConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "source_config"
+                  },
+                  "description": {
+                    "description": "Description of the trigger.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "destination_config": {
+                    "$ref": "#/components/schemas/scaleway.containers.v1.UpdateTriggerRequest.DestinationConfig",
+                    "description": "Configuration of the destination to trigger."
+                  },
+                  "name": {
+                    "description": "Name of the trigger.",
+                    "pattern": "^[a-zA-Z0-9]([-_a-zA-Z0-9]*[a-zA-Z0-9])$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "nats_config": {
+                    "description": "Configuration for a NATS source.\nPrecisely one of cron_config, sqs_config, nats_config can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.containers.v1.UpdateTriggerRequest.NATSConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "source_config"
+                  },
+                  "sqs_config": {
+                    "description": "Configuration for an SQS queue source.\nPrecisely one of cron_config, sqs_config, nats_config can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.containers.v1.UpdateTriggerRequest.SQSConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "source_config"
+                  },
+                  "tags": {
+                    "description": "Tags of the trigger.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description",
+                  "tags",
+                  "destination_config",
+                  "cron_config",
+                  "sqs_config",
+                  "nats_config"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.containers.v1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update the trigger associated with the specified ID.",
+        "tags": [
+          "Triggers"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A namespace is a logical concept that allows you to group your containers.\n\nContainers in the same namespace can share environment variables, defined only once, at the namespace level.\n",
+      "name": "Namespaces"
+    },
+    {
+      "description": "A container is a web application, packaged as an OCI image, that runs inside Scaleway infrastructure and scales automatically.\n\nA container can be composed of multiple instances, depending on the scaling option configured by the user.\n",
+      "name": "Containers"
+    },
+    {
+      "description": "A container is provided with an automatically generated domain through which it is accessible.\n\nAlternatively, custom domains can be assigned to containers in order to facilitate their use.\n",
+      "name": "Domains"
+    },
+    {
+      "description": "A trigger is a way to invoke a container based on specific events, such as a periodic schedule or a message arriving in a queue.\n\nWhen the event occurs, the trigger invokes the container, passing relevant information about the event to it.\n",
+      "name": "Triggers"
+    }
+  ]
+}

@@ -1,0 +1,1805 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.kafka.v1alpha1.Cluster": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date (must follow the ISO 8601 format). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoints": {
+            "description": "List of Kafka cluster endpoints.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Endpoint"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "UUID of the Kafka cluster. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "mono_az": {
+            "description": "MonoAZ details.\nPrecisely one of multi_az, mono_az can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.MonoAZDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "availability"
+          },
+          "multi_az": {
+            "description": "MultiAZ tell the cluster is deployed on multiple availability zones in the region.\nPrecisely one of multi_az, mono_az can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.MultiAZDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "availability"
+          },
+          "name": {
+            "description": "Name of the Kafka cluster.",
+            "type": "string"
+          },
+          "node_amount": {
+            "description": "Number of nodes in Kafka cluster.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "node_type": {
+            "description": "Node type of the Kafka cluster.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organisation ID the Kafka cluster belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID the Kafka cluster belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region the Kafka cluster is in.",
+            "type": "string"
+          },
+          "settings": {
+            "description": "Advanced settings of the Kafka cluster.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.Setting"
+            },
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.Status",
+            "description": "Status of the Kafka cluster."
+          },
+          "tags": {
+            "description": "List of tags applied to the Kafka cluster.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last update date (must follow the ISO 8601 format). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "Kafka version of the Kafka cluster.",
+            "type": "string"
+          },
+          "volume": {
+            "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Volume",
+            "description": "Volumes of the Kafka cluster."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "project_id",
+          "organization_id",
+          "status",
+          "version",
+          "tags",
+          "settings",
+          "node_amount",
+          "node_type",
+          "volume",
+          "endpoints",
+          "created_at",
+          "updated_at",
+          "region",
+          "multi_az",
+          "mono_az"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Cluster.MonoAZDetails": {
+        "properties": {
+          "zone": {
+            "description": "Zone is the zone on which the cluster nodes are deployed.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "zone"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Cluster.MultiAZDetails": {
+        "type": "object"
+      },
+      "scaleway.kafka.v1alpha1.Cluster.Setting": {
+        "properties": {
+          "bool_value": {
+            "description": "Boolean value of the setting.\nPrecisely one of bool_value, string_value, int_value, float_value can be set.",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-one-of": "value"
+          },
+          "float_value": {
+            "description": "Float value of the setting.\nPrecisely one of bool_value, string_value, int_value, float_value can be set.",
+            "format": "float",
+            "type": [
+              "number",
+              "null"
+            ],
+            "x-one-of": "value"
+          },
+          "int_value": {
+            "description": "Integer value of the setting.\nPrecisely one of bool_value, string_value, int_value, float_value can be set.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-one-of": "value"
+          },
+          "name": {
+            "description": "Name of the setting.",
+            "type": "string"
+          },
+          "string_value": {
+            "description": "String value of the setting.\nPrecisely one of bool_value, string_value, int_value, float_value can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "value"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "bool_value",
+          "string_value",
+          "int_value",
+          "float_value"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Cluster.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "creating",
+          "configuring",
+          "deleting",
+          "error",
+          "locked",
+          "stopped",
+          "upgrading"
+        ],
+        "type": "string"
+      },
+      "scaleway.kafka.v1alpha1.CreateClusterRequest.VolumeSpec": {
+        "properties": {
+          "size_bytes": {
+            "description": "Volume size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Volume.Type",
+            "description": "Type of volume where data is stored."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "size_bytes",
+          "type"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Endpoint": {
+        "properties": {
+          "dns_records": {
+            "description": "List of DNS records of the endpoint.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "UUID of the endpoint. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "port": {
+            "description": "TCP port of the endpoint.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "private_network": {
+            "description": "Private Network endpoint details.\nPrecisely one of private_network, public_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Endpoint.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public_network": {
+            "description": "Public endpoint details.\nPrecisely one of private_network, public_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Endpoint.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "dns_records",
+          "port",
+          "private_network",
+          "public_network"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Endpoint.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "UUID of the Private Network. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Endpoint.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.kafka.v1alpha1.EndpointSpec": {
+        "properties": {
+          "private_network": {
+            "description": "Precisely one of public_network, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.EndpointSpec.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public_network": {
+            "description": "Precisely one of public_network, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.EndpointSpec.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "public_network",
+          "private_network"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.EndpointSpec.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "UUID of the Private Network.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.EndpointSpec.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.kafka.v1alpha1.ListClustersRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc",
+          "status_asc",
+          "status_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.kafka.v1alpha1.ListClustersResponse": {
+        "properties": {
+          "clusters": {
+            "description": "List of all Kafka cluster available in an Organization or Project.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of Kafka cluster available in an Organization or Project.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "clusters",
+          "total_count"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.ListNodeTypesResponse": {
+        "properties": {
+          "node_types": {
+            "description": "Types of the node.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.NodeType"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of node types available.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_types",
+          "total_count"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.ListUsersRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.kafka.v1alpha1.ListUsersResponse": {
+        "properties": {
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.User"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "users",
+          "total_count"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.ListVersionsResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of Kafka versions available.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "versions": {
+            "description": "Available Kafka versions.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Version"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "versions",
+          "total_count"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.NodeType": {
+        "properties": {
+          "available_volume_types": {
+            "description": "Available storage options for the node type.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.NodeType.VolumeType"
+            },
+            "type": "array"
+          },
+          "beta": {
+            "description": "Defines whether the node type is currently in beta.",
+            "type": "boolean"
+          },
+          "cluster_range": {
+            "description": "Cluster range associated with the node type offer.",
+            "type": "string"
+          },
+          "description": {
+            "description": "Current specifications of the node type offer.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "Defines whether the node type is currently disabled.",
+            "type": "boolean"
+          },
+          "memory_bytes": {
+            "description": "Quantity of RAM. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Node type name identifier.",
+            "type": "string"
+          },
+          "stock_status": {
+            "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.NodeType.Stock",
+            "description": "Current stock status for the node type."
+          },
+          "vcpus": {
+            "description": "Number of virtual CPUs of the node type.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "stock_status",
+          "description",
+          "vcpus",
+          "memory_bytes",
+          "available_volume_types",
+          "disabled",
+          "beta",
+          "cluster_range"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.NodeType.Stock": {
+        "default": "unknown_stock",
+        "enum": [
+          "unknown_stock",
+          "low_stock",
+          "out_of_stock",
+          "available"
+        ],
+        "type": "string"
+      },
+      "scaleway.kafka.v1alpha1.NodeType.VolumeType": {
+        "properties": {
+          "chunk_size_bytes": {
+            "description": "Minimum increment level for a Block Storage volume size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "description": {
+            "description": "The description of the volume.",
+            "type": "string"
+          },
+          "max_size_bytes": {
+            "description": "Maximum size required for the volume. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "min_size_bytes": {
+            "description": "Minimum size required for the volume. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Volume.Type",
+            "description": "Volume type."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "description",
+          "min_size_bytes",
+          "max_size_bytes",
+          "chunk_size_bytes"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.User": {
+        "properties": {
+          "username": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "username"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Version": {
+        "properties": {
+          "available_settings": {
+            "description": "Cluster configuration settings you are able to change for clusters running this version. Each item in `available_settings` describes one configurable cluster setting.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Version.AvailableSetting"
+            },
+            "type": "array"
+          },
+          "end_of_life_at": {
+            "description": "Date of End of Life for the version. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "Kafka version.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "version",
+          "end_of_life_at",
+          "available_settings"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Version.AvailableSetting": {
+        "properties": {
+          "bool_property": {
+            "description": "Boolean property, if the setting is a boolean.\nPrecisely one of bool_property, string_property, int_property, float_property can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Version.AvailableSetting.BooleanProperty"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "property"
+          },
+          "description": {
+            "description": "Setting description.",
+            "type": "string"
+          },
+          "float_property": {
+            "description": "Float property, if the setting is a float.\nPrecisely one of bool_property, string_property, int_property, float_property can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Version.AvailableSetting.FloatProperty"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "property"
+          },
+          "hot_configurable": {
+            "description": "Defines whether this setting can be applied without needing a restart.",
+            "type": "boolean"
+          },
+          "int_property": {
+            "description": "Integer property, if the setting is an integer.\nPrecisely one of bool_property, string_property, int_property, float_property can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Version.AvailableSetting.IntegerProperty"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "property"
+          },
+          "name": {
+            "description": "Kafka cluster setting name.",
+            "type": "string"
+          },
+          "string_property": {
+            "description": "String property, if the setting is a string.\nPrecisely one of bool_property, string_property, int_property, float_property can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Version.AvailableSetting.StringProperty"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "property"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "hot_configurable",
+          "description",
+          "bool_property",
+          "string_property",
+          "int_property",
+          "float_property"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Version.AvailableSetting.BooleanProperty": {
+        "properties": {
+          "default_value": {
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "default_value"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Version.AvailableSetting.FloatProperty": {
+        "properties": {
+          "default_value": {
+            "format": "float",
+            "type": "number"
+          },
+          "max": {
+            "format": "float",
+            "type": "number"
+          },
+          "min": {
+            "format": "float",
+            "type": "number"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "min",
+          "max",
+          "default_value",
+          "unit"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Version.AvailableSetting.IntegerProperty": {
+        "properties": {
+          "default_value": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "max": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "min": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "min",
+          "max",
+          "default_value",
+          "unit"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Version.AvailableSetting.StringProperty": {
+        "properties": {
+          "default_value": {
+            "type": "string"
+          },
+          "string_constraint": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "string_constraint",
+          "default_value"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Volume": {
+        "properties": {
+          "size_bytes": {
+            "description": "Volume size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Volume.Type",
+            "description": "Type of volume where data is stored."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "size_bytes"
+        ]
+      },
+      "scaleway.kafka.v1alpha1.Volume.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "sbs_5k",
+          "sbs_15k"
+        ],
+        "type": "string"
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Clusters for Apache Kafka® is Scaleway's product to provide a secure, fully-managed infrastructure for your Apache Kafka® deployments. With our clusters, you can create data pipelines and event-driven architectures that run natively on Apache Kafka®, without having to manage the underlying infrastructure.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/clusters-for-kafka/concepts/) to find definitions of the different terms referring to Clusters for Apache Kafka®.\n\n## Quickstart\n\n1. Configure your environment variables.\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the Kafka API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_ZONE=\"<Scaleway default Availability Zone>\"\n    export SCW_DEFAULT_REGION=\"<Scaleway default region>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. **Create a cluster**: Run the following command to create a cluster with a node on each AZ (3 nodes by default) with 20GB storage capacity per node. You can customize the details in the payload to your needs, using the table below to help. Note that you will need to have a [VPC and a Private Network](https://www.scaleway.com/en/developers/api/vpc/) before running this command.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\n        \"version\": \"4.0.0\",\n        \"node_amount\": 3,\n        \"multi_az\": {},\n        \"name\": \"MyCluster\",\n        \"user_name\": \"MyUser\n        \"password\": \"MySecurePassword\",\n        \"project_id\": $SCW_PROJECT_ID,\n        \"volume\": {\n            \"size_bytes\": 20000000000,\n            \"type\": \"sbs_5k\"\n        },\n        \"endpoints\": [\n            {\n                \"private_network\": {\n                    \"private_network_id\": {Your PN ID}\n                }\n            }\n        ]\n      }' \\\n      \"https://api.scaleway.com/kafka/v1alpha1/regions/fr-par/clusters\"\n    ```\n\n3. **Get a list of your clusters**: Run the following command to get a list of all the clusters in your account, with their details:\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/kafka/v1alpha1/regions/fr-par/clusters\"\n    ```\n\n4. **Delete your cluster**: Run the following command to delete a cluster. Ensure that you replace `{resource-id}` in the URL with the ID of the cluster you want to delete.\n\n    ```bash\n    curl -X DELETE \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/kafka/v1alpha1/regions/fr-par/clusters/{resource-id}\"\n    ```\n\n## Technical information\n\n### Regions\n\nScaleway's infrastructure spans different [regions and Availability Zones](https://www.scaleway.com/en/docs/account/reference-content/products-availability/).\n\nClusters for Apache Kafka is currently available in the Paris region, which is represented by the following path parameter:\n\n- fr-par\n\n## Technical limitations\n\nFind out about product limitations in our [FAQ](https://www.scaleway.com/en/docs/clusters-for-kafka/faq/#quotas-and-limitations).\n\n## Going further\n\nFor more information about Clusters for Apache Kafka®, you can check out the following pages:\n\n- [Clusters for Apache Kafka® Documentation](https://www.scaleway.com/en/docs/clusters-for-kafka/)\n- [Contact our support team](https://console.scaleway.com/support/tickets).",
+    "title": "Clusters for Apache Kafka®",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/kafka/v1alpha1/regions/{region}/clusters": {
+      "get": {
+        "description": "List all Kafka clusters in the specified region. By default, the clusters returned in the list are ordered by creation date in ascending order, though this can be modified via the order_by field. You can define additional parameters for your query, such as `tags` and `name`. For the `name` parameter, the value you include will be checked against the whole name string to see if it includes the string you put in the parameter.",
+        "operationId": "ListClusters",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "List Kafka cluster with a given tag.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "pattern": "^[0-9A-Za-z_\\-=]+$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Lists Kafka clusters that match a name pattern.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9\\-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering Kafka cluster listings.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.ListClustersRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Organization ID of the Kafka cluster.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.ListClustersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Kafka clusters",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      },
+      "post": {
+        "description": "Create a new Kafka cluster.",
+        "operationId": "CreateCluster",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "endpoints": {
+                    "description": "One or multiple EndpointSpec used to expose your Kafka cluster.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.EndpointSpec"
+                    },
+                    "type": "array"
+                  },
+                  "mono_az": {
+                    "description": "MonoAZ details.\nPrecisely one of multi_az, mono_az can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.MonoAZDetails"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "availability"
+                  },
+                  "multi_az": {
+                    "description": "MultiAZ tell the cluster is deployed on multiple availability zones in the region.\nPrecisely one of multi_az, mono_az can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.MultiAZDetails"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "availability"
+                  },
+                  "name": {
+                    "description": "Name of the Kafka cluster.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "node_amount": {
+                    "description": "Number of nodes to use for the Kafka cluster.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "node_type": {
+                    "description": "Type of node to use for the Kafka cluster.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password for the kafka user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "project_id": {
+                    "description": "The ID of the Project in which the Kafka cluster will be created.",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "Tags to apply to the Kafka cluster.",
+                    "items": {
+                      "pattern": "^[0-9A-Za-z_\\-=]+$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "user_name": {
+                    "description": "Username for the kafka user.",
+                    "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "version": {
+                    "description": "Version of Kafka.",
+                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+                    "type": "string"
+                  },
+                  "volume": {
+                    "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.CreateClusterRequest.VolumeSpec",
+                    "description": "Kafka volume information."
+                  }
+                },
+                "required": [
+                  "version",
+                  "node_amount",
+                  "node_type"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "version",
+                  "tags",
+                  "node_amount",
+                  "node_type",
+                  "volume",
+                  "endpoints",
+                  "user_name",
+                  "password",
+                  "multi_az",
+                  "mono_az"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a Kafka cluster",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/clusters/{cluster_id}": {
+      "delete": {
+        "description": "Delete a given Kafka cluster, specified by the `region` and `cluster_id` parameters. Deleting a Kafka cluster is permanent, and cannot be undone. Note that upon deletion all your data will be lost.",
+        "operationId": "DeleteCluster",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Kafka Cluster to delete.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a Kafka cluster",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      },
+      "get": {
+        "description": "Retrieve information about a given Kafka cluster, specified by the `region` and `cluster_id` parameters. Its full details, including name, status, IP address and port, are returned in the response object.",
+        "operationId": "GetCluster",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Kafka Cluster.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a Kafka cluster",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      },
+      "patch": {
+        "description": "Update the parameters of a Kafka cluster.",
+        "operationId": "UpdateCluster",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Kafka Clusters to update.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the Kafka Cluster.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags of a Kafka Cluster.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "version": {
+                    "description": "Version of Kafka.",
+                    "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "volume_size_bytes": {
+                    "description": "New volume size for each broker, can only increase. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "version",
+                  "volume_size_bytes"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a Kafka cluster",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/clusters/{cluster_id}/certificate-authority": {
+      "get": {
+        "description": "Retrieve certificate authority for a given Kafka cluster, specified by the `region` and `cluster_id` parameters. The response object contains the certificate in PEM format. The certificate is required to validate the sever from the client side during TLS connection.",
+        "operationId": "GetClusterCertificateAuthority",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Kafka Cluster.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a Kafka cluster's certificate authority",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/clusters/{cluster_id}/renew-certificate-authority": {
+      "post": {
+        "description": "Request to renew the certificate authority for a given Kafka cluster, specified by the `region` and `cluster_id` parameters. The certificate authority will be renewed within a few minutes.",
+        "operationId": "RenewClusterCertificateAuthority",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Kafka Cluster.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Renew the Kafka cluster's certificate authority",
+        "tags": [
+          "Kafka Clusters"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/clusters/{cluster_id}/users": {
+      "get": {
+        "description": "Retrieve a list of deployment users.",
+        "operationId": "ListUsers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.ListUsersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.ListUsersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "tags": [
+          "Kafka Users"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/clusters/{cluster_id}/users/{username}": {
+      "patch": {
+        "description": "Update an existing user.",
+        "operationId": "UpdateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the cluster in which to update the user's password.",
+            "in": "path",
+            "name": "cluster_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Username of the Kafka cluster user.",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-z0-9]([-a-z0-9]*[a-z0-9])?(\\.[a-z0-9]([-a-z0-9]*[a-z0-9])?)*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "New password for the Kafka cluster user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "tags": [
+          "Kafka Users"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/endpoints": {
+      "post": {
+        "description": "Create a new endpoint for a Kafka cluster. You can add `public_network` or `private_network` specifications to the body of the request. Note that currently only `private_network` is supported.",
+        "operationId": "CreateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cluster_id": {
+                    "description": "UUID of the Kafka Cluster.",
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.EndpointSpec",
+                    "description": "Endpoint object (`EndpointSpec`) used to expose your Kafka EndpointSpec."
+                  }
+                },
+                "required": [
+                  "cluster_id",
+                  "endpoint"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "cluster_id",
+                  "endpoint"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new Kafka cluster endpoint",
+        "tags": [
+          "Kafka Cluster Endpoints"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/endpoints/{endpoint_id}": {
+      "delete": {
+        "description": "Delete the endpoint of a Kafka cluster. You must specify the `endpoint_id` parameter of the endpoint you want to delete. Note that you might need to update any environment configurations that point to the deleted endpoint.",
+        "operationId": "DeleteEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the endpoint to delete.",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a Kafka cluster endpoint",
+        "tags": [
+          "Kafka Cluster Endpoints"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/node-types": {
+      "get": {
+        "operationId": "ListNodeTypes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Defines whether or not to include disabled types.",
+            "in": "query",
+            "name": "include_disabled_types",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.ListNodeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available node types",
+        "tags": [
+          "Node Types"
+        ]
+      }
+    },
+    "/kafka/v1alpha1/regions/{region}/versions": {
+      "get": {
+        "description": "List all available versions of Kafka at the current time.",
+        "operationId": "ListVersions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Kafka version to filter for.",
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "The page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The number of items to return.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.ListVersionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Kafka versions",
+        "tags": [
+          "Kafka Versions"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A Kafka cluster is composed of one or multiple dedicated compute nodes running a single Kafka broker.\n",
+      "name": "Kafka Clusters"
+    },
+    {
+      "description": "Two node type ranges are available:\n\n* **Shared:** a complete and highly reliable node range with shared resources, made for scaling from development to production needs, at affordable prices.\n* **Dedicated:** Kafka nodes with dedicated vCPU for the most demanding workloads and mission-critical applications.\n",
+      "name": "Node Types"
+    },
+    {
+      "description": "A version of Apache Kafka®.\n",
+      "name": "Kafka Versions"
+    },
+    {
+      "description": "Cluster endpoints enable connection to your cluster.\n",
+      "name": "Kafka Cluster Endpoints"
+    },
+    {
+      "description": "Kafka users enable authentication to your cluster.\n",
+      "name": "Kafka Users"
+    }
+  ]
+}

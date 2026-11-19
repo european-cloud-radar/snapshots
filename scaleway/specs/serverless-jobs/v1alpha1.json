@@ -1,0 +1,1670 @@
+{
+  "components": {
+    "schemas": {
+      "google.protobuf.Int32Value": {
+        "format": "int32",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "google.protobuf.StringValue": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.CreateJobDefinitionRequest.CronScheduleConfig": {
+        "properties": {
+          "schedule": {
+            "type": "string"
+          },
+          "timezone": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.CreateJobDefinitionSecretsRequest.SecretConfig": {
+        "oneOf": [
+          {
+            "required": [
+              "path"
+            ]
+          },
+          {
+            "required": [
+              "env_var_name"
+            ]
+          }
+        ],
+        "properties": {
+          "env_var_name": {
+            "description": "One of path, env_var_name is required.",
+            "pattern": "[-._a-zA-Z0-9]+",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "path_or_env_var"
+          },
+          "path": {
+            "description": "One of path, env_var_name is required.",
+            "pattern": "^/[a-zA-Z0-9/_-]*(\\.[a-zA-Z0-9]+)?$",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "path_or_env_var"
+          },
+          "secret_manager_id": {
+            "type": "string"
+          },
+          "secret_manager_version": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "secret_manager_id",
+          "secret_manager_version",
+          "path",
+          "env_var_name"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.CreateJobDefinitionSecretsResponse": {
+        "properties": {
+          "secrets": {
+            "description": "List of secrets created.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.Secret"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "secrets"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.CronSchedule": {
+        "properties": {
+          "schedule": {
+            "description": "UNIX cron schedule to run job (e.g., '* * * * *').",
+            "type": "string"
+          },
+          "timezone": {
+            "description": "Timezone for the cron schedule, in tz database format (e.g., 'Europe/Paris').",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schedule",
+          "timezone"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.JobDefinition": {
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cpu_limit": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cron_schedule": {
+            "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.CronSchedule"
+          },
+          "description": {
+            "type": "string"
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "properties": {
+              "<environment_variableKey>": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "image_uri": {
+            "type": "string"
+          },
+          "job_timeout": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "local_storage_capacity": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "memory_limit": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "project_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "The region you want to target",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at",
+          "cpu_limit",
+          "memory_limit",
+          "image_uri",
+          "command",
+          "project_id",
+          "environment_variables",
+          "description",
+          "job_timeout",
+          "cron_schedule",
+          "local_storage_capacity",
+          "region"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.JobRun": {
+        "properties": {
+          "command": {
+            "type": "string"
+          },
+          "cpu_limit": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "properties": {
+              "<environment_variableKey>": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "error_message": {
+            "type": "string"
+          },
+          "exit_code": {
+            "$ref": "#/components/schemas/google.protobuf.Int32Value"
+          },
+          "id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "job_definition_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "local_storage_capacity": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "memory_limit": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "region": {
+            "description": "The region you want to target",
+            "type": "string"
+          },
+          "run_duration": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "started_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "state": {
+            "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun.State"
+          },
+          "terminated_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "job_definition_id",
+          "state",
+          "created_at",
+          "updated_at",
+          "terminated_at",
+          "exit_code",
+          "run_duration",
+          "error_message",
+          "cpu_limit",
+          "memory_limit",
+          "command",
+          "environment_variables",
+          "local_storage_capacity",
+          "started_at",
+          "region"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.JobRun.State": {
+        "default": "unknown_state",
+        "enum": [
+          "unknown_state",
+          "queued",
+          "scheduled",
+          "running",
+          "succeeded",
+          "failed",
+          "canceled",
+          "internal_error"
+        ],
+        "type": "string"
+      },
+      "scaleway.serverless_jobs.v1alpha1.ListJobDefinitionSecretsResponse": {
+        "properties": {
+          "secrets": {
+            "description": "List of secret references within a job definition.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.Secret"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of secret references within a job definition.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "secrets",
+          "total_count"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.ListJobDefinitionsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.serverless_jobs.v1alpha1.ListJobDefinitionsResponse": {
+        "properties": {
+          "job_definitions": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobDefinition"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "job_definitions",
+          "total_count"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.ListJobRunsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.serverless_jobs.v1alpha1.ListJobRunsResponse": {
+        "properties": {
+          "job_runs": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "job_runs",
+          "total_count"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.Secret": {
+        "oneOf": [
+          {
+            "required": [
+              "file"
+            ]
+          },
+          {
+            "required": [
+              "env_var"
+            ]
+          }
+        ],
+        "properties": {
+          "env_var": {
+            "description": "Environment variable used to expose the secret.\nOne of file, env_var is required.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.Secret.EnvVar"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "secret_config"
+          },
+          "file": {
+            "description": "File secret mounted inside the job.\nOne of file, env_var is required.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.Secret.File"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "secret_config"
+          },
+          "secret_id": {
+            "description": "UUID of the secret reference within the job.",
+            "type": "string"
+          },
+          "secret_manager_id": {
+            "description": "UUID of the secret in Secret Manager.",
+            "type": "string"
+          },
+          "secret_manager_version": {
+            "description": "Version of the secret in Secret Manager.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "secret_id",
+          "secret_manager_id",
+          "secret_manager_version",
+          "file",
+          "env_var"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.Secret.EnvVar": {
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.Secret.File": {
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "path"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.StartJobDefinitionResponse": {
+        "properties": {
+          "job_runs": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "job_runs"
+        ]
+      },
+      "scaleway.serverless_jobs.v1alpha1.UpdateJobDefinitionRequest.CronScheduleConfig": {
+        "properties": {
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Serverless Jobs is a fully managed solution that enables you to plan, schedule, and run batch processing workloads without needing to provision or scale any infrastructure. Each job is run from a job definition, which includes the image used to run the job, as well as its resources.\n\n## Concepts\n\nRefer to our [dedicated concepts](https://www.scaleway.com/en/docs/serverless-jobs/concepts/) page to find definitions of all terminology related to Scaleway Serverless Jobs.\n\n## Quickstart\n\n<Message type=\"note\">\n  For jobs concepts and advanced documentation, please refer to [Scaleway Quickstart for Jobs](https://www.scaleway.com/en/docs/serverless-jobs/quickstart/).\n</Message>\n\n## Technical information\n\n### Regions\n\nServerless Jobs is available in the Paris, Amsterdam and Warsaw regions, which are represented by the following path parameters:\n\n- `fr-par`\n- `nl-ams`\n- `pl-waw`\n\n## Going further\n\nFor more information on Scaleway Serverless Jobs, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/serverless-jobs/)\n- The `#serverless-jobs` channel on our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket).",
+    "title": "Serverless Jobs API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/serverless-jobs/v1alpha1/regions/{region}/job-definitions": {
+      "get": {
+        "operationId": "ListJobDefinitions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.Int32Value"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.ListJobDefinitionsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.StringValue"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.StringValue"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.ListJobDefinitionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all your job definitions with filters",
+        "tags": [
+          "Job definitions"
+        ]
+      },
+      "post": {
+        "operationId": "CreateJobDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "command": {
+                    "description": "Startup command. If empty or not defined, the image's default command is used.",
+                    "type": "string"
+                  },
+                  "cpu_limit": {
+                    "description": "CPU limit of the job.",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "cron_schedule": {
+                    "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.CreateJobDefinitionRequest.CronScheduleConfig",
+                    "description": "Configure a cron for the job."
+                  },
+                  "description": {
+                    "description": "Description of the job.",
+                    "type": "string"
+                  },
+                  "environment_variables": {
+                    "additionalProperties": true,
+                    "description": "Environment variables of the job.",
+                    "properties": {
+                      "<environment_variableKey>": {
+                        "description": "Environment variables of the job.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "image_uri": {
+                    "description": "Image to use for the job.",
+                    "pattern": "^((?:(?:(?:[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])(?:\\.(?:[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]))*|\\[(?:[a-fA-F0-9:]+)\\])(?::[0-9]+)?\\/)?[a-z0-9]+(?:(?:[._]|__|[-]+)[a-z0-9]+)*(?:\\/[a-z0-9]+(?:(?:[._]|__|[-]+)[a-z0-9]+)*)*)(?::(\\w[A-Za-z0-9_.-]{0,127}))?(?:@([A-Za-z][A-Za-z0-9]*(?:[-_+.][A-Za-z][A-Za-z0-9]*)*[:][[:xdigit:]]{32,}))?$",
+                    "type": "string"
+                  },
+                  "job_timeout": {
+                    "description": "Timeout of the job in seconds. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "local_storage_capacity": {
+                    "description": "Local storage capacity of the job (in MiB).",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_limit": {
+                    "description": "Memory limit of the job (in MiB).",
+                    "format": "uint32",
+                    "type": "integer"
+                  },
+                  "name": {
+                    "description": "Name of the job definition.",
+                    "pattern": "^[A-Za-z0-9-_]{3,50}$",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the Scaleway Project containing the job.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "cpu_limit",
+                  "memory_limit",
+                  "image_uri",
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "cpu_limit",
+                  "memory_limit",
+                  "local_storage_capacity",
+                  "image_uri",
+                  "command",
+                  "project_id",
+                  "environment_variables",
+                  "description",
+                  "job_timeout",
+                  "cron_schedule"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobDefinition"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new job definition in a specified Project",
+        "tags": [
+          "Job definitions"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-definitions/{job_definition_id}": {
+      "delete": {
+        "operationId": "DeleteJobDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition to delete.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing job definition by its unique identifier",
+        "tags": [
+          "Job definitions"
+        ]
+      },
+      "get": {
+        "operationId": "GetJobDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition to get.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobDefinition"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a job definition by its unique identifier",
+        "tags": [
+          "Job definitions"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateJobDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition to update.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "command": {
+                    "description": "Startup command.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "cpu_limit": {
+                    "description": "CPU limit of the job.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "cron_schedule": {
+                    "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.UpdateJobDefinitionRequest.CronScheduleConfig"
+                  },
+                  "description": {
+                    "description": "Description of the job.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the job.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "image_uri": {
+                    "description": "Image to use for the job.",
+                    "pattern": "^((?:(?:(?:[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9])(?:\\.(?:[a-zA-Z0-9]|[a-zA-Z0-9][a-zA-Z0-9-]*[a-zA-Z0-9]))*|\\[(?:[a-fA-F0-9:]+)\\])(?::[0-9]+)?\\/)?[a-z0-9]+(?:(?:[._]|__|[-]+)[a-z0-9]+)*(?:\\/[a-z0-9]+(?:(?:[._]|__|[-]+)[a-z0-9]+)*)*)(?::(\\w[A-Za-z0-9_.-]{0,127}))?(?:@([A-Za-z][A-Za-z0-9]*(?:[-_+.][A-Za-z][A-Za-z0-9]*)*[:][[:xdigit:]]{32,}))?$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "job_timeout": {
+                    "description": "Timeout of the job in seconds. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "local_storage_capacity": {
+                    "description": "Local storage capacity of the job (in MiB).",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_limit": {
+                    "description": "Memory limit of the job (in MiB).",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the job definition.",
+                    "pattern": "^[A-Za-z0-9-_]{3,50}$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "cpu_limit",
+                  "memory_limit",
+                  "local_storage_capacity",
+                  "image_uri",
+                  "command",
+                  "environment_variables",
+                  "description",
+                  "job_timeout",
+                  "cron_schedule"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobDefinition"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing job definition associated with the specified unique identifier",
+        "tags": [
+          "Job definitions"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-definitions/{job_definition_id}/secrets": {
+      "get": {
+        "operationId": "ListJobDefinitionSecrets",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.ListJobDefinitionSecretsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List secrets references within a job definition",
+        "tags": [
+          "Secrets"
+        ]
+      },
+      "post": {
+        "operationId": "CreateJobDefinitionSecrets",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "secrets": {
+                    "description": "List of secrets to inject into the job.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.CreateJobDefinitionSecretsRequest.SecretConfig"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "secrets"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "secrets"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.CreateJobDefinitionSecretsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a secret reference within a job definition",
+        "tags": [
+          "Secrets"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-definitions/{job_definition_id}/secrets/{secret_id}": {
+      "delete": {
+        "operationId": "DeleteJobDefinitionSecret",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the secret reference within the job.",
+            "in": "path",
+            "name": "secret_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a secret reference within a job definition",
+        "tags": [
+          "Secrets"
+        ]
+      },
+      "get": {
+        "operationId": "GetJobDefinitionSecret",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the secret reference within the job.",
+            "in": "path",
+            "name": "secret_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.Secret"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a secret references within a job definition",
+        "tags": [
+          "Secrets"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateJobDefinitionSecret",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the secret reference within the job.",
+            "in": "path",
+            "name": "secret_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "env_var_name": {
+                    "description": "Environment variable name used to expose the secret inside the job (either `path` or `env_var_name` must be set).\nPrecisely one of path, env_var_name can be set.",
+                    "pattern": "[-._a-zA-Z0-9]+",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "secret_config"
+                  },
+                  "path": {
+                    "description": "Path of the secret to mount inside the job (either `path` or `env_var_name` must be set).\nPrecisely one of path, env_var_name can be set.",
+                    "pattern": "^/[a-zA-Z0-9/_-]*(\\.[a-zA-Z0-9]+)?$",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "secret_config"
+                  },
+                  "secret_manager_version": {
+                    "description": "Version of the secret in Secret Manager.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "secret_manager_version",
+                  "path",
+                  "env_var_name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.Secret"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a secret reference within a job definition",
+        "tags": [
+          "Secrets"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-definitions/{job_definition_id}/start": {
+      "post": {
+        "operationId": "StartJobDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job definition to start.",
+            "in": "path",
+            "name": "job_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "command": {
+                    "description": "Contextual startup command for this specific job run.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Contextual environment variables for this specific job run.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "replicas": {
+                    "description": "Number of jobs to run.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "command",
+                  "environment_variables",
+                  "replicas"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.StartJobDefinitionResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Run an existing job definition by its unique identifier. This will create a new job run",
+        "tags": [
+          "Job definitions"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-runs": {
+      "get": {
+        "operationId": "ListJobRuns",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.Int32Value"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.ListJobRunsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "job_definition_id",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.StringValue"
+            }
+          },
+          {
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.StringValue"
+            }
+          },
+          {
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.StringValue"
+            }
+          },
+          {
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun.State"
+            }
+          },
+          {
+            "in": "query",
+            "name": "states",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun.State"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.ListJobRunsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all job runs with filters",
+        "tags": [
+          "Job runs"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-runs/{job_run_id}": {
+      "get": {
+        "operationId": "GetJobRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job run to get.",
+            "in": "path",
+            "name": "job_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a job run by its unique identifier",
+        "tags": [
+          "Job runs"
+        ]
+      }
+    },
+    "/serverless-jobs/v1alpha1/regions/{region}/job-runs/{job_run_id}/stop": {
+      "post": {
+        "operationId": "StopJobRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the job run to stop.",
+            "in": "path",
+            "name": "job_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.serverless_jobs.v1alpha1.JobRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Stop a job run by its unique identifier",
+        "tags": [
+          "Job runs"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A Job definition is a template for a Serverless Job. It contains all the information necessary to run the job, including the container image used, the resources allocated, and the command to execute. The definition acts as a blueprint for job runs",
+      "name": "Job definitions"
+    },
+    {
+      "description": "A job run is the execution of a job definition. It can be in a running, succeeded, canceled, or failed status. Each job run has a unique identifier and can be individually monitored using Cockpit",
+      "name": "Job runs"
+    },
+    {
+      "description": "A secret reference is a logical reference to a secret stored in Scaleway Secret Manager, and it can only be managed within the context of a job definition.",
+      "name": "Secrets"
+    }
+  ]
+}

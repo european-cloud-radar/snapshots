@@ -1,0 +1,1095 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.iam.v1alpha1.CommitLoginResponse": {
+        "properties": {
+          "jwt": {
+            "$ref": "#/components/schemas/scaleway.iam.v1alpha1.JWT",
+            "description": "A JWT authenticating the user."
+          },
+          "renew_token": {
+            "description": "A token that can be used to renew the JWT.",
+            "type": "string"
+          },
+          "token": {
+            "description": "The plain text content of the JWT.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "jwt",
+          "token",
+          "renew_token"
+        ]
+      },
+      "scaleway.iam.v1alpha1.EncodedJWT": {
+        "properties": {
+          "jwt": {
+            "$ref": "#/components/schemas/scaleway.iam.v1alpha1.JWT",
+            "description": "The renewed JWT."
+          },
+          "renew_token": {
+            "description": "The encoded renew token. This token is necessary to renew the JWT.",
+            "type": "string"
+          },
+          "token": {
+            "description": "The encoded token of the renewed JWT.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "jwt",
+          "token",
+          "renew_token"
+        ]
+      },
+      "scaleway.iam.v1alpha1.InitiateOAuth2LoginResponse": {
+        "properties": {
+          "security_token": {
+            "description": "Security token to check when receiving a code from the identity provider.",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL to redirect the user to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "security_token"
+        ]
+      },
+      "scaleway.iam.v1alpha1.InitiateSamlLoginResponse": {
+        "properties": {
+          "relay_state": {
+            "description": "The relay state to send to the identity provider.",
+            "type": "string"
+          },
+          "saml_request": {
+            "description": "The SAML AuthnRequest to send to the identity provider.",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL to redirect the user to for SAML authentication.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "saml_request",
+          "relay_state",
+          "url"
+        ]
+      },
+      "scaleway.iam.v1alpha1.JWT": {
+        "properties": {
+          "audience_id": {
+            "description": "ID of the user targeted by the JWT.",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Creation date of the JWT. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "description": "Expiration date of the JWT. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip": {
+            "description": "IP address used during the creation of the JWT. (IP address)",
+            "example": "1.2.3.4",
+            "type": "string"
+          },
+          "issuer_id": {
+            "description": "ID of the user who issued the JWT.",
+            "type": "string"
+          },
+          "jti": {
+            "description": "JWT ID.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the JWT.",
+            "pattern": "^srn://iam\\.[^/]+/jwts/[^/]+$",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last update date of the JWT. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_agent": {
+            "description": "User-agent used during the creation of the JWT.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "jti",
+          "issuer_id",
+          "audience_id",
+          "created_at",
+          "updated_at",
+          "expires_at",
+          "ip",
+          "user_agent",
+          "srn"
+        ]
+      },
+      "scaleway.iam.v1alpha1.Login": {
+        "properties": {
+          "id": {
+            "description": "A UUID representing the login attempt.",
+            "type": "string"
+          },
+          "mfa_required": {
+            "description": "Whether the login attempt expects a MFA token.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "mfa_required"
+        ]
+      },
+      "scaleway.iam.v1alpha1.OAuth2IdentityProvider": {
+        "default": "unknown_identity_provider",
+        "enum": [
+          "unknown_identity_provider",
+          "google",
+          "microsoft",
+          "github"
+        ],
+        "type": "string"
+      },
+      "scaleway.iam.v1alpha1.OrganizationSummary": {
+        "properties": {
+          "id": {
+            "description": "The ID of the organization.",
+            "type": "string"
+          },
+          "login_magic_code_enabled": {
+            "description": "Defines whether the organization supports login via Magic Code.",
+            "type": "boolean"
+          },
+          "login_oauth2_enabled": {
+            "description": "Defines whether the organization supports login via OAuth2 SSO.",
+            "type": "boolean"
+          },
+          "login_password_enabled": {
+            "description": "Defines whether the organization supports login via Password.",
+            "type": "boolean"
+          },
+          "login_saml_enabled": {
+            "description": "Defines whether the organization supports login via SAML SSO.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "The name of the organization.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "login_password_enabled",
+          "login_magic_code_enabled",
+          "login_oauth2_enabled",
+          "login_saml_enabled"
+        ]
+      },
+      "scaleway.iam.v1alpha1.StartLoginMFAWebAuthnResponse": {
+        "properties": {
+          "allow_credentials": {
+            "description": "List of credentials, if any, which can be used to perform the ceremony.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "ceremony_id": {
+            "description": "ID of the ceremony which will be needed for completion.",
+            "type": "string"
+          },
+          "challenge": {
+            "description": "Random bytes constituting the challenge to solve for the credentials creation.",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Maximum duration of the authentication ceremony (milliseconds). (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "ceremony_id",
+          "challenge",
+          "timeout",
+          "allow_credentials"
+        ]
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      },
+      "scaleway.std.HTTPResponse": {
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "headers": {
+            "additionalProperties": true,
+            "properties": {
+              "<headerKey>": {
+                "$ref": "#/components/schemas/scaleway.std.HeaderValues"
+              }
+            },
+            "type": "object"
+          },
+          "status_code": {
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "status_code",
+          "headers",
+          "body"
+        ]
+      },
+      "scaleway.std.HeaderValues": {
+        "properties": {
+          "values": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "values"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "# Introduction\nThis API allows to manage IAM resources available without authentication.",
+    "title": "Unauthenticated API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/iam/v1alpha1/initiate-magic-code-login": {
+      "post": {
+        "operationId": "InitiateMagicCodeLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "organization_id": {
+                    "description": "The UUID of the organization on which to login.",
+                    "type": "string"
+                  },
+                  "username": {
+                    "description": "The username of the user that logs in.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "username"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Initiate a Magic Code login attempt and send an email with the code to the user",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/initiate-oauth2-login": {
+      "post": {
+        "operationId": "InitiateOAuth2Login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "identity_provider": {
+                    "$ref": "#/components/schemas/scaleway.iam.v1alpha1.OAuth2IdentityProvider",
+                    "description": "Identity provider to connect with."
+                  },
+                  "local_redirect_uri": {
+                    "description": "URI to redirect to after login.",
+                    "type": "string"
+                  },
+                  "organization_id": {
+                    "description": "The UUID of the organization on which to login.",
+                    "type": "string"
+                  },
+                  "remote_redirect_uri": {
+                    "description": "URI to which the identity provider will redirect after the authentication phase.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "identity_provider",
+                  "local_redirect_uri",
+                  "remote_redirect_uri"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.InitiateOAuth2LoginResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/iam/v1alpha1/initiate-saml-login": {
+      "post": {
+        "operationId": "InitiateSamlLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "organization_id": {
+                    "description": "The UUID of the organization on which to login.",
+                    "type": "string"
+                  },
+                  "redirect_uri": {
+                    "description": "URI to redirect to after the SAML authentication phase.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "redirect_uri"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.InitiateSamlLoginResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Initiate a SAML login attempt",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/jwts/{jti}/renew": {
+      "post": {
+        "operationId": "RenewJWT",
+        "parameters": [
+          {
+            "description": "The JWT ID of the JWT to renew.",
+            "in": "path",
+            "name": "jti",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "renew_token": {
+                    "description": "The renew token associated to the JWT to renew.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "renew_token"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.EncodedJWT"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Renew a JWT",
+        "tags": [
+          "JWTs"
+        ]
+      }
+    },
+    "/iam/v1alpha1/login/{login_id}/check-mfa-otp": {
+      "post": {
+        "operationId": "CheckLoginMFAOTP",
+        "parameters": [
+          {
+            "description": "The ID of the login object for which to check MFA OTP.",
+            "in": "path",
+            "name": "login_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "one_time_password": {
+                    "description": "Either a one time password or a recovery code for the OTP method registered.",
+                    "pattern": "^([0-9]{6})|([A-Z0-9]{32})$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "one_time_password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Check MFA OTP for this login",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/login/{login_id}/commit": {
+      "post": {
+        "operationId": "CommitLogin",
+        "parameters": [
+          {
+            "description": "The ID of the login object to log in on.",
+            "in": "path",
+            "name": "login_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.CommitLoginResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Finalize a login attempt",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/login/{login_id}/finish-mfa-webauthn": {
+      "post": {
+        "operationId": "FinishLoginMFAWebAuthn",
+        "parameters": [
+          {
+            "description": "ID of the login object for which to finish a WebAuthn MFA.",
+            "in": "path",
+            "name": "login_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "authenticator_data": {
+                    "description": "Data about the authenticator that performed the authentication.",
+                    "type": "string"
+                  },
+                  "ceremony_id": {
+                    "description": "ID of the authentication ceremony to finish.",
+                    "type": "string"
+                  },
+                  "client_data_json": {
+                    "description": "JSON representation of the client data.",
+                    "type": "string"
+                  },
+                  "origin": {
+                    "description": "The domain on which the authentication is occurring.",
+                    "type": "string"
+                  },
+                  "raw_id": {
+                    "description": "Unique identifier of the key used by the authenticator.",
+                    "type": "string"
+                  },
+                  "signature": {
+                    "description": "Signature by the authenticator key of the authentication ceremony data.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "ceremony_id",
+                  "origin",
+                  "raw_id",
+                  "client_data_json",
+                  "authenticator_data",
+                  "signature"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Finish a MFA Webauthn ceremony on this login",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/login/{login_id}/start-mfa-webauthn": {
+      "post": {
+        "operationId": "StartLoginMFAWebAuthn",
+        "parameters": [
+          {
+            "description": "The ID of the login object for which to start a Webauthn MFA.",
+            "in": "path",
+            "name": "login_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "origin": {
+                    "description": "The URL origin of the request.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "origin"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.StartLoginMFAWebAuthnResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Start a MFA Webauthn ceremony on this login",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/magic-code-login": {
+      "post": {
+        "operationId": "CreateMagicCodeLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "magic_code": {
+                    "description": "The magic code received via email.",
+                    "type": "string"
+                  },
+                  "organization_id": {
+                    "description": "The UUID of the organization on which to login.",
+                    "type": "string"
+                  },
+                  "username": {
+                    "description": "The username of the user that logs in.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "username",
+                  "magic_code"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.Login"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a Login object via Magic Code authentication",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/oauth2-login": {
+      "post": {
+        "operationId": "CreateOAuth2Login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "code": {
+                    "description": "Code received from the identity provider.",
+                    "type": "string"
+                  },
+                  "identity_provider": {
+                    "$ref": "#/components/schemas/scaleway.iam.v1alpha1.OAuth2IdentityProvider",
+                    "description": "Identity provider to connect with."
+                  },
+                  "organization_id": {
+                    "description": "The UUID of the organization on which to login.",
+                    "type": "string"
+                  },
+                  "remote_redirect_uri": {
+                    "description": "URI to which the identity provider will redirect after the authentication phase.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "identity_provider",
+                  "code",
+                  "remote_redirect_uri"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.Login"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/iam/v1alpha1/password-login": {
+      "post": {
+        "operationId": "CreatePasswordLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "organization_id": {
+                    "description": "The UUID of the organization on which to login.",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "The password of the user.",
+                    "type": "string"
+                  },
+                  "username": {
+                    "description": "The username of the user that logs in.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "username",
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.Login"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a Login object via Password authentication",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/saml/*/login": {
+      "post": {
+        "operationId": "CreateSamlLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "body": {
+                    "type": "string"
+                  },
+                  "headers": {
+                    "additionalProperties": true,
+                    "properties": {
+                      "<headerKey>": {
+                        "$ref": "#/components/schemas/scaleway.std.HeaderValues"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "http_version": {
+                    "type": "string"
+                  },
+                  "method": {
+                    "type": "string"
+                  },
+                  "url": {
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "method",
+                  "url",
+                  "http_version",
+                  "headers",
+                  "body"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.HTTPResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a Login object via SAML authentication",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    },
+    "/iam/v1alpha1/saml/{saml_id}/metadata": {
+      "get": {
+        "operationId": "GetSamlMetadata",
+        "parameters": [
+          {
+            "description": "The ID of the SAML configuration to get the metadata for.",
+            "in": "path",
+            "name": "saml_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the SAML metadata XML file for a given SAML ID",
+        "tags": [
+          "SAML"
+        ]
+      }
+    },
+    "/iam/v1alpha1/search-organization": {
+      "get": {
+        "operationId": "SearchOrganization",
+        "parameters": [
+          {
+            "description": "Search for an organization using its ID.\nOne of organization_id, organization_alias is required.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "filter"
+            }
+          },
+          {
+            "description": "Search for an organization using its alias.\nOne of organization_id, organization_alias is required.",
+            "in": "query",
+            "name": "organization_alias",
+            "schema": {
+              "pattern": "^[a-z0-9]+$",
+              "type": "string",
+              "x-one-of": "filter"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.iam.v1alpha1.OrganizationSummary"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Search for an organization",
+        "tags": [
+          "IAM Members Login"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "name": "JWTs"
+    },
+    {
+      "name": "IAM Members Login"
+    },
+    {
+      "description": "Scaleway supports Identity Federation to provide your teams with secure access to their accounts via Single Sign-On (SSO). Depending on your organization's requirements, you can use either built-in OAuth2 providers or configure SAML for centralized identity management.",
+      "name": "SAML"
+    }
+  ]
+}

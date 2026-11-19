@@ -1,0 +1,1505 @@
+{
+  "components": {
+    "schemas": {
+      "google.type.Money": {
+        "properties": {
+          "currency_code": {
+            "type": "string"
+          },
+          "nanos": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "units": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "currency_code",
+          "units",
+          "nanos"
+        ]
+      },
+      "scaleway.file.v1alpha1.Attachment": {
+        "properties": {
+          "filesystem_id": {
+            "description": "UUID of the filesystem. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "id": {
+            "description": "UUID of the attachment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "The region where the attachment is located.",
+            "type": "string"
+          },
+          "resource_id": {
+            "description": "UUID of the attached resource. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "resource_type": {
+            "$ref": "#/components/schemas/scaleway.file.v1alpha1.Attachment.ResourceType",
+            "description": "The type of the attached resource."
+          },
+          "srn": {
+            "description": "The SRN of the attachment.",
+            "pattern": "^srn://file\\.[^/]+/regions/[^/]+/attachments/[^/]+$",
+            "type": "string"
+          },
+          "zone": {
+            "description": "The zone where the resource is located.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "filesystem_id",
+          "resource_id",
+          "resource_type",
+          "zone",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.file.v1alpha1.Attachment.ResourceType": {
+        "default": "unknown_resource_type",
+        "enum": [
+          "unknown_resource_type",
+          "instance_server"
+        ],
+        "type": "string"
+      },
+      "scaleway.file.v1alpha1.CreateFileSystemRequest.FromEmpty": {
+        "properties": {
+          "size": {
+            "description": "Filesystem size in bytes, with a granularity in GB (10^9 bytes).\nMust be compliant with the minimum (25 GB) and maximum (50 TB) allowed size. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "size"
+        ]
+      },
+      "scaleway.file.v1alpha1.CreateFileSystemRequest.FromSnapshot": {
+        "properties": {
+          "size": {
+            "description": "Filesystem size in bytes, with a granularity in GB (10^9 bytes).\nMust be compliant with the minimum (25 GB) and maximum (50 TB) allowed size.\nSize is optional. When not set, the current size of the parent filesystem is used.\nWhen set, it must be greater than or equal to the snapshot size. (in bytes)",
+            "format": "uint64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "snapshot_id": {
+            "description": "Source snapshot from which the filesystem will be created.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "snapshot_id"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "size",
+          "snapshot_id"
+        ]
+      },
+      "scaleway.file.v1alpha1.FileSystem": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the filesystem. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "filesystem_type_id": {
+            "description": "UUID of the filesystem type. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "id": {
+            "description": "UUID of the filesystem. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the filesystem.",
+            "type": "string"
+          },
+          "number_of_attachments": {
+            "description": "The current number of attachments (mounts) that the filesystem has.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "organization_id": {
+            "description": "UUID of the organization to which the filesystem belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "UUID of the project to which the filesystem belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region where the filesystem is located.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Filesystem size in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "The SRN of the filesystem.",
+            "pattern": "^srn://file\\.[^/]+/regions/[^/]+/file-systems/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.file.v1alpha1.FileSystem.Status",
+            "description": "Current status of the filesystem (e.g. creating, available, ...)."
+          },
+          "tags": {
+            "description": "List of tags assigned to the filesystem.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last update date of the properties of the filesystem. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "size",
+          "status",
+          "project_id",
+          "organization_id",
+          "tags",
+          "number_of_attachments",
+          "region",
+          "created_at",
+          "updated_at",
+          "filesystem_type_id",
+          "srn"
+        ]
+      },
+      "scaleway.file.v1alpha1.FileSystem.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "available",
+          "error",
+          "creating",
+          "updating",
+          "snapshotting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "available": "The filesystem is created and available",
+            "creating": "The filesystem is under creation (transient)",
+            "error": "The filesystem is in error state",
+            "snapshotting": "The filesystem is undergoing snapshotting operation (transient)",
+            "unknown_status": "If unspecified, the filesystem status is unknown by default",
+            "updating": "The filesystem is being updated (transient)"
+          }
+        }
+      },
+      "scaleway.file.v1alpha1.FileSystemType": {
+        "properties": {
+          "filesystem_price_gb_per_hour": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the filesystem billed in GB/hour."
+          },
+          "name": {
+            "description": "Filesystem type name.",
+            "type": "string"
+          },
+          "snapshot_price_gb_per_hour": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the snapshot billed in GB/hour."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "filesystem_price_gb_per_hour",
+          "snapshot_price_gb_per_hour"
+        ]
+      },
+      "scaleway.file.v1alpha1.ListAttachmentsResponse": {
+        "properties": {
+          "attachments": {
+            "description": "List of filesystem attachments matching the request criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.Attachment"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of filesystem attachments matching the criteria.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "attachments",
+          "total_count"
+        ]
+      },
+      "scaleway.file.v1alpha1.ListFileSystemTypesResponse": {
+        "properties": {
+          "filesystem_types": {
+            "description": "Returns paginated list of filesystem-types.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.FileSystemType"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of file system types.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "filesystem_types",
+          "total_count"
+        ]
+      },
+      "scaleway.file.v1alpha1.ListFileSystemsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending)",
+            "created_at_desc": "Order by creation date (descending)",
+            "name_asc": "Order by name (ascending)",
+            "name_desc": "Order by name (descending)"
+          }
+        }
+      },
+      "scaleway.file.v1alpha1.ListFileSystemsResponse": {
+        "properties": {
+          "filesystems": {
+            "description": "List of filesystems matching the request criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.FileSystem"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of filesystems matching the criteria.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "filesystems",
+          "total_count"
+        ]
+      },
+      "scaleway.file.v1alpha1.ListSnapshotsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending)",
+            "created_at_desc": "Order by creation date (descending)",
+            "name_asc": "Order by name (ascending)",
+            "name_desc": "Order by name (descending)"
+          }
+        }
+      },
+      "scaleway.file.v1alpha1.ListSnapshotsResponse": {
+        "properties": {
+          "snapshots": {
+            "description": "List of snapshots matching the request criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of snapshots matching the criteria.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "snapshots",
+          "total_count"
+        ]
+      },
+      "scaleway.file.v1alpha1.Snapshot": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the snapshot. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "UUID of the snapshot. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the snapshot.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "UUID of the organization to which the snapshot belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "parent_filesystem": {
+            "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot.ParentFilesystem",
+            "description": "Information about the parent filesystem.\nIf the parent filesystem was deleted, value is null."
+          },
+          "project_id": {
+            "description": "UUID of the project to which the snapshot belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region where the snapshot is located.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Snapshot size in bytes. (in bytes)",
+            "format": "uint64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "srn": {
+            "description": "The SRN of the snapshot.",
+            "pattern": "^srn://file\\.[^/]+/regions/[^/]+/snapshots/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot.Status",
+            "description": "Current status of the snapshot (e.g. creating, available, ...)."
+          },
+          "tags": {
+            "description": "List of tags assigned to the snapshot.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last update date of the properties of the snapshot. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "parent_filesystem",
+          "size",
+          "status",
+          "project_id",
+          "organization_id",
+          "tags",
+          "created_at",
+          "updated_at",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.file.v1alpha1.Snapshot.ParentFilesystem": {
+        "properties": {
+          "id": {
+            "description": "Parent filesystem UUID (filesystem from which the snapshot originates). (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the parent filesystem.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name"
+        ]
+      },
+      "scaleway.file.v1alpha1.Snapshot.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "available",
+          "error",
+          "creating",
+          "deleting",
+          "deleted",
+          "locked",
+          "cloning"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "available": "The snapshot is created and available",
+            "cloning": "The snapshot is being cloned (transient)",
+            "creating": "The snapshot is under creation (transient)",
+            "deleted": "The snapshot was deleted",
+            "deleting": "The snapshot is being deleted (transient)",
+            "error": "The snapshot is in error state",
+            "locked": "The snapshot is locked",
+            "unknown_status": "If unspecified, the snapshot status is unknown by default"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway File Storage provides network-attached storage that can be attached to cloud products such as Instances. File Storage can be accessed simultaneously by multiple Instances in the same region.\n\n<Message type=\"important\">\nThis API documentation is for File Storage Service. File Storage can only be accessed through Private Networks.\n</Message>\n\n## Quickstart\n\n1. Configure environment:\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_REGION=\"<Scaleway Region>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. Create a Scaleway File Storage:\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      https://api.scaleway.com/file/v1alpha1/regions/$SCW_DEFAULT_REGION/filesystems \\\n      -d '{\n        \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n        \"name\": \"my-fs\",\n        \"size\": 30000000000,\n      }'\n    ```\n\n3. Attach a Scaleway File Storage:\n\n    ```bash\n    curl -X POST 'https://api.scaleway.com/instance/v1/zones/$SCW_DEFAULT_REGION/servers/<instance-id>/attach-filesystem' \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\"filesystem_id\": \"<my-fs-id>\"}'\n    ```\n\n4. Delete a Scaleway File Storage:\n\n    ```bash\n    curl -X DELETE 'https://api.scaleway.com/file/v1alpha1/regions/$SCW_DEFAULT_REGION/filesystems/<filesystem-id>' \\\n    -H \"x-Auth-Token: $SCW_SECRET_KEY\"\n    ```\n\n5. Update a Scaleway File Storage:\n\n    ```bash\n    curl --request PATCH https://api.scaleway.com/file/v1alpha1/regions/$SCW_DEFAULT_REGION/filesystems/<filesystem-id>' \\\n    --header 'Content-Type: application/json' \\\n    --header \"x-Auth-Token: $SCW_SECRET_KEY\" \\\n    --data '{\n      \"name\": \"my-new-fs-name\",\n      \"size\": 200000000000,\n      \"tags\": []\n      }'\n    ```\n\n\\<Message type=\"requirement\">\n\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n\\</Message>",
+    "title": "File Storage API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/file/v1alpha1/regions/{region}/attachments": {
+      "get": {
+        "description": "List all existing attachments in a specified region.\nBy default, the attachments listed are ordered by creation date in ascending order. This can be modified using the `order_by` field.",
+        "operationId": "ListAttachments",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the File Storage volume. (UUID format)",
+            "in": "query",
+            "name": "filesystem_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by resource ID. (UUID format)",
+            "in": "query",
+            "name": "resource_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by resource type.",
+            "in": "query",
+            "name": "resource_type",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.Attachment.ResourceType"
+            }
+          },
+          {
+            "description": "Filter by resource zone.",
+            "in": "query",
+            "name": "zone",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number (starting at 1).",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of entries per page (default: 20, max: 100).",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.ListAttachmentsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List filesystems attachments",
+        "tags": [
+          "Attachment"
+        ]
+      }
+    },
+    "/file/v1alpha1/regions/{region}/filesystem-types": {
+      "get": {
+        "operationId": "ListFileSystemTypes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number (starts at 1).",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of entries per page (default: 50, max: 100).",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.ListFileSystemTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List filesystems types",
+        "tags": [
+          "FileSystem Type"
+        ]
+      }
+    },
+    "/file/v1alpha1/regions/{region}/filesystems": {
+      "get": {
+        "description": "Retrieve all filesystems in the specified region. By default, the filesystems listed are ordered by creation date in ascending order. This can be modified using the `order_by` field.",
+        "operationId": "ListFileSystems",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering the list.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.ListFileSystemsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter by project ID.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by organization ID.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number (starting at 1).",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of entries per page (default: 20, max: 100).",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter the returned filesystems by their names.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Type of the filesystem.",
+            "in": "query",
+            "name": "filesystem_type",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags. Only filesystems with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by filesystem IDs. Only filesystems with one or more matching IDs will be returned.",
+            "in": "query",
+            "name": "filesystem_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.ListFileSystemsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all filesystems",
+        "tags": [
+          "FileSystem"
+        ]
+      },
+      "post": {
+        "description": "To create a new filesystem, you must specify a name, a project ID, and either a size (`from_empty`) or a source snapshot (`from_snapshot`).",
+        "operationId": "CreateFileSystem",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "from_empty": {
+                    "description": "Specify the size of the new filesystem if creating a new one from scratch.\nPrecisely one of from_empty, from_snapshot can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.file.v1alpha1.CreateFileSystemRequest.FromEmpty"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "from"
+                  },
+                  "from_snapshot": {
+                    "description": "Specify the snapshot ID of the original snapshot to create the filesystem from.\nPrecisely one of from_empty, from_snapshot can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.file.v1alpha1.CreateFileSystemRequest.FromSnapshot"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "from"
+                  },
+                  "name": {
+                    "description": "Name of the filesystem.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the project the filesystem belongs to. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "size": {
+                    "deprecated": true,
+                    "description": "Deprecated: use `from_empty.size` instead.\nFilesystem size in bytes, with a granularity in GB (10^9 bytes).\nMust be compliant with the minimum (25 GB) and maximum (50 TB) allowed size.\nMust not be set along with `from_empty` or `from_snapshot`.",
+                    "format": "uint64",
+                    "type": "integer"
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the filesystem.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "type": {
+                    "description": "Type of the filesystem.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "name",
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "project_id",
+                  "size",
+                  "from_empty",
+                  "from_snapshot",
+                  "type",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.FileSystem"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new filesystem",
+        "tags": [
+          "FileSystem"
+        ]
+      }
+    },
+    "/file/v1alpha1/regions/{region}/filesystems/{filesystem_id}": {
+      "delete": {
+        "description": "You must specify the `filesystem_id` of the filesystem you want to delete.",
+        "operationId": "DeleteFileSystem",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the filesystem. (UUID format)",
+            "in": "path",
+            "name": "filesystem_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a detached filesystem",
+        "tags": [
+          "FileSystem"
+        ]
+      },
+      "get": {
+        "description": "Retrieve all properties and current status of a specific filesystem identified by its ID.",
+        "operationId": "GetFileSystem",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the filesystem. (UUID format)",
+            "in": "path",
+            "name": "filesystem_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.FileSystem"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get filesystem details",
+        "tags": [
+          "FileSystem"
+        ]
+      },
+      "patch": {
+        "description": "Update the technical details of a filesystem, such as its name, tags or its new size.",
+        "operationId": "UpdateFileSystem",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the filesystem. (UUID format)",
+            "in": "path",
+            "name": "filesystem_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "When defined, is the new name of the filesystem.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "size": {
+                    "description": "Optional field for increasing the size of the filesystem (must be larger than the current size).\nSize in bytes, with a granularity in GB (10^9 bytes).\nMust be compliant with the minimum (25 GB) and maximum (50 TB) allowed size.",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the filesystem.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "size",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.FileSystem"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update filesystem properties",
+        "tags": [
+          "FileSystem"
+        ]
+      }
+    },
+    "/file/v1alpha1/regions/{region}/snapshots": {
+      "get": {
+        "description": "Retrieve all snapshots in the specified region. By default, the snapshots listed are ordered by creation date in ascending order. This can be modified using the `order_by` field.",
+        "operationId": "ListSnapshots",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Criteria to use when ordering the list.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.file.v1alpha1.ListSnapshotsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number (starting at 1).",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of entries per page (default: 20, max: 100).",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter the returned snapshots by their names.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags. Only snapshots with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter the returned snapshots by the ID of the original filesystem.",
+            "in": "query",
+            "name": "filesystem_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by snapshot IDs. Only snapshots with one or more matching IDs will be returned.",
+            "in": "query",
+            "name": "snapshot_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by project ID.\nOne of project_id, organization_id is required.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "Filter by organization ID.\nOne of project_id, organization_id is required.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.ListSnapshotsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all snapshots",
+        "tags": [
+          "Snapshot"
+        ]
+      },
+      "post": {
+        "description": "To create a snapshot, the filesystem must be in the `available` status.\nIf your filesystem is in a transient state, you need to wait until the end of the current operation.",
+        "operationId": "CreateSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "filesystem_id": {
+                    "description": "UUID of the filesystem to snapshot. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the project to which the filesystem and the snapshot belong. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the snapshot.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "filesystem_id",
+                  "name",
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "filesystem_id",
+                  "name",
+                  "project_id",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a snapshot of a filesystem",
+        "tags": [
+          "Snapshot"
+        ]
+      }
+    },
+    "/file/v1alpha1/regions/{region}/snapshots/{snapshot_id}": {
+      "delete": {
+        "description": "You must specify the `snapshot_id` of the snapshot you want to delete.",
+        "operationId": "DeleteSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot. (UUID format)",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a snapshot",
+        "tags": [
+          "Snapshot"
+        ]
+      },
+      "get": {
+        "description": "Retrieve all properties and current status of a specific snapshot identified by its ID.",
+        "operationId": "GetSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot. (UUID format)",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get snapshot details",
+        "tags": [
+          "Snapshot"
+        ]
+      },
+      "patch": {
+        "description": "Update the name or tags of a snapshot.",
+        "operationId": "UpdateSnapshot",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the snapshot. (UUID format)",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "When defined, is the new name of the snapshot.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "List of tags assigned to the snapshot.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.file.v1alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update snapshot properties",
+        "tags": [
+          "Snapshot"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A filesystem is a network-attached shared storage system that can be connected to multiple Instances simultaneously. Filesystems are accessible in read/write modes, and can be created with different sizes.\n",
+      "name": "FileSystem"
+    },
+    {
+      "description": "A snapshot is a read-only copy of a filesystem, taken at a specific point in time.\nSnapshots are stored in the same region as the filesystem they originate from, and can be used to create a new filesystem.\n",
+      "name": "Snapshot"
+    },
+    {
+      "description": "An attachment links a filesystem and a Scaleway resource (such as an Instance).\nAn attachment is created when a filesystem is mounted to a resource, and is deleted when a filesystem is unmounted from a resource.\n",
+      "name": "Attachment"
+    },
+    {
+      "description": "Filesystem type are determined by their storage class, performances and resiliency levels\n",
+      "name": "FileSystem Type"
+    }
+  ]
+}

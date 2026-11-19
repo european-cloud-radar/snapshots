@@ -1,0 +1,1679 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.autoscaling.v1alpha2.Alert": {
+        "properties": {
+          "closed_at": {
+            "description": "Optional timestamp when the alert was closed. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "failing_quotas": {
+            "description": "List of quota names that are exceeded (for quotas_exceeded alerts).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "group_id": {
+            "description": "ID of the group.",
+            "type": "string"
+          },
+          "opened_at": {
+            "description": "Timestamp when the alert was opened. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Alert.AlertType",
+            "description": "Type of alert."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "opened_at",
+          "closed_at",
+          "group_id",
+          "failing_quotas"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Alert.AlertType": {
+        "default": "unknown_alert_type",
+        "enum": [
+          "unknown_alert_type",
+          "quotas_exceeded",
+          "out_of_stock",
+          "invalid_template",
+          "template_not_found",
+          "invalid_instance",
+          "template_permissions_denied",
+          "load_balancer_not_found",
+          "load_balancer_permissions_denied",
+          "backend_not_found",
+          "backend_permissions_denied"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "backend_not_found": "Load balancer backend not found",
+            "backend_permissions_denied": "Load balancer backend permissions denied",
+            "invalid_instance": "Invalid instance configuration",
+            "invalid_template": "Invalid template configuration",
+            "load_balancer_not_found": "Load balancer not found",
+            "load_balancer_permissions_denied": "Load balancer permissions denied",
+            "out_of_stock": "Out of stock error during scaling out",
+            "quotas_exceeded": "Quotas exceeded during scaling",
+            "template_not_found": "Template not found",
+            "template_permissions_denied": "Template permissions denied",
+            "unknown_alert_type": "Unknown alert type"
+          }
+        }
+      },
+      "scaleway.autoscaling.v1alpha2.Group": {
+        "properties": {
+          "created_at": {
+            "description": "Creation timestamp of the group. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "current_size": {
+            "description": "Current number of instances in the group.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Unique identifier of the autoscaling group.",
+            "type": "string"
+          },
+          "last_scale_in_at": {
+            "description": "Timestamp of the last scale in event. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_scale_out_at": {
+            "description": "Timestamp of the last scale out event. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "load_balancer_configuration": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration",
+            "description": "Optional load balancer configuration."
+          },
+          "name": {
+            "description": "Name of the autoscaling group.",
+            "type": "string"
+          },
+          "open_alerts": {
+            "description": "List of active alerts on the group.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Alert"
+            },
+            "type": "array"
+          },
+          "project_id": {
+            "description": "Project ID owning this group.",
+            "type": "string"
+          },
+          "scaling_policy": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy",
+            "description": "Scaling policy configuration."
+          },
+          "srn": {
+            "description": "SRN of the Autoscaling Group.",
+            "pattern": "^srn://autoscaling\\.[^/]+/zones/[^/]+/groups/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.GroupStatus",
+            "description": "Current status of the autoscaling group."
+          },
+          "tags": {
+            "description": "Tags associated with the group.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "target_size": {
+            "description": "Target number of instances the group is scaling to.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "template_id": {
+            "description": "The Instance template ID used to create instances in this group.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last update timestamp of the group. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Zone of the Autoscaling Group.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "srn",
+          "id",
+          "project_id",
+          "name",
+          "tags",
+          "created_at",
+          "updated_at",
+          "status",
+          "open_alerts",
+          "current_size",
+          "target_size",
+          "last_scale_out_at",
+          "last_scale_in_at",
+          "template_id",
+          "scaling_policy",
+          "load_balancer_configuration",
+          "zone"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.GroupStatus": {
+        "default": "unknown_group_status",
+        "enum": [
+          "unknown_group_status",
+          "active",
+          "scaling_out",
+          "scaling_in",
+          "refreshing",
+          "healing",
+          "scaling_failure",
+          "deleting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "active": "Group is active and operating normally",
+            "deleting": "Group is being deleted",
+            "healing": "Group is healing failed instances",
+            "refreshing": "Group is refreshing its configuration",
+            "scaling_failure": "Group encountered a scaling failure",
+            "scaling_in": "Group is scaling in (removing instances)",
+            "scaling_out": "Group is scaling out (adding instances)",
+            "unknown_group_status": "Unknown status"
+          }
+        }
+      },
+      "scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration": {
+        "properties": {
+          "auto_healing": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.AutoHealing"
+          },
+          "backends": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.Backend"
+            },
+            "type": "array"
+          },
+          "load_balancer_id": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "load_balancer_id",
+          "backends",
+          "auto_healing"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.AutoHealing": {
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "grace_period": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "enabled",
+          "grace_period"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.Backend": {
+        "properties": {
+          "address_family": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.Backend.AddressFamily"
+          },
+          "backend_id": {
+            "type": "string"
+          },
+          "private_network_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "backend_id",
+          "address_family",
+          "private_network_id"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.Backend.AddressFamily": {
+        "default": "unknown_address_family",
+        "enum": [
+          "unknown_address_family",
+          "ipv4",
+          "ipv6"
+        ],
+        "type": "string"
+      },
+      "scaleway.autoscaling.v1alpha2.Group.ScalingPolicy": {
+        "properties": {
+          "cpu_target": {
+            "description": "Precisely one of fixed_size, cpu_target, memory_target can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyCpuTarget"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "target"
+          },
+          "fixed_size": {
+            "description": "Precisely one of fixed_size, cpu_target, memory_target can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyFixedSize"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "target"
+          },
+          "maximum_size": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "memory_target": {
+            "description": "Precisely one of fixed_size, cpu_target, memory_target can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyMemoryTarget"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "target"
+          },
+          "minimum_size": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "scale_in_cooldown": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scale_in_step": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "scale_out_cooldown": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scale_out_step": {
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "minimum_size",
+          "maximum_size",
+          "scale_out_cooldown",
+          "scale_in_cooldown",
+          "scale_in_step",
+          "scale_out_step",
+          "fixed_size",
+          "cpu_target",
+          "memory_target"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyCpuTarget": {
+        "properties": {
+          "target_avg_percent": {
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "target_avg_percent"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyFixedSize": {
+        "properties": {
+          "size": {
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "size"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyMemoryTarget": {
+        "properties": {
+          "target_avg_percent": {
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "target_avg_percent"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.GroupSummary": {
+        "properties": {
+          "created_at": {
+            "description": "Creation timestamp of the group. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "current_size": {
+            "description": "Current number of instances in the group.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "id": {
+            "description": "Unique identifier of the autoscaling group.",
+            "type": "string"
+          },
+          "latest_open_alert": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Alert",
+            "description": "Most recent active alert if any."
+          },
+          "load_balancer_id": {
+            "description": "Optional load balancer ID.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "maximum_size": {
+            "description": "The maximum number of instances in the group.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "minimum_size": {
+            "description": "The minimum number of instances in the group.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the autoscaling group.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID owning this group.",
+            "type": "string"
+          },
+          "scaling_policy_target_type": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.GroupSummary.ScalingPolicyTargetType",
+            "description": "Defines which metric the group uses for scaling (cpu, memory, or fixed size)."
+          },
+          "srn": {
+            "description": "SRN of the Autoscaling Group.",
+            "pattern": "^srn://autoscaling\\.[^/]+/zones/[^/]+/groups/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.GroupStatus",
+            "description": "Current status of the autoscaling group."
+          },
+          "tags": {
+            "description": "Tags associated with the group.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "template_id": {
+            "description": "The Instance template ID used to create instances in this group.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last update timestamp of the group. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Availability zone of the group.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "srn",
+          "project_id",
+          "id",
+          "name",
+          "tags",
+          "status",
+          "created_at",
+          "updated_at",
+          "template_id",
+          "load_balancer_id",
+          "current_size",
+          "latest_open_alert",
+          "minimum_size",
+          "maximum_size",
+          "scaling_policy_target_type",
+          "zone"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.GroupSummary.ScalingPolicyTargetType": {
+        "default": "unknown_scaling_policy_target_type",
+        "enum": [
+          "unknown_scaling_policy_target_type",
+          "fixed_size",
+          "cpu_target",
+          "memory_target"
+        ],
+        "type": "string"
+      },
+      "scaleway.autoscaling.v1alpha2.ListAlertsResponse": {
+        "properties": {
+          "alerts": {
+            "description": "List of alerts.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Alert"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "description": "Token for the next page of results.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_count": {
+            "description": "Total number of alerts.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "alerts",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.ListGroupsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc"
+        ],
+        "type": "string"
+      },
+      "scaleway.autoscaling.v1alpha2.ListGroupsResponse": {
+        "properties": {
+          "group_summaries": {
+            "description": "List of group summaries.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.GroupSummary"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "description": "Token for the next page of results.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_count": {
+            "description": "Total number of groups.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "group_summaries",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.ListLogsResponse": {
+        "properties": {
+          "logs": {
+            "description": "List of log entries.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Log"
+            },
+            "type": "array"
+          },
+          "next_page_token": {
+            "description": "Token for the next page of results.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_count": {
+            "description": "Total number of logs.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "logs",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.ListServersResponse": {
+        "properties": {
+          "next_page_token": {
+            "description": "Token for the next page of results.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "servers": {
+            "description": "List of servers.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Server"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of servers.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "servers",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec": {
+        "properties": {
+          "auto_healing": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec.AutoHealing",
+            "description": "Auto-healing configuration."
+          },
+          "backends": {
+            "description": "List of load balancer backend configurations.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec.Backend"
+            },
+            "type": "array"
+          },
+          "load_balancer_id": {
+            "description": "ID of the load balancer (set to empty to disable).",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "load_balancer_id",
+          "backends",
+          "auto_healing"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec.AutoHealing": {
+        "properties": {
+          "enabled": {
+            "description": "Whether auto-healing is enabled.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "grace_period": {
+            "description": "Grace period for health checks. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "enabled",
+          "grace_period"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec.Backend": {
+        "properties": {
+          "address_family": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.LoadBalancerConfiguration.Backend.AddressFamily",
+            "description": "IP address family (IPv4 or IPv6)."
+          },
+          "backend_id": {
+            "description": "ID of the load balancer backend.",
+            "type": "string"
+          },
+          "private_network_id": {
+            "description": "Optional private network ID.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "backend_id",
+          "address_family",
+          "private_network_id"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Log": {
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Log.LogLevel",
+            "description": "Log level (info, warning, error)."
+          },
+          "message": {
+            "description": "Log message content.",
+            "type": "string"
+          },
+          "timestamp": {
+            "description": "Timestamp of the log entry. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "timestamp",
+          "level",
+          "message"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Log.LogLevel": {
+        "default": "unknown_log_level",
+        "enum": [
+          "unknown_log_level",
+          "info",
+          "warning",
+          "error"
+        ],
+        "type": "string"
+      },
+      "scaleway.autoscaling.v1alpha2.ScalingPolicySpec": {
+        "properties": {
+          "cpu_target": {
+            "description": "CPU target scaling policy configuration.\nPrecisely one of fixed_size, cpu_target, memory_target can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyCpuTarget"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "target"
+          },
+          "fixed_size": {
+            "description": "Fixed size scaling policy configuration.\nPrecisely one of fixed_size, cpu_target, memory_target can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyFixedSize"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "target"
+          },
+          "maximum_size": {
+            "description": "Maximum number of instances in the group.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "memory_target": {
+            "description": "Memory target scaling policy configuration.\nPrecisely one of fixed_size, cpu_target, memory_target can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group.ScalingPolicy.ScalingPolicyMemoryTarget"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "target"
+          },
+          "minimum_size": {
+            "description": "Minimum number of instances in the group.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "scale_in_cooldown": {
+            "description": "Cooldown period after a scale in event. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scale_in_step": {
+            "description": "Number of instances to remove in a single scale in event.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "scale_out_cooldown": {
+            "description": "Cooldown period after a scale out event. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scale_out_step": {
+            "description": "Number of instances to add in a single scale out event.",
+            "format": "uint32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "minimum_size",
+          "maximum_size",
+          "scale_out_cooldown",
+          "scale_in_cooldown",
+          "scale_in_step",
+          "scale_out_step",
+          "fixed_size",
+          "cpu_target",
+          "memory_target"
+        ]
+      },
+      "scaleway.autoscaling.v1alpha2.Server": {
+        "properties": {
+          "server_id": {
+            "description": "ID of the instance server.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "server_id"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Instance Autoscaling Groups dynamically adjust their number of Instances based on defined scaling policies. Scaling actions (scaling-out or scaling-in) are triggered when the monitored metric exceeds the configured thresholds from your policies. Instance Autoscaling Groups rely on the Cockpit product to gather the Instance metrics, such as RAM or CPU usage. If a Scaleway Load Balancer is configured in the Instances Autoscaling Group, the Load Balancer will automatically be updated on scaling-out and scaling-in actions so that connections are properly distributed among the active set of Instances. You may also configure the Autoscaling Group to re-cycle Instances that appear as un-healthy by the Load Balancer.\n\nThe purpose of this product is to maintain optimal application performance and cost efficiency by scaling your Instance group up during peak traffic and scaling it down when demand decreases. This ensures that applications have the necessary resources to handle varying loads without manual intervention, providing high availability and fault tolerance. Instance Scaling Groups are particularly useful for dynamic workloads, enabling businesses to optimize resource usage and reduce operational overhead.\n\n<Message type=\"note\">\nThis product is currently in [Private Beta](https://www.scaleway.com/en/betas/).\n</Message>\n\n## Quickstart\n\n1. Configure your environment variables.\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the Instance Scaling Groups API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_ZONE=\"<Scaleway default Availability Zone>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. **Create an Instance Template**: run the following command to create an Instance Template using the Instances API. The created template will be used by the group during scaling to start new Instances, according to the given settings.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/instance/v2alpha1/zones/$SCW_DEFAULT_ZONE/templates\" \\\n      -d '{\n        \"name\": \"my_template\",\n        \"server_type\": \"PLAY2-NANO\",\n        \"volumes\": [\n            {\n              \"name\": \"boot volume\",\n              \"image_label\": \"ubuntu_noble\",\n              \"volume_type\": \"sbs\"\n            }\n        ],\n        \"private_networks\": [\n            {\n              \"private_network_id\": \"<PRIVATE_NETWORK_ID>\"\n            }\n        ],\n        \"project_id\": \"'\"$SCW_PROJECT_ID\"'\"\n      }'\n    ```\n\n3. **Create an Autoscaling Group**: run the following command to create an Instance Autoscaling group. You may have already configured a Load Balancer, so that the Instance group can update its backend servers list during scaling actions.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/autoscaling/v1alpha2/zones/$SCW_DEFAULT_ZONE/groups\" \\\n      -d '{\n        \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n        \"name\": \"my_autoscaling_group\",\n        \"template_id\": \"<INSTANCE_TEMPLATE_ID>\",\n        \"scaling_policy_spec\": {\n          \"minimum_size\": 2,\n          \"maximum_size\": 8,\n          \"cpu_target\": {\n            \"target_avg_percent\": 30\n          }\n        },\n        \"load_balancer_configuration_spec\":{\n          \"load_balancer_id\": \"<LOAD_BALANCER_ID>\",\n          \"auto_healing\": {\n            \"enabled\": true,\n            \"grace_period\": \"300s\"\n          },\n          \"backends\": [\n            {\n              \"backend_id\": \"<BACKEND_ID>\",\n              \"address_family\": \"ipv4\",\n              \"private_network_id\": \"<PRIVATE_NETWORK_ID>\"\n            }\n          ]\n        }\n      }'\n    ```\n\n4. **Get the Autoscaling Group logs**: run the following command to get the logs for the given Instance Autoscaling Group:\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/autoscaling/v1alpha2/zones/$SCW_DEFAULT_ZONE/logs?group_id=<AUTOSCALING_GROUP_ID>\"\n    ```\n\n5. **Get a list of scaling alerts**: run the following command to get a list of all the alerts which occurred for the given Instance Autoscaling Group:\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/autoscaling/v1alpha2/zones/$SCW_DEFAULT_ZONE/alerts?group_id=<AUTOSCALING_GROUP_ID>\"\n\n6. **Get a list of active instances**: run the following command to get a list of all the instances managed by the given Instance Autoscaling Group:\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/autoscaling/v1alpha2/zones/$SCW_DEFAULT_ZONE/servers?group_id=<AUTOSCALING_GROUP_ID>\"\n    ```\n\n7. **Delete your Instance Autoscaling Group**: run the following command to delete an Instance Autoscaling Group:\n\n    ```bash\n    curl -X DELETE \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/autoscaling/v1alpha2/zones/$SCW_DEFAULT_ZONE/servers?group_id=<AUTOSCALING_GROUP_ID>\"\n    ```\n\n<Message type=\"requirement\">\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Technical information\n\nInstance Scaling Groups rely on the [Cockpit](https://www.scaleway.com/en/docs/cockpit/) product to gather metrics and take scaling actions based on defined policies.\n\n### Availability Zones\n\nThe Scaleway Instance Scaling Groups API is a **zoned** API, meaning that each call must specify in its path parameters the Availability Zone for the resources concerned by the call.\n\nThe following Availability Zones are available for Instance Scaling Groups:\n\n| Name      | API ID                           |\n|-----------|----------------------------------|\n| Paris     | `fr-par-1` `fr-par-2` `fr-par-3` |\n\n### IAM Managed Application\n\nInstance Autoscaling Group needs to take actions on behalf of the user, to create resources (Instances, Block volumes, Ipam addresses, Observability tokens), delete them, or update existing resources (Load Balancers, Private Networks). When an Instance Autoscaling Group is created, an IAM managed Application is created with the following permission sets, scoped on the same project as the group itself:\n\n- BlockStorageFullAccess (to create and delete block volumes for the instances)\n- FileStorageFullAccess (to create instances with filesystems attached)\n- IPAMReadOnly (to read network information from the instances)\n- InstancesFullAccess (to operate the instances)\n- LoadBalancersFullAccess (to monitor and update LB backends)\n- ObservabilityFullAccess (to create cockpit tokens)\n- PrivateNetworksFullAccess (to use VPC Private Networks inside the instances)\n\n### Cockpit token\n\nInstance Autoscaling Group need to query the managed Instances metrics, to take scale-out or scale-in decisions. Managed tokens will be created in the Cockpit product with access level \"Query metrics\" to access the required metrics.\n\n## Technical limitations\n\n- When you update an Instance template, changes are not replicated to existing Instances. If you need to refresh all existing Instances so that they comply with the new template, you must terminate them so that the group can create new Instances based on the updated template.\n- Custom metrics are not supported yet. You can only set scaling policies according to RAM or CPU usage.\n- Instance Scaling Groups do not handle the creation of Load Balancers and their associated backends. Only backend server updates for the given existing backend are managed by the group.\n\n## Going further\n\nFor more help using Scaleway Instance Scaling Groups, check out the following resources:\n\n- Our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "Autoscaling Groups API",
+    "version": "v1alpha2"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/autoscaling/v1alpha2/zones/{zone}/alerts": {
+      "get": {
+        "description": "List active and historical alerts for a specified autoscaling group.",
+        "operationId": "ListAlerts",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "One of group_id, project_id is required.",
+            "in": "query",
+            "name": "group_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "One of group_id, project_id is required.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ListAlertsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List autoscaling group alerts",
+        "tags": [
+          "Alerts"
+        ]
+      }
+    },
+    "/autoscaling/v1alpha2/zones/{zone}/groups": {
+      "get": {
+        "description": "List all autoscaling groups in a project.",
+        "operationId": "ListGroups",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Order criteria for listing groups.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ListGroupsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page size for pagination.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Token for pagination.",
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID to filter groups.",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Template ID to filter groups.",
+            "in": "query",
+            "name": "template_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Load balancer ID to filter groups.",
+            "in": "query",
+            "name": "load_balancer_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ListGroupsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List autoscaling groups",
+        "tags": [
+          "Autoscaling Groups"
+        ]
+      },
+      "post": {
+        "description": "Create a new autoscaling group with the specified configuration\nincluding template, scaling policy, and optional load balancer\nsettings.",
+        "operationId": "CreateGroup",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "load_balancer_configuration_spec": {
+                    "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec",
+                    "description": "Optional load balancer configuration."
+                  },
+                  "name": {
+                    "description": "Name of the autoscaling group.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Project ID to create the group in.",
+                    "type": "string"
+                  },
+                  "scaling_policy_spec": {
+                    "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ScalingPolicySpec",
+                    "description": "Scaling policy configuration."
+                  },
+                  "tags": {
+                    "description": "Tags associated with the group.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "template_id": {
+                    "description": "Template ID for instances in this group.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "template_id",
+                  "scaling_policy_spec",
+                  "load_balancer_configuration_spec"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create an autoscaling group",
+        "tags": [
+          "Autoscaling Groups"
+        ]
+      }
+    },
+    "/autoscaling/v1alpha2/zones/{zone}/groups/{group_id}": {
+      "delete": {
+        "description": "Delete a specified autoscaling group and all its associated\nresources.",
+        "operationId": "DeleteGroup",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the group to delete.",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an autoscaling group",
+        "tags": [
+          "Autoscaling Groups"
+        ]
+      },
+      "get": {
+        "description": "Get details of a specified autoscaling group including its\nconfiguration, current size, and status.",
+        "operationId": "GetGroup",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the group to get.",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an autoscaling group",
+        "tags": [
+          "Autoscaling Groups"
+        ]
+      },
+      "patch": {
+        "description": "Update the configuration of a specified autoscaling group including\nname, tags, template, scaling policy, and load balancer settings.",
+        "operationId": "UpdateGroup",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the group to update.",
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "load_balancer_configuration_spec": {
+                    "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.LoadBalancerConfigurationSpec",
+                    "description": "New load balancer configuration."
+                  },
+                  "name": {
+                    "description": "New name for the group.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "scaling_policy_spec": {
+                    "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ScalingPolicySpec",
+                    "description": "New scaling policy configuration."
+                  },
+                  "tags": {
+                    "description": "New tags for the group.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "template_id": {
+                    "description": "New template ID for instances.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "template_id",
+                  "scaling_policy_spec",
+                  "load_balancer_configuration_spec"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an autoscaling group",
+        "tags": [
+          "Autoscaling Groups"
+        ]
+      }
+    },
+    "/autoscaling/v1alpha2/zones/{zone}/groups/{group_id}/refresh": {
+      "post": {
+        "description": "This will replace all the instances of the group.\nIts main use case is applying changes if the instance template has been updated.",
+        "operationId": "RefreshGroup",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.Group"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Refresh an autoscaling group",
+        "tags": [
+          "Autoscaling Groups"
+        ]
+      }
+    },
+    "/autoscaling/v1alpha2/zones/{zone}/logs": {
+      "get": {
+        "description": "List logs for a specified autoscaling group to view scaling events\nand activities.",
+        "operationId": "ListLogs",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "(RFC 3339 format)",
+            "in": "query",
+            "name": "start_time",
+            "schema": {
+              "example": "2022-03-22T12:34:56.123456Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "(RFC 3339 format)",
+            "in": "query",
+            "name": "end_time",
+            "schema": {
+              "example": "2022-03-22T12:34:56.123456Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ListLogsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List autoscaling group logs",
+        "tags": [
+          "Group Logs"
+        ]
+      }
+    },
+    "/autoscaling/v1alpha2/zones/{zone}/servers": {
+      "get": {
+        "description": "List all Instances belonging to a specified autoscaling group.",
+        "operationId": "ListServers",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1",
+                "it-mil-2",
+                "it-mil-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "group_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.autoscaling.v1alpha2.ListServersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List autoscaling group servers",
+        "tags": [
+          "Group Servers"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Autoscaling groups automatically adjust the number of Instances based on metrics like CPU or memory usage.\nThis allows you to automatically scale your infrastructure up or down to meet demand while optimizing costs.\n",
+      "name": "Autoscaling Groups"
+    },
+    {
+      "description": "Logs provide visibility into the autoscaling group activities and events.\nYou can query logs to understand scaling decisions and troubleshoot issues.\n",
+      "name": "Group Logs"
+    },
+    {
+      "description": "List the Instances that belong to an autoscaling group.\n",
+      "name": "Group Servers"
+    },
+    {
+      "description": "Alerts notify you of issues affecting your autoscaling groups, such as quota limits, stock issues, or configuration problems.\n",
+      "name": "Alerts"
+    }
+  ]
+}

@@ -1,0 +1,318 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.generative_apis.v1.ConsumptionLimits": {
+        "properties": {
+          "organization_rate_limit": {
+            "description": "Rate limit quota per minute applied across the entire Organization.",
+            "format": "int64",
+            "type": "integer"
+          },
+          "processing_unit": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.ProcessingUnit",
+            "description": "Processing unit type."
+          },
+          "project_rate_limit": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.Limit",
+            "description": "Secondary rate limit quota per minute applied to the Project."
+          },
+          "user_daily_budget": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.Limit",
+            "description": "Daily consumption budget per user."
+          },
+          "user_monthly_budget": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.Limit",
+            "description": "Monthly consumption budget per user."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "processing_unit",
+          "organization_rate_limit",
+          "project_rate_limit",
+          "user_daily_budget",
+          "user_monthly_budget"
+        ]
+      },
+      "scaleway.generative_apis.v1.ConsumptionLimitsResponse": {
+        "properties": {
+          "limits": {
+            "description": "Model limit objects.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.generative_apis.v1.ConsumptionLimits"
+            },
+            "type": "array"
+          },
+          "model_id": {
+            "description": "Model name identifier.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "model_id",
+          "organization_id",
+          "project_id",
+          "limits"
+        ]
+      },
+      "scaleway.generative_apis.v1.Limit": {
+        "properties": {
+          "enabled": {
+            "description": "Specify whether or not to enable the limit.",
+            "type": "boolean"
+          },
+          "value": {
+            "description": "The amount of processing units to allocate for this limit.",
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "enabled",
+          "value"
+        ]
+      },
+      "scaleway.generative_apis.v1.ListConsumptionLimitsRequest.OrderBy": {
+        "default": "model_id_desc",
+        "enum": [
+          "model_id_desc",
+          "model_id_asc",
+          "project_id_asc",
+          "project_id_desc",
+          "organization_id_asc",
+          "organization_id_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.generative_apis.v1.ListConsumptionLimitsResponse": {
+        "properties": {
+          "consumption_limits": {
+            "description": "List of consumption limit objects.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.generative_apis.v1.ConsumptionLimitsResponse"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of objects.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "consumption_limits",
+          "total_count"
+        ]
+      },
+      "scaleway.generative_apis.v1.ProcessingUnit": {
+        "default": "token",
+        "enum": [
+          "token",
+          "audio_second"
+        ],
+        "type": "string"
+      },
+      "scaleway.generative_apis.v1.SetConsumptionLimitsRequest.SetConsumptionLimits": {
+        "properties": {
+          "processing_unit": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.ProcessingUnit"
+          },
+          "project_rate_limit": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.Limit"
+          },
+          "user_daily_budget": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.Limit"
+          },
+          "user_monthly_budget": {
+            "$ref": "#/components/schemas/scaleway.generative_apis.v1.Limit"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "processing_unit",
+          "project_rate_limit",
+          "user_daily_budget",
+          "user_monthly_budget"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "The Scaleway Generative APIs - Consumption Limits API allows you to configure fine- grained capacity both inside your Project and at the user level:\n\n- Configure a secondary rate limit quota per minute that applies to a Project.\n- Configure a daily and/or monthly consumption limit budget per principal inside a Project.\n\n## Concepts\n\nWhile the Scaleway quota applies to the entire Organization, the Consumption Limits API allows you to slice this quota across your different Projects.\n\nA consumption limit exists for each Project and model inside the Organization, and it is disabled by default.\n\nThe consumption limit object is uniquely identified by its model name, project ID, and organization ID.\n\nYou can allocate a fixed daily or monthly resource budget for each user or principal member of the scoped Project.\n\nEach limit is configurable individually.\n\n## Quickstart\n\n1. Configure your environment variables.\n\n   ```bash\n   export SCW_SECRET_KEY=\"<API secret key>\"\n   ```\n\n2. **List current consumption limits**: Run the following command to get a list of all consumption limits:\n\n   ```bash\n   curl -X GET \\\n     -H \"Content-Type: application/json\" \\\n     -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n     \"https://api.scaleway.com/generative-apis/v1/consumption-limits?project_id=11111111-1111-1111-1111-111111111111\"\n   ```\n\n   The consumption-limits endpoint accepts either an `organization_id` or a `project_id` (only one of the two), and optionally a `model_id` filter. It returns a list of consumption limits under the `consumption_limits` key, each containing the `model_id`, `organization_id`, `project_id`, and its `limits`:\n\n   ```json\n   {\n     \"consumption_limits\": [\n       {\n         \"model_id\": \"qwen3.8-audio\",\n         \"organization_id\": \"11111111-1111-1111-1111-111111111111\",\n         \"project_id\": \"11111111-1111-1111-1111-111111111111\",\n         \"limits\": [\n           {\n             \"processing_unit\": \"token\",\n             \"organization_rate_limit\":  5000000,\n             \"project_rate_limit\": { \"enabled\": true, \"value\": 1000000 },\n             \"user_daily_budget\": { \"enabled\": true, \"value\": 50000000 },\n             \"user_monthly_budget\": { \"enabled\": true, \"value\": 1000000000 }\n           },\n           {\n             \"processing_unit\": \"audio_second\",\n             \"organization_rate_limit\":  5000000,\n             \"project_rate_limit\": { \"enabled\": false, \"value\": 0 },\n             \"user_daily_budget\": { \"enabled\": false, \"value\": 0 },\n             \"user_monthly_budget\": { \"enabled\": false, \"value\": 0 }\n           }\n         ]\n       }\n     ]\n   }\n   ```\n\n3. **Update a consumption limit**: Run the following command to update a consumption limit. The request body must contain the `model_id` and `project_id`, and the `limits` parameter that needs to be edited.\n\nCustomize the details in the payload to fit your needs:\n\n   ```bash\n   curl -X PATCH https://api.scaleway.com/generative-apis/v1/consumption-limits \\\n   -H \"Content-Type: application/json\" \\\n   -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n   -d '{\n     \"model_id\": \"qwen3.8-audio\",\n     \"project_id\": \"11111111-1111-1111-1111-111111111111\",\n     \"limits\": [\n       {\n         \"processing_unit\": \"token\",\n         \"project_rate_limit\": {\n           \"enabled\": true,\n           \"value\": 2000000\n         }\n       },\n       {\n         \"processing_unit\": \"audio_second\",\n         \"project_rate_limit\": {\n           \"enabled\": true,\n           \"value\": 1800\n         },\n         \"user_daily_budget\": {\n           \"enabled\": true,\n           \"value\": 2000000\n         },\n         \"user_monthly_budget\": {\n           \"enabled\": true,\n           \"value\": 40000000\n         }\n       }\n     ]\n   }'\n   ```\n\n   This is a partial update: for a given `processing_unit`, any limit field you omit is left unchanged (its previous value is preserved). In the example, only `project_rate_limit` is sent for the `token` processing unit, so its `user_daily_budget` and `user_monthly_budget` are kept as they were. Entries whose `processing_unit` is not present in the request are not modified. To disable a limit, send `{ \"enabled\": false }`. To change only the `value` of a limit, re-send its current `enabled` value alongside the new `value`.\n\n   | Parameter             | Description                                                                                                   | Valid values                                                                  |\n   | --------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |\n   | `model_id`            | The model name to which the consumption limit applies (string)                                                 | Any valid model ID found in the OpenAI compatible API endpoint `/v1/models`   |\n   | `project_id`          | The Project in which the consumption limit is edited (string)                                                 | Any valid Scaleway Project ID, e.g., `\"b4bd99e0-b389-11ed-afa1-0242ac120002\"` |\n   | `processing_unit`     | The processing unit to which the limit applies (string enum)                                                   | `token`, `audio_second`                                                       |\n   | `project_rate_limit`  | Rate limit quota that applies to the Project (if enabled, must be less than or equal to your Organization rate limit) | Object with `enabled` (bool) and `value` (int)                                |\n   | `user_daily_budget`   | The maximum amount of processing units a user is allowed to consume daily                                     | Object with `enabled` (bool) and `value` (int)                                |\n   | `user_monthly_budget` | The maximum amount of processing units a user is allowed to consume monthly                                    | Object with `enabled` (bool) and `value` (int)                                |\n\nEach of `project_rate_limit`, `user_daily_budget` and `user_monthly_budget` is a limit object with two fields:\n\n- `enabled` (bool): specifies whether the limit is enforced. When `false`, the limit is not applied.\n- `value` (int): the limit value in processing units. For `project_rate_limit`, the value is expressed per minute and must be less than or equal to your Organization rate limit. For `user_daily_budget` and `user_monthly_budget`, the value is the total amount of processing units allowed over the day/month, respectively.",
+    "title": "Generative APIs - Consumption Limits API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/generative-apis/v1/consumption-limits": {
+      "get": {
+        "operationId": "ListConsumptionLimits",
+        "parameters": [
+          {
+            "description": "Model name identifier.",
+            "in": "query",
+            "name": "model_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Order in which to return results.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.generative_apis.v1.ListConsumptionLimitsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of consumption limits to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Organization ID. (UUID format)\nOne of organization_id, project_id is required.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string",
+              "x-one-of": "organization_project_id"
+            }
+          },
+          {
+            "description": "Project ID. (UUID format)\nOne of organization_id, project_id is required.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string",
+              "x-one-of": "organization_project_id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.generative_apis.v1.ListConsumptionLimitsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List configured consumption limits",
+        "tags": [
+          "Consumption Limits"
+        ]
+      },
+      "patch": {
+        "operationId": "SetConsumptionLimits",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "limits": {
+                    "description": "The ConsumptionLimits objects to configure for this model and Project.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.generative_apis.v1.SetConsumptionLimitsRequest.SetConsumptionLimits"
+                    },
+                    "type": "array"
+                  },
+                  "model_id": {
+                    "description": "The model name to configure the consumption limit for.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Project ID. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "model_id",
+                  "project_id",
+                  "limits"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.generative_apis.v1.ConsumptionLimitsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a consumption limit",
+        "tags": [
+          "Consumption Limits"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A consumption limit can be configured at the organization, project, or user level.\n",
+      "name": "Consumption Limits"
+    }
+  ]
+}

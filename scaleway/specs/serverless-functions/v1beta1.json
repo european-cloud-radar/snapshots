@@ -1,0 +1,3738 @@
+{
+  "components": {
+    "schemas": {
+      "google.protobuf.StringValue": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "scaleway.functions.v1beta1.CreateTriggerRequest.MnqNatsClientConfig": {
+        "properties": {
+          "mnq_nats_account_id": {
+            "description": "ID of the Messaging and Queuing NATS account.",
+            "type": "string"
+          },
+          "mnq_project_id": {
+            "description": "ID of the Messaging and Queuing project.",
+            "type": "string"
+          },
+          "mnq_region": {
+            "description": "Region in which the Messaging and Queuing project is activated.\nCurrently, only the `fr-par` and `nl-ams` regions are available.",
+            "type": "string"
+          },
+          "subject": {
+            "description": "Name of the NATS subject the trigger should listen to.",
+            "pattern": "^[^\\s]+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "mnq_nats_account_id",
+          "mnq_region"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "subject",
+          "mnq_nats_account_id",
+          "mnq_project_id",
+          "mnq_region"
+        ]
+      },
+      "scaleway.functions.v1beta1.CreateTriggerRequest.MnqSqsClientConfig": {
+        "properties": {
+          "mnq_project_id": {
+            "description": "ID of the Messaging and Queuing project.\nYou must have activated SQS on this project.",
+            "type": "string"
+          },
+          "mnq_region": {
+            "description": "Region in which the Messaging and Queuing project is activated.\nCurrently, only the `fr-par` and `nl-ams` regions are available.",
+            "type": "string"
+          },
+          "queue": {
+            "description": "Name of the SQS queue the trigger should listen to.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "queue",
+          "mnq_project_id",
+          "mnq_region"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "queue",
+          "mnq_project_id",
+          "mnq_region"
+        ]
+      },
+      "scaleway.functions.v1beta1.Cron": {
+        "properties": {
+          "args": {
+            "description": "Arguments to pass with the cron.",
+            "properties": {
+              "<fieldKey>": {
+                "type": "object"
+              }
+            },
+            "type": "object"
+          },
+          "function_id": {
+            "description": "UUID of the function the cron applies to.",
+            "type": "string"
+          },
+          "id": {
+            "description": "UUID of the cron.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the cron.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the cron is located.",
+            "type": "string"
+          },
+          "schedule": {
+            "description": "Schedule of the cron.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the cron.",
+            "pattern": "^srn://functions\\.[^/]+/regions/[^/]+/crons/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Cron.Status",
+            "description": "Status of the cron."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "function_id",
+          "schedule",
+          "args",
+          "status",
+          "name",
+          "region"
+        ]
+      },
+      "scaleway.functions.v1beta1.Cron.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "deleting",
+          "error",
+          "locked",
+          "creating",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Domain": {
+        "properties": {
+          "error_message": {
+            "description": "Error message if the domain is in \"error\" state.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "function_id": {
+            "description": "UUID of the function the domain is associated with.",
+            "type": "string"
+          },
+          "hostname": {
+            "description": "Hostname associated with the function.",
+            "type": "string"
+          },
+          "id": {
+            "description": "UUID of the domain.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the domain is located.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the domain.",
+            "pattern": "^srn://functions\\.[^/]+/regions/[^/]+/domains/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Domain.Status",
+            "description": "State of the domain."
+          },
+          "url": {
+            "description": "URL of the function.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "hostname",
+          "function_id",
+          "url",
+          "status",
+          "error_message",
+          "region"
+        ]
+      },
+      "scaleway.functions.v1beta1.Domain.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "deleting",
+          "error",
+          "creating",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.DownloadURL": {
+        "properties": {
+          "headers": {
+            "additionalProperties": true,
+            "properties": {
+              "<headerKey>": {
+                "$ref": "#/components/schemas/scaleway.std.StringsValue"
+              }
+            },
+            "type": "object"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "headers"
+        ]
+      },
+      "scaleway.functions.v1beta1.Function": {
+        "properties": {
+          "build_message": {
+            "description": "Description of the current build step.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cpu_limit": {
+            "description": "CPU limit of the function.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "Creation date of the function. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Description of the function.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain_name": {
+            "description": "Domain name associated with the function.",
+            "type": "string"
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "description": "Environment variables of the function.",
+            "properties": {
+              "<environment_variableKey>": {
+                "description": "Environment variables of the function.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "error_message": {
+            "description": "Error message if the function is in \"error\" state.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "handler": {
+            "description": "Handler to use for the function.",
+            "type": "string"
+          },
+          "http_option": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.HttpOption",
+            "default": "enabled",
+            "description": "Configuration for handling of HTTP and HTTPS requests.\nPossible values:\n - redirected: Responds to HTTP request with a 301 redirect to ask the clients to use HTTPS.\n - enabled: Serve both HTTP and HTTPS traffic."
+          },
+          "id": {
+            "description": "UUID of the function.",
+            "type": "string"
+          },
+          "max_scale": {
+            "description": "Maximum number of instances to scale the function to.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "memory_limit": {
+            "description": "Memory limit of the function in MB.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "min_scale": {
+            "description": "Minimum number of instances to scale the function to.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the function.",
+            "type": "string"
+          },
+          "namespace_id": {
+            "description": "UUID of the namespace the function belongs to.",
+            "type": "string"
+          },
+          "privacy": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Privacy",
+            "description": "Privacy setting of the function."
+          },
+          "private_network_id": {
+            "description": "ID of the Private Network the function is connected to.\nWhen connected to a Private Network, the function can access other Scaleway resources in this Private Network.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ready_at": {
+            "description": "Last date when the function was successfully deployed and set to ready. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "description": "Region in which the function is deployed.",
+            "type": "string"
+          },
+          "runtime": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Runtime",
+            "description": "Runtime of the function."
+          },
+          "runtime_message": {
+            "type": "string"
+          },
+          "sandbox": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Sandbox",
+            "description": "Execution environment of the function."
+          },
+          "secret_environment_variables": {
+            "description": "Secret environment variables of the function.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.SecretHashedValue"
+            },
+            "type": "array"
+          },
+          "srn": {
+            "description": "SRN of the function.",
+            "pattern": "^srn://functions\\.[^/]+/regions/[^/]+/functions/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Status",
+            "description": "Status of the function."
+          },
+          "tags": {
+            "description": "List of tags applied to the Serverless Function.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "timeout": {
+            "description": "Request processing time limit for the function. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "Last update date of the function. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "name",
+          "namespace_id",
+          "status",
+          "environment_variables",
+          "min_scale",
+          "max_scale",
+          "runtime",
+          "memory_limit",
+          "cpu_limit",
+          "timeout",
+          "handler",
+          "error_message",
+          "build_message",
+          "privacy",
+          "description",
+          "domain_name",
+          "secret_environment_variables",
+          "region",
+          "http_option",
+          "runtime_message",
+          "sandbox",
+          "created_at",
+          "updated_at",
+          "ready_at",
+          "tags",
+          "private_network_id"
+        ]
+      },
+      "scaleway.functions.v1beta1.Function.HttpOption": {
+        "default": "unknown_http_option",
+        "enum": [
+          "unknown_http_option",
+          "enabled",
+          "redirected"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Function.Privacy": {
+        "default": "unknown_privacy",
+        "enum": [
+          "unknown_privacy",
+          "public",
+          "private"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Function.Runtime": {
+        "default": "unknown_runtime",
+        "enum": [
+          "unknown_runtime",
+          "golang",
+          "python",
+          "python3",
+          "node8",
+          "node10",
+          "node14",
+          "node16",
+          "node17",
+          "python37",
+          "python38",
+          "python39",
+          "python310",
+          "go113",
+          "go117",
+          "go118",
+          "node18",
+          "rust165",
+          "go119",
+          "python311",
+          "php82",
+          "node19",
+          "go120",
+          "node20",
+          "go121",
+          "node22",
+          "python312",
+          "php83",
+          "go122",
+          "rust179",
+          "go123",
+          "go124",
+          "python313",
+          "rust185",
+          "php84",
+          "node24",
+          "node26",
+          "go125",
+          "go126",
+          "php85",
+          "python314",
+          "rust196"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Function.Sandbox": {
+        "default": "unknown_sandbox",
+        "enum": [
+          "unknown_sandbox",
+          "v1",
+          "v2"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "unknown_sandbox": "Unknown sandbox",
+            "v1": "Legacy sandboxing with slower cold starts. Fully supports the Linux system call interface",
+            "v2": "Recommended sandboxing with faster cold starts"
+          }
+        }
+      },
+      "scaleway.functions.v1beta1.Function.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "deleting",
+          "error",
+          "locked",
+          "creating",
+          "pending",
+          "created"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.ListCronsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.ListCronsResponse": {
+        "properties": {
+          "crons": {
+            "description": "Array of crons.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Cron"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of crons.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "crons",
+          "total_count"
+        ]
+      },
+      "scaleway.functions.v1beta1.ListDomainsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "hostname_asc",
+          "hostname_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.ListDomainsResponse": {
+        "properties": {
+          "domains": {
+            "description": "Array of domains.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Domain"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of domains.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "domains",
+          "total_count"
+        ]
+      },
+      "scaleway.functions.v1beta1.ListFunctionRuntimesResponse": {
+        "properties": {
+          "runtimes": {
+            "description": "Array of runtimes available.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Runtime"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of runtimes.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "runtimes",
+          "total_count"
+        ]
+      },
+      "scaleway.functions.v1beta1.ListFunctionsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.ListFunctionsResponse": {
+        "properties": {
+          "functions": {
+            "description": "Array of functions.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of functions.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "functions",
+          "total_count"
+        ]
+      },
+      "scaleway.functions.v1beta1.ListNamespacesRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.ListNamespacesResponse": {
+        "properties": {
+          "namespaces": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Namespace"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of namespaces.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "namespaces",
+          "total_count"
+        ]
+      },
+      "scaleway.functions.v1beta1.ListTokensRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.ListTokensResponse": {
+        "properties": {
+          "tokens": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Token"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "tokens",
+          "total_count"
+        ]
+      },
+      "scaleway.functions.v1beta1.ListTriggersRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date ascending",
+            "created_at_desc": "Order by creation date descending"
+          }
+        }
+      },
+      "scaleway.functions.v1beta1.ListTriggersResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of existing triggers (matching any filters specified).",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "triggers": {
+            "description": "Triggers on this page.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "triggers"
+        ]
+      },
+      "scaleway.functions.v1beta1.Namespace": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the namespace. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Description of the namespace.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "description": "Environment variables of the namespace.",
+            "properties": {
+              "<environment_variableKey>": {
+                "description": "Environment variables of the namespace.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "error_message": {
+            "description": "Error message if the namespace is in \"error\" state.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "UUID of the namespace.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the namespace.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "UUID of the Organization the namespace belongs to.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "UUID of the Project the namespace belongs to.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the namespace is located.",
+            "type": "string"
+          },
+          "registry_endpoint": {
+            "description": "Registry endpoint of the namespace.",
+            "type": "string"
+          },
+          "registry_namespace_id": {
+            "description": "UUID of the registry namespace.",
+            "type": "string"
+          },
+          "secret_environment_variables": {
+            "description": "Secret environment variables of the namespace.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.SecretHashedValue"
+            },
+            "type": "array"
+          },
+          "srn": {
+            "description": "SRN of the namespace.",
+            "pattern": "^srn://functions\\.[^/]+/regions/[^/]+/namespaces/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Namespace.Status",
+            "description": "Status of the namespace."
+          },
+          "tags": {
+            "description": "List of tags applied to the Serverless Function Namespace.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last update date of the namespace. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vpc_integration_activated": {
+            "deprecated": true,
+            "description": "[DEPRECATED] By default, as of 2025/08/20, all namespaces are now compatible with VPC.\nThe value of this field doesn't matter anymore, and will be removed in a near future.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "name",
+          "environment_variables",
+          "organization_id",
+          "project_id",
+          "status",
+          "registry_namespace_id",
+          "error_message",
+          "registry_endpoint",
+          "description",
+          "secret_environment_variables",
+          "region",
+          "tags",
+          "created_at",
+          "updated_at",
+          "vpc_integration_activated"
+        ]
+      },
+      "scaleway.functions.v1beta1.Namespace.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "deleting",
+          "error",
+          "locked",
+          "creating",
+          "pending"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Runtime": {
+        "properties": {
+          "code_sample": {
+            "type": "string"
+          },
+          "default_handler": {
+            "type": "string"
+          },
+          "extension": {
+            "type": "string"
+          },
+          "implementation": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string"
+          },
+          "logo_url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Runtime.Status"
+          },
+          "status_message": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "language",
+          "version",
+          "default_handler",
+          "code_sample",
+          "status",
+          "status_message",
+          "extension",
+          "implementation",
+          "logo_url"
+        ]
+      },
+      "scaleway.functions.v1beta1.Runtime.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "beta",
+          "available",
+          "deprecated",
+          "end_of_support",
+          "end_of_life"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Secret": {
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/google.protobuf.StringValue"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "key",
+          "value"
+        ]
+      },
+      "scaleway.functions.v1beta1.SecretHashedValue": {
+        "properties": {
+          "hashed_value": {
+            "type": "string"
+          },
+          "key": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "key",
+          "hashed_value"
+        ]
+      },
+      "scaleway.functions.v1beta1.Token": {
+        "properties": {
+          "description": {
+            "description": "Description of the token.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "description": "Date on which the token expires. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "function_id": {
+            "description": "UUID of the function the token is associated with.\nPrecisely one of function_id, namespace_id can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "scope"
+          },
+          "id": {
+            "description": "UUID of the token.",
+            "type": "string"
+          },
+          "namespace_id": {
+            "description": "UUID of the namespace the token is associated with.\nPrecisely one of function_id, namespace_id can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "scope"
+          },
+          "public_key": {
+            "deprecated": true,
+            "description": "Public key of the token.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Token.Status",
+            "description": "Status of the token."
+          },
+          "token": {
+            "description": "String of the token.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "token",
+          "function_id",
+          "namespace_id",
+          "public_key",
+          "status",
+          "description",
+          "expires_at"
+        ]
+      },
+      "scaleway.functions.v1beta1.Token.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "ready",
+          "deleting",
+          "error",
+          "creating"
+        ],
+        "type": "string"
+      },
+      "scaleway.functions.v1beta1.Trigger": {
+        "properties": {
+          "description": {
+            "description": "Description of the trigger.",
+            "type": "string"
+          },
+          "error_message": {
+            "description": "Error message of the trigger.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "function_id": {
+            "description": "ID of the function to trigger.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the trigger.",
+            "type": "string"
+          },
+          "input_type": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger.InputType",
+            "description": "Type of the input."
+          },
+          "name": {
+            "description": "Name of the trigger.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region in which the trigger is located.",
+            "type": "string"
+          },
+          "scw_nats_config": {
+            "description": "Configuration for a Scaleway Messaging and Queuing NATS subject.\nPrecisely one of scw_sqs_config, scw_nats_config can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger.MnqNatsClientConfig"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "config"
+          },
+          "scw_sqs_config": {
+            "description": "Configuration for a Scaleway Messaging and Queuing SQS queue.\nPrecisely one of scw_sqs_config, scw_nats_config can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger.MnqSqsClientConfig"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "config"
+          },
+          "srn": {
+            "description": "SRN of the trigger.",
+            "pattern": "^srn://functions\\.[^/]+/regions/[^/]+/triggers/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger.Status",
+            "description": "Status of the trigger."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "name",
+          "description",
+          "function_id",
+          "input_type",
+          "status",
+          "error_message",
+          "scw_sqs_config",
+          "scw_nats_config",
+          "region"
+        ]
+      },
+      "scaleway.functions.v1beta1.Trigger.InputType": {
+        "default": "unknown_input_type",
+        "enum": [
+          "unknown_input_type",
+          "sqs",
+          "scw_sqs",
+          "nats",
+          "scw_nats"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "scw_nats": "Scaleway Messaging and Queuing NATS subject",
+            "scw_sqs": "Scaleway Messaging and Queuing SQS queue",
+            "unknown_input_type": "Unknown input type"
+          }
+        }
+      },
+      "scaleway.functions.v1beta1.Trigger.MnqNatsClientConfig": {
+        "properties": {
+          "mnq_credential_id": {
+            "description": "ID of the Messaging and Queuing credentials used to subscribe to the NATS subject.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mnq_nats_account_id": {
+            "description": "ID of the Messaging and Queuing NATS account.",
+            "type": "string"
+          },
+          "mnq_project_id": {
+            "description": "ID of the Messaging and Queuing project.",
+            "type": "string"
+          },
+          "mnq_region": {
+            "description": "Region in which the Messaging and Queuing project is activated.\nCurrently, only the `fr-par` and `nl-ams` regions are available.",
+            "type": "string"
+          },
+          "subject": {
+            "description": "Name of the NATS subject the trigger listens to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "subject",
+          "mnq_nats_account_id",
+          "mnq_project_id",
+          "mnq_region",
+          "mnq_credential_id"
+        ]
+      },
+      "scaleway.functions.v1beta1.Trigger.MnqSqsClientConfig": {
+        "properties": {
+          "mnq_credential_id": {
+            "description": "ID of the Messaging and Queuing credentials used to read from the SQS queue.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mnq_project_id": {
+            "description": "ID of the Messaging and Queuing project.",
+            "type": "string"
+          },
+          "mnq_region": {
+            "description": "Region in which the Messaging and Queuing project is activated.\nCurrently, only the `fr-par` and `nl-ams` regions are available.",
+            "type": "string"
+          },
+          "queue": {
+            "description": "Name of the SQS queue the trigger listens to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "queue",
+          "mnq_project_id",
+          "mnq_region",
+          "mnq_credential_id"
+        ]
+      },
+      "scaleway.functions.v1beta1.Trigger.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "deleting",
+          "error",
+          "creating",
+          "pending"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "Creating status",
+            "deleting": "Deleting status",
+            "error": "Error status",
+            "pending": "Pending status",
+            "ready": "Ready status",
+            "unknown_status": "Unknown status"
+          }
+        }
+      },
+      "scaleway.functions.v1beta1.UploadURL": {
+        "properties": {
+          "headers": {
+            "additionalProperties": true,
+            "description": "HTTP headers.",
+            "properties": {
+              "<headerKey>": {
+                "description": "HTTP headers.",
+                "type": [
+                  "array",
+                  "null"
+                ]
+              }
+            },
+            "type": "object"
+          },
+          "url": {
+            "description": "Upload URL to upload the function to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "headers"
+        ]
+      },
+      "scaleway.std.StringsValue": {
+        "type": [
+          "array",
+          "null"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Deploying applications to the cloud becomes simpler with Serverless Functions. Instead of provisioning and maintaining servers, you just need to install a \"function\" of your business logic on the Scaleway cloud platform. The platform executes this function on demand, managing resource allocation for you. If the system needs to accommodate a hundred simultaneous requests, it creates a hundred (or more) copies of your service. Conversely, if demand drops to two concurrent requests, it destroys the unneeded ones. You only pay for the resources your functions use when they need them.\n\nThe benefits of Scaleway Serverless Functions include:\n\n- Saving money while code is not running, as functions are only executed when an event is triggered\n- Auto-scalability:\n  - Scaling up and down automatically based on user configuration (e.g., min: 0, max: 100 replicas of my function).\n  - Scaling to zero when the function is not executed, which saves money for the user and computing resources for the cloud provider.\n- Endpoint-only scaling.\n\n### Deploying functions\n\nThis page explains how to use the Scaleway Serverless Functions API, including a quickstart and the full API documentation. However, we provide [several methods to deploy functions](https://www.scaleway.com/en/docs/serverless-functions/reference-content/deploy-function/).\n\n<Message type=\"note\">\nTo learn how to package and upload your function code, refer to the [dedicated documentation](https://www.scaleway.com/en/docs/serverless-functions/how-to/package-function-dependencies-in-zip/).\n</Message>\n\n## Concepts\n\nRefer to our [dedicated concepts](https://www.scaleway.com/en/docs/serverless-functions/concepts/) page to find definitions of all terminology related to Scaleway Serverless Functions.\n\n## Quickstart\n\n<Message type=\"note\">\n  For functions concepts and advanced documentation, please refer to [Scaleway Quickstart for Functions](https://www.scaleway.com/en/docs/serverless-functions/quickstart/).\n</Message>\n\n1. Configure your environment variables.\n\n    ```bash\n    export SCW_SECRET_KEY=\"<your secret key>\"\n    export SCW_DEFAULT_REGION=\"<choose your location (fr-par/nl-ams/pl-waw)>\"\n    export SCW_DEFAULT_PROJECT_ID=\"<your project ID>\"\n    ```\n\n   <Message type=\"note\">\n   A namespace is a project that allows you to group your functions. Functions in the same namespace can share environment variables and access tokens, defined at the namespace level.\n   </Message>\n\n2. Set the name for your namespace and set your Project ID.\n\n    ```bash\n    curl -X POST \\\n      \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/namespaces\" \\\n      -H \"accept: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\n          name: your-namespace-name, \\\n          project_id: \"$SCW_DEFAULT_PROJECT_ID\", \\\n          environment_variables: \\\n            {\n              YOUR_VARIABLE: content\n            } \\\n          }'\n    ```\n\n3. Copy the `id` field of the response to use in the next steps. For the sake of simplicity, we will save the ID to a variable, which we will use in the following examples.\n\n    ```bash\n    export SCW_NAMESPACE_ID=\"<your namespace id>\"\n    ```\n\n4. Edit the POST request payload that we will use in the next step to create a function. Modify the values in the example according to your needs, using the information in the table to help.\n\n      ```json\n      {\n        \"name\": \"string\",\n        \"namespace_id\": \"string\",\n        \"environment_variables\": {\n          \"<key>\": \"string\"\n        },\n        \"min_scale\": \"integer\",\n        \"max_scale\": \"integer\",\n        \"runtime\": \"unknown_runtime\",\n        \"memory_limit\": \"integer\",\n        \"timeout\": \"2.5s\",\n        \"handler\": \"string\",\n        \"privacy\": \"unknown_privacy\",\n        \"description\": \"string\",\n        \"secret_environment_variables\": [\n          {\n            \"key\": \"string\",\n            \"value\": \"string\"\n          }\n        ],\n        \"http_option\": \"enabled\"\n      }\n      ```\n\n   | Parameter        | Description                                                        |\n   | :--------------- | :----------------------------------------------------------------- |\n   | `name`           | The name of your function |\n   | `namespace_id`   | ID of the namespace in which you want to create your function |\n   | `runtime`        | Your function's runtime, check the supported runtimes above |\n   | `environment_variables` | **NULLABLE** Environment variables of the function. |\n   | `memory_limit`   |**NULLABLE** Memory (in MB) allocated to your function, see the table of memory/CPU allocation above (increasing the memory limit will increase the cost of your function executions as we allocate more resources to your functions). |\n   | `min_scale`      | **NULLABLE** Minimum replicas for your function, defaults to `0`, **Note** that a function is `billed` when it gets executed, and using a `min_scale` greater than 0 will cause your function to run all the time. |\n   | `max_scale`      | **NULLABLE** Maximum replicas for your function (defaults to `20`), our system will scale your functions automatically based on incoming workload, but will never scale the number of replicas above the configured `max_scale`. |\n   | `timeout`        | **NULLABLE** Holds the max duration (in seconds) the function is allowed for responding to a request |\n   | `description`    | **NULLABLE** Description of the function. |\n   | `handler`        | **NULLABLE** More details with examples in each language/runtime section below |\n\nNote that the meaning of the value set in `handler` will change depending on the `runtime` parameter:\n\n- `Node`, `PHP` and `Python` runtimes: `handler` is the path to the function file, followed by the name of the function to call. For example, `src/handler.handle` specifies a function file at `src/handler.js`, `src/handler.php` and `src/handler.py` respectively, with a function called `handle`.\n- `Go` and `Rust` runtimes: `handler` is the path to the package containing the handler. For example, `my_handler` specifies that the function file is located in a `my_handler` directory. The functions must then be part of a `main` package, exposing a `main` function.\n\n      <Message type=\"note\">\n        All parameters, except the ones marked with `nullable` are **required**.\n      </Message>\n\n5. Run the following command to create your function. Make sure you include the payload you edited in the previous step.\n\n      ```bash\n      curl -X POST \\\n        -H \"X-Auth-Token: $SCW_SECRET_KEY\"\\\n        \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/functions\"\\\n        -d '{\n              name: function-name, \\\n              namespace_id: \"$SCW_NAMESPACE_ID\", \\\n              memory_limit: 128, \\\n              min_scale: 0, \\\n              max_scale: 20, \\\n              runtime: node16\", \\\n              handler: handler.myHandler \\\n            }'\n      export SCW_FUNCTION_ID = \"<your-function-id>\"\n      ```\n\n6. Upload your code from the console or directly via the API. Refer to the [dedicated documentation](https://www.scaleway.com/en/docs/serverless-functions/how-to/package-function-dependencies-in-zip/#how-to-upload-your-zip-file) for more information.\n\n7. Run the following command to deploy your function.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/functions/$SCW_FUNCTION_ID/deploy\" \\\n      -d \"{}\"\n    ```\n\n   <Message type=\"note\">\n   The process may take some minutes, as we have to build your source code into an executable function (wrapped by our runtimes), and deploy it to the Scaleway cloud platform.\n   </Message>\n\n8. Retrieve your function's HTTP(s) endpoint with the following command once your function has been properly deployed.\n\n    ```bash\n    curl -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/functions/$SCW_FUNCTION_ID\"\n    export FUNCTION_ENDPOINT=\"<endpoint>\"\n    ```\n\n9. Call your function via its endpoint.\n\n    ```bash\n    curl -X GET \"$FUNCTION_ENDPOINT\"\n    ```\n\n10. (optional) Connect to your [Cockpit](https://www.scaleway.com/en/docs/cockpit/how-to/access-grafana-and-managed-dashboards/), and access the **Serverless Functions Logs** dashboard to see your logs.\n\n11. (optional) Destroy the namespace (along with all functions and cron jobs) by using the following call:\n\n    ```bash\n    curl -s \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" -X DELETE \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/namespaces/$SCW_NAMESPACE_ID\"\n    ```\n\n<Message type=\"requirement\">\n  To perform the following steps, you must first ensure that:\n  - You have a [Scaleway account](https://console.scaleway.com/)\n  - You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n  - You have [installed `curl`](https://curl.se/download.html)\n  - You have [installed `jq`](https://stedolan.github.io/jq/) to improve readability of the API outputs\n</Message>\n\n## Technical information\n\n- Functions are fully isolated environments\n- Scaling to zero (save money and computing resources while code is not executed)\n- High Availability and Scalability (Automated and configurable, each function may scale automatically according to incoming workloads)\n- Different programming languages supported\n- Multiple event sources:\n  - HTTP (request on our Gateway will execute the function)\n  - CRON (time-based job, runs according to configurable cron schedule)\n- Integrated with the Scaleway Container Registry product\n  - Each of your functions namespace has an associated registry namespace\n  - All your functions are available as docker image in this registry namespace\n  - Each version of your function matches a tag of this image\n\n### Token management\n\nTo get all tokens associated with a function:\n\n```bash\nexport SCW_SECRET_KEY=<your_secret_key>\nexport SCW_DEFAULT_REGION=\"<Scaleway default region>\"\nexport SCW_FUNCTION_ID=<function_id_you_want_to_inspect>\n\ncurl -X GET \\\n  \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/tokens?function_id=$SCW_FUNCTION_ID\" \\\n  -H \"accept: application/json\" \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\"\n```\n\n<Message type=\"note\">\n  Tokens can only be read at creation time, and are not stored, hence they can not be retrieved if lost.\n</Message>\n\nTo generate a token for a function:\n\n```bash\nexport SCW_SECRET_KEY=\"<API secret key>\"\nexport SCW_DEFAULT_REGION=\"<Scaleway default region>\"\nexport SCW_FUNCTION_ID=<function_id_you_want_to_add_token>\nexport EXPIRE_AT=$(date -d \"+90 days\" +%Y-%m-%dT%H:%M:%S.000Z)\n\ncurl -X POST \\\n  \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/tokens\" \\\n  -H \"accept: application/json\" \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n      description:desc, \\\n      expire_at:\"$EXPIRE_AT\", \\\n      function_id:\"$SCW_FUNCTION_ID\"\n      }'\n```\n\n<Message type=\"tip\">\n  `expire_at` is optional, and in this example is set to 90 days from today (see `EXPIRE_AT`). If you don't set `expire_at`, your token will never expire.\n</Message>\n\nTo revoke a token you need to delete it:\n\n```bash\nexport SCW_ACCESS_KEY=\"<API access key>\"\nexport SCW_SECRET_KEY=\"<API secret key>\"\nexport TOKEN_ID=<token_you_want_to_delete>\n\ncurl -X DELETE \\\n  \"https://api.scaleway.com/functions/v1beta1/regions/$SCW_DEFAULT_REGION/tokens/$SCW_ACCESS_KEY\" \\\n  -H \"accept: application/json\" \\\n  -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n  -H \"Content-Type: application/json\"\n```\n\n### Authentication\n\nBy default, new functions are `public` meaning that no credentials are required to invoke functions.\n\nA function can be `private` or `public`. This can be configured through the `privacy` parameter.\n\nCalling a `private` function without authentication will return HTTP code `403`.\n\n### Authentication for private functions\n\nA `private` function will:\n\n- Reject a call without an `X-Auth-Token` header, returning HTTP status Code `403`\n- Validate the token _before_ invoking your code if it is provided via the `X-Auth-Token` header\n\nFor example, to execute a private function by providing a token using `curl`, you may run the following command:\n\n```bash\ncurl \\\n  -H \"X-Auth-Token: <generated-token>\" <your-function-host>\n```\n\n### Logs\n\nFunctions logs are sent to the project's [Cockpit](https://www.scaleway.com/en/docs/cockpit/how-to/access-grafana-and-managed-dashboards/).\n\nThe **Serverless Functions Logs** dashboard allows you to see functions logs. You can perform complex queries using the **Explore** section of Grafana, and with LogQL queries:\n\n```logql\n{resource_type=\"serverless_function\"}\n```\n\nAdditionally, you can use the Grafana Loki endpoint (`https://logs.cockpit.fr-par.scw.cloud`) to query programmatically the functions logs using a [token](https://www.scaleway.com/en/docs/cockpit/how-to/create-token/).\n\n### Pagination\n\nMost listing requests receive a paginated response. Requests against paginated endpoints accept two `query` arguments:\n\n- `page`, a positive integer to choose which page to return.\n- `page_size`, an positive integer lower or equal to 100 to select the number of items to return per page. The default value is `20`.\n\nPaginated endpoints usually also accept filters to search and sort results. These filters are documented along each endpoint documentation.\n\n### Regions\n\nServerless Functions is available in the Paris, Amsterdam and Warsaw regions, which are represented by the following path parameters:\n\n- `fr-par`\n- `nl-ams`\n- `pl-waw`\n\n## Technical limitations\n\n### Supported runtimes and function lifecycle\n\nYou can find all information about runtimes and functions in the [Functions' lifecycle reference page](https://www.scaleway.com/en/docs/compute/functions/reference-content/functions-runtimes/#runtime-lifecycle).\n\n## Going further\n\nFor more help using Scaleway Serverless functions, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/serverless-functions/)\n- The #serverless-functions channel on our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket)\n\n### Local testing\n\nScaleway provides a number of open-source tools for offline testing. The details can be found in the [local testing docs](https://www.scaleway.com/en/docs/serverless-functions/reference-content/local-testing/).",
+    "title": "Serverless Functions API",
+    "version": "v1beta1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/functions/v1beta1/regions/{region}/crons": {
+      "get": {
+        "description": "List all the cronjobs in a specified region.",
+        "operationId": "ListCrons",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of crons per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the crons.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListCronsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "UUID of the function.",
+            "in": "query",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListCronsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all crons",
+        "tags": [
+          "Crons"
+        ]
+      },
+      "post": {
+        "description": "Create a new cronjob for a function with the specified ID.",
+        "operationId": "CreateCron",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "args": {
+                    "description": "Arguments to use with the cron.",
+                    "properties": {
+                      "<fieldKey>": {
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "function_id": {
+                    "description": "UUID of the function to use the cron with.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the cron.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "schedule": {
+                    "description": "Schedule of the cron in UNIX cron format.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "function_id",
+                  "schedule",
+                  "args",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Cron"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new cron",
+        "tags": [
+          "Crons"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/crons/{cron_id}": {
+      "delete": {
+        "description": "Delete the cron associated with the specified ID.",
+        "operationId": "DeleteCron",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the cron to delete.",
+            "in": "path",
+            "name": "cron_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Cron"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing cron",
+        "tags": [
+          "Crons"
+        ]
+      },
+      "get": {
+        "description": "Get the cron associated with the specified ID.",
+        "operationId": "GetCron",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the cron to get.",
+            "in": "path",
+            "name": "cron_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Cron"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a cron",
+        "tags": [
+          "Crons"
+        ]
+      },
+      "patch": {
+        "description": "Update the cron associated with the specified ID.",
+        "operationId": "UpdateCron",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the cron to update.",
+            "in": "path",
+            "name": "cron_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "args": {
+                    "description": "Arguments to use with the cron.",
+                    "properties": {
+                      "<fieldKey>": {
+                        "type": "object"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "function_id": {
+                    "description": "UUID of the function to use the cron with.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the cron.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "schedule": {
+                    "description": "Schedule of the cron in UNIX cron format.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "function_id",
+                  "schedule",
+                  "args",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Cron"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing cron",
+        "tags": [
+          "Crons"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/domains": {
+      "get": {
+        "description": "List all domain name bindings in a specified region.",
+        "operationId": "ListDomains",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of domains per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the domains.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListDomainsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "UUID of the function the domain is associated with.",
+            "in": "query",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListDomainsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all domain name bindings",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "post": {
+        "description": "Create a domain name binding for the function with the specified ID.",
+        "operationId": "CreateDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "function_id": {
+                    "description": "UUID of the function to associate the domain with.",
+                    "type": "string"
+                  },
+                  "hostname": {
+                    "description": "Hostname to create.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "hostname",
+                  "function_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a domain name binding",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/domains/{domain_id}": {
+      "delete": {
+        "description": "Delete a domain name binding for the function with the specified ID.",
+        "operationId": "DeleteDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the domain to delete.",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a domain name binding",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "get": {
+        "description": "Get a domain name binding for the function with the specified ID.",
+        "operationId": "GetDomain",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the domain to get.",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a domain name binding",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/functions": {
+      "get": {
+        "operationId": "ListFunctions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of functions per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the functions.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListFunctionsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "UUID of the namespace the function belongs to.",
+            "in": "query",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the function.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Organization the function belongs to.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Project the function belongs to.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListFunctionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all your functions",
+        "tags": [
+          "Functions"
+        ]
+      },
+      "post": {
+        "description": "Create a new function in the specified region for a specified Organization or Project.",
+        "operationId": "CreateFunction",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the function.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the function.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "handler": {
+                    "description": "Handler to use with the function.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "http_option": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.HttpOption",
+                    "description": "Configure how HTTP and HTTPS requests are handled.\nPossible values:\n - redirected: Responds to HTTP request with a 301 redirect to ask the clients to use HTTPS.\n - enabled: Serve both HTTP and HTTPS traffic."
+                  },
+                  "max_scale": {
+                    "description": "Maximum number of instances to scale the function to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_limit": {
+                    "description": "Memory limit of the function in MB.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "min_scale": {
+                    "description": "Minimum number of instances to scale the function to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the function to create.",
+                    "type": "string"
+                  },
+                  "namespace_id": {
+                    "description": "UUID of the namespace the function will be created in.",
+                    "type": "string"
+                  },
+                  "privacy": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Privacy",
+                    "description": "Privacy setting of the function."
+                  },
+                  "private_network_id": {
+                    "description": "ID of the Private Network the function is connected to.\nWhen connected to a Private Network, the function can access other Scaleway resources in this Private Network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "runtime": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Runtime",
+                    "description": "Runtime to use with the function."
+                  },
+                  "sandbox": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Sandbox",
+                    "description": "Execution environment of the function."
+                  },
+                  "secret_environment_variables": {
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.functions.v1beta1.Secret"
+                    },
+                    "type": "array"
+                  },
+                  "tags": {
+                    "description": "Tags of the Serverless Function.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "timeout": {
+                    "description": "Request processing time limit for the function. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "namespace_id",
+                  "environment_variables",
+                  "min_scale",
+                  "max_scale",
+                  "runtime",
+                  "memory_limit",
+                  "timeout",
+                  "handler",
+                  "privacy",
+                  "description",
+                  "secret_environment_variables",
+                  "http_option",
+                  "sandbox",
+                  "tags",
+                  "private_network_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new function",
+        "tags": [
+          "Functions"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/functions/{function_id}": {
+      "delete": {
+        "description": "Delete the function associated with the specified ID.",
+        "operationId": "DeleteFunction",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the function to delete.",
+            "in": "path",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a function",
+        "tags": [
+          "Functions"
+        ]
+      },
+      "get": {
+        "description": "Get the function associated with the specified ID.",
+        "operationId": "GetFunction",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the function.",
+            "in": "path",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a function",
+        "tags": [
+          "Functions"
+        ]
+      },
+      "patch": {
+        "description": "Update the function associated with the specified ID.\n\nWhen updating a function, the function is automatically redeployed to apply the changes.\nThis behavior can be changed by setting the `redeploy` field to `false` in the request.",
+        "operationId": "UpdateFunction",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the function to update.",
+            "in": "path",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the function.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the function to update.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "handler": {
+                    "description": "Handler to use with the function.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "http_option": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.HttpOption",
+                    "description": "Configure how HTTP and HTTPS requests are handled.\nPossible values:\n - redirected: Responds to HTTP request with a 301 redirect to ask the clients to use HTTPS.\n - enabled: Serve both HTTP and HTTPS traffic."
+                  },
+                  "max_scale": {
+                    "description": "Maximum number of instances to scale the function to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "memory_limit": {
+                    "description": "Memory limit of the function in MB.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "min_scale": {
+                    "description": "Minimum number of instances to scale the function to.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "privacy": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Privacy",
+                    "description": "Privacy setting of the function."
+                  },
+                  "private_network_id": {
+                    "description": "ID of the Private Network the function is connected to.\nWhen connected to a Private Network, the function can access other Scaleway resources in this Private Network.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "redeploy": {
+                    "description": "Redeploy failed function.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "runtime": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Runtime",
+                    "description": "Runtime to use with the function."
+                  },
+                  "sandbox": {
+                    "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function.Sandbox",
+                    "description": "Execution environment of the function."
+                  },
+                  "secret_environment_variables": {
+                    "description": "Secret environment variables of the function.\nDuring an update, secret environment variables that are not specified in this field will be kept unchanged.\n\nIn order to delete a specific secret environment variable, you must reference its key, but not provide any value for it.\nFor example, the following payload will delete the `TO_DELETE` secret environment variable:\n\n```json\n{\n \"secret_environment_variables\":[\n   {\"key\":\"TO_DELETE\"}\n ]\n}\n```.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.functions.v1beta1.Secret"
+                    },
+                    "type": "array"
+                  },
+                  "tags": {
+                    "description": "Tags of the Serverless Function.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "timeout": {
+                    "description": "Processing time limit for the function. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "environment_variables",
+                  "min_scale",
+                  "max_scale",
+                  "runtime",
+                  "memory_limit",
+                  "timeout",
+                  "redeploy",
+                  "handler",
+                  "privacy",
+                  "description",
+                  "secret_environment_variables",
+                  "http_option",
+                  "sandbox",
+                  "tags",
+                  "private_network_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing function",
+        "tags": [
+          "Functions"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/functions/{function_id}/deploy": {
+      "post": {
+        "description": "Deploy a function associated with the specified ID.",
+        "operationId": "DeployFunction",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the function to deploy.",
+            "in": "path",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Function"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deploy a function",
+        "tags": [
+          "Functions"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/functions/{function_id}/download-url": {
+      "get": {
+        "description": "Get a download URL for a function associated with the specified ID.",
+        "operationId": "GetFunctionDownloadURL",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the function to get the download URL for.",
+            "in": "path",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.DownloadURL"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a download URL of a function",
+        "tags": [
+          "Functions"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/functions/{function_id}/upload-url": {
+      "get": {
+        "description": "Get an upload URL of a function associated with the specified ID.",
+        "operationId": "GetFunctionUploadURL",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the function to get the upload URL for.",
+            "in": "path",
+            "name": "function_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Size of the archive to upload in bytes.",
+            "in": "query",
+            "name": "content_length",
+            "required": true,
+            "schema": {
+              "format": "uint64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.UploadURL"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an upload URL of a function",
+        "tags": [
+          "Functions"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/namespaces": {
+      "get": {
+        "description": "List all existing namespaces in the specified region.",
+        "operationId": "ListNamespaces",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of namespaces per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the namespaces.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListNamespacesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Name of the namespace.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Organization the namespace belongs to.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Project the namespace belongs to.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListNamespacesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all your namespaces",
+        "tags": [
+          "Namespaces"
+        ]
+      },
+      "post": {
+        "description": "Create a new namespace in a specified Organization or Project.",
+        "operationId": "CreateNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "activate_vpc_integration": {
+                    "deprecated": true,
+                    "description": "[DEPRECATED] By default, as of 2025/08/20, all namespaces are now compatible with VPC.\nSetting this field to true doesn't matter anymore. It will be removed in a near future.",
+                    "type": "boolean"
+                  },
+                  "description": {
+                    "description": "Description of the namespace.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the namespace.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the project in which the namespace will be created.",
+                    "type": "string"
+                  },
+                  "secret_environment_variables": {
+                    "description": "Secret environment variables of the namespace.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.functions.v1beta1.Secret"
+                    },
+                    "type": "array"
+                  },
+                  "tags": {
+                    "description": "Tags of the Serverless Function Namespace.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "environment_variables",
+                  "project_id",
+                  "description",
+                  "secret_environment_variables",
+                  "tags",
+                  "activate_vpc_integration"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new namespace",
+        "tags": [
+          "Namespaces"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/namespaces/{namespace_id}": {
+      "delete": {
+        "description": "Delete the namespace associated with the specified ID.",
+        "operationId": "DeleteNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespace.",
+            "in": "path",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing namespace",
+        "tags": [
+          "Namespaces"
+        ]
+      },
+      "get": {
+        "description": "Get the namespace associated with the specified ID.",
+        "operationId": "GetNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespace.",
+            "in": "path",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a namespace",
+        "tags": [
+          "Namespaces"
+        ]
+      },
+      "patch": {
+        "description": "Update the namespace associated with the specified ID.",
+        "operationId": "UpdateNamespace",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespapce.",
+            "in": "path",
+            "name": "namespace_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the namespace.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the namespace.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "secret_environment_variables": {
+                    "description": "Secret environment variables of the namespace.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.functions.v1beta1.Secret"
+                    },
+                    "type": "array"
+                  },
+                  "tags": {
+                    "description": "Tags of the Serverless Function Namespace.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "environment_variables",
+                  "description",
+                  "secret_environment_variables",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Namespace"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing namespace",
+        "tags": [
+          "Namespaces"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/runtimes": {
+      "get": {
+        "description": "List available function runtimes.",
+        "operationId": "ListFunctionRuntimes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListFunctionRuntimesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List function runtimes",
+        "tags": [
+          "Functions"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/tokens": {
+      "get": {
+        "operationId": "ListTokens",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of tokens per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Sort order for the tokens.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListTokensRequest.OrderBy"
+            }
+          },
+          {
+            "description": "UUID of the function the token is associated with.",
+            "in": "query",
+            "name": "function_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the namespace the token is associated with.",
+            "in": "query",
+            "name": "namespace_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListTokensResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all tokens",
+        "tags": [
+          "Tokens"
+        ]
+      },
+      "post": {
+        "deprecated": true,
+        "description": "Deprecated in favor of IAM authentication.",
+        "operationId": "CreateToken",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the token.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "expires_at": {
+                    "description": "Date on which the token expires. (RFC 3339 format)",
+                    "example": "2022-03-22T12:34:56.123456Z",
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "function_id": {
+                    "description": "UUID of the function to associate the token with.\nPrecisely one of function_id, namespace_id can be set.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "scope"
+                  },
+                  "namespace_id": {
+                    "description": "UUID of the namespace to associate the token with.\nPrecisely one of function_id, namespace_id can be set.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "scope"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "function_id",
+                  "namespace_id",
+                  "description",
+                  "expires_at"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Token"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new revocable token",
+        "tags": [
+          "Tokens"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/tokens/{token_id}": {
+      "delete": {
+        "operationId": "DeleteToken",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the token to delete.",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Token"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a token",
+        "tags": [
+          "Tokens"
+        ]
+      },
+      "get": {
+        "operationId": "GetToken",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the token to get.",
+            "in": "path",
+            "name": "token_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Token"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a token",
+        "tags": [
+          "Tokens"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/triggers": {
+      "get": {
+        "description": "List all triggers belonging to a specified Organization or Project.",
+        "operationId": "ListTriggers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of triggers to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order in which to return results.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListTriggersRequest.OrderBy"
+            }
+          },
+          {
+            "description": "ID of the function the triggers belongs to.\nOne of function_id, namespace_id, project_id is required.",
+            "in": "query",
+            "name": "function_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "ID of the namespace the triggers belongs to.\nOne of function_id, namespace_id, project_id is required.",
+            "in": "query",
+            "name": "namespace_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "ID of the project the triggers belongs to.\nOne of function_id, namespace_id, project_id is required.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.ListTriggersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all triggers",
+        "tags": [
+          "Triggers"
+        ]
+      },
+      "post": {
+        "description": "Create a new trigger for a specified function.",
+        "operationId": "CreateTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "required": [
+                      "scw_sqs_config"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "scw_nats_config"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "description": {
+                    "description": "Description of the trigger.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "function_id": {
+                    "description": "ID of the function to trigger.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the trigger.",
+                    "type": "string"
+                  },
+                  "scw_nats_config": {
+                    "description": "Configuration for a Scaleway Messaging and Queuing NATS subject.\nOne of scw_sqs_config, scw_nats_config is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.functions.v1beta1.CreateTriggerRequest.MnqNatsClientConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "config"
+                  },
+                  "scw_sqs_config": {
+                    "description": "Configuration for a Scaleway Messaging and Queuing SQS queue.\nOne of scw_sqs_config, scw_nats_config is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.functions.v1beta1.CreateTriggerRequest.MnqSqsClientConfig"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "config"
+                  }
+                },
+                "required": [
+                  "name",
+                  "function_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "function_id",
+                  "description",
+                  "scw_sqs_config",
+                  "scw_nats_config"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a trigger",
+        "tags": [
+          "Triggers"
+        ]
+      }
+    },
+    "/functions/v1beta1/regions/{region}/triggers/{trigger_id}": {
+      "delete": {
+        "description": "Delete a trigger with a specified ID.",
+        "operationId": "DeleteTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the trigger to delete.",
+            "in": "path",
+            "name": "trigger_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a trigger",
+        "tags": [
+          "Triggers"
+        ]
+      },
+      "get": {
+        "description": "Get a trigger with a specified ID.",
+        "operationId": "GetTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the trigger to get.",
+            "in": "path",
+            "name": "trigger_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a trigger",
+        "tags": [
+          "Triggers"
+        ]
+      },
+      "patch": {
+        "description": "Update a trigger with a specified ID.",
+        "operationId": "UpdateTrigger",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams",
+                "pl-waw"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the trigger to update.",
+            "in": "path",
+            "name": "trigger_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the trigger.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the trigger.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.functions.v1beta1.Trigger"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a trigger",
+        "tags": [
+          "Triggers"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A namespace is a project that allows you to group functions. Functions in the same namespace can share environment variables and access tokens, defined at the namespace level.",
+      "name": "Namespaces"
+    },
+    {
+      "description": "A function defines a procedure on how to change one element into another. The function remains static, while the variables that pass through it can vary.",
+      "name": "Functions"
+    },
+    {
+      "description": "Crons allow you to schedule the execution of functions",
+      "name": "Crons"
+    },
+    {
+      "description": "Assign a custom domain to function.",
+      "name": "Domains"
+    },
+    {
+      "description": "Tokens allow you to manage access control to your function.",
+      "name": "Tokens"
+    },
+    {
+      "description": "Triggers enable to trigger your Functions using events from a message queue.",
+      "name": "Triggers"
+    }
+  ]
+}

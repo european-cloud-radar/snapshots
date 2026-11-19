@@ -1,0 +1,862 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.cockpit.v1.Grafana": {
+        "properties": {
+          "grafana_url": {
+            "description": "URL to access your Cockpit's Grafana.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the project.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the grafana.",
+            "pattern": "^srn://cockpit\\.[^/]+/projects/[^/]+/grafana$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "grafana_url",
+          "project_id",
+          "srn"
+        ]
+      },
+      "scaleway.cockpit.v1.GrafanaProductDashboard": {
+        "properties": {
+          "name": {
+            "description": "Dashboard name.",
+            "type": "string"
+          },
+          "tags": {
+            "description": "Dashboard tags.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "title": {
+            "description": "Dashboard title.",
+            "type": "string"
+          },
+          "url": {
+            "description": "Dashboard URL.",
+            "type": "string"
+          },
+          "variables": {
+            "description": "Dashboard variables.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "title",
+          "url",
+          "tags",
+          "variables"
+        ]
+      },
+      "scaleway.cockpit.v1.GrafanaUser": {
+        "properties": {
+          "id": {
+            "description": "ID of the Grafana user.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "login": {
+            "description": "Username of the Grafana user.",
+            "type": "string"
+          },
+          "password": {
+            "description": "Grafana user's password.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaUser.Role",
+            "description": "Role assigned to the Grafana user."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "login",
+          "role",
+          "password"
+        ]
+      },
+      "scaleway.cockpit.v1.GrafanaUser.Role": {
+        "default": "unknown_role",
+        "enum": [
+          "unknown_role",
+          "editor",
+          "viewer"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "editor": "Editor role",
+            "unknown_role": "Unknown role",
+            "viewer": "Viewer role"
+          }
+        }
+      },
+      "scaleway.cockpit.v1.ListGrafanaProductDashboardsResponse": {
+        "properties": {
+          "dashboards": {
+            "description": "Grafana dashboards information.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaProductDashboard"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of Grafana dashboards.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "dashboards"
+        ]
+      },
+      "scaleway.cockpit.v1.ListGrafanaUsersRequest.OrderBy": {
+        "default": "login_asc",
+        "enum": [
+          "login_asc",
+          "login_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.cockpit.v1.ListGrafanaUsersResponse": {
+        "properties": {
+          "grafana_users": {
+            "description": "Grafana users information.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaUser"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of Grafana users.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "grafana_users"
+        ]
+      },
+      "scaleway.cockpit.v1.ListPlansRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.cockpit.v1.ListPlansResponse": {
+        "properties": {
+          "plans": {
+            "description": "Plan types information.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.cockpit.v1.Plan"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of available pricing plans.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "plans"
+        ]
+      },
+      "scaleway.cockpit.v1.Plan": {
+        "properties": {
+          "logs_ingestion_price": {
+            "description": "Ingestion price in cents for 1 GB of logs.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "monthly_price": {
+            "description": "Retention price in euros per month.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "$ref": "#/components/schemas/scaleway.cockpit.v1.Plan.Name",
+            "description": "Name of a given pricing plan."
+          },
+          "retention_logs_interval": {
+            "description": "Interval of time during which Scaleway's Cockpit keeps your logs. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retention_metrics_interval": {
+            "description": "Interval of time during which Scaleway's Cockpit keeps your metrics. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "retention_traces_interval": {
+            "description": "Interval of time during which Scaleway's Cockpit keeps your traces. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sample_ingestion_price": {
+            "description": "Ingestion price in cents for 1 million samples.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "traces_ingestion_price": {
+            "description": "Ingestion price in cents for 1 GB of traces.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "retention_metrics_interval",
+          "retention_logs_interval",
+          "retention_traces_interval",
+          "sample_ingestion_price",
+          "logs_ingestion_price",
+          "traces_ingestion_price",
+          "monthly_price"
+        ]
+      },
+      "scaleway.cockpit.v1.Plan.Name": {
+        "default": "unknown_name",
+        "enum": [
+          "unknown_name",
+          "free",
+          "premium",
+          "custom"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway Cockpit allows you to monitor your applications and their infrastructure by giving you insights and context into their behavior. With Cockpit, you can use Grafana dashboards to visualize the metrics, logs, and traces of your resources and applications. Cockpit is automatically activated when you are using [Scaleway resources that are integrated into it](https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/).\n\nThe Global API allows you to perform Cockpit visualization actions such as retrieving your dashboard URLs, managing Grafana users, and synchronizing your data through Grafana dashboards. Refer to the [Cockpit API](https://www.scaleway.com/en/developers/api/cockpit/regional-api/) documentation for information about data-related management.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/cockpit/concepts/) to learn about the different concepts and terms related to Cockpit.\n\n## Quickstart\n\n<Message type=\"requirement\">\n - You have a [Scaleway account](https://console.scaleway.com/)\n - You have [created an API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n - You have [installed `curl`](https://curl.se/download.html)\n - You have created [Scaleway resources integrated with Cockpit](https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/)\n</Message>\n\n1. Configure your environment variables.\n\n   <Message type=\"note\">\n   This is an optional step that aims to simplify your usage of the API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. Create a Grafana user with the `editor` role.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\"login\":\"user-name\",\"role\":\"editor\",\"project_id\":\"<Scaleway Project ID>\"}' \\\n      \"https://api.scaleway.com/cockpit/v1/grafana/users\"\n    ```\n\n   <Message type=\"note\">\n   It is not possible to create a user with the `admin` username.\n   </Message>\n   Your user's password displays in the output. Make sure that you store it securely.\n\n3. Retrieve a list of available dashboards in Grafana for all Scaleway resources integrated with Cockpit.\n\n    ```bash\n    curl -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/cockpit/v1/grafana/product-dashboards?project_id=<Scaleway Project ID>\"\n    ```\n\n   The list of available dashboards displays in the output.\n\n### Troubleshooting\n\nRefer to our troubleshooting documentation if [your pusher does not support HTTP headers](https://www.scaleway.com/en/docs/cockpit/troubleshooting/pusher-does-not-support-custom-http-headers/) or if you want to [reset your Grafana password](https://www.scaleway.com/en/docs/cockpit/troubleshooting/resetting-grafana-password-via-the-api/).\n\n## Technical limitations\n\n- It is not possible to create an `admin` Grafana user.\n- Available roles for Grafana users are `viewer` and `editor`.\n- The Scaleway preconfigured dashboards cannot be edited.\n\n## Going further\n\nFor more information about Cockpit, you can check out the following pages:\n\n- [Cockpit documentation](https://www.scaleway.com/en/docs/cockpit/)\n- [Scaleway Slack Community](https://join.slack.com/t/scaleway-community/shared_invite/zt-3ebz5f4as-9OBggVAbUgBksSvCCwqksA) join the #observability channel\n- [Contact our Support team](https://console.scaleway.com/support/tickets).",
+    "title": "Cockpit Global API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/cockpit/v1/current-plan": {
+      "get": {
+        "deprecated": true,
+        "description": "Retrieve a pricing plan for the given Project, specified by the ID of the Project.\nDeprecated due to retention now being managed at the data source level.",
+        "operationId": "GetCurrentPlan",
+        "parameters": [
+          {
+            "description": "ID of the Project. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.Plan"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get current plan",
+        "tags": [
+          "Pricing Plans (deprecated)"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana": {
+      "get": {
+        "description": "Retrieve information on your Cockpit's Grafana, specified by the ID of the Project the Cockpit belongs to.\nThe output returned displays the URL to access your Cockpit's Grafana.",
+        "operationId": "GetGrafana",
+        "parameters": [
+          {
+            "description": "ID of the Project. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.Grafana"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get your Cockpit's Grafana",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana/product-dashboards": {
+      "get": {
+        "description": "Retrieve a list of available dashboards in Grafana, for all Scaleway resources which are integrated with Cockpit.",
+        "operationId": "ListGrafanaProductDashboards",
+        "parameters": [
+          {
+            "description": "ID of the Project to target. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Tags to filter for.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.ListGrafanaProductDashboardsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Scaleway resources dashboards",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana/product-dashboards/{dashboard_name}": {
+      "get": {
+        "description": "Retrieve information about the dashboard of a Scaleway resource in Grafana, specified by the ID of the Project the Cockpit belongs to, and the name of the dashboard.",
+        "operationId": "GetGrafanaProductDashboard",
+        "parameters": [
+          {
+            "description": "Name of the dashboard.",
+            "in": "path",
+            "name": "dashboard_name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Project the dashboard belongs to. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaProductDashboard"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get Scaleway resource dashboard",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana/sync-data-sources": {
+      "post": {
+        "description": "Trigger the synchronization of all your data sources and the alert manager in the relevant regions. The alert manager will only be synchronized if you have enabled it.",
+        "operationId": "SyncGrafanaDataSources",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_id": {
+                    "description": "ID of the Project to target. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Synchronize Grafana data sources",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana/users": {
+      "get": {
+        "deprecated": true,
+        "description": "List Grafana users\nList all Grafana users created in your Cockpit's Grafana. By default, the Grafana users returned in the list are ordered in ascending order.",
+        "operationId": "ListGrafanaUsers",
+        "parameters": [
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the Grafana users.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.cockpit.v1.ListGrafanaUsersRequest.OrderBy"
+            }
+          },
+          {
+            "description": "ID of the Project to target. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.ListGrafanaUsersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "(Deprecated) EOL 2026-01-20",
+        "tags": [
+          "Grafana"
+        ]
+      },
+      "post": {
+        "deprecated": true,
+        "description": "Create a Grafana user\nCreate a Grafana user to connect to your Cockpit's Grafana. Upon creation, your user password displays only once, so make sure that you save it.\nEach Grafana user is associated with a role: viewer or editor. A viewer can only view dashboards, whereas an editor can create and edit dashboards. Note that the `admin` username is not available for creation.",
+        "operationId": "CreateGrafanaUser",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "login": {
+                    "description": "Username of the Grafana user. Note that the `admin` username is not available for creation.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "ID of the Project in which to create the Grafana user. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "role": {
+                    "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaUser.Role",
+                    "description": "Role assigned to the Grafana user."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "login",
+                  "role"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaUser"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "(Deprecated) EOL 2026-01-20",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana/users/{grafana_user_id}": {
+      "delete": {
+        "deprecated": true,
+        "description": "Delete a Grafana user\nDelete a Grafana user from your Cockpit's Grafana, specified by the ID of the Project the Cockpit belongs to, and the ID of the Grafana user.",
+        "operationId": "DeleteGrafanaUser",
+        "parameters": [
+          {
+            "description": "ID of the Grafana user.",
+            "in": "path",
+            "name": "grafana_user_id",
+            "required": true,
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "ID of the Project to target. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "(Deprecated) EOL 2026-01-20",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/grafana/users/{grafana_user_id}/reset-password": {
+      "post": {
+        "deprecated": true,
+        "description": "Reset a Grafana user password\nReset the password of a Grafana user, specified by the ID of the Project the Cockpit belongs to, and the ID of the Grafana user.\nA new password regenerates and only displays once. Make sure that you save it.",
+        "operationId": "ResetGrafanaUserPassword",
+        "parameters": [
+          {
+            "description": "ID of the Grafana user.",
+            "in": "path",
+            "name": "grafana_user_id",
+            "required": true,
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_id": {
+                    "description": "ID of the Project to target. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.GrafanaUser"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "(Deprecated) EOL 2026-01-20",
+        "tags": [
+          "Grafana"
+        ]
+      }
+    },
+    "/cockpit/v1/plans": {
+      "get": {
+        "deprecated": true,
+        "description": "Retrieve a list of available pricing plan types.\nDeprecated due to retention now being managed at the data source level.",
+        "operationId": "ListPlans",
+        "parameters": [
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Page size.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.cockpit.v1.ListPlansRequest.OrderBy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.ListPlansResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List plan types",
+        "tags": [
+          "Pricing Plans (deprecated)"
+        ]
+      },
+      "patch": {
+        "deprecated": true,
+        "description": "Apply a pricing plan on a given Project. You must specify the ID of the pricing plan type. Note that you will be billed for the plan you apply.\nDeprecated due to retention now being managed at the data source level.",
+        "operationId": "SelectPlan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "plan_name": {
+                    "$ref": "#/components/schemas/scaleway.cockpit.v1.Plan.Name",
+                    "description": "Name of the pricing plan."
+                  },
+                  "project_id": {
+                    "description": "ID of the Project. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "plan_name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.cockpit.v1.Plan"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Apply a pricing plan",
+        "tags": [
+          "Pricing Plans (deprecated)"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Grafana is an open-source analytics and monitoring solution that is used to visualize data available in your Cockpit\nYou need to create a Grafana user to access your Cockpit's Grafana. Note that the `admin` username is not available for creation.\nOn Grafana you can also interact with the Scaleway alert manager and create alert rules.\n",
+      "name": "Grafana"
+    },
+    {
+      "description": "(Deprecated) A pricing plan is associated with each Cockpit. Pricing plans give you information on how you are billed for the Cockpit product.\n",
+      "name": "Pricing Plans (deprecated)"
+    }
+  ]
+}

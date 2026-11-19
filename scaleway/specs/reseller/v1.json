@@ -1,0 +1,967 @@
+{
+  "components": {
+    "schemas": {
+      "google.protobuf.Int32Value": {
+        "format": "int32",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "google.type.Decimal": {
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "value"
+        ]
+      },
+      "google.type.Money": {
+        "properties": {
+          "currency_code": {
+            "type": "string"
+          },
+          "nanos": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "units": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "currency_code",
+          "units",
+          "nanos"
+        ]
+      },
+      "scaleway.reseller.v1.Consumption": {
+        "properties": {
+          "customer_id": {
+            "description": "The customer ID associated to the organization.",
+            "type": "string"
+          },
+          "discount_rate": {
+            "$ref": "#/components/schemas/google.type.Decimal",
+            "description": "Discount rate decimal value (e.g., returns '20' for a 20% discount rate)."
+          },
+          "id": {
+            "description": "Unique Consumption ID.",
+            "type": "string"
+          },
+          "lines": {
+            "description": "Detailed lines for this consumption.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.reseller.v1.Consumption.Line"
+            },
+            "type": "array"
+          },
+          "organization_id": {
+            "description": "The organization ID.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date for the consumption (usually the first of the month). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.reseller.v1.Consumption.Status",
+            "description": "Status of this consumption."
+          },
+          "stop_date": {
+            "description": "End date for the consumption (usually the end of the month). (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Total price (Exc Taxes)."
+          },
+          "updated_at": {
+            "description": "Last update date for this consumption. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "status",
+          "start_date",
+          "stop_date",
+          "organization_id",
+          "customer_id",
+          "updated_at",
+          "total_price",
+          "lines",
+          "discount_rate"
+        ]
+      },
+      "scaleway.reseller.v1.Consumption.Line": {
+        "properties": {
+          "end_date": {
+            "description": "End date of the consumption for the given SKU. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_name": {
+            "description": "Product code.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "The project ID.",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Quantity.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "sku": {
+            "description": "Unique product identifier.",
+            "type": "string"
+          },
+          "start_date": {
+            "description": "Start date of the consumption for the given SKU. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Total price (excl. taxes)."
+          },
+          "unit": {
+            "$ref": "#/components/schemas/scaleway.reseller.v1.Consumption.Unit",
+            "description": "The unit used for the given SKU."
+          },
+          "unit_price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Unit price (excl. taxes)."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sku",
+          "product_name",
+          "quantity",
+          "start_date",
+          "end_date",
+          "unit_price",
+          "total_price",
+          "unit",
+          "project_id"
+        ]
+      },
+      "scaleway.reseller.v1.Consumption.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "pending",
+          "completed"
+        ],
+        "type": "string"
+      },
+      "scaleway.reseller.v1.Consumption.Unit": {
+        "default": "unknown_unit",
+        "enum": [
+          "unknown_unit",
+          "year",
+          "hour",
+          "messages",
+          "minute",
+          "eur",
+          "month",
+          "query",
+          "request",
+          "currency",
+          "device_hour",
+          "gigabyte",
+          "gigabyte_hour",
+          "gigabyte_month",
+          "gigabyte_minute",
+          "iops_gigabyte",
+          "iops_gigabyte_hour",
+          "object_hour",
+          "ip",
+          "ip_minute",
+          "ip_hour",
+          "ip_day",
+          "ip_month",
+          "node",
+          "node_hour",
+          "node_month",
+          "node_minute",
+          "plan",
+          "session",
+          "domain",
+          "zone",
+          "mb_s",
+          "gb_s",
+          "vcpu_s",
+          "mvcpu_s",
+          "core",
+          "email",
+          "email_month",
+          "version",
+          "version_hour",
+          "version_minute",
+          "sample",
+          "sample_day",
+          "gigabyte_day",
+          "day",
+          "token",
+          "second",
+          "mvcpu_minute"
+        ],
+        "type": "string"
+      },
+      "scaleway.reseller.v1.ListConsumptionsResponse": {
+        "properties": {
+          "consumptions": {
+            "description": "List of consumptions.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.reseller.v1.Consumption"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of results.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "consumptions"
+        ]
+      },
+      "scaleway.reseller.v1.ListOrganizationsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.reseller.v1.ListOrganizationsResponse": {
+        "properties": {
+          "organizations": {
+            "description": "List of organizations.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.reseller.v1.Organization"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of organizations.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "organizations",
+          "total_count"
+        ]
+      },
+      "scaleway.reseller.v1.Organization": {
+        "properties": {
+          "created_at": {
+            "description": "Date of organization creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customer_id": {
+            "description": "Customer ID associated with this organization.",
+            "type": "string"
+          },
+          "email": {
+            "description": "Organization owner's email.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the organization.",
+            "type": "string"
+          },
+          "lock_reason_message": {
+            "description": "If the organization is locked, this field will contain a human-readable reason.",
+            "type": "string"
+          },
+          "locked_at": {
+            "description": "Date of lock. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locked_by": {
+            "$ref": "#/components/schemas/scaleway.reseller.v1.Organization.LockedBy",
+            "description": "Originator of the lock. Can be one of \"reseller\" or \"scaleway\"."
+          },
+          "name": {
+            "description": "Name of the organization.",
+            "type": "string"
+          },
+          "owner_firstname": {
+            "description": "Organization owner's first name.",
+            "type": "string"
+          },
+          "owner_lastname": {
+            "description": "Organization owner's last name.",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "Organization owner's phone number.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture_link": {
+            "description": "Link to the Organization's picture.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.reseller.v1.Organization.Status",
+            "description": "The current status of the organization."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "email",
+          "status",
+          "owner_firstname",
+          "owner_lastname",
+          "created_at",
+          "phone_number",
+          "customer_id",
+          "lock_reason_message",
+          "locked_by",
+          "locked_at",
+          "picture_link"
+        ]
+      },
+      "scaleway.reseller.v1.Organization.LockedBy": {
+        "default": "unknown_organization_locked_by",
+        "enum": [
+          "unknown_organization_locked_by",
+          "reseller",
+          "scaleway"
+        ],
+        "type": "string"
+      },
+      "scaleway.reseller.v1.Organization.Status": {
+        "default": "unknown_organization_status",
+        "enum": [
+          "unknown_organization_status",
+          "open",
+          "locked",
+          "closed"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "As a reseller, this API allows you to create and manage Scaleway organizations (accounts) for your customers.\nAccess to this API is reserved for official Scaleway Resellers.\nAs a Scaleway Reseller, you will receive a unique `reseller_id` that allows you to create organizations.\n\n<Message type=\"important\">\n This API has been deprecated and is replaced by the [Partner API](https://www.scaleway.com/en/developers/api/partner-api).\n</Message>\n\n## Endpoint\n\nScaleway reseller API is available at `https://api.scaleway.com`\n\n## Authentication\n\nTo access this API, you need to create a unique [API secret key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/). Ensure that you have the correct permission set: `ResellerFullAccess`. If you are the owner of the Organization and thus the creator of the API key, this permission is enabled by default.\nBe very careful as this secret key allows management access to all Scaleway organizations attached to your account.\nYou MUST pass the secret key in an `X-Auth-Token` HTTP header along with all your requests.",
+    "title": "Reseller API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/reseller/v1/consumptions": {
+      "get": {
+        "description": "List the consumption of organizations attached to your reseller account.\nYou can get the consumption for a specific month.",
+        "operationId": "ListConsumptions",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.Int32Value"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Only list consumption of this organization.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only list consumption of organization attached to this customer_id.",
+            "in": "query",
+            "name": "customer_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number corresponding to the month of consumption (between 1 and 12).",
+            "in": "query",
+            "name": "month",
+            "required": true,
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Year of the consumption.",
+            "in": "query",
+            "name": "year",
+            "required": true,
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.ListConsumptionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List the consumptions",
+        "tags": [
+          "Consumptions"
+        ]
+      }
+    },
+    "/reseller/v1/organizations": {
+      "get": {
+        "deprecated": true,
+        "operationId": "ListOrganizations",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.Int32Value"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.reseller.v1.ListOrganizationsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Only list organizations with this status.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.reseller.v1.Organization.Status"
+            }
+          },
+          {
+            "description": "Only list organizations created with this email.",
+            "in": "query",
+            "name": "email",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only list organizations attached to this Customer ID.\nOnly list organizations attached to this Customer ID.\nIf the customer ID was changed only the last one can be used.",
+            "in": "query",
+            "name": "customer_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only list organizations locked by a certain entity.",
+            "in": "query",
+            "name": "locked_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.reseller.v1.Organization.LockedBy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.ListOrganizationsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Organizations"
+        ]
+      },
+      "post": {
+        "deprecated": true,
+        "operationId": "CreateOrganization",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "customer_id": {
+                    "description": "A custom ID for the customer in your own infrastructure.",
+                    "type": "string"
+                  },
+                  "email": {
+                    "description": "The email of the new organization owner.",
+                    "type": "string"
+                  },
+                  "organization_name": {
+                    "description": "The name of the organization you want to create. Usually the company name.",
+                    "type": "string"
+                  },
+                  "owner_firstname": {
+                    "description": "The first name of the new organization owner.",
+                    "type": "string"
+                  },
+                  "owner_lastname": {
+                    "description": "The last name of the new organization owner.",
+                    "type": "string"
+                  },
+                  "phone_number": {
+                    "description": "The phone number of the new organization owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reseller_id": {
+                    "description": "Your personal `reseller_id`. This is the same as your Organization ID.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "reseller_id",
+                  "email",
+                  "organization_name",
+                  "owner_firstname",
+                  "owner_lastname",
+                  "customer_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "reseller_id",
+                  "email",
+                  "organization_name",
+                  "owner_firstname",
+                  "owner_lastname",
+                  "phone_number",
+                  "customer_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/reseller/v1/organizations/{organization_id}": {
+      "get": {
+        "deprecated": true,
+        "operationId": "GetOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to GET.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Organizations"
+        ]
+      },
+      "patch": {
+        "deprecated": true,
+        "operationId": "UpdateOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to update.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "customer_id": {
+                    "description": "Customer ID associated with this organization.\nCustomer ID associated with this organization.\nWarning: Changing this value will only affect future invoices.\nIf you try to change this value after the 25th of the month, we cannot guarantee that this will take effect on the invoice issued for the current month.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "description": "The new email.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "The new name.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "owner_firstname": {
+                    "description": "The first name of the new owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "owner_lastname": {
+                    "description": "The last name of the new owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "phone_number": {
+                    "description": "The phone number of the new owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "name",
+                  "owner_firstname",
+                  "owner_lastname",
+                  "phone_number",
+                  "customer_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/reseller/v1/organizations/{organization_id}/lock": {
+      "post": {
+        "deprecated": true,
+        "operationId": "LockOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to lock.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Locks"
+        ]
+      }
+    },
+    "/reseller/v1/organizations/{organization_id}/request-admin-role": {
+      "post": {
+        "deprecated": true,
+        "operationId": "RequestAdminRole",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to be invited to.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_root_user_id": {
+                    "description": "The ID of the user you want to invite to the organization.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "account_root_user_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/reseller/v1/organizations/{organization_id}/unlock": {
+      "post": {
+        "deprecated": true,
+        "operationId": "UnlockOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to unlock.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.reseller.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deprecated. Please use equivalent endpoint in partner API",
+        "tags": [
+          "Locks"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "All organizations created with this API are considered standard Scaleway organizations, with a few differences:\n  - Special quotas will automatically be applied to all organizations\n    without needing them to go through standard account verification.\n  - Organizations will not be billed at the end of the month.\n    Instead, you will receive an invoice with the aggregated consumption of all your organizations.\nWhen you create an organization, you will be able to attach a custom `customer_id` identifier.\nYou can use this identifier to associate a customer's ID in your infrastructure with the corresponding Scaleway organization.\n",
+      "name": "Organizations"
+    },
+    {
+      "description": "Consumption allows you to retrieve the current consumption of all your customers for a given period.\nBe aware that there might be a 48/72h delay before all consumption is present in this API.\n",
+      "name": "Consumptions"
+    },
+    {
+      "description": "Depending on your customer's management process, you might need to lock one of your customers' organizations temporarily.\nWhen locked, a customer will no longer be able to perform any actions on the Scaleway ecosystem.\nPlease note that a lock:\n  - will NOT delete any customer data.\n  - will NOT stop already started resources.\n",
+      "name": "Locks"
+    }
+  ]
+}

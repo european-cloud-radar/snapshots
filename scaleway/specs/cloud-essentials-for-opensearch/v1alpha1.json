@@ -1,0 +1,1735 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.searchdb.v1alpha1.Deployment": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the Deployment. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoints": {
+            "description": "Exposed endpoints.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Endpoint"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the Deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the Deployment.",
+            "type": "string"
+          },
+          "node_amount": {
+            "deprecated": true,
+            "description": "DEPRECATED: Use node_count instead. Number of nodes allocated per deployment.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "node_count": {
+            "description": "Number of nodes allocated per deployment.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "node_type": {
+            "description": "Node type used in deployment.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Organization containing the Deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the Project containing the Deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region the Deployment is located.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the Deployment.",
+            "pattern": "^srn://searchdb\\.[^/]+/regions/[^/]+/deployments/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment.Status",
+            "description": "Status of the Deployment."
+          },
+          "tags": {
+            "description": "Tags of the Deployment.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Date when last update was done to the Deployment. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "description": "Opensearch version of the Deployment.",
+            "type": "string"
+          },
+          "volume": {
+            "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Volume",
+            "description": "Volume type and size."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "organization_id",
+          "project_id",
+          "status",
+          "tags",
+          "node_amount",
+          "node_count",
+          "node_type",
+          "volume",
+          "endpoints",
+          "created_at",
+          "updated_at",
+          "version",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.Deployment.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "creating",
+          "initializing",
+          "upgrading",
+          "deleting",
+          "error",
+          "locked",
+          "locking",
+          "unlocking"
+        ],
+        "type": "string"
+      },
+      "scaleway.searchdb.v1alpha1.Endpoint": {
+        "properties": {
+          "dns_record": {
+            "deprecated": true,
+            "description": "DNS entry to access to the service. Now deprecated. Use the `url` field from `services` field instead.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the Endpoint. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "private_network": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Endpoint.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Endpoint.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "region": {
+            "description": "Region of the Endpoint.",
+            "type": "string"
+          },
+          "services": {
+            "description": "List of available services, their ports and URLs.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Endpoint.Service"
+            },
+            "type": "array"
+          },
+          "srn": {
+            "description": "The SRN of the Endpoint.",
+            "pattern": "^srn://searchdb\\.[^/]+/regions/[^/]+/endpoints/[^/]+$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "dns_record",
+          "services",
+          "region",
+          "srn",
+          "public",
+          "private_network"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.Endpoint.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.Endpoint.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.searchdb.v1alpha1.Endpoint.Service": {
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "port": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "port",
+          "url"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.EndpointSpec": {
+        "properties": {
+          "private_network": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.EndpointSpec.PrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public": {
+            "description": "Precisely one of public, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.EndpointSpec.PublicDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "public",
+          "private_network"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.EndpointSpec.PrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.EndpointSpec.PublicDetails": {
+        "type": "object"
+      },
+      "scaleway.searchdb.v1alpha1.ListDeploymentsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.searchdb.v1alpha1.ListDeploymentsResponse": {
+        "properties": {
+          "deployments": {
+            "description": "List of deployments available.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of objects.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "deployments",
+          "total_count"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.ListNodeTypesRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc",
+          "vcpus_asc",
+          "vcpus_desc",
+          "memory_asc",
+          "memory_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.searchdb.v1alpha1.ListNodeTypesResponse": {
+        "properties": {
+          "node_types": {
+            "description": "Node types compatible with the cluster.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.NodeType"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of available node types to return.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_types",
+          "total_count"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.ListUsersRequest.OrderBy": {
+        "default": "name_asc",
+        "enum": [
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.searchdb.v1alpha1.ListUsersResponse": {
+        "properties": {
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          },
+          "users": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.User"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "users",
+          "total_count"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.ListVersionsRequest.OrderBy": {
+        "default": "version_asc",
+        "enum": [
+          "version_asc",
+          "version_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.searchdb.v1alpha1.ListVersionsResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Number of versions in the list.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "versions": {
+            "description": "List of versions.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Version"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "versions",
+          "total_count"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.NodeType": {
+        "properties": {
+          "available_volume_types": {
+            "description": "Available storage options for the Node Type.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.NodeType.VolumeType"
+            },
+            "type": "array"
+          },
+          "beta": {
+            "description": "Defines whether the node type is in beta.",
+            "type": "boolean"
+          },
+          "description": {
+            "description": "Description of the node type.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "Defines whether the node type is disabled.",
+            "type": "boolean"
+          },
+          "instance_range": {
+            "description": "Instance range associated with the NodeType offer.",
+            "type": "string"
+          },
+          "memory_bytes": {
+            "description": "Amount of memory available. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the node type.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the node type.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the node type.",
+            "pattern": "^srn://searchdb\\.[^/]+/regions/[^/]+/node-types/[^/]+$",
+            "type": "string"
+          },
+          "stock_status": {
+            "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.NodeType.StockStatus",
+            "description": "Stock status of the node type."
+          },
+          "vcpus": {
+            "description": "Number of vCPUs available.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "stock_status",
+          "name",
+          "description",
+          "vcpus",
+          "memory_bytes",
+          "disabled",
+          "beta",
+          "instance_range",
+          "available_volume_types",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.NodeType.StockStatus": {
+        "default": "unknown_stock",
+        "enum": [
+          "unknown_stock",
+          "low_stock",
+          "out_of_stock",
+          "available"
+        ],
+        "type": "string"
+      },
+      "scaleway.searchdb.v1alpha1.NodeType.VolumeType": {
+        "properties": {
+          "chunk_size_bytes": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_size_bytes": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "min_size_bytes": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Volume.Type"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "description",
+          "min_size_bytes",
+          "max_size_bytes",
+          "chunk_size_bytes"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.User": {
+        "properties": {
+          "deployment_id": {
+            "description": "ID of the Deployment.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the user.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the user.",
+            "pattern": "^srn://searchdb\\.[^/]+/regions/[^/]+/deployments/[^/]+/users/[^/]+$",
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Deployment user.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "username",
+          "deployment_id",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.Version": {
+        "properties": {
+          "beta": {
+            "description": "Parameter that tell if the version is in beta.",
+            "type": "boolean"
+          },
+          "disabled": {
+            "description": "Parameter that tell if the version is disabled.",
+            "type": "boolean"
+          },
+          "end_of_life": {
+            "description": "End of life date of the version. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "region": {
+            "description": "Region of the version.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the version.",
+            "pattern": "^srn://searchdb\\.[^/]+/regions/[^/]+/versions/[^/]+$",
+            "type": "string"
+          },
+          "version": {
+            "description": "Opensearch Version.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "version",
+          "end_of_life",
+          "disabled",
+          "beta",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.Volume": {
+        "properties": {
+          "size_bytes": {
+            "description": "Define the size of the Volume. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Volume.Type",
+            "description": "Define the type of the Volume."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "size_bytes"
+        ]
+      },
+      "scaleway.searchdb.v1alpha1.Volume.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "sbs_5k",
+          "sbs_15k"
+        ],
+        "type": "string"
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Cloud Essential for Opensearch is Scaleway's product to provide a managed infrastructure for your OpenSearch.\n\nThe product is currently in Public Beta.\n\n## Quickstart\n\n1. **Create a deployment**: Run the following command to create a deployment of 3 nodes with 5GB of storage per node and a public endpoint.\n\n```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      -d '{\n        \"project_id\": $SCW_PROJECT_ID,\n        \"name\":\"deployment-1\",\n        \"tags\":[],\n        \"node_count\":1,\n        // \"node_amount\": 1, <-- DEPRECATED (use node_count instead)\n        \"node_type\":\"SEARCHDB-DEDICATED-2C-8G\",\n        \"user_name\":\"awesomeUser\",\n        \"password\":\"MyAwesomeSecureP@ssword1\",\n        \"volume\":{\n            \"type\":\"sbs_5k\",\n            \"size_bytes\":5000000000\n        },\n        \"endpoints\": [{\"public\": {}}],\n        \"version\":\"2.0\"\n        }' \\\n      \"https://api.scaleway.com/searchdb/v1alpha1/regions/fr-par/deployments\"\n\n```\n\n2. **Get a list of your deployments**: Run the following command to get a list of all the clusters in your account, with their details:\n\n```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/searchdb/v1alpha1/regions/fr-par/deployments\"\n```\n\n3. **Delete your deployment**: Run the following command to delete a cluster. Ensure that you replace `{resource-id}` in the URLwith the ID of the cluster you want to delete.\n\n```bash\n    curl -X DELETE \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/searchdb/v1alpha1/regions/fr-par/deployments/{resource-id}\"\n```\n\n## Technical information\n\n### Regions\n\nScaleway's infrastructure spans different [regions and Availability Zones](https://www.scaleway.com/en/docs/account/reference-content/products-availability/).\n\nOpensaerchis currently available in the Paris region, which is represented by the following path parameter:\n\n- fr-par\n\n## Going further\n\nFor more information about Opensaerch, you can check out the following pages:\n\n- [Cloud Essential for Opensearch Documentation](https://www.scaleway.com/en/docs/opensearch/)\n- [Contact our support team](https://console.scaleway.com/support/tickets).",
+    "title": "Cloud Essentials for Opensearch API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/searchdb/v1alpha1/regions/{region}/deployments": {
+      "get": {
+        "operationId": "ListDeployments",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Organization containing the deployments.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Project containing the deployments.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Define the order of the returned deployments.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListDeploymentsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "The page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of deployments to return.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter by tag, only deployments with one or more matching tags will be returned.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Deployment name to filter for.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9\\-_]+$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListDeploymentsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a list of Cloud Essentials for OpenSearch deployments",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      },
+      "post": {
+        "operationId": "CreateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "endpoints": {
+                    "description": "Endpoints to access the deployment.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.EndpointSpec"
+                    },
+                    "type": "array"
+                  },
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "node_amount": {
+                    "deprecated": true,
+                    "description": "DEPRECATED: Use node_count instead. Number of nodes.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "node_count": {
+                    "description": "Number of nodes.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "node_type": {
+                    "description": "Node type.",
+                    "pattern": "^[A-Za-z0-9\\-_]+$",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "Password for the deployment user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "project_id": {
+                    "description": "Project ID in which to create the deployment. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "tags": {
+                    "description": "Tags.",
+                    "items": {
+                      "pattern": "^[0-9A-Za-z_\\-=]+$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "user_name": {
+                    "description": "Username for the deployment user.",
+                    "pattern": "^[a-zA-Z0-9_$-]*$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "version": {
+                    "description": "The Opensearch version to use.",
+                    "pattern": "^[0-9]+\\.[0-9]+$",
+                    "type": "string"
+                  },
+                  "volume": {
+                    "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Volume",
+                    "description": "Volume."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "node_amount",
+                  "node_count",
+                  "node_type",
+                  "user_name",
+                  "password",
+                  "volume",
+                  "endpoints",
+                  "version"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new Cloud Essentials for OpenSearch deployment",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/deployments/{deployment_id}": {
+      "delete": {
+        "operationId": "DeleteDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a Cloud Essentials for OpenSearch deployment",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      },
+      "get": {
+        "operationId": "GetDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a specific Cloud Essentials for OpenSearch deployment",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the deployment to update. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags of a deployment.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a Cloud Essentials for OpenSearch deployment",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/deployments/{deployment_id}/certificate-authority": {
+      "get": {
+        "operationId": "DownloadDeploymentCertificateAuthority",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/deployments/{deployment_id}/upgrade": {
+      "post": {
+        "operationId": "UpgradeDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the Deployment to upgrade. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "node_amount": {
+                    "deprecated": true,
+                    "description": "DEPRECATED: Use node_count instead. Amount of node upgrade target.\nPrecisely one of node_amount, node_count, volume_size_bytes can be set.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "upgrade_target"
+                  },
+                  "node_count": {
+                    "description": "The target number of nodes for the upgrade.\nPrecisely one of node_amount, node_count, volume_size_bytes can be set.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "upgrade_target"
+                  },
+                  "volume_size_bytes": {
+                    "description": "Volume size upgrade target.\nPrecisely one of node_amount, node_count, volume_size_bytes can be set.",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ],
+                    "x-one-of": "upgrade_target"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "node_amount",
+                  "node_count",
+                  "volume_size_bytes"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Upgrade a Cloud Essentials for OpenSearch deployment",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/deployments/{deployment_id}/users": {
+      "get": {
+        "operationId": "ListUsers",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListUsersRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_\\-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListUsersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a list of deployment users",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      },
+      "post": {
+        "operationId": "CreateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment in which to create the user.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "Password of the deployment user.",
+                    "type": "string"
+                  },
+                  "username": {
+                    "description": "Username of the deployment user.",
+                    "pattern": "^[a-zA-Z0-9_$-]*$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "username",
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new user",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/deployments/{deployment_id}/users/{username}": {
+      "delete": {
+        "operationId": "DeleteUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment in which to create the user.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Username of the deployment user.",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_$-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing user",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateUser",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment in which to create the user.",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Username of the deployment user.",
+            "in": "path",
+            "name": "username",
+            "required": true,
+            "schema": {
+              "pattern": "^[a-zA-Z0-9_$-]*$",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "Password of the deployment user.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.User"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing user",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/endpoints": {
+      "post": {
+        "operationId": "CreateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "deployment_id": {
+                    "description": "ID of the deployment for which to create an endpoint. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "endpoint_spec": {
+                    "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.EndpointSpec",
+                    "description": "Specification of the endpoint you want to create."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "deployment_id",
+                  "endpoint_spec"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new endpoint on a deployment",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/endpoints/{endpoint_id}": {
+      "delete": {
+        "operationId": "DeleteEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the endpoint to delete.",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing endpoint",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/node-types": {
+      "get": {
+        "operationId": "ListNodeTypes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order of nodes in the response (name, vcpus or memory).",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListNodeTypesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of node types to return.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListNodeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Retrieve a list of available node types",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    },
+    "/searchdb/v1alpha1/regions/{region}/versions": {
+      "get": {
+        "operationId": "ListVersions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Define the order of the returned version.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListVersionsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "The page number to return, form the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of version to return.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter by version.",
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.searchdb.v1alpha1.ListVersionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available Cloud Essentials for OpenSearch versions",
+        "tags": [
+          "Cloud Essentials for Opensearch"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Manage your Opensearch engine",
+      "name": "Cloud Essentials for Opensearch"
+    }
+  ]
+}

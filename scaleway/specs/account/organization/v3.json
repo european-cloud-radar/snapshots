@@ -1,0 +1,1512 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.account.v3.ActiveSupportPlan": {
+        "properties": {
+          "support_id": {
+            "description": "Support id of the Organization.",
+            "type": "string"
+          },
+          "support_pin": {
+            "description": "Support pin of the Organization.",
+            "type": "string"
+          },
+          "support_plan": {
+            "$ref": "#/components/schemas/scaleway.account.v3.SupportPlan",
+            "description": "Active support plan information."
+          },
+          "technical_account_manager": {
+            "$ref": "#/components/schemas/scaleway.account.v3.TechnicalAccountManager",
+            "description": "Technical account manager attached to the Organization."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "support_plan",
+          "support_id",
+          "support_pin",
+          "technical_account_manager"
+        ]
+      },
+      "scaleway.account.v3.CloseOrganizationRequest.Reason": {
+        "default": "unknown_reason",
+        "enum": [
+          "unknown_reason",
+          "no_longer_needed",
+          "too_expensive",
+          "missing_feature",
+          "technical_issue",
+          "test_only",
+          "difficult_to_use",
+          "using_another_account",
+          "other"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "difficult_to_use": "I find it difficult to use",
+            "missing_feature": "I need some features you don't have",
+            "no_longer_needed": "I no longer need Scaleway's products",
+            "other": "Other reason",
+            "technical_issue": "I've had technical issues",
+            "test_only": "I just wanted to test the service",
+            "too_expensive": "It's too expensive",
+            "unknown_reason": "Unknown reason",
+            "using_another_account": "I'm using another account"
+          }
+        }
+      },
+      "scaleway.account.v3.ListSupportPlansRequest.OrderBy": {
+        "default": "started_at_asc",
+        "enum": [
+          "started_at_asc",
+          "started_at_desc",
+          "stopped_at_asc",
+          "stopped_at_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "started_at_asc": "Start date ascending",
+            "started_at_desc": "Start date descending",
+            "stopped_at_asc": "Stop date ascending",
+            "stopped_at_desc": "Stop date descending"
+          }
+        }
+      },
+      "scaleway.account.v3.ListSupportPlansResponse": {
+        "properties": {
+          "support_plans": {
+            "description": "List of support plans.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.SupportPlan"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of support plans.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "support_plans",
+          "total_count"
+        ]
+      },
+      "scaleway.account.v3.Organization": {
+        "properties": {
+          "address": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.Address",
+            "description": "Postal address of the Organization."
+          },
+          "badges": {
+            "description": "All badges attached to this Organization.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.Organization.Badge"
+            },
+            "type": "array"
+          },
+          "billing_email": {
+            "deprecated": true,
+            "description": "Email on which invoices are sent Email to which invoices are sent. If empty, the Owner's email is used. Replaced by the Notification manager.",
+            "type": "string"
+          },
+          "certified_email_address": {
+            "description": "Certified email address if required for your country.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "company_registration_number": {
+            "description": "The primary identification number for the legal entity.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "corporate_industry": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.CorporateIndustry",
+            "description": "Corporate industry of the Organization."
+          },
+          "created_at": {
+            "description": "Creation date of the Organization. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "currency": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.Currency",
+            "description": "Currency defined in the signed Terms of Service."
+          },
+          "dedibox_account": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.DediboxAccount",
+            "description": "Contains ID and link creation date if a dedibox account is linked."
+          },
+          "duns_number": {
+            "description": "DUNS number.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "establishment_registration_number": {
+            "description": "The identification number for a specific branch, operating unit, or physical location of the company.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the Organization. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_startup": {
+            "deprecated": true,
+            "description": "Deprecated. Set to true if the Organization is identified as a startup.",
+            "type": "boolean"
+          },
+          "legal_name": {
+            "description": "Legal name of the organization.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "mfa_enforced": {
+            "description": "Set to true if MFA is required for the Organization.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the Organization.",
+            "type": "string"
+          },
+          "onboarding_step": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.OnboardingStep",
+            "description": "Organization onboarding process step."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.Origin",
+            "description": "Organization origin."
+          },
+          "payment_mode": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.PaymentMode",
+            "deprecated": true,
+            "description": "Deprecated, use payment API instead."
+          },
+          "picture_link": {
+            "description": "Link to the Organization's picture.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recipient_code": {
+            "description": "Recipient Code if required for your country (e.g SDI, PPF).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reseller_customer_config": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.ResellerCustomerConfig",
+            "description": "Reseller customer config."
+          },
+          "reseller_customer_profile": {
+            "deprecated": true,
+            "description": "Reseller customer profile.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "srn": {
+            "description": "The SRN of the organization.",
+            "pattern": "^srn://account\\.[^/]+/organizations/[^/]+$",
+            "type": "string"
+          },
+          "sub_type": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.SubType",
+            "description": "Subtype of this Organization."
+          },
+          "tax_code": {
+            "description": "Tax code for if required for your country.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.Type",
+            "description": "Type of this Organization (personal or professional)."
+          },
+          "updated_at": {
+            "description": "Last modification date of the Organization. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "use_cases": {
+            "description": "Use cases of the Organization.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.Organization.UseCase"
+            },
+            "type": "array"
+          },
+          "vat_number": {
+            "description": "VAT number for tax exemption.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "warnings": {
+            "description": "All warnings attached to this Organization.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.Organization.Warning"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at",
+          "address",
+          "vat_number",
+          "type",
+          "sub_type",
+          "currency",
+          "warnings",
+          "payment_mode",
+          "billing_email",
+          "mfa_enforced",
+          "dedibox_account",
+          "is_startup",
+          "corporate_industry",
+          "duns_number",
+          "use_cases",
+          "picture_link",
+          "reseller_customer_profile",
+          "badges",
+          "reseller_customer_config",
+          "onboarding_step",
+          "origin",
+          "tax_code",
+          "certified_email_address",
+          "recipient_code",
+          "legal_name",
+          "company_registration_number",
+          "establishment_registration_number",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.Organization.Address": {
+        "properties": {
+          "city_name": {
+            "type": "string"
+          },
+          "country_code": {
+            "type": "string"
+          },
+          "line1": {
+            "type": "string"
+          },
+          "line2": {
+            "type": "string"
+          },
+          "subdivision_code": {
+            "type": "string"
+          },
+          "zip_code": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "line1",
+          "line2",
+          "city_name",
+          "zip_code",
+          "subdivision_code",
+          "country_code"
+        ]
+      },
+      "scaleway.account.v3.Organization.Badge": {
+        "default": "unknown_badge",
+        "enum": [
+          "unknown_badge",
+          "badge_hds"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "badge_hds": "HDS",
+            "unknown_badge": "Unknown badge"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.CorporateIndustry": {
+        "default": "unknown_corporate_industry",
+        "enum": [
+          "unknown_corporate_industry",
+          "consulting_services",
+          "cybersecurity_software",
+          "ecommerce_retail",
+          "education",
+          "energy",
+          "financial_services_insurance",
+          "gaming_entertainment",
+          "hospitality_leisure",
+          "lifescience_healthcare_pharmaceuticals",
+          "manufacturing",
+          "media_press_tv",
+          "public_sector",
+          "telecommunications",
+          "technology",
+          "other"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "consulting_services": "Consulting & Services",
+            "cybersecurity_software": "Cybersecurity & software",
+            "ecommerce_retail": "E-commerce & retail",
+            "education": "Education",
+            "energy": "Energy",
+            "financial_services_insurance": "Financial Services & Insurance",
+            "gaming_entertainment": "Gaming & Entertainment",
+            "hospitality_leisure": "Hospitality & Leisure",
+            "lifescience_healthcare_pharmaceuticals": "Lifescience, Healthcare & Pharmaceuticals",
+            "manufacturing": "Manufacturing",
+            "media_press_tv": "Media - Press & TV",
+            "other": "Other",
+            "public_sector": "Public Sector",
+            "technology": "Technology",
+            "telecommunications": "Telecommunications",
+            "unknown_corporate_industry": "Unknown corporate industry"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.Currency": {
+        "default": "unknown_currency",
+        "enum": [
+          "unknown_currency",
+          "eur"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "eur": "Euro",
+            "unknown_currency": "Unknown currency"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.DediboxAccount": {
+        "properties": {
+          "id": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "linked_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "migrated_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "linked_at",
+          "migrated_at"
+        ]
+      },
+      "scaleway.account.v3.Organization.OnboardingStep": {
+        "default": "unknown_onboarding_step",
+        "enum": [
+          "unknown_onboarding_step",
+          "account_details",
+          "phone_details",
+          "address_details",
+          "billing_details",
+          "default_project_details",
+          "default_project_qualification",
+          "completed"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "account_details": "Account details onboarding process step",
+            "address_details": "Address details onboarding process step",
+            "billing_details": "Billing details onboarding process step",
+            "completed": "Completed onboarding process step",
+            "default_project_details": "Default project details onboarding process step",
+            "default_project_qualification": "Default project qualification onboarding process step",
+            "phone_details": "Phone details onboarding process step",
+            "unknown_onboarding_step": "Unknown onboarding process step"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.Origin": {
+        "default": "unknown_origin",
+        "enum": [
+          "unknown_origin",
+          "direct",
+          "invitation",
+          "origin_internal",
+          "reseller",
+          "dedibox",
+          "dedibox_one_account",
+          "web_cloud",
+          "account",
+          "book_my_name_one_account",
+          "book_my_name"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "account": "Account origin",
+            "book_my_name": "Book My Name origin",
+            "book_my_name_one_account": "Book My Name one account origin",
+            "dedibox": "Dedibox link origin",
+            "dedibox_one_account": "Dedibox one account origin",
+            "direct": "Direct origin",
+            "invitation": "Invitation origin",
+            "origin_internal": "Internal origin",
+            "reseller": "Reseller origin",
+            "unknown_origin": "Other origin",
+            "web_cloud": "Web Cloud origin"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.PaymentMode": {
+        "default": "unknown_payment_mode",
+        "enum": [
+          "unknown_payment_mode",
+          "card",
+          "sepa"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "card": "Card",
+            "sepa": "SEPA",
+            "unknown_payment_mode": "Unknown payment mode"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.ResellerCustomerConfig": {
+        "default": "unknown_reseller_customer_config",
+        "enum": [
+          "unknown_reseller_customer_config",
+          "standard",
+          "billing",
+          "billing_support"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Organization.SubType": {
+        "default": "unknown_sub_type",
+        "enum": [
+          "unknown_sub_type",
+          "standard_sub_type",
+          "startup_sub_type",
+          "consultant_sub_type",
+          "personal_sub_type",
+          "association_sub_type"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "association_sub_type": "Association subtype",
+            "consultant_sub_type": "Consultant subtype",
+            "personal_sub_type": "Personal subtype",
+            "standard_sub_type": "Standard subtype",
+            "startup_sub_type": "Startup subtype",
+            "unknown_sub_type": "Unknown subtype"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "individual",
+          "professional",
+          "internal"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "individual": "Individual",
+            "internal": "Internal",
+            "professional": "Professional",
+            "unknown_type": "Unknown type"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.UseCase": {
+        "default": "unknown_use_case",
+        "enum": [
+          "unknown_use_case",
+          "host_private_or_hybrid_cloud",
+          "build_and_host_saas_application",
+          "host_web_apps_and_websites",
+          "manage_infrastructure",
+          "store_data_and_automate_processes",
+          "train_ml_models_and_run_ai_inference",
+          "dont_know_yet",
+          "other_use_case"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "build_and_host_saas_application": "Build and host SaaS application",
+            "dont_know_yet": "Don't know yet",
+            "host_private_or_hybrid_cloud": "Host private or hybrid cloud",
+            "host_web_apps_and_websites": "Host web apps and websites",
+            "manage_infrastructure": "Manage infrastructure",
+            "other_use_case": "Other use case",
+            "store_data_and_automate_processes": "Store data and automate processes",
+            "train_ml_models_and_run_ai_inference": "Train ML models and run AI inference",
+            "unknown_use_case": "Unknown use case"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.Warning": {
+        "properties": {
+          "closed": {
+            "type": "boolean"
+          },
+          "id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "locking": {
+            "type": "boolean"
+          },
+          "opened_at": {
+            "description": "(RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.Warning.Reason"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "reason",
+          "locking",
+          "closed",
+          "opened_at"
+        ]
+      },
+      "scaleway.account.v3.Organization.Warning.Reason": {
+        "default": "unknown_reason",
+        "enum": [
+          "unknown_reason",
+          "security_concerns",
+          "security_issue",
+          "critical_security_issue",
+          "locked_for_abuse",
+          "network_abuse",
+          "invoice_payment_failure",
+          "got_chargeback",
+          "validate_tos",
+          "validate_kyc",
+          "payment_info_missing",
+          "billing_info_missing",
+          "account_closed",
+          "card_expired_or_soon",
+          "confirm_email_change",
+          "gdpr_delete",
+          "rate_limiting",
+          "trusted_level_security_check",
+          "online_invoice_payment_failure",
+          "validate_email",
+          "ultra_security_issue",
+          "missing_vat_number",
+          "invalid_vat_number",
+          "locked_by_reseller",
+          "validate_phone",
+          "e_invoicing_info_missing",
+          "e_invoicing_info_invalid"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "account_closed": "Account closed",
+            "billing_info_missing": "Billing info missing",
+            "card_expired_or_soon": "Card expired or soon",
+            "confirm_email_change": "Confirm email change",
+            "critical_security_issue": "Critical security issue",
+            "e_invoicing_info_invalid": "E-invoicing information invalid",
+            "e_invoicing_info_missing": "E-invoicing information missing",
+            "gdpr_delete": "GDPR delete",
+            "got_chargeback": "Got chargeback",
+            "invalid_vat_number": "Invalid VAT number",
+            "invoice_payment_failure": "Invoice payment failure",
+            "locked_by_reseller": "Locked by reseller",
+            "locked_for_abuse": "Locked for abuse",
+            "missing_vat_number": "Missing VAT number",
+            "network_abuse": "Network abuse",
+            "online_invoice_payment_failure": "Online invoice payment failure",
+            "payment_info_missing": "Payment info missing",
+            "rate_limiting": "Rate limiting",
+            "security_concerns": "Security concerns",
+            "security_issue": "Security issue",
+            "trusted_level_security_check": "Trusted level security check",
+            "ultra_security_issue": "Ultra security issue",
+            "unknown_reason": "Unknown reason",
+            "validate_email": "Validate email address",
+            "validate_kyc": "Validate KYC",
+            "validate_phone": "Validate phone number",
+            "validate_tos": "Validate TOS"
+          }
+        }
+      },
+      "scaleway.account.v3.SetOrganizationUseCasesResponse": {
+        "properties": {
+          "use_cases": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.Organization.UseCase"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "use_cases"
+        ]
+      },
+      "scaleway.account.v3.SupportPlan": {
+        "properties": {
+          "id": {
+            "description": "ID of the support plan. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/scaleway.account.v3.SupportPlan.Level",
+            "description": "Level of the support plan."
+          },
+          "organization_id": {
+            "description": "ID of the Organization. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the support plan.",
+            "pattern": "^srn://account\\.[^/]+/support-plans/[^/]+$",
+            "type": "string"
+          },
+          "started_at": {
+            "description": "Creation date of the support plan. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "stopped_at": {
+            "description": "End date of the support plan. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "level",
+          "started_at",
+          "stopped_at",
+          "organization_id",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.SupportPlan.Level": {
+        "default": "unknown_level",
+        "enum": [
+          "unknown_level",
+          "basic",
+          "developer",
+          "bronze",
+          "silver",
+          "gold",
+          "platinum",
+          "advanced",
+          "business",
+          "enterprise",
+          "custom_lvmh"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "basic": "Basic (deprecated)",
+            "bronze": "Bronze (deprecated)",
+            "business": "Business (deprecated)",
+            "developer": "Developer (deprecated)",
+            "enterprise": "Enterprise (deprecated)",
+            "gold": "Gold",
+            "platinum": "Platinum",
+            "silver": "Silver",
+            "unknown_level": "Unknown level"
+          }
+        }
+      },
+      "scaleway.account.v3.TechnicalAccountManager": {
+        "properties": {
+          "email": {
+            "description": "Email address of the TAM.",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "First name of the TAM.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the TAM. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "last_name": {
+            "description": "Last name of the TAM.",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "Phone number of the TAM.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the TAM.",
+            "pattern": "^srn://account\\.[^/]+/technical-account-managers/[^/]+$",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "last_name",
+          "first_name",
+          "email",
+          "phone_number",
+          "srn"
+        ]
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Organization API allows you to manage the personal data of an Organization.",
+    "title": "Organization API",
+    "version": "v3"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/account/v3/organization-use-cases": {
+      "patch": {
+        "operationId": "SetOrganizationUseCases",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "organization_id": {
+                    "type": "string"
+                  },
+                  "use_cases": {
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.account.v3.Organization.UseCase"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "organization_id",
+                  "use_cases"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.SetOrganizationUseCasesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}": {
+      "get": {
+        "operationId": "GetOrganization",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the Organization with the given ID",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/active-support-plan": {
+      "get": {
+        "operationId": "GetActiveSupportPlan",
+        "parameters": [
+          {
+            "description": "ID of the Organization. (UUID format)",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ActiveSupportPlan"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the active support plan for the Organization Get the support plan for the Organization along with the Technical Account Manager contact information.",
+        "tags": [
+          "Support plans"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/close": {
+      "post": {
+        "operationId": "CloseOrganization",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "details": {
+                    "description": "More details about why the Organization is being closed.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "reasons": {
+                    "description": "Reasons to close the Organization.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.account.v3.CloseOrganizationRequest.Reason"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "reasons",
+                  "details"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Close Organization Close the Organization associated with the given ID.",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/picture": {
+      "put": {
+        "operationId": "SetPicture",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "$ref": "#/components/schemas/scaleway.std.File",
+                    "description": "Picture to upload."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "file"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Set picture Set a picture for the Organization.",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/reopen": {
+      "post": {
+        "operationId": "ReopenOrganization",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Reopen Organization Reopen a previously closed Organization associated with the given ID.",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/skip-onboarding-billing-details": {
+      "post": {
+        "operationId": "SkipOnboardingBillingDetails",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Skip billing details during onboarding Skip the billing details step during the onboarding process. The onboarding step will be advanced to the next step.",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/support-plans": {
+      "get": {
+        "operationId": "ListSupportPlans",
+        "parameters": [
+          {
+            "description": "Filter by Organization ID. (UUID format)",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order of support plans.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.account.v3.ListSupportPlansRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Requested page number. Value must be greater or equals to 1.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of items per page. Value must be between 1 and 1000.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ListSupportPlansResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List the support plans for the Organization",
+        "tags": [
+          "Support plans"
+        ]
+      },
+      "post": {
+        "operationId": "ChangeSupportPlan",
+        "parameters": [
+          {
+            "description": "ID of the Organization. (UUID format)",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "level": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.SupportPlan.Level",
+                    "description": "Level of support plan The level of support plan. Can only be basic, silver or gold."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "level"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.SupportPlan"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Change the support plan for the Organization Change the support plan by supplying the level of support wanted and the Organization ID.",
+        "tags": [
+          "Support plans"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/update-billing-details": {
+      "post": {
+        "operationId": "UpdateOrganizationBillingDetails",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "address": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.Organization.Address",
+                    "description": "Address object."
+                  },
+                  "certified_email_address": {
+                    "description": "Certified email address if required for your country.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "company_registration_number": {
+                    "description": "The primary identification number for the legal entity.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "duns_number": {
+                    "description": "DUNS number.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "establishment_registration_number": {
+                    "description": "The identification number for a specific branch, operating unit, or physical location of the company.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "legal_name": {
+                    "description": "Legal name of the organization.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "recipient_code": {
+                    "description": "Recipient Code if required for your country (e.g SDI, PPF).",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "tax_code": {
+                    "description": "Tax code for if required for your country.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "vat_number": {
+                    "description": "VAT number for tax exemption.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "vat_number",
+                  "address",
+                  "duns_number",
+                  "tax_code",
+                  "certified_email_address",
+                  "legal_name",
+                  "recipient_code",
+                  "company_registration_number",
+                  "establishment_registration_number"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update the billing details of the Organization with the given ID",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/account/v3/organizations/{organization_id}/update-details": {
+      "post": {
+        "operationId": "UpdateOrganizationDetails",
+        "parameters": [
+          {
+            "description": "ID of the Organization.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "mfa_enforced": {
+                    "description": "Set to true to ensure MFA is required for the Organization.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the Organization.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "type": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.Organization.Type",
+                    "description": "Organization type."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "type",
+                  "mfa_enforced"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update the details of the Organization details with the given ID",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Methods to manage support plans.",
+      "name": "Support plans"
+    },
+    {
+      "description": "Methods to manage Organizations.",
+      "name": "Organizations"
+    }
+  ]
+}

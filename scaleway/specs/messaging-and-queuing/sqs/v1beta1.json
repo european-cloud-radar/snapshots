@@ -1,0 +1,730 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.mnq.v1beta1.ListSqsCredentialsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order)",
+            "created_at_desc": "Order by creation date (descending chronological order)",
+            "name_asc": "Order by name (ascending alphabetical order)",
+            "name_desc": "Order by name (descending alphabetical order)",
+            "updated_at_asc": "Order by last update date (ascending chronological order)",
+            "updated_at_desc": "Order by last update date (descending chronological order)"
+          }
+        }
+      },
+      "scaleway.mnq.v1beta1.ListSqsCredentialsResponse": {
+        "properties": {
+          "sqs_credentials": {
+            "description": "Queues credentials on this page.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsCredentials"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of existing credentials (matching any filters specified).",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "sqs_credentials"
+        ]
+      },
+      "scaleway.mnq.v1beta1.SqsCredentials": {
+        "properties": {
+          "access_key": {
+            "description": "Access key ID.",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Credentials creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the credentials.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the credentials.",
+            "type": "string"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsPermissions",
+            "description": "Permissions associated with these credentials."
+          },
+          "project_id": {
+            "description": "Project ID of the Project containing the credentials.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region where the credentials exists.",
+            "type": "string"
+          },
+          "secret_checksum": {
+            "description": "Checksum of the Secret key.",
+            "type": "string"
+          },
+          "secret_key": {
+            "description": "Secret key ID (Only returned by **Create Queues Credentials** call).",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Credentials last modification date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "project_id",
+          "region",
+          "created_at",
+          "updated_at",
+          "access_key",
+          "secret_key",
+          "secret_checksum",
+          "permissions"
+        ]
+      },
+      "scaleway.mnq.v1beta1.SqsInfo": {
+        "properties": {
+          "created_at": {
+            "description": "Queues creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "description": "Project ID of the Project containing the service.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the service.",
+            "type": "string"
+          },
+          "sqs_endpoint_url": {
+            "description": "Endpoint of the Queues service for this region and project.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsInfo.Status",
+            "description": "Queues activation status."
+          },
+          "updated_at": {
+            "description": "Queues last modification date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "project_id",
+          "region",
+          "created_at",
+          "updated_at",
+          "status",
+          "sqs_endpoint_url"
+        ]
+      },
+      "scaleway.mnq.v1beta1.SqsInfo.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "enabled",
+          "disabled"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "disabled": "Disabled status",
+            "enabled": "Enabled status",
+            "unknown_status": "Unknown status"
+          }
+        }
+      },
+      "scaleway.mnq.v1beta1.SqsPermissions": {
+        "properties": {
+          "can_manage": {
+            "description": "Defines whether the credentials bearer can manage the associated Queues queues.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "can_publish": {
+            "description": "Defines whether the credentials bearer can publish messages to the service (send messages to Queues queues).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "can_receive": {
+            "description": "Defines whether the credentials bearer can receive messages from Queues queues.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "can_publish",
+          "can_receive",
+          "can_manage"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Queues is a managed messaging service provided by Scaleway. It supports the API developed by Amazon with its Simple Queue Service, or **Amazon SQS**.\nIf you're new to Queues, you can learn more about it on our [Queues overview](https://www.scaleway.com/en/docs/queues/reference-content/queues-overview/) page.\n\n(switchcolumn)\n<Message type=\"tip\">\nIf Queues is not the service you're looking for, check out our [NATS](https://www.scaleway.com/en/developers/api/nats/nats-api/) or [Topics and Events](https://www.scaleway.com/en/developers/api/topics-and-events/sns-api/) services.\n</Message>\n(switchcolumn)\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/queues/concepts/) to find definitions of all terminology related to Queues.\n\n(switchcolumn)\n(switchcolumn)\n\n## Quickstart\n\n1. Configure your environment variables\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. Activate the Queues protocol on your Scaleway Project:\n\n    ```bash\n    curl --silent -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/activate-sqs\" \\\n        -d '{\n          \"project_id\": \"'$SCW_PROJECT_ID'\"\n        }' | jq\n\n    curl --silent -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/sqs-info?project_id=$SCW_PROJECT_ID\" \\\n        | tee my-sqs-account.json | jq\n    ```\n\n   <Message type=\"tip\">\n    - `| tee my-sqs-account.json` saves the JSON object returned by the API to a file (used by next steps)\n    - `| jq` displays the output nicely\n   </Message>\n\n3. **Create credentials**. Credentials are necessary to authenticate a client to your Queues service. Their permissions should be specified and adapted according to your needs, using `true` or `false` for each type of permission.\n\n    ```bash\n    curl --silent -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/sqs-credentials\" \\\n        -d '{\n          \"name\": \"my-credentials\",\n          \"permissions\": {\n            \"can_publish\": true,\n            \"can_receive\": true,\n            \"can_manage\": true\n          },\n          \"project_id\": \"'$SCW_PROJECT_ID'\"\n        }' | tee my-sqs-credentials.json | jq\n    ```\n\n4. **Export credentials**: Export the credentials to your environment:\n\n    ```bash\n    export AWS_ENDPOINT_URL=$(jq -r .sqs_endpoint_url my-sqs-account.json)\n    export AWS_ACCESS_KEY_ID=$(jq -r .access_key my-sqs-credentials.json)\n    export AWS_SECRET_ACCESS_KEY=$(jq -r .secret_key my-sqs-credentials.json)\n    ```\n\n5. **Start creating queues and messages**. The following commands show you how to create a queue, and send, receive and delete a message\n\n    ```bash\n    aws sqs create-queue --queue-name my-queue | tee my-queue.json\n    ```\n\n    ```bash\n    aws sqs send-message --queue-url \"$(jq -r .QueueUrl my-queue.json)\" \\\n      --message-body 'Hello world!'\n    ```\n\n    ```bash\n    aws sqs receive-message --queue-url \"$(jq -r .QueueUrl my-queue.json)\" \\\n      > my-sqs-message.json\n    ```\n\n    ```bash\n    aws sqs delete-message --queue-url \"$(jq -r .QueueUrl my-queue.json)\" \\\n      --receipt-handle \"$(jq -r '.Messages[0].ReceiptHandle' my-sqs-message.json)\"\n    ```\n\n6. Disable Queues\n\n   <Message type=\"important\">\n   Disabling Queues deletes all queues and messages stored in your Queues service.\n   </Message>\n\n    ```bash\n    curl --silent -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n        \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/deactivate-sqs\" \\\n        -d '{\n          \"project_id\": \"'$SCW_PROJECT_ID'\"\n        }' | jq\n    ```\n\n(switchcolumn)\n<Message type=\"requirement\">\n\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n- You have installed [awscli v1](https://pypi.org/project/awscli/) (version >= 1.29.0) or [awscli v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) (version >= 2.13.0)\n- You have installed [jq](https://stedolan.github.io/jq/download/)\n</Message>\n(switchcolumn)\n\n## Technical limitations\n\nScaleway Queues does not support the entire set of AWS SQS actions or parameters.\nSee the [compatibility matrix](https://www.scaleway.com/en/docs/queues/reference-content/queues-support/) for more information.\n\nAlso note that:\n\n- The maximum message size is 256 kB.\n- The maximum storage capacity for all queues of a project is 100 MB.\n\n## Technical information\n\n### Regional availability\n\nScaleway Queues is currently available in the following regions:\n\n- Paris, France (`fr-par`)\n- Amsterdam, Netherlands (`nl-ams`)\n\n### Queues credentials\n\nCredentials use a simplified permissions system with 3 permissions:\n\n- `can_publish` : allows to send messages to a Queue.\n- `can_receive` : allows to receive and acknowledge (delete) messages.\n- `can_manage` : allows all other actions (Creating, Listing, Updating, Deleting Queues).\n\nEach set of credentials gives access to all queues.\nIsolation can be handled by using several [Scaleway Projects](https://www.scaleway.com/en/developers/api/account/project-api/).\n\n## Going further\n\nFor more help using Scaleway Queues, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/queues/)\n- The `#messaging-queuing` channel on our [Slack community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/)\n\nYou can also read the [AWS SQS documentation](https://docs.aws.amazon.com/sqs).",
+    "title": "Queues API",
+    "version": "v1beta1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/mnq/v1beta1/regions/{region}/activate-sqs": {
+      "post": {
+        "description": "Activate Queues for the specified Project ID. Queues must be activated before any usage such as creating credentials and queues. Activating Queues does not trigger any billing, and you can deactivate at any time.",
+        "operationId": "ActivateSqs",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_id": {
+                    "description": "Project on which to activate the Queues service.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsInfo"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Activate Queues",
+        "tags": [
+          "Queues"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/deactivate-sqs": {
+      "post": {
+        "description": "Deactivate Queues for the specified Project ID. You must delete all queues and credentials before this call or you need to set the force_delete parameter.",
+        "operationId": "DeactivateSqs",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_id": {
+                    "description": "Project on which to deactivate the Queues service.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsInfo"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deactivate Queues",
+        "tags": [
+          "Queues"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/sqs-credentials": {
+      "get": {
+        "description": "List existing Queues credentials in the specified region. The response contains only the metadata for the credentials, not the credentials themselves.",
+        "operationId": "ListSqsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Include only Queues credentials in this Project.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of credentials to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order in which to return results.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mnq.v1beta1.ListSqsCredentialsRequest.OrderBy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.ListSqsCredentialsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Queues credentials",
+        "tags": [
+          "Queues credentials"
+        ]
+      },
+      "post": {
+        "description": "Create a set of credentials for Queues, specified by a Project ID. Credentials give the bearer access to queues, and the level of permissions can be defined granularly.",
+        "operationId": "CreateSqsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the credentials.",
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsPermissions",
+                    "description": "Permissions associated with these credentials."
+                  },
+                  "project_id": {
+                    "description": "Project containing the Queues credentials.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "permissions"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsCredentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create Queues credentials",
+        "tags": [
+          "Queues credentials"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/sqs-credentials/{sqs_credentials_id}": {
+      "delete": {
+        "description": "Delete a set of Queues credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can then no longer be used to access Queues.",
+        "operationId": "DeleteSqsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the credentials to delete.",
+            "in": "path",
+            "name": "sqs_credentials_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete Queues credentials",
+        "tags": [
+          "Queues credentials"
+        ]
+      },
+      "get": {
+        "description": "Retrieve an existing set of credentials, identified by the `credentials_id`. The credentials themselves, as well as their metadata (name, project ID etc), are returned in the response.",
+        "operationId": "GetSqsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Queues credentials to get.",
+            "in": "path",
+            "name": "sqs_credentials_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsCredentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get Queues credentials",
+        "tags": [
+          "Queues credentials"
+        ]
+      },
+      "patch": {
+        "description": "Update a set of Queues credentials. You can update the credentials' name, or their permissions.",
+        "operationId": "UpdateSqsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Queues credentials to update.",
+            "in": "path",
+            "name": "sqs_credentials_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the credentials.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "permissions": {
+                    "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsPermissions",
+                    "description": "Permissions associated with these credentials."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "permissions"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsCredentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update Queues credentials",
+        "tags": [
+          "Queues credentials"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/sqs-info": {
+      "get": {
+        "description": "Retrieve the Queues information of the specified Project ID. information include the activation status and the Queues API endpoint URL.",
+        "operationId": "GetSqsInfo",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project to retrieve Queues info from.",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SqsInfo"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get Queues info",
+        "tags": [
+          "Queues"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Queues provides a queuing service. It must be activated per Project before being used\n",
+      "name": "Queues"
+    },
+    {
+      "description": "Queues credentials give access to the Queues service\n",
+      "name": "Queues credentials"
+    }
+  ]
+}

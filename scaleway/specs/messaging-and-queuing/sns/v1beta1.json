@@ -1,0 +1,730 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.mnq.v1beta1.ListSnsCredentialsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "updated_at_asc",
+          "updated_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order)",
+            "created_at_desc": "Order by creation date (descending chronological order)",
+            "name_asc": "Order by name (ascending alphabetical order)",
+            "name_desc": "Order by name (descending alphabetical order)",
+            "updated_at_asc": "Order by last update date (ascending chronological order)",
+            "updated_at_desc": "Order by last update date (descending chronological order)"
+          }
+        }
+      },
+      "scaleway.mnq.v1beta1.ListSnsCredentialsResponse": {
+        "properties": {
+          "sns_credentials": {
+            "description": "Topics and Events credentials on this page.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsCredentials"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of existing credentials (matching any filters specified).",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "sns_credentials"
+        ]
+      },
+      "scaleway.mnq.v1beta1.SnsCredentials": {
+        "properties": {
+          "access_key": {
+            "description": "Access key ID.",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Credentials creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the credentials.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the credentials.",
+            "type": "string"
+          },
+          "permissions": {
+            "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsPermissions",
+            "description": "Permissions associated with these credentials."
+          },
+          "project_id": {
+            "description": "Project ID of the Project containing the credentials.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region where the credentials exists.",
+            "type": "string"
+          },
+          "secret_checksum": {
+            "description": "Checksum of the Secret key.",
+            "type": "string"
+          },
+          "secret_key": {
+            "description": "Secret key ID (Only returned by **Create Topics and Events Credentials** call).",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Credentials last modification date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "project_id",
+          "region",
+          "created_at",
+          "updated_at",
+          "access_key",
+          "secret_key",
+          "secret_checksum",
+          "permissions"
+        ]
+      },
+      "scaleway.mnq.v1beta1.SnsInfo": {
+        "properties": {
+          "created_at": {
+            "description": "Topics and Events creation date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "description": "Project ID of the Project containing the service.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the service.",
+            "type": "string"
+          },
+          "sns_endpoint_url": {
+            "description": "Endpoint of the Topics and Events service for this region and project.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsInfo.Status",
+            "description": "Topics and Events activation status."
+          },
+          "updated_at": {
+            "description": "Topics and Events last modification date. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "project_id",
+          "region",
+          "created_at",
+          "updated_at",
+          "status",
+          "sns_endpoint_url"
+        ]
+      },
+      "scaleway.mnq.v1beta1.SnsInfo.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "enabled",
+          "disabled"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "disabled": "Disabled status",
+            "enabled": "Enabled status",
+            "unknown_status": "Unknown status"
+          }
+        }
+      },
+      "scaleway.mnq.v1beta1.SnsPermissions": {
+        "properties": {
+          "can_manage": {
+            "description": "Defines whether the credentials bearer can manage the associated Topics and Events topics or subscriptions.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "can_publish": {
+            "description": "Defines whether the credentials bearer can publish messages to the service (publish to Topics and Events topics).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "can_receive": {
+            "description": "Defines whether the credentials bearer can receive messages from the service (configure subscriptions).",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "can_publish",
+          "can_receive",
+          "can_manage"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Topics and Events is a managed messaging service provided by Scaleway. It supports the API developed by Amazon with its Simple Notification Service, or **Amazon SNS**.\nIf you're new to Topics and Events, you can learn more about it on our [Topics and Events overview](https://www.scaleway.com/en/docs/topics-and-events/reference-content/topics-and-events-overview/) page.\n\n(switchcolumn)\n<Message type=\"tip\">\nIf Topics and Events is not the service you're looking for, check out our [NATS](https://www.scaleway.com/en/developers/api/nats/nats-api/) or [Queues](https://www.scaleway.com/en/developers/api/queues/sqs-api/) services.\n</Message>\n(switchcolumn)\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/topics-and-events/concepts/) to find definitions of all terminology related to Topics and Events.\n\n(switchcolumn)\n(switchcolumn)\n\n## Quickstart\n\n1. Configure your environment variables\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the API.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. Activate Topics and Events on your Scaleway Project:\n\n    ```bash\n    curl --silent -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/activate-sns\" \\\n        -d '{\n          \"project_id\": \"'$SCW_PROJECT_ID'\"\n        }' | jq\n\n    curl --silent -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/sns-info?project_id=$SCW_PROJECT_ID\" \\\n        | tee my-sns-account.json | jq\n    ```\n\n   <Message type=\"tip\">\n    - `| tee my-sns-account.json` saves the JSON object returned by the API to a file (used by next steps)\n    - `| jq` displays the output nicely\n   </Message>\n\n3. **Create credentials**. Credentials are necessary to authenticate a client to your Topics and Events service. Their permissions should be specified and adapted according to your needs, using `true` or `false` for each type of permission.\n\n    ```bash\n    curl --silent -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/sns-credentials\" \\\n        -d '{\n          \"name\": \"my-credentials\",\n          \"permissions\": {\n            \"can_publish\": true,\n            \"can_receive\": true,\n            \"can_manage\": true\n          },\n          \"project_id\": \"'$SCW_PROJECT_ID'\"\n        }' | tee my-sns-credentials.json | jq\n    ```\n\n4. **Export credentials**: Export the credentials to your environment:\n\n    ```bash\n    export AWS_ENDPOINT_URL=$(jq -r .sns_endpoint_url my-sns-account.json)\n    export AWS_ACCESS_KEY_ID=$(jq -r .access_key my-sns-credentials.json)\n    export AWS_SECRET_ACCESS_KEY=$(jq -r .secret_key my-sns-credentials.json)\n    ```\n\n5. **Start creating topics and publishing messages**. The following commands show you how to create a topic, subscribe to a [Scaleway Serverless function](https://www.scaleway.com/en/developers/api/serverless-functions/), and send, receive and delete a message.\n\n    ```bash\n    aws sns create-topic --name my-topic | tee my-topic.json\n    ```\n\n    ```bash\n    aws sns subscribe --topic-arn \"$(jq -r .TopicArn my-topic.json)\" \\\n      --protocol lambda --notification-endpoint <YOUR-FUNCTION-ENDPOINT>\n    ```\n\n    ```bash\n    aws sns publish --topic-arn \"$(jq -r .TopicArn my-topic.json)\" \\\n      --message 'Hello world!'\n    ```\n\n6. Disable Topics and Events\n\n   <Message type=\"important\">\n   Disabling Topics and Events deletes all topics and messages stored in your Topics and Events service.\n   </Message>\n\n    ```bash\n    curl --silent -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n        \"https://api.scaleway.com/mnq/v1beta1/regions/fr-par/deactivate-sns\" \\\n        -d '{\n          \"project_id\": \"'$SCW_PROJECT_ID'\"\n        }' | jq\n    ```\n\n(switchcolumn)\n<Message type=\"requirement\">\n\n- You have a [Scaleway account](https://console.scaleway.com/)\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You have [installed `curl`](https://curl.se/download.html)\n- You have installed [awscli v1](https://pypi.org/project/awscli/) (version >= 1.29.0) or [awscli v2](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) (version >= 2.13.0)\n- You have installed [jq](https://stedolan.github.io/jq/download/)\n</Message>\n(switchcolumn)\n\n## Technical limitations\n\nScaleway Topics and Events does not support the entire set of AWS SNS actions or parameters.\nSee the [compatibility matrix](https://www.scaleway.com/en/docs/topics-and-events/reference-content/topics-and-events-support/) for more information.\n\nAlso note that:\n\n- The maximum message size is 256 kB.\n- The maximum storage capacity for all topics of a project is 100 MB.\n\n## Technical information\n\n### Regional availability\n\nScaleway Topics and Events is currently available in the following regions:\n\n- Paris, France (`fr-par`)\n- Amsterdam, Netherlands (`nl-ams`)\n\n### Topics and Events credentials\n\nCredentials use a simplified permissions system with 3 permissions:\n\n- `can_publish` : allows to publish messages to a Topic.\n- `can_receive` : allows to subscribe to a topic.\n- `can_manage` : allows all other actions (Creating, Listing, Updating, Deleting Topics).\n\nEach set of credentials gives access to all topics.\nIsolation can be handled by using several [Scaleway Projects](https://www.scaleway.com/en/developers/api/account/project-api/).\n\n## Going further\n\nFor more help using Scaleway Topics and Events, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/topics-and-events/)\n- The `#messaging-queuing` channel on our [Slack community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/)\n\nYou can also read the [AWS SNS documentation](https://docs.aws.amazon.com/sns).",
+    "title": "Topics and Events API",
+    "version": "v1beta1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/mnq/v1beta1/regions/{region}/activate-sns": {
+      "post": {
+        "description": "Activate Topics and Events for the specified Project ID. Topics and Events must be activated before any usage. Activating Topics and Events does not trigger any billing, and you can deactivate at any time.",
+        "operationId": "ActivateSns",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_id": {
+                    "description": "Project on which to activate the Topics and Events service.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsInfo"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Activate Topics and Events",
+        "tags": [
+          "Topics and Events"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/deactivate-sns": {
+      "post": {
+        "description": "Deactivate Topics and Events for the specified Project ID. You must delete all topics and credentials before this call or you need to set the force_delete parameter.",
+        "operationId": "DeactivateSns",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_id": {
+                    "description": "Project on which to deactivate the Topics and Events service.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsInfo"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Deactivate Topics and Events",
+        "tags": [
+          "Topics and Events"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/sns-credentials": {
+      "get": {
+        "description": "List existing Topics and Events credentials in the specified region. The response contains only the metadata for the credentials, not the credentials themselves.",
+        "operationId": "ListSnsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Include only Topics and Events credentials in this Project.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of credentials to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order in which to return results.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mnq.v1beta1.ListSnsCredentialsRequest.OrderBy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.ListSnsCredentialsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Topics and Events credentials",
+        "tags": [
+          "Topics and Events credentials"
+        ]
+      },
+      "post": {
+        "description": "Create a set of credentials for Topics and Events, specified by a Project ID. Credentials give the bearer access to topics, and the level of permissions can be defined granularly.",
+        "operationId": "CreateSnsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the credentials.",
+                    "type": "string"
+                  },
+                  "permissions": {
+                    "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsPermissions",
+                    "description": "Permissions associated with these credentials."
+                  },
+                  "project_id": {
+                    "description": "Project containing the Topics and Events credentials.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "project_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "permissions"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsCredentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create Topics and Events credentials",
+        "tags": [
+          "Topics and Events credentials"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/sns-credentials/{sns_credentials_id}": {
+      "delete": {
+        "description": "Delete a set of Topics and Events credentials, specified by their credentials ID. Deleting credentials is irreversible and cannot be undone. The credentials can then no longer be used to access Topics and Events.",
+        "operationId": "DeleteSnsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the credentials to delete.",
+            "in": "path",
+            "name": "sns_credentials_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete Topics and Events credentials",
+        "tags": [
+          "Topics and Events credentials"
+        ]
+      },
+      "get": {
+        "description": "Retrieve an existing set of credentials, identified by the `credentials_id`. The credentials themselves, as well as their metadata (name, project ID etc), are returned in the response.",
+        "operationId": "GetSnsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Topics and Events credentials to get.",
+            "in": "path",
+            "name": "sns_credentials_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsCredentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get Topics and Events credentials",
+        "tags": [
+          "Topics and Events credentials"
+        ]
+      },
+      "patch": {
+        "description": "Update a set of Topics and Events credentials. You can update the credentials' name, or their permissions.",
+        "operationId": "UpdateSnsCredentials",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Topics and Events credentials to update.",
+            "in": "path",
+            "name": "sns_credentials_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the credentials.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "permissions": {
+                    "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsPermissions",
+                    "description": "Permissions associated with these credentials."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "permissions"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsCredentials"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update Topics and Events credentials",
+        "tags": [
+          "Topics and Events credentials"
+        ]
+      }
+    },
+    "/mnq/v1beta1/regions/{region}/sns-info": {
+      "get": {
+        "description": "Retrieve the Topics and Events information of the specified Project ID. information include the activation status and the Topics and Events API endpoint URL.",
+        "operationId": "GetSnsInfo",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project to retrieve Topics and Events info from.",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.SnsInfo"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get Topics and Events info",
+        "tags": [
+          "Topics and Events"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Topics and Events provides a notification service. It must be activated per Project before being used\n",
+      "name": "Topics and Events"
+    },
+    {
+      "description": "Topics and Events credentials give access to the Topics and Events service\n",
+      "name": "Topics and Events credentials"
+    }
+  ]
+}

@@ -1,0 +1,4558 @@
+{
+  "components": {
+    "schemas": {
+      "google.protobuf.BytesValue": {
+        "properties": {
+          "value": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "value"
+        ]
+      },
+      "google.protobuf.StringValue": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "google.type.Money": {
+        "properties": {
+          "currency_code": {
+            "type": "string"
+          },
+          "nanos": {
+            "format": "int32",
+            "type": "integer"
+          },
+          "units": {
+            "format": "int64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "currency_code",
+          "units",
+          "nanos"
+        ]
+      },
+      "scaleway.baremetal.v1.BMCAccess": {
+        "properties": {
+          "expires_at": {
+            "description": "The date after which the BMC (Baseboard Management Controller) access will be closed. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "login": {
+            "description": "The login to use for the BMC (Baseboard Management Controller) access authentication.",
+            "type": "string"
+          },
+          "password": {
+            "description": "The password to use for the BMC (Baseboard Management Controller) access authentication.",
+            "type": "string"
+          },
+          "server_id": {
+            "description": "ID of the server.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the BMC access.",
+            "pattern": "^srn://elastic-metal\\.[^/]+/zones/[^/]+/servers/[^/]+/bmc-access$",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL to access to the server console.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Zone in which the server is located.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "login",
+          "password",
+          "expires_at",
+          "server_id",
+          "zone",
+          "srn"
+        ]
+      },
+      "scaleway.baremetal.v1.BatchCreateServersRequest.ServerConfig": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "hostname": {
+            "type": "string"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "hostname",
+          "description",
+          "tags"
+        ]
+      },
+      "scaleway.baremetal.v1.BatchCreateServersResponse": {
+        "properties": {
+          "servers": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "servers"
+        ]
+      },
+      "scaleway.baremetal.v1.CPU": {
+        "properties": {
+          "benchmark": {
+            "description": "Benchmark of the CPU.",
+            "type": "string"
+          },
+          "core_count": {
+            "description": "Number of CPU cores.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "frequency": {
+            "description": "Frequency of the CPU in MHz.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the CPU.",
+            "type": "string"
+          },
+          "thread_count": {
+            "description": "Number CPU threads.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "core_count",
+          "thread_count",
+          "frequency",
+          "benchmark"
+        ]
+      },
+      "scaleway.baremetal.v1.CertificationOption": {
+        "type": "object"
+      },
+      "scaleway.baremetal.v1.CommitmentPeriod": {
+        "default": "unknown_period",
+        "enum": [
+          "unknown_period",
+          "one_month",
+          "six_months",
+          "one_year",
+          "two_years",
+          "three_years"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.CreateServerRequest": {
+        "properties": {
+          "commitment_period": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.CommitmentPeriod",
+            "description": "Commitment period to subscribe."
+          },
+          "description": {
+            "description": "Description associated with the server, max 255 characters.",
+            "type": "string"
+          },
+          "install": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.CreateServerRequest.Install",
+            "description": "Object describing the configuration details of the OS installation on the server."
+          },
+          "name": {
+            "description": "Name of the server (≠hostname).",
+            "type": "string"
+          },
+          "offer_id": {
+            "description": "Offer ID of the new server.",
+            "type": "string"
+          },
+          "option_ids": {
+            "description": "IDs of options to enable on server.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "organization_id": {
+            "deprecated": true,
+            "description": "Organization ID with which the server will be created.\nPrecisely one of project_id, organization_id can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "ProjectIdentifier"
+          },
+          "project_id": {
+            "description": "Project ID with which the server will be created.\nPrecisely one of project_id, organization_id can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "ProjectIdentifier"
+          },
+          "protected": {
+            "description": "If enabled, the server can not be deleted.",
+            "type": "boolean"
+          },
+          "tags": {
+            "description": "Tags to associate to the server.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "user_data": {
+            "$ref": "#/components/schemas/google.protobuf.BytesValue",
+            "description": "Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script."
+          },
+          "zone": {
+            "description": "The zone you want to target",
+            "enum": [
+              "fr-par-1",
+              "fr-par-2",
+              "nl-ams-1",
+              "nl-ams-2",
+              "pl-waw-2",
+              "pl-waw-3"
+            ],
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "zone",
+          "offer_id",
+          "name",
+          "description"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "zone",
+          "offer_id",
+          "organization_id",
+          "project_id",
+          "name",
+          "description",
+          "tags",
+          "install",
+          "option_ids",
+          "protected",
+          "user_data",
+          "commitment_period"
+        ]
+      },
+      "scaleway.baremetal.v1.CreateServerRequest.Install": {
+        "properties": {
+          "hostname": {
+            "description": "Hostname of the server.",
+            "type": "string"
+          },
+          "network_boot_persistent": {
+            "description": "Defines whether the network boot forwarding should be applied at every reboot or only once.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "network_boot_url": {
+            "description": "URL of the network service to which the server should forward its boot request.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "os_id": {
+            "description": "ID of the OS to installation on the server.",
+            "type": "string"
+          },
+          "partitioning_schema": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema",
+            "description": "Partitioning schema."
+          },
+          "password": {
+            "description": "Password for the installation.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_password": {
+            "description": "Password used for the service to install.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "service_user": {
+            "description": "Regular user that runs the service to be installed on the server.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ssh_key_ids": {
+            "description": "SSH key IDs authorized on the server.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "user": {
+            "description": "User for the installation.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "os_id",
+          "hostname",
+          "ssh_key_ids",
+          "user",
+          "password",
+          "service_user",
+          "service_password",
+          "partitioning_schema",
+          "network_boot_url",
+          "network_boot_persistent"
+        ]
+      },
+      "scaleway.baremetal.v1.Disk": {
+        "properties": {
+          "capacity": {
+            "description": "Capacity of the disk in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "type": {
+            "description": "Type of the disk.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "capacity",
+          "type"
+        ]
+      },
+      "scaleway.baremetal.v1.GPU": {
+        "properties": {
+          "name": {
+            "description": "Name of the GPU.",
+            "type": "string"
+          },
+          "vram": {
+            "description": "Capacity of the vram in bytes.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "vram"
+        ]
+      },
+      "scaleway.baremetal.v1.GetServerMetricsResponse": {
+        "properties": {
+          "pings": {
+            "$ref": "#/components/schemas/scaleway.std.TimeSeries",
+            "description": "Timeseries object representing pings on the server."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "pings"
+        ]
+      },
+      "scaleway.baremetal.v1.IP": {
+        "properties": {
+          "address": {
+            "description": "Address of the IP. (IP address)",
+            "example": "1.2.3.4",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the IP.",
+            "type": "string"
+          },
+          "reverse": {
+            "description": "Reverse IP value.",
+            "type": "string"
+          },
+          "reverse_status": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.IP.ReverseStatus",
+            "description": "Status of the reverse."
+          },
+          "reverse_status_message": {
+            "description": "A message related to the reverse status, e.g. in case of an error.",
+            "type": "string"
+          },
+          "version": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.IP.Version",
+            "description": "Version of IP (v4 or v6)."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "address",
+          "reverse",
+          "version",
+          "reverse_status",
+          "reverse_status_message"
+        ]
+      },
+      "scaleway.baremetal.v1.IP.ReverseStatus": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "pending",
+          "active",
+          "error"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.IP.Version": {
+        "default": "IPv4",
+        "enum": [
+          "IPv4",
+          "IPv6"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.LicenseOption": {
+        "properties": {
+          "os_id": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "os_id"
+        ]
+      },
+      "scaleway.baremetal.v1.ListOSResponse": {
+        "properties": {
+          "os": {
+            "description": "OS that match filters.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.OS"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching OS.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "os"
+        ]
+      },
+      "scaleway.baremetal.v1.ListOffersResponse": {
+        "properties": {
+          "offers": {
+            "description": "Offers that match filters.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching offers.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "offers"
+        ]
+      },
+      "scaleway.baremetal.v1.ListOptionsResponse": {
+        "properties": {
+          "options": {
+            "description": "Options that match filters.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Option"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching options.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "options"
+        ]
+      },
+      "scaleway.baremetal.v1.ListServerEventsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.ListServerEventsResponse": {
+        "properties": {
+          "events": {
+            "description": "Server events that match filters.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.ServerEvent"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching events.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "events"
+        ]
+      },
+      "scaleway.baremetal.v1.ListServersRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.ListServersResponse": {
+        "properties": {
+          "servers": {
+            "description": "Array of Elastic Metal server objects matching the filters in the request.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching servers.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "servers"
+        ]
+      },
+      "scaleway.baremetal.v1.ListSettingsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.ListSettingsResponse": {
+        "properties": {
+          "settings": {
+            "description": "Settings that match filters.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Setting"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total count of matching settings.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "settings"
+        ]
+      },
+      "scaleway.baremetal.v1.Memory": {
+        "properties": {
+          "capacity": {
+            "description": "Capacity of the memory in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "ecc_type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Memory.EccType",
+            "description": "Type of ECC memory."
+          },
+          "frequency": {
+            "description": "Frequency of the memory in MHz.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "is_ecc": {
+            "description": "True if the memory is an error-correcting code memory.",
+            "type": "boolean"
+          },
+          "type": {
+            "description": "Type of the memory.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "capacity",
+          "type",
+          "frequency",
+          "is_ecc",
+          "ecc_type"
+        ]
+      },
+      "scaleway.baremetal.v1.Memory.EccType": {
+        "default": "unknown_ecc_type",
+        "enum": [
+          "unknown_ecc_type",
+          "none",
+          "standard",
+          "on_die"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.OS": {
+        "properties": {
+          "allowed": {
+            "description": "Defines if a specific Organization is allowed to install this OS type.",
+            "type": "boolean"
+          },
+          "cloud_init_supported": {
+            "description": "Defines if cloud-init is supported by this OS.",
+            "type": "boolean"
+          },
+          "cloud_init_version": {
+            "description": "Defines the cloud-init API version used by this OS.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "custom_partitioning_supported": {
+            "description": "Defines if custom partitioning is supported by this OS.",
+            "type": "boolean"
+          },
+          "enabled": {
+            "description": "Defines if the operating system is enabled or not.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID of the OS.",
+            "type": "string"
+          },
+          "license_required": {
+            "description": "License required (check server options for pricing details).",
+            "type": "boolean"
+          },
+          "logo_url": {
+            "description": "URL of this OS's logo.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the OS.",
+            "type": "string"
+          },
+          "network_boot": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OS.OSField",
+            "description": "Object defining the network boot requirements for booting server."
+          },
+          "network_boot_persistent_editable": {
+            "description": "Defines if the network boot can be persisted or not.",
+            "type": "boolean"
+          },
+          "password": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OS.OSField",
+            "description": "Object defining the password requirements to install the OS."
+          },
+          "service_password": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OS.OSField",
+            "description": "Object defining the password requirements to install the service."
+          },
+          "service_user": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OS.OSField",
+            "description": "Object defining the username requirements to install the service."
+          },
+          "srn": {
+            "description": "The SRN of the OS.",
+            "pattern": "^srn://elastic-metal\\.[^/]+/zones/[^/]+/os/[^/]+$",
+            "type": "string"
+          },
+          "ssh": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OS.OSField",
+            "description": "Object defining the SSH requirements to install the OS."
+          },
+          "user": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OS.OSField",
+            "description": "Object defining the username requirements to install the OS."
+          },
+          "version": {
+            "description": "Version of the OS.",
+            "type": "string"
+          },
+          "zone": {
+            "description": "Zone in which is the OS is available.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "version",
+          "logo_url",
+          "ssh",
+          "user",
+          "password",
+          "service_user",
+          "service_password",
+          "enabled",
+          "license_required",
+          "allowed",
+          "custom_partitioning_supported",
+          "cloud_init_supported",
+          "cloud_init_version",
+          "network_boot",
+          "network_boot_persistent_editable",
+          "zone",
+          "srn"
+        ]
+      },
+      "scaleway.baremetal.v1.OS.OSField": {
+        "properties": {
+          "default_value": {
+            "$ref": "#/components/schemas/google.protobuf.StringValue"
+          },
+          "editable": {
+            "type": "boolean"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "editable",
+          "required",
+          "default_value"
+        ]
+      },
+      "scaleway.baremetal.v1.Offer": {
+        "properties": {
+          "bandwidth": {
+            "description": "Public bandwidth available (in bits/s) with the offer.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "commercial_range": {
+            "description": "Commercial range of the offer.",
+            "type": "string"
+          },
+          "commitments_available": {
+            "description": "List all available commitments on the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer.Commitment"
+            },
+            "type": "array"
+          },
+          "cpus": {
+            "description": "CPU specifications of the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.CPU"
+            },
+            "type": "array"
+          },
+          "disks": {
+            "description": "Disks specifications of the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Disk"
+            },
+            "type": "array"
+          },
+          "dual_attach": {
+            "description": "Describe the network topology of the offer.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "enable": {
+            "description": "Defines whether the offer is currently available.",
+            "type": "boolean"
+          },
+          "fee": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "One time fee invoiced by Scaleway for the setup and activation of the server."
+          },
+          "gpus": {
+            "description": "GPU specifications of the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.GPU"
+            },
+            "type": "array"
+          },
+          "id": {
+            "description": "ID of the offer.",
+            "type": "string"
+          },
+          "incompatible_os_ids": {
+            "description": "Array of OS images IDs incompatible with the server.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "max_bandwidth": {
+            "description": "Maximum public bandwidth available (in bits/s) depending on available options.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "memories": {
+            "description": "Memory specifications of the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Memory"
+            },
+            "type": "array"
+          },
+          "monthly_offer_id": {
+            "description": "Exist only for hourly offers, to migrate to the monthly offer.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "Name of the offer.",
+            "type": "string"
+          },
+          "operation_path": {
+            "description": "Operation path of the service.",
+            "type": "string"
+          },
+          "options": {
+            "description": "Available options for customization of the server.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer.OptionOffer"
+            },
+            "type": "array"
+          },
+          "persistent_memories": {
+            "description": "Persistent memory specifications of the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.PersistentMemory"
+            },
+            "type": "array"
+          },
+          "price_per_hour": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the offer for the next 60 minutes (a server order at 11h32 will be paid until 12h32)."
+          },
+          "price_per_month": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Monthly price of the offer, if subscribing on a monthly basis."
+          },
+          "private_bandwidth": {
+            "description": "Private bandwidth available in bits/s with the offer.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "quota_name": {
+            "description": "Name of the quota associated to the offer.",
+            "type": "string"
+          },
+          "raid_controllers": {
+            "description": "Raid controller specifications of the offer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.RaidController"
+            },
+            "type": "array"
+          },
+          "shared_bandwidth": {
+            "description": "Defines whether the offer's bandwidth is shared or not.",
+            "type": "boolean"
+          },
+          "srn": {
+            "description": "The SRN of the offer.",
+            "pattern": "^srn://elastic-metal\\.[^/]+/zones/[^/]+/offers/[^/]+$",
+            "type": "string"
+          },
+          "stock": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer.Stock",
+            "description": "Stock level."
+          },
+          "subscription_period": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer.SubscriptionPeriod",
+            "description": "Period of subscription for the offer."
+          },
+          "tags": {
+            "description": "Array of tags attached to the offer.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "zone": {
+            "description": "Zone in which is the offer is available.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "stock",
+          "bandwidth",
+          "max_bandwidth",
+          "commercial_range",
+          "price_per_hour",
+          "price_per_month",
+          "disks",
+          "enable",
+          "cpus",
+          "memories",
+          "quota_name",
+          "persistent_memories",
+          "raid_controllers",
+          "incompatible_os_ids",
+          "subscription_period",
+          "operation_path",
+          "fee",
+          "options",
+          "private_bandwidth",
+          "shared_bandwidth",
+          "tags",
+          "gpus",
+          "monthly_offer_id",
+          "commitments_available",
+          "zone",
+          "dual_attach",
+          "srn"
+        ]
+      },
+      "scaleway.baremetal.v1.Offer.Commitment": {
+        "properties": {
+          "discount_rate_percent": {
+            "description": "Discount rate for the commitment period.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "no_fee": {
+            "description": "Fee not mandatory.",
+            "type": "boolean"
+          },
+          "period": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.CommitmentPeriod",
+            "description": "Commitment period."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "period",
+          "discount_rate_percent",
+          "no_fee"
+        ]
+      },
+      "scaleway.baremetal.v1.Offer.OptionOffer": {
+        "properties": {
+          "certification": {
+            "description": "Certification option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.CertificationOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "enabled": {
+            "description": "If true the option is enabled and included by default in the offer.\nIf true the option is enabled and included by default in the offer\nIf false the option is available for the offer but not included by default.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID of the option.",
+            "type": "string"
+          },
+          "license": {
+            "description": "License option, contains the ID of the OS linked to the option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.LicenseOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "manageable": {
+            "description": "Boolean to know if option could be managed.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the option.",
+            "type": "string"
+          },
+          "os_id": {
+            "deprecated": true,
+            "description": "Deprecated, use LicenseOptionVars.os_id instead.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price": {
+            "$ref": "#/components/schemas/google.type.Money",
+            "description": "Price of the option."
+          },
+          "private_network": {
+            "description": "Private_network option, contains the bandwidth_in_bps.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.PrivateNetworkOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "public_bandwidth": {
+            "description": "Public_bandwidth option, contains the bandwidth_in_bps.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.PublicBandwidthOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "remote_access": {
+            "description": "Remote_access option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.RemoteAccessOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "subscription_period": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer.SubscriptionPeriod",
+            "description": "Period of subscription for the offer."
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OptionType",
+            "description": "Type of the option offered."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "enabled",
+          "subscription_period",
+          "price",
+          "manageable",
+          "os_id",
+          "license",
+          "public_bandwidth",
+          "private_network",
+          "remote_access",
+          "certification",
+          "type"
+        ]
+      },
+      "scaleway.baremetal.v1.Offer.Stock": {
+        "default": "empty",
+        "enum": [
+          "empty",
+          "low",
+          "available"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Offer.SubscriptionPeriod": {
+        "default": "unknown_subscription_period",
+        "enum": [
+          "unknown_subscription_period",
+          "hourly",
+          "monthly"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Option": {
+        "properties": {
+          "certification": {
+            "description": "Certification option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.CertificationOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "id": {
+            "description": "ID of the option.",
+            "type": "string"
+          },
+          "license": {
+            "description": "License option, contains the ID of the OS linked to the option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.LicenseOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "manageable": {
+            "description": "Defines whether the option is manageable (could be added or removed).",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the option.",
+            "type": "string"
+          },
+          "private_network": {
+            "description": "Private_network option, contains the bandwidth_in_bps.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.PrivateNetworkOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "public_bandwidth": {
+            "description": "Public_bandwidth option, contains the bandwidth_in_bps.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.PublicBandwidthOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "remote_access": {
+            "description": "Remote_access option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.RemoteAccessOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "srn": {
+            "description": "The SRN of the option.",
+            "pattern": "^srn://elastic-metal\\.[^/]+/zones/[^/]+/options/[^/]+$",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OptionType",
+            "description": "Type of the option."
+          },
+          "zone": {
+            "description": "Zone in which is the option is available.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "manageable",
+          "type",
+          "license",
+          "public_bandwidth",
+          "private_network",
+          "remote_access",
+          "certification",
+          "zone",
+          "srn"
+        ]
+      },
+      "scaleway.baremetal.v1.OptionType": {
+        "default": "option_type_unknown",
+        "enum": [
+          "option_type_unknown",
+          "private_network",
+          "license",
+          "remote_access",
+          "public_bandwidth",
+          "certification"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.PersistentMemory": {
+        "properties": {
+          "capacity": {
+            "description": "Capacity of the memory in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "frequency": {
+            "description": "Frequency of the memory in MHz.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "type": {
+            "description": "Type of the memory.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "capacity",
+          "type",
+          "frequency"
+        ]
+      },
+      "scaleway.baremetal.v1.PrivateNetworkOption": {
+        "properties": {
+          "bandwidth_in_bps": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "bandwidth_in_bps"
+        ]
+      },
+      "scaleway.baremetal.v1.PublicBandwidthOption": {
+        "properties": {
+          "bandwidth_in_bps": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "bandwidth_in_bps"
+        ]
+      },
+      "scaleway.baremetal.v1.RaidController": {
+        "properties": {
+          "model": {
+            "type": "string"
+          },
+          "raid_level": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "model",
+          "raid_level"
+        ]
+      },
+      "scaleway.baremetal.v1.RemoteAccessOption": {
+        "type": "object"
+      },
+      "scaleway.baremetal.v1.Schema": {
+        "properties": {
+          "disks": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Disk"
+            },
+            "type": "array"
+          },
+          "filesystems": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Filesystem"
+            },
+            "type": "array"
+          },
+          "raids": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.RAID"
+            },
+            "type": "array"
+          },
+          "zfs": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.ZFS"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "disks",
+          "raids",
+          "filesystems",
+          "zfs"
+        ]
+      },
+      "scaleway.baremetal.v1.Schema.Disk": {
+        "properties": {
+          "device": {
+            "type": "string"
+          },
+          "partitions": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Partition"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "device",
+          "partitions"
+        ]
+      },
+      "scaleway.baremetal.v1.Schema.Filesystem": {
+        "properties": {
+          "device": {
+            "type": "string"
+          },
+          "format": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Filesystem.Format"
+          },
+          "mountpoint": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "device",
+          "format",
+          "mountpoint"
+        ]
+      },
+      "scaleway.baremetal.v1.Schema.Filesystem.Format": {
+        "default": "unknown_format",
+        "enum": [
+          "unknown_format",
+          "fat32",
+          "ext4",
+          "swap",
+          "zfs",
+          "xfs"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Schema.Partition": {
+        "properties": {
+          "label": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Partition.Label"
+          },
+          "number": {
+            "format": "uint32",
+            "type": "integer"
+          },
+          "size": {
+            "description": "(in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "use_all_available_space": {
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "label",
+          "number",
+          "size",
+          "use_all_available_space"
+        ]
+      },
+      "scaleway.baremetal.v1.Schema.Partition.Label": {
+        "default": "unknown_partition_label",
+        "enum": [
+          "unknown_partition_label",
+          "uefi",
+          "legacy",
+          "root",
+          "boot",
+          "swap",
+          "data",
+          "home",
+          "raid",
+          "zfs"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Schema.Pool": {
+        "properties": {
+          "devices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "filesystem_options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "name": {
+            "type": "string"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Pool.Type"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "type",
+          "devices",
+          "options",
+          "filesystem_options"
+        ]
+      },
+      "scaleway.baremetal.v1.Schema.Pool.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "no_raid",
+          "mirror",
+          "raidz1",
+          "raidz2"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Schema.RAID": {
+        "properties": {
+          "devices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "level": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.RAID.Level"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "level",
+          "devices"
+        ]
+      },
+      "scaleway.baremetal.v1.Schema.RAID.Level": {
+        "default": "unknown_raid_level",
+        "enum": [
+          "unknown_raid_level",
+          "raid_level_0",
+          "raid_level_1",
+          "raid_level_5",
+          "raid_level_6",
+          "raid_level_10"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Schema.ZFS": {
+        "properties": {
+          "pools": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema.Pool"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "pools"
+        ]
+      },
+      "scaleway.baremetal.v1.Server": {
+        "properties": {
+          "boot_type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.BootType",
+            "description": "Boot type of the server."
+          },
+          "commitment": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.Commitment",
+            "description": "Commitment subscribed for the server."
+          },
+          "created_at": {
+            "description": "Creation date of the server. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Description of the server.",
+            "type": "string"
+          },
+          "domain": {
+            "description": "Domain of the server.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the server.",
+            "type": "string"
+          },
+          "install": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.Install",
+            "description": "Configuration of the installation."
+          },
+          "ips": {
+            "description": "Array of IPs attached to the server.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.IP"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Name of the server.",
+            "type": "string"
+          },
+          "offer_id": {
+            "description": "Offer ID of the server.",
+            "type": "string"
+          },
+          "offer_name": {
+            "description": "Offer name of the server.",
+            "type": "string"
+          },
+          "options": {
+            "description": "Options enabled on the server.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.Option"
+            },
+            "type": "array"
+          },
+          "organization_id": {
+            "description": "Organization ID the server is attached to.",
+            "type": "string"
+          },
+          "ping_status": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.PingStatus",
+            "description": "Status of server ping."
+          },
+          "project_id": {
+            "description": "Project ID the server is attached to.",
+            "type": "string"
+          },
+          "protected": {
+            "description": "If enabled, the server can not be deleted.",
+            "type": "boolean"
+          },
+          "rescue_server": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.RescueServer",
+            "description": "Configuration of rescue boot."
+          },
+          "scheduled_deletion": {
+            "description": "True if a deletion is scheduled.",
+            "type": "boolean"
+          },
+          "scheduled_deletion_at": {
+            "description": "Date on which the server will be deleted. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "srn": {
+            "description": "The SRN of the server.",
+            "pattern": "^srn://elastic-metal\\.[^/]+/zones/[^/]+/servers/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.Status",
+            "description": "Status of the server."
+          },
+          "tags": {
+            "description": "Array of custom tags attached to the server.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last modification date of the server. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_data": {
+            "$ref": "#/components/schemas/google.protobuf.BytesValue",
+            "description": "Optional configuration data passed to cloud-init."
+          },
+          "zone": {
+            "description": "Zone in which is the server located.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "organization_id",
+          "project_id",
+          "name",
+          "description",
+          "updated_at",
+          "created_at",
+          "status",
+          "offer_id",
+          "offer_name",
+          "tags",
+          "ips",
+          "domain",
+          "boot_type",
+          "zone",
+          "install",
+          "ping_status",
+          "options",
+          "rescue_server",
+          "protected",
+          "user_data",
+          "commitment",
+          "scheduled_deletion_at",
+          "scheduled_deletion",
+          "srn"
+        ]
+      },
+      "scaleway.baremetal.v1.Server.BootType": {
+        "default": "unknown_boot_type",
+        "enum": [
+          "unknown_boot_type",
+          "normal",
+          "rescue"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Server.Commitment": {
+        "properties": {
+          "auto_renewal": {
+            "description": "Flag for automatic renewal commitment.",
+            "type": "boolean"
+          },
+          "discount_rate_percent": {
+            "description": "Discount rate for the commitment period.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "end_at": {
+            "description": "End of commitment subscribed. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "period": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.CommitmentPeriod",
+            "description": "Commitment period subscribed."
+          },
+          "renew_at": {
+            "description": "Next renew of commitment subscribed. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "started_at": {
+            "description": "Start of commitment subscribed. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "period",
+          "started_at",
+          "renew_at",
+          "end_at",
+          "discount_rate_percent",
+          "auto_renewal"
+        ]
+      },
+      "scaleway.baremetal.v1.Server.Install": {
+        "properties": {
+          "hostname": {
+            "description": "Host defined during the server installation.",
+            "type": "string"
+          },
+          "network_boot_persistent": {
+            "description": "Defines whether the network boot forwarding should be applied at every reboot or only once.",
+            "type": "boolean"
+          },
+          "network_boot_url": {
+            "description": "URL of the network service to which the server should forward its boot request.",
+            "type": "string"
+          },
+          "os_id": {
+            "description": "ID of the OS.",
+            "type": "string"
+          },
+          "partitioning_schema": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema",
+            "description": "Partitioning schema."
+          },
+          "service_url": {
+            "description": "Address of the installed service.",
+            "type": "string"
+          },
+          "service_user": {
+            "description": "Service user defined in the server installation, or the default user if none were specified.",
+            "type": "string"
+          },
+          "ssh_key_ids": {
+            "description": "SSH public key IDs defined during server installation.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.Install.Status",
+            "description": "Status of the server installation."
+          },
+          "user": {
+            "description": "User defined in the server installation, or the default user if none were specified.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "os_id",
+          "hostname",
+          "ssh_key_ids",
+          "status",
+          "user",
+          "service_user",
+          "service_url",
+          "partitioning_schema",
+          "network_boot_url",
+          "network_boot_persistent"
+        ]
+      },
+      "scaleway.baremetal.v1.Server.Install.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "to_install",
+          "installing",
+          "completed",
+          "error"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Server.Option": {
+        "properties": {
+          "certification": {
+            "description": "Certification option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.CertificationOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "expires_at": {
+            "description": "Auto expiration date for compatible options. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the option.",
+            "type": "string"
+          },
+          "license": {
+            "description": "License option, contains the ID of the OS linked to the option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.LicenseOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "manageable": {
+            "description": "Defines whether the option can be managed (added or removed).",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the option.",
+            "type": "string"
+          },
+          "private_network": {
+            "description": "Private_network option, contains the bandwidth_in_bps.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.PrivateNetworkOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "public_bandwidth": {
+            "description": "Public_bandwidth option, contains the bandwidth_in_bps.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.PublicBandwidthOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "remote_access": {
+            "description": "Remote_access option.\nPrecisely one of license, public_bandwidth, private_network, remote_access, certification can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.baremetal.v1.RemoteAccessOption"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "option"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.Option.OptionStatus",
+            "description": "Status of the option on this server."
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.OptionType",
+            "description": "Type of the option on this server."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "status",
+          "manageable",
+          "expires_at",
+          "license",
+          "public_bandwidth",
+          "private_network",
+          "remote_access",
+          "certification",
+          "type"
+        ]
+      },
+      "scaleway.baremetal.v1.Server.Option.OptionStatus": {
+        "default": "option_status_unknown",
+        "enum": [
+          "option_status_unknown",
+          "option_status_enable",
+          "option_status_enabling",
+          "option_status_disabling",
+          "option_status_error"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Server.PingStatus": {
+        "default": "ping_status_unknown",
+        "enum": [
+          "ping_status_unknown",
+          "ping_status_up",
+          "ping_status_down"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.Server.RescueServer": {
+        "properties": {
+          "password": {
+            "description": "Rescue password.",
+            "type": "string"
+          },
+          "user": {
+            "description": "Rescue user name.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "user",
+          "password"
+        ]
+      },
+      "scaleway.baremetal.v1.Server.Status": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "delivering",
+          "ready",
+          "stopping",
+          "stopped",
+          "starting",
+          "error",
+          "deleting",
+          "locked",
+          "out_of_stock",
+          "ordered",
+          "resetting",
+          "migrating"
+        ],
+        "type": "string"
+      },
+      "scaleway.baremetal.v1.ServerEvent": {
+        "properties": {
+          "action": {
+            "description": "The action that will be applied to the server.",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Date of creation of the action. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "ID of the server to which the action will be applied.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Date of last modification of the action. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "action",
+          "updated_at",
+          "created_at"
+        ]
+      },
+      "scaleway.baremetal.v1.Setting": {
+        "properties": {
+          "enabled": {
+            "description": "Defines whether the setting is enabled.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID of the setting.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the Project ID.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the setting.",
+            "pattern": "^srn://elastic-metal\\.[^/]+/zones/[^/]+/settings/[^/]+$",
+            "type": "string"
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.baremetal.v1.Setting.Type",
+            "description": "Type of the setting."
+          },
+          "zone": {
+            "description": "Zone in which is the setting is located.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "type",
+          "project_id",
+          "enabled",
+          "zone",
+          "srn"
+        ]
+      },
+      "scaleway.baremetal.v1.Setting.Type": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "smtp"
+        ],
+        "type": "string"
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      },
+      "scaleway.std.TimeSeries": {
+        "properties": {
+          "metadata": {
+            "additionalProperties": true,
+            "properties": {
+              "<metadataKey>": {
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "name": {
+            "type": "string"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.std.TimeSeries.Point"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "points",
+          "metadata"
+        ]
+      },
+      "scaleway.std.TimeSeries.Point": {
+        "items": {
+          "oneOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "number"
+            }
+          ]
+        },
+        "type": "array"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway Elastic Metal servers are dedicated physical servers that you can order on-demand, like Instances.\nYou can install an OS or other images on your Elastic Metal server and connect to it via SSH to use it as you require.\nYou can power off the server when you are not using or delete it from your account once you have finished using it.\nElastic Metal servers are ideal for large workloads, big data, and applications that require increased security and dedicated resources.\n\n<Message type=\"tip\">\n  Check out our dedicated APIs to manage [Private Networks](https://www.scaleway.com/en/developers/api/elastic-metal/private-network-api/) and [Flexible IPs](https://www.scaleway.com/en/developers/api/elastic-metal-flexible-ip/) for Elastic Metal servers.\n</Message>\n\n## Concepts\n\nRefer to our [dedicated concepts](https://www.scaleway.com/en/docs/elastic-metal/concepts/) page to find definitions of the different terms referring to Elastic Metal servers.\n\n## Quickstart\n\n1. **Configure your environment variables.**\n\n    ```bash\n    export PROJECT_ID=\"<project-id>\"\n    export ACCESS_KEY=\"<access-key>\"\n    export SECRET_KEY=\"<secret-key>\"\n    export ZONE=\"<availability-zone>\"\n    ```\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the Bare Metal API.\n   </Message>\n\n2. **Edit the POST request payload** that we will use in the next step to create an Elastic Metal server. Modify the values in the example according to your needs, using the information in the table to help.\n\n    ```json\n    {\n    \"offer_id\": \"string\",\n    \"project_id\": \"string\",\n    \"name\": \"string\",\n    \"description\": \"string\",\n    \"tags\": [\n        \"tag1\", \"tag2\"\n    ],\n    \"install\": {\n        \"os_id\": \"string\",\n        \"hostname\": \"string\",\n        \"ssh_key_ids\": [\n        \"string\"\n        ],\n        \"user\": \"string\",\n        \"password\": \"string\",\n        \"service_user\": \"string\",\n        \"service_password\": \"string\"\n    },\n    \"option_ids\": [\n        \"string\"\n    ]\n    }\n    ```\n\n   | Parameter        | Description                                                        |\n   | :--------------- | :----------------------------------------------------------------- |\n   | `offer_id`           | **REQUIRED** UUID of the Elastic Metal offer                                         |\n   | `project_id`     | **REQUIRED** UUID of the project you want to create your Elastic Metal in.  |\n   | `name`           | **REQUIRED** Name of the Elastic Metal server (≠hostname)                                          |\n   | `description`     | **REQUIRED** A description of your server (max 255 characters)                             |\n   | `tags`  | **OPTIONAL** An array of tags associated with your server   |\n   | `os_id`  | The ID of the operating system image to install on the server   |\n   | `hostname`  | Hostname of the server   |\n   | `ssh_key_ids`  | SSH key IDs authorized on the server   |\n   | `user`  | **NULLABLE** A regular user to be configured on the server   |\n   | `password`  | **NULLABLE** The password for the user account   |\n   | `service_user`  | **NULLABLE** A service user for third party services (user to login in services such as BigBlueButton)  |\n   | `service password`  | **NULLABLE** Password for the service user   |\n   | `option_ids`  | IDs of options to enable on server  |\n\n   <Message type=\"tip\">\n   [To find your Project ID you can either use the [Account API](https://www.scaleway.com/en/developers/api/account/project-api/#path-projects-list-all-projects-of-an-organization) or the [Scaleway console](https://console.scaleway.com/project/settings):\n   </Message>\n\n3. **Run the following command** to create an Elastic Metal server. Make sure you include the payload you edited in the previous step.\n\n    ```bash\n    curl -X POST \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SECRET_KEY\" https://api.scaleway.com/baremetal/v1/zones/$ZONE/servers \\\n      -d '{\n        \"offer_id\": \"bd757ca3-a71b-4158-9ef5-39436b6db2a4\",\n        \"project_id\": \"cc6d123a-bc09-4e24-b5d9-3310f2104e13\",\n        \"name\": \"MyElasticMetal\",\n        \"description\": \"My_Elastic_Metal_Server\",\n        \"tags\": [\n            \"Ubuntu22\", \"Dedicated\"\n        ],\n        \"install\": {\n            \"os_id\": \"96e5f0f2-d216-4de2-8a15-68730d877885\",\n            \"hostname\": \"elasticmetal.example.com\",\n            \"ssh_key_ids\": [\n            \"fa05e77f-66b7-43b9-bc21-4dfe3c5bb624\"\n            ],\n            \"user\": \"ubuntu\",\n            \"password\": \"mySecretPa$$word\"\n        \"option_ids\": [\n            \"string\"\n        ]\n      }\"\n    ```\n\n4. **List your Elastic Metal servers.**\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SECRET_KEY\" https://api.scaleway.com/baremetal/v1/zones/$ZONE/servers\n    ```\n\n5. **Retrieve your Elastic Metal server IP** from the response.\n\n6. **Connect to your Elastic Metal server** using SSH\n\n    ```bash\n    ssh root@my-elastic-metal-server-ip\n    ```\n\n<Message type=\"requirement\">\nTo perform the following steps, you must first ensure that:\n  - you have an account and are logged into the [Scaleway console](https://console.scaleway.com/organization)\n  - you have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page.\n  - you have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Technical information\n\n### Features\n\n- Installation (Server is installed by preseed [preseed: complete install from a virtual media], you must define at least one ssh key to install your server)\n- Start/Stop/Reboot\n- Rescue Reboot, a rescue image is an operating system image designed to help you diagnose and fix OS experiencing failures. When your server boot on rescue, you can mount your disks and start diagnosing/fixing your image.\n- Billed by the minute (billing starts when the server is delivered and stops when the server is deleted)\n- IPv6, all servers are available with a /128 IPv6 subnet\n- ReverseIP, You can configure your reverse IP (IPv4 and IPv6), you must register the server IP in your DNS records before calling the endpoint\n- Basic monitoring with ping status\n- Flexible IP is available ([documentation](https://www.scaleway.com/en/developers/api/elastic-metal-flexible-ip/))\n\n### Availability Zones\n\nScaleway's infrastructure is spread across different [regions and Availability Zones](https://www.scaleway.com/en/docs/account/reference-content/products-availability/).\n\nElastic Metal servers are available in Paris, Amsterdam, and Warsaw regions, with product availability in the following AZs:\n\n| Name      | API ID                           |\n|-----------|----------------------------------|\n| Paris     | `fr-par-1` `fr-par-2`            |\n| Amsterdam | `nl-ams-1` `nl-ams-2`            |\n| Warsaw    | `pl-waw-2` `pl-waw-3`            |\n\n## Technical limitations\n\n- Failover IPs are not available in API `v1`, use the API `v1alpha1`\n\n## Going further\n\nFor more help using Scaleway Elastic Metal servers, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/elastic-metal/)\n- The #elastic-metal channel on our [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/)\n\n### Troubleshooting\n\n#### How is the installation of Elastic Metal servers done?\n\n- The installation of Elastic Metal servers is done by preseed (± 10min) (preseed: complete install from a virtual media)\n\n#### How can I retrieve my secret key and Project ID?\n\nYou can find your [secret key](https://console.scaleway.com/iam/api-keys) and your [Project ID](https://console.scaleway.com/project/credentials) in the Scaleway console.\n\n#### How can I add my server to a Private Network?\n\nSee [our dedicated documentation](/en/developers/api/elastic-metal-flexible-ip).",
+    "title": "Elastic Metal API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/baremetal/v1/zones/{zone}/batch-create-servers": {
+      "post": {
+        "description": "Create multiple new Elastic Metal servers. Once the servers are created, proceed with the [installation of an OS](#post-3e949e).",
+        "operationId": "BatchCreateServers",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "common_configuration": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.CreateServerRequest",
+                    "description": "Configuration wanted for the servers to create."
+                  },
+                  "servers": {
+                    "description": "List of servers to create.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.baremetal.v1.BatchCreateServersRequest.ServerConfig"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "common_configuration",
+                  "servers"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.BatchCreateServersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create multiple Elastic Metal servers",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/offers": {
+      "get": {
+        "description": "List all available Elastic Metal server configurations.",
+        "operationId": "ListOffers",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of offers per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Subscription period type to filter offers by.",
+            "in": "query",
+            "name": "subscription_period",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer.SubscriptionPeriod"
+            }
+          },
+          {
+            "description": "Offer name to filter offers by.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.ListOffersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List offers",
+        "tags": [
+          "Offers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/offers/{offer_id}": {
+      "get": {
+        "description": "Get details of an offer identified by its offer ID.",
+        "operationId": "GetOffer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the researched Offer.",
+            "in": "path",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Offer"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get offer",
+        "tags": [
+          "Offers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/options": {
+      "get": {
+        "description": "List all options matching with filters.",
+        "operationId": "ListOptions",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of options per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offer ID to filter options for.",
+            "in": "query",
+            "name": "offer_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name to filter options for.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.ListOptionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List options",
+        "tags": [
+          "Options"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/options/{option_id}": {
+      "get": {
+        "description": "Return specific option for the ID.",
+        "operationId": "GetOption",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the option.",
+            "in": "path",
+            "name": "option_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Option"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get option",
+        "tags": [
+          "Options"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/os": {
+      "get": {
+        "description": "List all OSes that are available for installation on Elastic Metal servers.",
+        "operationId": "ListOS",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of OS per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offer IDs to filter OSes for.",
+            "in": "query",
+            "name": "offer_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.ListOSResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available OSes",
+        "tags": [
+          "OS"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/os/{os_id}": {
+      "get": {
+        "description": "Return the specific OS for the ID.",
+        "operationId": "GetOS",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the OS.",
+            "in": "path",
+            "name": "os_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.OS"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get OS with an ID",
+        "tags": [
+          "OS"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/partitioning-schemas/default": {
+      "get": {
+        "description": "Get the default partitioning schema for the given offer ID and OS ID.",
+        "operationId": "GetDefaultPartitioningSchema",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the offer.",
+            "in": "query",
+            "name": "offer_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the OS.",
+            "in": "query",
+            "name": "os_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get default partitioning schema",
+        "tags": [
+          "Partitioning-schemas"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/partitioning-schemas/validate": {
+      "post": {
+        "description": "Validate the incoming partitioning schema from a user before installing the server. Return default ErrorCode if invalid.",
+        "operationId": "ValidatePartitioningSchema",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "offer_id": {
+                    "description": "Offer ID of the server.",
+                    "type": "string"
+                  },
+                  "os_id": {
+                    "description": "OS ID.",
+                    "type": "string"
+                  },
+                  "partitioning_schema": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema",
+                    "description": "Partitioning schema."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "partitioning_schema",
+                  "offer_id",
+                  "os_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Validate client partitioning schema",
+        "tags": [
+          "Partitioning-schemas"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers": {
+      "get": {
+        "description": "List Elastic Metal servers for a specific Organization.",
+        "operationId": "ListServers",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of servers per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the servers.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.ListServersRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Tags to filter for.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Status to filter for.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Names to filter for.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Organization ID to filter for.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID to filter for.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Option ID to filter for.",
+            "in": "query",
+            "name": "option_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.ListServersResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Elastic Metal servers for an Organization",
+        "tags": [
+          "Servers"
+        ]
+      },
+      "post": {
+        "description": "Create a new Elastic Metal server. Once the server is created, proceed with the [installation of an OS](#post-3e949e).",
+        "operationId": "CreateServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "commitment_period": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.CommitmentPeriod",
+                    "description": "Commitment period to subscribe."
+                  },
+                  "description": {
+                    "description": "Description associated with the server, max 255 characters.",
+                    "type": "string"
+                  },
+                  "install": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.CreateServerRequest.Install",
+                    "description": "Object describing the configuration details of the OS installation on the server."
+                  },
+                  "name": {
+                    "description": "Name of the server (≠hostname).",
+                    "type": "string"
+                  },
+                  "offer_id": {
+                    "description": "Offer ID of the new server.",
+                    "type": "string"
+                  },
+                  "option_ids": {
+                    "description": "IDs of options to enable on server.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "organization_id": {
+                    "deprecated": true,
+                    "description": "Organization ID with which the server will be created.\nPrecisely one of project_id, organization_id can be set.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "ProjectIdentifier"
+                  },
+                  "project_id": {
+                    "description": "Project ID with which the server will be created.\nPrecisely one of project_id, organization_id can be set.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "ProjectIdentifier"
+                  },
+                  "protected": {
+                    "description": "If enabled, the server can not be deleted.",
+                    "type": "boolean"
+                  },
+                  "tags": {
+                    "description": "Tags to associate to the server.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "user_data": {
+                    "$ref": "#/components/schemas/google.protobuf.BytesValue",
+                    "description": "Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script."
+                  }
+                },
+                "required": [
+                  "offer_id",
+                  "name",
+                  "description"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "offer_id",
+                  "organization_id",
+                  "project_id",
+                  "name",
+                  "description",
+                  "tags",
+                  "install",
+                  "option_ids",
+                  "protected",
+                  "user_data",
+                  "commitment_period"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create an Elastic Metal server",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}": {
+      "delete": {
+        "description": "Delete the server associated with the ID.",
+        "operationId": "DeleteServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server to delete.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an Elastic Metal server",
+        "tags": [
+          "Servers"
+        ]
+      },
+      "get": {
+        "description": "Get full details of an existing Elastic Metal server associated with the ID.",
+        "operationId": "GetServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a specific Elastic Metal server",
+        "tags": [
+          "Servers"
+        ]
+      },
+      "patch": {
+        "description": "Update the server associated with the ID. You can update parameters such as the server's name, tags, description and protection flag. Any parameters left null in the request body are not updated.",
+        "operationId": "UpdateServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server to update.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description associated with the server, max 255 characters, not updated if null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the server (≠hostname), not updated if null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "protected": {
+                    "description": "If enabled, the server can not be deleted.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "scheduled_deletion": {
+                    "description": "Set false to cancel the scheduled deletion of the server.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags associated with the server, not updated if null.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  },
+                  "user_data": {
+                    "$ref": "#/components/schemas/google.protobuf.BytesValue",
+                    "description": "Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description",
+                  "tags",
+                  "protected",
+                  "user_data",
+                  "scheduled_deletion"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an Elastic Metal server",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/bmc-access": {
+      "delete": {
+        "description": "Stop BMC (Baseboard Management Controller) access associated with the ID.",
+        "operationId": "StopBMCAccess",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Stop BMC access",
+        "tags": [
+          "BMC Access"
+        ]
+      },
+      "get": {
+        "description": "Get the BMC (Baseboard Management Controller) access associated with the ID, including the URL and login information needed to connect.",
+        "operationId": "GetBMCAccess",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.BMCAccess"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get BMC access",
+        "tags": [
+          "BMC Access"
+        ]
+      },
+      "post": {
+        "description": "Start BMC (Baseboard Management Controller) access associated with the ID.\nThe BMC (Baseboard Management Controller) access is available one hour after the installation of the server.\nYou need first to create an option Remote Access. You will find the ID and the price with a call to listOffers (https://developers.scaleway.com/en/products/baremetal/api/#get-78db92). Then add the option https://developers.scaleway.com/en/products/baremetal/api/#post-b14abd.\nAfter adding the BMC option, you need to Get Remote Access to get the login/password https://developers.scaleway.com/en/products/baremetal/api/#get-cefc0f. Do not forget to delete the Option after use.",
+        "operationId": "StartBMCAccess",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ip": {
+                    "description": "The IP authorized to connect to the server. (IPv4 address)",
+                    "example": "1.2.3.4",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ip"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "ip"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.BMCAccess"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Start BMC access",
+        "tags": [
+          "BMC Access"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/events": {
+      "get": {
+        "description": "List event (i.e. start/stop/reboot) associated to the server ID.",
+        "operationId": "ListServerEvents",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server events searched.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of server events per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order of the server events.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.ListServerEventsRequest.OrderBy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.ListServerEventsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List server events",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/install": {
+      "post": {
+        "description": "Install an Operating System (OS) on the Elastic Metal server with a specific ID.",
+        "operationId": "InstallServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Server ID to install.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "hostname": {
+                    "description": "Hostname of the server.",
+                    "type": "string"
+                  },
+                  "network_boot_persistent": {
+                    "description": "Defines whether the network boot forwarding should be applied at every reboot or only once.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "network_boot_url": {
+                    "description": "URL of the network service to which the server should forward its boot request.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "os_id": {
+                    "description": "ID of the OS to installation on the server.",
+                    "type": "string"
+                  },
+                  "partitioning_schema": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.Schema",
+                    "description": "Partitioning schema."
+                  },
+                  "password": {
+                    "description": "Password used for the installation.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "service_password": {
+                    "description": "Password used for the service to install.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "service_user": {
+                    "description": "User used for the service to install.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "ssh_key_ids": {
+                    "description": "SSH key IDs authorized on the server.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "user": {
+                    "description": "User used for the installation.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "user_data": {
+                    "$ref": "#/components/schemas/scaleway.std.File",
+                    "deprecated": true,
+                    "description": "Configuration data to pass to cloud-init such as a YAML cloud config data or a user-data script."
+                  }
+                },
+                "required": [
+                  "os_id",
+                  "hostname",
+                  "ssh_key_ids"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "os_id",
+                  "hostname",
+                  "ssh_key_ids",
+                  "user",
+                  "password",
+                  "service_user",
+                  "service_password",
+                  "partitioning_schema",
+                  "user_data",
+                  "network_boot_url",
+                  "network_boot_persistent"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Install an Elastic Metal server",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/ips/{ip_id}": {
+      "patch": {
+        "description": "Configure the IP address associated with the server ID and IP ID. You can use this method to set a reverse DNS for an IP address.",
+        "operationId": "UpdateIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the IP to update.",
+            "in": "path",
+            "name": "ip_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "reverse": {
+                    "description": "New reverse IP to update, not updated if null.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "reverse"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.IP"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update IP",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/metrics": {
+      "get": {
+        "description": "Get the ping status of the server associated with the ID.",
+        "operationId": "GetServerMetrics",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Server ID to get the metrics.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.GetServerMetricsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Return server metrics",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/migrate-offer-monthly": {
+      "post": {
+        "description": "Migrate server with hourly offer to monthly offer.",
+        "operationId": "MigrateServerToMonthlyOffer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Migrate server offer",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/options/{option_id}": {
+      "delete": {
+        "description": "Delete an option from a specific server.",
+        "operationId": "DeleteOptionServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the option to delete.",
+            "in": "path",
+            "name": "option_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete server option",
+        "tags": [
+          "Servers"
+        ]
+      },
+      "post": {
+        "description": "Add an option, such as Private Networks, to a specific server.",
+        "operationId": "AddOptionServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the option to add.",
+            "in": "path",
+            "name": "option_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "expires_at": {
+                    "description": "Auto expire the option after this date. (RFC 3339 format)",
+                    "example": "2022-03-22T12:34:56.123456Z",
+                    "format": "date-time",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "expires_at"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Add server option",
+        "tags": [
+          "Servers"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/reboot": {
+      "post": {
+        "description": "Reboot the Elastic Metal server associated with the ID, use the `boot_type` `rescue` to reboot the server in rescue mode.",
+        "operationId": "RebootServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server to reboot.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "boot_type": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.BootType",
+                    "description": "The type of boot."
+                  },
+                  "ssh_key_ids": {
+                    "description": "Additional SSH public key IDs to configure on rescue image.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "boot_type",
+                  "ssh_key_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Reboot an Elastic Metal server",
+        "tags": [
+          "Server Actions"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/start": {
+      "post": {
+        "description": "Start the server associated with the ID.",
+        "operationId": "StartServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server to start.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "boot_type": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.Server.BootType",
+                    "description": "The type of boot."
+                  },
+                  "ssh_key_ids": {
+                    "description": "Additional SSH public key IDs to configure on rescue image.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "boot_type",
+                  "ssh_key_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Start an Elastic Metal server",
+        "tags": [
+          "Server Actions"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/stop": {
+      "post": {
+        "description": "Stop the server associated with the ID. The server remains allocated to your account and all data remains on the local storage of the server.",
+        "operationId": "StopServer",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the server to stop.",
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Stop an Elastic Metal server",
+        "tags": [
+          "Server Actions"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/update-commitment": {
+      "post": {
+        "description": "Update an existing commitment on a server to enable/disable auto-renewal.",
+        "operationId": "UpdateServerCommitment",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "auto_renewal": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "auto_renewal"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a commitment",
+        "tags": [
+          "Commitment"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/servers/{server_id}/upgrade-commitment": {
+      "post": {
+        "description": "Start a commitment or upgrade an existing commitment on a server.",
+        "operationId": "UpgradeServerCommitment",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "server_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "period": {
+                    "$ref": "#/components/schemas/scaleway.baremetal.v1.CommitmentPeriod"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "period"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Server"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Upgrade a commitment",
+        "tags": [
+          "Commitment"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/settings": {
+      "get": {
+        "description": "Return all settings for a Project ID.",
+        "operationId": "ListSettings",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Set the maximum list size.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Sort order for items in the response.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.baremetal.v1.ListSettingsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "ID of the Project. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.ListSettingsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all settings",
+        "tags": [
+          "Options"
+        ]
+      }
+    },
+    "/baremetal/v1/zones/{zone}/settings/{setting_id}": {
+      "patch": {
+        "description": "Update a setting for a Project ID (enable or disable).",
+        "operationId": "UpdateSetting",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the setting.",
+            "in": "path",
+            "name": "setting_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enabled": {
+                    "description": "Defines whether the setting is enabled.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "enabled"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.baremetal.v1.Setting"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update setting",
+        "tags": [
+          "Options"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Elastic Metal allow you to order dedicated servers on-demand, like cloud Instances. A server refers to physical server used to provide the service.\n",
+      "name": "Servers"
+    },
+    {
+      "description": "Server actions allows you to start, stop or reboot your servers.\n",
+      "name": "Server Actions"
+    },
+    {
+      "description": "The BMC (Baseboard Management Controller) access allow you to access the series console of your Elastic Metal server.\nAccess to this feature is available one hour after the installation of the server.\nYou need first to create an Remote Access option. Find the ID and the price with a call to [`listOffers`](#path-offers-list-offers). Then you can [add the option](#path-servers-add-server-option).\nOnce added, [create remote access](#path-bmc-access-start-bmc-access). Use [Get Remote Access](#path-bmc-access-get-bmc-access) to retrieve the login/password. Do not forget to disable the option after use.\n",
+      "name": "BMC Access"
+    },
+    {
+      "description": "Lists the IDs of the commercial offers available to deploy.",
+      "name": "Offers"
+    },
+    {
+      "description": "Lists the optional features available for this Elastic Metal server.",
+      "name": "Options"
+    },
+    {
+      "description": "An Operating System (OS) is the underlying software installed on your server. This command lists the IDs of the OS available for this server.",
+      "name": "OS"
+    },
+    {
+      "description": "You have the possibility to customize server partitioning schema on some offers/os.",
+      "name": "Partitioning-schemas"
+    },
+    {
+      "description": "Lists and manages the available commitment plans for this server.",
+      "name": "Commitment"
+    }
+  ]
+}

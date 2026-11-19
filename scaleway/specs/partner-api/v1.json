@@ -1,0 +1,657 @@
+{
+  "components": {
+    "schemas": {
+      "google.protobuf.Int32Value": {
+        "format": "int32",
+        "type": [
+          "integer",
+          "null"
+        ]
+      },
+      "scaleway.partner.v1.ListOrganizationsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.partner.v1.ListOrganizationsResponse": {
+        "properties": {
+          "organizations": {
+            "description": "List of organizations.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.partner.v1.Organization"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of organizations.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "organizations",
+          "total_count"
+        ]
+      },
+      "scaleway.partner.v1.Organization": {
+        "properties": {
+          "comment": {
+            "description": "A comment about the organization.",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Date of organization creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customer_id": {
+            "description": "Customer ID associated with this organization.",
+            "type": "string"
+          },
+          "email": {
+            "description": "Organization owner's email.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the organization. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "lock_reason_message": {
+            "description": "If the organization is locked, this field will contain a human-readable reason.",
+            "type": "string"
+          },
+          "locked_at": {
+            "description": "Date of lock. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "locked_by": {
+            "$ref": "#/components/schemas/scaleway.partner.v1.Organization.LockedBy",
+            "description": "Originator of the lock. Can be one of \"partner\" or \"scaleway\"."
+          },
+          "name": {
+            "description": "Name of the organization.",
+            "type": "string"
+          },
+          "owner_firstname": {
+            "description": "Organization owner's first name.",
+            "type": "string"
+          },
+          "owner_lastname": {
+            "description": "Organization owner's last name.",
+            "type": "string"
+          },
+          "phone_number": {
+            "description": "Organization owner's phone number.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "picture_link": {
+            "description": "Link to the Organization's picture.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "srn": {
+            "description": "The SRN of the organization.",
+            "pattern": "^srn://account\\.[^/]+/organizations/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.partner.v1.Organization.Status",
+            "description": "The current status of the organization."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "email",
+          "status",
+          "owner_firstname",
+          "owner_lastname",
+          "created_at",
+          "phone_number",
+          "customer_id",
+          "lock_reason_message",
+          "locked_by",
+          "locked_at",
+          "picture_link",
+          "comment",
+          "srn"
+        ]
+      },
+      "scaleway.partner.v1.Organization.LockedBy": {
+        "default": "unknown_locked_by",
+        "enum": [
+          "unknown_locked_by",
+          "partner",
+          "scaleway"
+        ],
+        "type": "string"
+      },
+      "scaleway.partner.v1.Organization.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "opened",
+          "locked",
+          "closed"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "As a partner, this API allows you to create and manage Scaleway organizations (accounts) for your customers.\nAccess to this API is reserved for official Scaleway Partners.\n\nFor everything related to consumption and expenses monitoring, refer to the Scaleway's [Billing API](https://www.scaleway.com/en/developers/api/billing).\n\n## Endpoint\n\nScaleway partner API is available at `https://api.scaleway.com`\n\n## Authentication\n\nTo access this API, you need to create a unique [API secret key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/).\nEnsure that you have the correct permission set: `ResellerFullAccess`. If you are the owner of the Organization and thus the creator of the API key, this permission is enabled by default.\nBe very careful as this secret key allows management access to all Scaleway organizations attached to your account.\nYou must pass the secret key in an `X-Auth-Token` HTTP header along with all your requests.",
+    "title": "Partner API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/partner/v1/organizations": {
+      "get": {
+        "operationId": "ListOrganizations",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "$ref": "#/components/schemas/google.protobuf.Int32Value"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.partner.v1.ListOrganizationsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Only list organizations with this status.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.partner.v1.Organization.Status"
+            }
+          },
+          {
+            "description": "Only list organizations created with this email.",
+            "in": "query",
+            "name": "email",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only list organizations attached to this Customer ID.\nOnly list organizations attached to this Customer ID.\nIf the customer ID was changed only the last one can be used.",
+            "in": "query",
+            "name": "customer_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Only list organizations locked by a certain entity.",
+            "in": "query",
+            "name": "locked_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.partner.v1.Organization.LockedBy"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.partner.v1.ListOrganizationsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List Organizations",
+        "tags": [
+          "Organizations"
+        ]
+      },
+      "post": {
+        "operationId": "CreateOrganization",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "comment": {
+                    "description": "A comment about the organization.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "customer_id": {
+                    "description": "A custom ID for the customer in your own infrastructure.",
+                    "type": "string"
+                  },
+                  "email": {
+                    "description": "The email of the new organization owner.",
+                    "type": "string"
+                  },
+                  "organization_name": {
+                    "description": "The name of the organization you want to create. Usually the company name.",
+                    "type": "string"
+                  },
+                  "owner_firstname": {
+                    "description": "The first name of the new organization owner.",
+                    "type": "string"
+                  },
+                  "owner_lastname": {
+                    "description": "The last name of the new organization owner.",
+                    "type": "string"
+                  },
+                  "partner_id": {
+                    "description": "Your personal `partner_id`. This is the same as your Organization ID.",
+                    "type": "string"
+                  },
+                  "phone_number": {
+                    "description": "The phone number of the new organization owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "partner_id",
+                  "email",
+                  "organization_name",
+                  "owner_firstname",
+                  "owner_lastname",
+                  "customer_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "partner_id",
+                  "email",
+                  "organization_name",
+                  "owner_firstname",
+                  "owner_lastname",
+                  "phone_number",
+                  "customer_id",
+                  "comment"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.partner.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new organization",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/partner/v1/organizations/{organization_id}": {
+      "get": {
+        "operationId": "GetOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to GET.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.partner.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an organization",
+        "tags": [
+          "Organizations"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to update.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "comment": {
+                    "description": "A comment about the organization.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "customer_id": {
+                    "description": "Customer ID associated with this organization.\nCustomer ID associated with this organization.\nWarning: Changing this value will only affect future invoices.\nIf you try to change this value after the 25th of the month, we cannot guarantee that this will take effect on the invoice issued for the current month.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "description": "The new email.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "The new name.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "owner_firstname": {
+                    "description": "The first name of the new owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "owner_lastname": {
+                    "description": "The last name of the new owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "phone_number": {
+                    "description": "The phone number of the new owner.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "name",
+                  "owner_firstname",
+                  "owner_lastname",
+                  "phone_number",
+                  "customer_id",
+                  "comment"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.partner.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an organization",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/partner/v1/organizations/{organization_id}/lock": {
+      "post": {
+        "operationId": "LockOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to lock.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.partner.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Lock an organization",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/partner/v1/organizations/{organization_id}/request-admin-role": {
+      "post": {
+        "operationId": "RequestAdminRole",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to be invited to.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "The member email.",
+                    "type": "string"
+                  },
+                  "password": {
+                    "description": "The member password.",
+                    "type": "string"
+                  },
+                  "username": {
+                    "description": "The member username.",
+                    "pattern": "^[a-zA-Z0-9@._+-]+$",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "username",
+                  "email",
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Invite a partner user in the customer organization",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    },
+    "/partner/v1/organizations/{organization_id}/unlock": {
+      "post": {
+        "operationId": "UnlockOrganization",
+        "parameters": [
+          {
+            "description": "The ID of the organization you want to unlock.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.partner.v1.Organization"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Unlock an organization",
+        "tags": [
+          "Organizations"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "All organizations created with this API are considered standard Scaleway organizations, with a few differences:\n  - Special quotas will automatically be applied to all organizations\n    without needing them to go through standard account verification.\n  - Organizations will not be billed at the end of the month.\n    Instead, you will receive an invoice with the aggregated consumption of all your organizations.\nWhen you create an organization, you will be able to attach a custom `customer_id` identifier.\nYou can use this identifier to associate a customer's ID in your infrastructure with the corresponding Scaleway organization.\nDepending on your customer's management process, you might need to lock one of your customers' organizations temporarily.\nWhen locked, a customer will no longer be able to perform any actions on the Scaleway ecosystem.\nPlease note that a lock:\n  - will NOT delete any customer data.\n  - will NOT stop already started resources.\n",
+      "name": "Organizations"
+    }
+  ]
+}

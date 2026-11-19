@@ -1,0 +1,1872 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.inference.v1.Deployment": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the deployment. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endpoints": {
+            "description": "List of endpoints.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.Endpoint"
+            },
+            "type": "array"
+          },
+          "error_message": {
+            "description": "Displays information if your deployment is in error state.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "max_size": {
+            "description": "Defines the maximum size of the pool. Currently, autoscaling is not yet supported, and this value must be equal to `min_size`.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "min_size": {
+            "description": "Defines the minimum size of the pool.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "model_id": {
+            "description": "ID of the model used for the deployment. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "model_name": {
+            "description": "Name of the deployed model.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the deployment.",
+            "type": "string"
+          },
+          "node_type_name": {
+            "description": "Node type of the deployment.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "quantization": {
+            "$ref": "#/components/schemas/scaleway.inference.v1.DeploymentQuantization",
+            "description": "Quantization parameters for this deployment."
+          },
+          "region": {
+            "description": "Region of the deployment.",
+            "type": "string"
+          },
+          "size": {
+            "description": "Current size of the pool.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "SRN of the deployment.",
+            "pattern": "^srn://inference\\.[^/]+/zones/[^/]+/deployment/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.inference.v1.Deployment.Status",
+            "description": "Status of the deployment."
+          },
+          "tags": {
+            "description": "List of tags applied to the deployment.",
+            "items": {
+              "pattern": "^[a-zA-Z0-9\\._\\-\\/=+@ ]+$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last modification date of the deployment. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Zone of the deployment.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "project_id",
+          "status",
+          "tags",
+          "node_type_name",
+          "endpoints",
+          "size",
+          "min_size",
+          "max_size",
+          "error_message",
+          "model_id",
+          "quantization",
+          "model_name",
+          "created_at",
+          "updated_at",
+          "region",
+          "srn",
+          "zone"
+        ]
+      },
+      "scaleway.inference.v1.Deployment.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "deploying",
+          "ready",
+          "error",
+          "deleting",
+          "locked",
+          "scaling",
+          "deleted"
+        ],
+        "type": "string"
+      },
+      "scaleway.inference.v1.DeploymentQuantization": {
+        "properties": {
+          "bits": {
+            "description": "The number of bits each model parameter should be quantized to. The quantization method is chosen based on this value.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bits"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "bits"
+        ]
+      },
+      "scaleway.inference.v1.Endpoint": {
+        "properties": {
+          "disable_auth": {
+            "description": "Defines whether the authentication is disabled.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "private_network": {
+            "description": "Details of the Private Network.\nPrecisely one of public_network, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.inference.v1.EndpointPrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public_network": {
+            "description": "Defines whether the endpoint is public.\nPrecisely one of public_network, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.inference.v1.EndpointPublicNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "url": {
+            "description": "URL of the endpoint.\nFor private endpoints, the URL will be accessible only from the Private Network.\nIn addition, private endpoints will expose a CA certificate that can be used to verify the server's identity.\nThis CA certificate can be retrieved using the `GetDeploymentCertificate` API call.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "url",
+          "public_network",
+          "private_network",
+          "disable_auth"
+        ]
+      },
+      "scaleway.inference.v1.EndpointPrivateNetworkDetails": {
+        "properties": {
+          "private_network_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "private_network_id"
+        ]
+      },
+      "scaleway.inference.v1.EndpointPublicNetworkDetails": {
+        "type": "object"
+      },
+      "scaleway.inference.v1.EndpointSpec": {
+        "properties": {
+          "disable_auth": {
+            "description": "Disable the authentication on the endpoint.\nBy default, deployments are protected by IAM authentication.\nWhen setting this field to true, the authentication will be disabled.",
+            "type": "boolean"
+          },
+          "private_network": {
+            "description": "Set the endpoint as private.\nPrivate endpoints are only accessible from the Private Network.\nPrecisely one of public_network, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.inference.v1.EndpointPrivateNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          },
+          "public_network": {
+            "description": "Set the endpoint as public.\nPrecisely one of public_network, private_network can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.inference.v1.EndpointPublicNetworkDetails"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "public_network",
+          "private_network",
+          "disable_auth"
+        ]
+      },
+      "scaleway.inference.v1.Eula": {
+        "properties": {
+          "content": {
+            "description": "Content of the end user license agreement.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "content"
+        ]
+      },
+      "scaleway.inference.v1.ListDeploymentsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.inference.v1.ListDeploymentsResponse": {
+        "properties": {
+          "deployments": {
+            "description": "List of deployments on the current page.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.Deployment"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of deployments.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "deployments",
+          "total_count"
+        ]
+      },
+      "scaleway.inference.v1.ListModelsRequest.OrderBy": {
+        "default": "display_rank_asc",
+        "enum": [
+          "display_rank_asc",
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.inference.v1.ListModelsResponse": {
+        "properties": {
+          "models": {
+            "description": "List of models on the current page.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.Model"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of models.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "models",
+          "total_count"
+        ]
+      },
+      "scaleway.inference.v1.ListNodeTypesResponse": {
+        "properties": {
+          "node_types": {
+            "description": "List of node types.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.NodeType"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of node types.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_types",
+          "total_count"
+        ]
+      },
+      "scaleway.inference.v1.Model": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the model. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Purpose of the model.",
+            "type": "string"
+          },
+          "error_message": {
+            "description": "Displays information if your model is in error state.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "has_eula": {
+            "description": "Defines whether the model has an end user license agreement.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Unique Name identifier.",
+            "type": "string"
+          },
+          "nodes_support": {
+            "description": "Supported nodes types with quantization options and context lengths.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.ModelSupportInfo"
+            },
+            "type": "array"
+          },
+          "parameter_size_bits": {
+            "description": "Size, in bits, of the model parameters.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "project_id": {
+            "description": "Project ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the model.",
+            "type": "string"
+          },
+          "size_bytes": {
+            "description": "Total size, in bytes, of the model files.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "SRN of the model.",
+            "pattern": "^srn://inference\\.[^/]+/zones/[^/]+/model/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.inference.v1.Model.Status",
+            "description": "Status of the model."
+          },
+          "tags": {
+            "description": "List of tags applied to the model.",
+            "items": {
+              "pattern": "^[a-zA-Z0-9\\._\\-\\/=+@ ]+$",
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last modification date of the model. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "zone": {
+            "description": "Zone of the model.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "project_id",
+          "tags",
+          "status",
+          "description",
+          "error_message",
+          "has_eula",
+          "created_at",
+          "updated_at",
+          "region",
+          "nodes_support",
+          "parameter_size_bits",
+          "size_bytes",
+          "srn",
+          "zone"
+        ]
+      },
+      "scaleway.inference.v1.Model.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "preparing",
+          "downloading",
+          "ready",
+          "error"
+        ],
+        "type": "string"
+      },
+      "scaleway.inference.v1.ModelSource": {
+        "properties": {
+          "secret": {
+            "description": "Precisely one of secret can be set.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-one-of": "credentials"
+          },
+          "url": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "secret"
+        ]
+      },
+      "scaleway.inference.v1.ModelSupportInfo": {
+        "properties": {
+          "nodes": {
+            "description": "List of supported node types.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.ModelSupportedNode"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "nodes"
+        ]
+      },
+      "scaleway.inference.v1.ModelSupportedNode": {
+        "properties": {
+          "node_type_name": {
+            "description": "Supported node type.",
+            "type": "string"
+          },
+          "quantizations": {
+            "description": "Supported quantizations.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.ModelSupportedQuantization"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "node_type_name",
+          "quantizations"
+        ]
+      },
+      "scaleway.inference.v1.ModelSupportedQuantization": {
+        "properties": {
+          "allowed": {
+            "description": "Tells whether this quantization is allowed for this node type.",
+            "type": "boolean"
+          },
+          "max_context_size": {
+            "description": "Maximum inference context size available for this node type and quantization.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "quantization_bits": {
+            "description": "Number of bits for this supported quantization.",
+            "format": "uint32",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "quantization_bits",
+          "allowed",
+          "max_context_size"
+        ]
+      },
+      "scaleway.inference.v1.NodeType": {
+        "properties": {
+          "beta": {
+            "description": "The node type is currently in beta.",
+            "type": "boolean"
+          },
+          "created_at": {
+            "description": "Creation date of the node type. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Current specs of the offer.",
+            "type": "string"
+          },
+          "disabled": {
+            "description": "The node type is currently disabled.",
+            "type": "boolean"
+          },
+          "gpus": {
+            "description": "Number of GPUs.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "memory": {
+            "description": "Quantity of RAM. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the node type.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the node type.",
+            "type": "string"
+          },
+          "stock_status": {
+            "$ref": "#/components/schemas/scaleway.inference.v1.NodeType.Stock",
+            "description": "Current stock status for the node type."
+          },
+          "updated_at": {
+            "description": "Last modification date of the node type. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vcpus": {
+            "description": "Number of virtual CPUs.",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "vram": {
+            "description": "Quantity of GPU RAM. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "stock_status",
+          "description",
+          "vcpus",
+          "memory",
+          "vram",
+          "disabled",
+          "beta",
+          "created_at",
+          "updated_at",
+          "gpus",
+          "region"
+        ]
+      },
+      "scaleway.inference.v1.NodeType.Stock": {
+        "default": "unknown_stock",
+        "enum": [
+          "unknown_stock",
+          "low_stock",
+          "out_of_stock",
+          "available"
+        ],
+        "type": "string"
+      },
+      "scaleway.inference.v1.VerifyModelResponse": {
+        "properties": {
+          "nodes": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.ModelSupportedNode"
+            },
+            "type": "array"
+          },
+          "size_bytes": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "nodes",
+          "size_bytes"
+        ]
+      },
+      "scaleway.std.File": {
+        "properties": {
+          "content": {
+            "type": "string"
+          },
+          "content_type": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "content_type",
+          "content"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway Generative APIs - Dedicated Deployment allows you to deploy and run machine learning models on Scaleway infrastructure. This service provides scalable and efficient endpoints for your model inference needs. The Scaleway Generative APIs - Dedicated Deployment API enables you to manage these endpoints and perform inference operations with any OpenAI API compatible software.\n\n<Message type=\"tip\">\nFor details about the available models, refer to the [Generative APIs supported models](https://www.scaleway.com/en/docs/generative-apis/reference-content/supported-models/) page.\n</Message>\n\n## Concepts\n\nRefer to the [Generative APIs - Concepts](https://www.scaleway.com/en/docs/generative-apis/concepts/) page to find the definitions of all concepts and terminology related to Generative APIs - Dedicated Deployment.\n\n## Quickstart\n\n<Message type=\"requirement\">\n- A [Scaleway account](https://console.scaleway.com/)\n- A valid [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) with sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions on this page\n- [`curl`](https://curl.se/download.html) installed\n</Message>\n\n1. **Configure your environment variables**. This is an optional step to simplify your usage of the Generative APIs - Dedicated Deployment API. You can find your Project ID in the [Scaleway console](https://console.scaleway.com/project/settings).\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<YOUR_API_SECRET_KEY>\"\n    export SCW_DEFAULT_REGION=\"fr-par\"\n    export SCW_PROJECT_ID=\"<YOUR_SCALEWAY_PROJECT_ID>\"\n    ```\n\n2. **List available models**: Run the following command to get a list of all the models available for deployment, with their details.\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/endpoints\"\n    ```\n\n3. **Create a model deployment**: Run the following command to create a deployment. Customize the details in the payload.\n\n    ```bash\n    curl -X POST https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/deployments \\\n    -H \"Content-Type: application/json\" \\\n    -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n    -d '{\n      \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n      \"name\": \"<YOUR_INFERENCE_DEPLOYMENT>\",\n      \"model_id\": \"<YOUR_CHOSEN_MODEL_ID>\",\n      \"node_type\": \"L4\",\n      \"min_size\": 1,\n      \"max_size\": 1,\n      \"accept_eula\": true,\n      \"endpoints\": [\n        {\n          \"public\": {}\n        }\n      ]\n    }'\n    ```\n\n   | Parameter       | Description                                                                                             | Valid values                                                                                                   |\n   |-----------------|---------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|\n   | `project_id`    | The Project in which the deployment should be created (string)                                          | Any valid Scaleway Project ID, e.g., `\"b4bd99e0-b389-11ed-afa1-0242ac120002\"`                                  |\n   | `name`          | A name of your choice for the deployment (string)                                                       | Any string containing only alphanumeric characters, dots, spaces, and dashes, e.g., `\"my-inference-deployment\"`|\n   | `model_id`      | The model to deploy (string)                                                                            | Any valid model ID found in your model library (see models listing)                                            |\n   | `node_type`     | The type of node to use for the deployment (string)                                                     | Example: `\"L4\"`                                                                                                |\n   | `min_size`      | Minimum number of replicas for the deployment (integer)                                                 | Any integer, e.g., `1`                                                                                         |\n   | `max_size`      | Maximum number of replicas for the deployment (integer)                                                 | Any integer, e.g., `3`                                                                                         |\n   | `accept_eula`   | Indicates acceptance of the End User License Agreement (boolean)                                        | `true`                                                                                                         |\n   | `endpoints`     | Defines the endpoints for the deployment (array)                                                        | At least one endpoint, e.g., `[ { \"public\": {} } ]`                                                            |\n\n4. **Create a model endpoint**: Run the following command to create an inference endpoint for the deployment. Customize the details in the payload.\n\n   Example for creating a public endpoint\n\n    ```bash\n    curl -X POST https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/endpoints \\\n    -H \"Content-Type: application/json\" \\\n    -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n    -d '{\n      \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n      \"deployment_id\": \"your-deployment-id\",\n      \"endpoint\": {\n        \"disable_auth\": false,\n        \"public\": {}\n      }\n    }'\n    ```\n\n   Example for creating a private endpoint\n\n    ```bash\n    curl -X POST https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/endpoints \\\n    -H \"Content-Type: application/json\" \\\n    -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n    -d '{\n      \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n      \"deployment_id\": \"your-deployment-id\",\n      \"endpoint\": {\n        \"disable_auth\": false,\n        \"private_network\": {\n          \"private_network_id\": \"your-private-network-id\"\n        }\n      }\n    }'\n    ```\n\n   | Parameter         | Description                                                                                               | Valid values                                                                                                   |\n   |-------------------|-----------------------------------------------------------------------------------------------------------|---------------------------------------------------------------------------------------------------------------|\n   | `project_id`      | The Project in which the endpoint should be created (string)                                              | Any valid Scaleway Project ID, e.g., `\"b4bd99e0-b389-11ed-afa1-0242ac120002\"`                                 |\n   | `deployment_id`   | The deployment ID to which the endpoint will be associated (string)                                       | Any valid deployment ID, e.g. `\"bcb0976d-98d6-49c1-b6b5-17804941c0b7\"`                                                               |\n   | `disable_auth`    | Specifies whether to disable authentication (boolean)                                                     | `true` or `false`                                                                                              |\n   | `public`          | Public endpoint configuration (object)                                                                    | `{}` for public endpoint                                                                                       |\n   | `private_network` | Private endpoint configuration including the private network ID (object)                                  | `{ \"private_network_id\": \"private-network-id\" }`                                                               |\n\n5. **List your deployments**: Run the following command to get a list of all the deployments in your account, with their details.\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/deployments\"\n    ```\n\n6. **List your endpoints**: Run the following command to get a list of all the inference endpoints in your account, with their details.\n\n    ```bash\n    curl -X GET \\\n      -H \"Content-Type: application/json\" \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/endpoints\"\n    ```\n\n7. **Delete an endpoint**: Run the following command to delete an inference endpoint, specified by its endpoint ID.\n\n    ```bash\n    curl -X DELETE \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/inference/v1/regions/$SCW_DEFAULT_REGION/endpoints/<endpoint-ID>\"\n    ```\n\n   The expected successful response is empty.\n\n   <Message type=\"important\">\n   Dedicated Generative APIs deployments must have at least one endpoint, either public or private.\n   </Message>\n\n## Technical information\n\n### Region\n\nGenerative APIs - Dedicated Deployment endpoints are available in the following region:\n\n| Name  | API ID |\n|-------|--------|\n| Paris | `fr-par` |\n\n### Pagination\n\nMost listing requests receive a paginated response. Requests against paginated endpoints accept two `query` arguments:\n\n- `page`, a positive integer to choose which page to return\n- `per_page`, a positive integer lower or equal to 100 to set the number of items returned per page. The default value is `50`.\n\nPaginated endpoints usually also accept filters to search and sort results. These filters are documented in each endpoint's documentation.\n\nThe `X-Total-Count` header contains the total number of items returned.\n\n### Creating a deployment: the model object\n\nWhen creating a deployment, the `model_id` parameter is required to specify the model to deploy. Use the [List Models](https://www.scaleway.com/en/developers/api/inference/models#list-models) endpoint to retrieve available model IDs.\n\n<Message type=\"note\">\nThis information is designed to help you correctly configure the `model_id` parameter when using the [Create a deployment](https://www.scaleway.com/en/developers/api/inference/deployments#create-a-deployment) method.\n</Message>\n\n## Going further\n\nFor more information about Generative APIs - Dedicated Deployment, refer to the following resources:\n\n- The [Generative APIs](https://www.scaleway.com/en/docs/generative-apis/) documentation\n- The #ai channel on Scaleway [Slack Community](https://www.scaleway.com/en/docs/tutorials/scaleway-slack-community/)\n- Contact [Scaleway Support](https://console.scaleway.com/support) if the issue persists.",
+    "title": "Generative APIs - Dedicated Deployment API",
+    "version": "v1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/inference/v1/regions/{region}/deployments": {
+      "get": {
+        "description": "List all your inference deployments.",
+        "operationId": "ListDeployments",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of deployments to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Order in which to return results.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.ListDeploymentsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter by Project ID. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by Organization ID. (UUID format)",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by deployment name.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "pattern": "^[a-zA-Z0-9\\._\\-\\/=+@ ]+$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.ListDeploymentsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List inference deployments",
+        "tags": [
+          "Deployments"
+        ]
+      },
+      "post": {
+        "description": "Create a new inference deployment related to a specific model.",
+        "operationId": "CreateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "accept_eula": {
+                    "description": "Accept the model's End User License Agreement (EULA).\nIf the model has an EULA, you must accept it before proceeding.\nThe terms of the EULA can be retrieved using the `GetModelEula` API call.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "endpoints": {
+                    "description": "List of endpoints to create.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.inference.v1.EndpointSpec"
+                    },
+                    "type": "array"
+                  },
+                  "max_size": {
+                    "description": "Defines the maximum size of the pool. Currently, autoscaling is not yet supported, and this value must be equal to `min_size`.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "min_size": {
+                    "description": "Defines the minimum size of the pool.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "model_id": {
+                    "description": "ID of the model to use. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "pattern": "^[A-Za-z0-9-_]+$",
+                    "type": "string"
+                  },
+                  "node_type_name": {
+                    "description": "Name of the node type to use.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "ID of the Project to create the deployment in. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "quantization": {
+                    "$ref": "#/components/schemas/scaleway.inference.v1.DeploymentQuantization",
+                    "description": "Quantization settings to apply to this deployment."
+                  },
+                  "tags": {
+                    "description": "List of tags to apply to the deployment.",
+                    "items": {
+                      "pattern": "^[a-zA-Z0-9\\._\\-\\/=+@ ]+$",
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name",
+                  "project_id",
+                  "model_id",
+                  "node_type_name",
+                  "endpoints"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "project_id",
+                  "model_id",
+                  "accept_eula",
+                  "node_type_name",
+                  "tags",
+                  "min_size",
+                  "max_size",
+                  "endpoints",
+                  "quantization"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/deployments/{deployment_id}": {
+      "delete": {
+        "description": "Delete an existing inference deployment.",
+        "operationId": "DeleteDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment to delete. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      },
+      "get": {
+        "description": "Get the deployment for the given ID.",
+        "operationId": "GetDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment to get. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing inference deployment.",
+        "operationId": "UpdateDeployment",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the deployment to update. (UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "max_size": {
+                    "description": "Defines the maximum size of the pool. Currently, autoscaling is not yet supported, and this value must be equal to `min_size`.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "min_size": {
+                    "description": "Defines the new minimum size of the pool.",
+                    "format": "uint32",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "model_id": {
+                    "description": "Id of the model to set to the deployment.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the deployment.",
+                    "pattern": "^[A-Za-z0-9-_]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "quantization": {
+                    "$ref": "#/components/schemas/scaleway.inference.v1.DeploymentQuantization",
+                    "description": "Quantization to use to the deployment."
+                  },
+                  "tags": {
+                    "description": "List of tags to apply to the deployment.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "min_size",
+                  "max_size",
+                  "model_id",
+                  "quantization"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Deployment"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a deployment",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/deployments/{deployment_id}/certificate": {
+      "get": {
+        "description": "Get the CA certificate used for the deployment of private endpoints.\nThe CA certificate will be returned as a PEM file.",
+        "operationId": "GetDeploymentCertificate",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "(UUID format)",
+            "in": "path",
+            "name": "deployment_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.std.File"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get the CA certificate",
+        "tags": [
+          "Deployments"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/endpoints": {
+      "post": {
+        "description": "Create a new Endpoint related to a specific deployment.",
+        "operationId": "CreateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "deployment_id": {
+                    "description": "ID of the deployment to create the endpoint for. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "endpoint": {
+                    "$ref": "#/components/schemas/scaleway.inference.v1.EndpointSpec",
+                    "description": "Specification of the endpoint."
+                  }
+                },
+                "required": [
+                  "deployment_id",
+                  "endpoint"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "deployment_id",
+                  "endpoint"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create an endpoint",
+        "tags": [
+          "Endpoints"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/endpoints/{endpoint_id}": {
+      "delete": {
+        "description": "Delete an existing Endpoint.",
+        "operationId": "DeleteEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the endpoint to delete. (UUID format)",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an endpoint",
+        "tags": [
+          "Endpoints"
+        ]
+      },
+      "patch": {
+        "description": "Update an existing Endpoint.",
+        "operationId": "UpdateEndpoint",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the endpoint to update. (UUID format)",
+            "in": "path",
+            "name": "endpoint_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "disable_auth": {
+                    "description": "Disable the authentication on the endpoint.\nBy default, deployments are protected by IAM authentication.\nWhen setting this field to true, the authentication will be disabled.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "disable_auth"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Endpoint"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an endpoint",
+        "tags": [
+          "Endpoints"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/models": {
+      "get": {
+        "description": "List all available models.",
+        "operationId": "ListModels",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Order in which to return results.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.inference.v1.ListModelsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of models to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter by Project ID. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by Organization ID. (UUID format)",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by model name.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "pattern": "^[a-zA-Z0-9\\._\\-\\/=+@ ]+$",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.ListModelsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List models",
+        "tags": [
+          "Models"
+        ]
+      },
+      "post": {
+        "description": "Import a new model to your model library.",
+        "operationId": "CreateModel",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Name of the model.",
+                    "pattern": "^[A-Za-z0-9-_/.:]+$",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "ID of the Project to import the model in. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "source": {
+                    "$ref": "#/components/schemas/scaleway.inference.v1.ModelSource",
+                    "description": "Where to import the model from."
+                  }
+                },
+                "required": [
+                  "name",
+                  "project_id",
+                  "source"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "project_id",
+                  "source"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Model"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Import a model",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/models/{model_id}": {
+      "delete": {
+        "description": "Delete an existing model from your model library.",
+        "operationId": "DeleteModel",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the model to delete. (UUID format)",
+            "in": "path",
+            "name": "model_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a model",
+        "tags": [
+          "Models"
+        ]
+      },
+      "get": {
+        "description": "Get the model for the given ID.",
+        "operationId": "GetModel",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the model to get. (UUID format)",
+            "in": "path",
+            "name": "model_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Model"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a model",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/models/{model_id}/eula": {
+      "get": {
+        "description": "Get the EULA for the given model ID.",
+        "operationId": "GetModelEula",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the model to get the Eula for. (UUID format)",
+            "in": "path",
+            "name": "model_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.Eula"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a model EULA",
+        "tags": [
+          "Models"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/node-types": {
+      "get": {
+        "description": "List all available node types. By default, the node types returned in the list are ordered by creation date in ascending order, though this can be modified via the `order_by` field.",
+        "operationId": "ListNodeTypes",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number to return.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of node types to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Include disabled node types in the response.",
+            "in": "query",
+            "name": "include_disabled_types",
+            "required": true,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.ListNodeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List available node types",
+        "tags": [
+          "Node types"
+        ]
+      }
+    },
+    "/inference/v1/regions/{region}/verify-model": {
+      "post": {
+        "description": "Verify a model should be good to be deployed on Generative APIs - Dedicated Deployment.",
+        "operationId": "VerifyModel",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "source": {
+                    "$ref": "#/components/schemas/scaleway.inference.v1.ModelSource",
+                    "description": "Where to verify the model from."
+                  }
+                },
+                "required": [
+                  "source"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "source"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.inference.v1.VerifyModelResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Verify a model",
+        "tags": [
+          "Models"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A model represents a pre-trained machine learning model that can be deployed on the Generative APIs - Dedicated Deployment service.\n\nThey are used to define the inference model, its source, and its compatibility with the available nodes.\nSome models may be available in multiple parameters sizes, which will affect the performance and the accuracy of the model.\n",
+      "name": "Models"
+    },
+    {
+      "description": "A deployment is a scalable pool of resources used to run inference models\n",
+      "name": "Deployments"
+    },
+    {
+      "description": "Nodes are the compute units that make up your inference deployments\n",
+      "name": "Node types"
+    },
+    {
+      "description": "An endpoint is the URL where the inference model can be accessed\n\nEndpoints can be public or private, and can be protected by an IAM authentication token.\n",
+      "name": "Endpoints"
+    }
+  ]
+}

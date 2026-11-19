@@ -1,0 +1,879 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.account.v3.ListProjectsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Creation date ascending",
+            "created_at_desc": "Creation date descending",
+            "name_asc": "Name ascending",
+            "name_desc": "Name descending"
+          }
+        }
+      },
+      "scaleway.account.v3.ListProjectsResponse": {
+        "properties": {
+          "projects": {
+            "description": "Paginated returned Projects.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.Project"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of Projects.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "projects"
+        ]
+      },
+      "scaleway.account.v3.Project": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the Project. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Description of the Project.",
+            "type": "string"
+          },
+          "id": {
+            "description": "ID of the Project. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the Project.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "Organization ID of the Project. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "qualification": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification",
+            "description": "Qualification of the Project."
+          },
+          "srn": {
+            "description": "The SRN of the Project.",
+            "pattern": "^srn://account\\.[^/]+/projects/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Project.Status",
+            "description": "Status of the Project."
+          },
+          "updated_at": {
+            "description": "Update date of the Project. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "organization_id",
+          "created_at",
+          "updated_at",
+          "description",
+          "qualification",
+          "status",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.Project.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "active",
+          "deleting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "active": "The Project is active",
+            "deleting": "The Project is being deleted along with its resources (transient)",
+            "unknown_status": "Unknown status"
+          }
+        }
+      },
+      "scaleway.account.v3.ProjectQualification": {
+        "properties": {
+          "project_id": {
+            "description": "Project ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "qualification": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification",
+            "description": "Qualification of the Project."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "project_id",
+          "qualification"
+        ]
+      },
+      "scaleway.account.v3.Qualification": {
+        "properties": {
+          "ai_machine": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.AiMachine"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "architecture_type": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.ArchitectureType",
+            "description": "Architecture type of the qualification."
+          },
+          "archive_data": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.ArchiveData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "container": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.Container"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "deploy_software": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.DeploySoftware"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "host_application": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.HostApplication"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "host_website": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.HostWebsite"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "other_use_case": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.OtherUseCase"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "set_scaleway_environment": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.SetScalewayEnvironment"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          },
+          "share_data": {
+            "description": "Precisely one of host_website, host_application, deploy_software, set_scaleway_environment, ai_machine, container, archive_data, share_data, other_use_case can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.Qualification.ShareData"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "use_case"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "architecture_type",
+          "host_website",
+          "host_application",
+          "deploy_software",
+          "set_scaleway_environment",
+          "ai_machine",
+          "container",
+          "archive_data",
+          "share_data",
+          "other_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.AiMachine": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.AiMachine.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.AiMachine.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.ArchitectureType": {
+        "default": "unknown_architecture_type",
+        "enum": [
+          "unknown_architecture_type",
+          "object_storage",
+          "web_hosting",
+          "instance",
+          "elastic",
+          "kubernetes",
+          "serverless",
+          "dedicated_server",
+          "other_architecture_type"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "dedicated_server": "Dedibox architecture",
+            "elastic": "Elastic Metal architecture",
+            "instance": "Instance architecture",
+            "kubernetes": "Kubernetes architecture",
+            "object_storage": "Object Storage architecture",
+            "other_architecture_type": "Other architecture type",
+            "serverless": "Serverless architecture",
+            "unknown_architecture_type": "Unknown architecture type",
+            "web_hosting": "Web Hosting architecture"
+          }
+        }
+      },
+      "scaleway.account.v3.Qualification.ArchiveData": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.ArchiveData.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.ArchiveData.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.Container": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.Container.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.Container.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.DeploySoftware": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.DeploySoftware.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.DeploySoftware.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.HostApplication": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.HostApplication.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.HostApplication.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case",
+          "saas_app",
+          "government_app"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.HostWebsite": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.HostWebsite.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.HostWebsite.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case",
+          "information_website",
+          "ecommerce_website",
+          "high_website",
+          "other_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.OtherUseCase": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.OtherUseCase.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.OtherUseCase.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.SetScalewayEnvironment": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.SetScalewayEnvironment.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.SetScalewayEnvironment.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.Qualification.ShareData": {
+        "properties": {
+          "sub_use_case": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Qualification.ShareData.SubUseCase"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "sub_use_case"
+        ]
+      },
+      "scaleway.account.v3.Qualification.ShareData.SubUseCase": {
+        "default": "unknown_sub_use_case",
+        "enum": [
+          "unknown_sub_use_case"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Scaleway is a complete cloud ecosystem offering a one-stop solution for creating, deploying and scaling your infrastructure. When you create your Scaleway account, you get instant access to the Scaleway console and Scaleway API to effortlessly deploy our products and services.\n\nThe Account API currently allows you to manage **Projects**. Projects are Scaleway's resource management feature. Designed to help you manage your infrastructure and cloud services, you can create multiple Projects within a single Organization. This allows you to group resources into different Projects, providing better resource isolation and organization, which, in turn, leads to improved management efficiency.\n\nIt also increases transparency for users since resources in an invoice are grouped into Projects. Additionally, access for each Scaleway product is managed at Project level: this means a user can be granted Project-specific rights without being given full access to all Projects, allowing for more targeted and controlled access. Read our [dedicated documentation](https://www.scaleway.com/en/docs/iam/reference-content/overview/#background:-organizations-projects-and-resources) to learn more.\n\n<Message type=\"tip\">\nYou may be interested in the following related APIs:\n- [Billing API](https://www.scaleway.com/en/developers/api/billing/)\n- [Identity and Access Management (IAM) API](https://www.scaleway.com/en/developers/api/iam/)\n</Message>\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/account/concepts) to find definitions of the different terms related to accounts.\n\n## Quickstart\n\n1. **Configure your environment variables.**\n\n   <Message type=\"note\">\n   This is an optional step that seeks to simplify your usage of the APIs.\n   </Message>\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    ```\n\n2. Edit the **POST** request payload you will use to create a Project.\n\n   Replace the parameters in the following example:\n\n    ```json\n        '{\n        \"name\": \"My project name\",\n        \"organization_id\": \"b12d5c3g-c612-5674-c1e9-92627f36c5b9\",\n        \"description\": \"This is the description of my Project\",\n        }'\n    ```\n\n   | Parameter         | Description                                        |\n   | :---------------- | :------------------------------------------------- |\n   | `name`            | Name for the Project you want to create.        |\n   | `organization_id` | ID of the Organization in which to create the Project. It must be in UUID format.   |\n   | `description`     | Description for the Project you want to create.  |\n\n3. **Create a Project**: Run the following command to create a Project.\n\n   Make sure you include the payload you edited in the previous step.\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/account/v3/projects\" \\\n      -d '{\n        \"name\": \"My project name\",\n        \"organization_id\": \"b12d5c3g-c612-5674-c1e9-92627f36c5b9\",\n        \"type\": \"This is the description of my Project\"\n      }'\n    ```\n\n   You should get a response like the following:\n\n   <Message type=\"note\">\n   This is a response example, the UUIDs displayed are not real.\n   </Message>\n\n    ```bash\n    {\n      \"id\": \"6170692e-7363-616c-6577-61792e636f6d\",\n      \"name\": \"My project name\",\n      \"organization_id\": \"b12d5c3g-c612-5674-c1e9-92627f36c5b9\",\n      \"created_at\": \"2023-03-02T22:00:28.888380Z\",\n      \"updated_at\": \"2023-03-02T22:00:28.888380Z\",\n      \"description\": \"This is the description of my project\"\n    }\n    ```\n\n4. **List your Projects**: Run the following command to list your Projects. Replace the Organization ID in the endpoint with your own Organization ID.\n\n    ```bash\n    curl -X GET \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/account/v3/projects?organization_id=b12d5c3g-c612-5674-c1e9-92627f36c5b9\"\n    ```\n\n   You should get a response like the following:\n\n    ```bash\n    {\n      \"total_count\": \"2\",\n      \"projects\": [\n        {\n          \"id\": \"0fe11800-ddbb-4b62-8906-ed08780cdddb\",\n          \"name\": \"default\",\n          \"organization_id\": \"b12d5c3g-c612-5674-c1e9-92627f36c5b9\",\n          \"created_at\": \"2022-08-31T07:45:53.657735Z\",\n          \"updated_at\": \"2022-08-31T07:45:53.657735Z\",\n          \"description\": \"cannot_be_deleted\"\n        },\n        {\n            \"id\":\"6170692e-7363-616c-6577-61792e636f6d\",\n            \"name\":\"My project name\",\n            \"organization_id\":\"b12d5c3g-c612-5674-c1e9-92627f36c5b9\",\n            \"created_at\":\"2023-03-02T22:00:28.888380Z\",\n            \"updated_at\":\"2023-03-02T22:00:28.888380Z\",\n            \"description\":\"This is the description of my Project\"\n        },\n    ]\n    }\n    ```\n\n5. **Update a Project**: Run the following command to update a Project's name and description.\n   <Message type=\"note\">\n   Do not forget to replace the Project ID in the endpoint, and the Organization ID in the payload, with your own. You can retrieve the Project ID from the \"List Project\" response above.\n   </Message>\n\n    ```bash\n    curl -X PATCH \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/account/v3/projects/6170692e-7363-616c-6577-61792e636f6d\" \\\n      -d '{\n        \"name\": \"My project name\",\n        \"organization_id\": \"b12d5c3g-c612-5674-c1e9-92627f36c5b9\",\n        \"description\": \"This is the updated description of my Project\"\n      }'\n    ```\n\n<Message type=\"requirement\">\n- You have a [Scaleway account](https://console.scaleway.com/) and you know your Organization ID\n- You have created an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) and that the API key has sufficient [IAM permissions](https://www.scaleway.com/en/docs/iam/reference-content/permission-sets/) to perform the actions described on this page\n- You know your [Organization ID](https://console.scaleway.com/organization/settings)\n- You have [installed `curl`](https://curl.se/download.html)\n</Message>\n\n## Technical limitations\n\nOn the Scaleway Console, the Account scope covers account and Organization creation as well as personal data configuration and management of Projects. Currently, the public Account API only allows you to manage Projects.\n\n## Going further\n\nFor more help using Scaleway Account, check out the following resources:\n\n- Our [main documentation](https://www.scaleway.com/en/docs/account/)\n- Our [Slack Community](https://www.scaleway-community.slack.com)\n- Our [support ticketing system](https://www.scaleway.com/en/docs/account/how-to/open-a-support-ticket/).",
+    "title": "Account API",
+    "version": "v3"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/account/v3/projects": {
+      "get": {
+        "description": "List all Projects of an Organization. The response will include the total number of Projects as well as their associated Organizations, names, and IDs. Other information includes the creation and update date of the Project.",
+        "operationId": "ListProjects",
+        "parameters": [
+          {
+            "description": "Organization ID of the Project.",
+            "in": "query",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name of the Project.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[a-zA-Z0-9\\._\\- ]+$",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Page number for the returned Projects.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Maximum number of Project per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Sort order of the returned Projects.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.account.v3.ListProjectsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Project IDs to filter for. The results will be limited to any Projects with an ID in this array.",
+            "in": "query",
+            "name": "project_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ListProjectsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all Projects of an Organization",
+        "tags": [
+          "Projects"
+        ]
+      },
+      "post": {
+        "description": "Generate a new Project for an Organization, specifying its configuration including name and description.",
+        "operationId": "CreateProject",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the Project.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the Project.",
+                    "pattern": "^[a-zA-Z0-9\\._\\- ]+$",
+                    "type": "string"
+                  },
+                  "organization_id": {
+                    "description": "Organization ID of the Project.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "organization_id",
+                  "description"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Project"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new Project for an Organization",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/account/v3/projects/{project_id}": {
+      "delete": {
+        "description": "Delete an existing Project, specified by its Project ID. The Project needs to be empty (meaning there are no resources left in it) to be deleted effectively. Note that deleting a Project is permanent, and cannot be undone.",
+        "operationId": "DeleteProject",
+        "parameters": [
+          {
+            "description": "Project ID of the Project.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing Project",
+        "tags": [
+          "Projects"
+        ]
+      },
+      "get": {
+        "description": "Retrieve information about an existing Project, specified by its Project ID. Its full details, including ID, name and description, are returned in the response object.",
+        "operationId": "GetProject",
+        "parameters": [
+          {
+            "description": "Project ID of the Project.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Project"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an existing Project",
+        "tags": [
+          "Projects"
+        ]
+      },
+      "patch": {
+        "description": "Update the parameters of an existing Project, specified by its Project ID. These parameters include the name and description.",
+        "operationId": "UpdateProject",
+        "parameters": [
+          {
+            "description": "Project ID of the Project.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the Project.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the Project.",
+                    "pattern": "^[a-zA-Z0-9\\._\\- ]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Project"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update Project",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/account/v3/projects/{project_id}/delete-with-resources": {
+      "post": {
+        "description": "Delete an existing Project, specified by its Project ID and Name, along with all the resources it contains. Note that deleting a Project is permanent, and cannot be undone.",
+        "operationId": "DeleteProjectWithResources",
+        "parameters": [
+          {
+            "description": "Project ID of the Project.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "project_name": {
+                    "description": "Name of the Project to delete. This is used as a safeguard confirmation.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Project"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing Project with all its resources",
+        "tags": [
+          "Projects"
+        ]
+      }
+    },
+    "/account/v3/projects/{project_id}/project-qualification": {
+      "post": {
+        "description": "Set the project use case for a new or existing Project, specified by its Project ID. You can customize the use case, sub use case, and architecture type you want to use in the Project.",
+        "operationId": "SetProjectQualification",
+        "parameters": [
+          {
+            "description": "Project ID.",
+            "in": "path",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "qualification": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.Qualification",
+                    "description": "Use case chosen for the Project."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "qualification"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ProjectQualification"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Set project use case"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Projects act as isolated groupings of Scaleway resources. Every Scaleway Organization has a default Project, and you can create new Projects if necessary.",
+      "name": "Projects"
+    }
+  ]
+}

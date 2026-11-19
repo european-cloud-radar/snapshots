@@ -1,0 +1,171 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.account.v3.ListCountriesResponse": {
+        "properties": {
+          "countries": {
+            "description": "List of countries.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.ListCountriesResponse.Country"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "countries"
+        ]
+      },
+      "scaleway.account.v3.ListCountriesResponse.Country": {
+        "properties": {
+          "code": {
+            "description": "Two letters representing the country.",
+            "type": "string"
+          },
+          "flag": {
+            "description": "Flag representation of the country.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the country.",
+            "type": "string"
+          },
+          "vat_number_required": {
+            "description": "True if the country should have a VAT identification number, false otherwise.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "code",
+          "flag",
+          "vat_number_required"
+        ]
+      },
+      "scaleway.account.v3.ListCountrySubdivisionsResponse": {
+        "properties": {
+          "subdivisions": {
+            "description": "List of subdivisions for a country code.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.ListCountrySubdivisionsResponse.Subdivision"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "subdivisions"
+        ]
+      },
+      "scaleway.account.v3.ListCountrySubdivisionsResponse.Subdivision": {
+        "properties": {
+          "code": {
+            "description": "Subdivision code is a few numbers and/or letters completing the ISO 3166-1 code of the country.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Subdivision name.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "code"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "The IsoCode API list countries or subdivisions of a country.",
+    "title": "IsoCode API",
+    "version": "v3"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/account/v3/iso-codes/countries": {
+      "get": {
+        "description": "List all countries from ISO 3166-1 alpha-2.",
+        "operationId": "ListCountries",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ListCountriesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List countries",
+        "tags": [
+          "Countries"
+        ]
+      }
+    },
+    "/account/v3/iso-codes/countries/{country_code}/subdivisions": {
+      "get": {
+        "description": "Method to list all subdivisions (from ISO 3166-2 alpha-2) for a country code.",
+        "operationId": "ListCountrySubdivisions",
+        "parameters": [
+          {
+            "description": "The country code.",
+            "in": "path",
+            "name": "country_code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ListCountrySubdivisionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all subdivisions for a country code",
+        "tags": [
+          "Countries"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Methods to list countries and their subdivisions.",
+      "name": "Countries"
+    }
+  ]
+}

@@ -1,0 +1,1541 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.instance.v2alpha1.CreateVolumeRequest.VolumeType": {
+        "default": "unknown_volume_type",
+        "enum": [
+          "unknown_volume_type",
+          "l_ssd",
+          "scratch"
+        ],
+        "type": "string"
+      },
+      "scaleway.instance.v2alpha1.ListSnapshotsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc"
+        ],
+        "type": "string"
+      },
+      "scaleway.instance.v2alpha1.ListSnapshotsResponse": {
+        "properties": {
+          "next_page_token": {
+            "description": "Token for the next page.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "snapshots": {
+            "description": "List of snapshots.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Total number of items.",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "snapshots",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.instance.v2alpha1.ListVolumeTypesResponse": {
+        "properties": {
+          "next_page_token": {
+            "description": "Token for the next page.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_count": {
+            "description": "Total number of items.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "volume_types": {
+            "description": "List of volume types.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.VolumeType"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "volume_types",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.instance.v2alpha1.ListVolumesRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc"
+        ],
+        "type": "string"
+      },
+      "scaleway.instance.v2alpha1.ListVolumesResponse": {
+        "properties": {
+          "next_page_token": {
+            "description": "Token for the next page.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "total_count": {
+            "description": "Total number of items.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "volumes": {
+            "description": "List of volumes.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "volumes",
+          "next_page_token",
+          "total_count"
+        ]
+      },
+      "scaleway.instance.v2alpha1.Snapshot": {
+        "properties": {
+          "base_volume_id": {
+            "description": "ID of the base volume.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "description": "Creation date of the snapshot. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique ID of the snapshot.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the snapshot.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID of the snapshot.",
+            "type": "string"
+          },
+          "public": {
+            "description": "Whether the snapshot is public.",
+            "type": "boolean"
+          },
+          "size": {
+            "description": "Size of the snapshot in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "The SRN of the snapshot.",
+            "pattern": "^srn://instance\\.[^/]+/zones/[^/]+/snapshots/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot.Status",
+            "description": "Current status of the snapshot."
+          },
+          "tags": {
+            "description": "Tags associated with the snapshot.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last update date of the snapshot. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "volume_type": {
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot.VolumeType",
+            "description": "Type of the volume."
+          },
+          "zone": {
+            "description": "Zone in which the snapshot is located.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "project_id",
+          "name",
+          "tags",
+          "size",
+          "status",
+          "base_volume_id",
+          "volume_type",
+          "created_at",
+          "updated_at",
+          "zone",
+          "public"
+        ]
+      },
+      "scaleway.instance.v2alpha1.Snapshot.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "available",
+          "creating",
+          "error",
+          "invalid_data",
+          "exporting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "available": "Snapshot is available",
+            "creating": "Snapshot is being created",
+            "error": "Snapshot is in error state",
+            "exporting": "Snapshot is being exported",
+            "invalid_data": "Snapshot has invalid data",
+            "unknown_status": "Status is unknown"
+          }
+        }
+      },
+      "scaleway.instance.v2alpha1.Snapshot.VolumeType": {
+        "default": "unknown_volume_type",
+        "enum": [
+          "unknown_volume_type",
+          "l_ssd"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "l_ssd": "Local SSD volume",
+            "unknown_volume_type": "Volume type is unknown"
+          }
+        }
+      },
+      "scaleway.instance.v2alpha1.Volume": {
+        "properties": {
+          "base_snapshot_id": {
+            "description": "ID of the base snapshot used for this volume.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "description": "Creation date of the volume. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique ID of the volume.",
+            "type": "string"
+          },
+          "name": {
+            "description": "Volume name.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID to which the volume belongs.",
+            "type": "string"
+          },
+          "server_id": {
+            "description": "ID of the Instance to which the volume is attached.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "size": {
+            "description": "Volume size in bytes. (in bytes)",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "srn": {
+            "description": "The SRN of the volume.",
+            "pattern": "^srn://instance\\.[^/]+/zones/[^/]+/volumes/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume.Status",
+            "description": "Current status of the volume."
+          },
+          "tags": {
+            "description": "Tags associated with the volume.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "updated_at": {
+            "description": "Last update date of the volume. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "volume_type": {
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume.VolumeType",
+            "description": "Type of the volume."
+          },
+          "zone": {
+            "description": "Zone in which the volume is located.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "srn",
+          "project_id",
+          "name",
+          "tags",
+          "size",
+          "base_snapshot_id",
+          "status",
+          "volume_type",
+          "created_at",
+          "updated_at",
+          "server_id",
+          "zone"
+        ]
+      },
+      "scaleway.instance.v2alpha1.Volume.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "available",
+          "snapshotting",
+          "attaching",
+          "detaching",
+          "creating",
+          "migrating",
+          "error"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "attaching": "Volume is being attached",
+            "available": "Volume is available",
+            "creating": "Volume is being created",
+            "detaching": "Volume is being detached",
+            "error": "Volume is in error state",
+            "migrating": "Volume is being migrated",
+            "snapshotting": "Volume is being snapshotted",
+            "unknown_status": "Status is unknown"
+          }
+        }
+      },
+      "scaleway.instance.v2alpha1.Volume.VolumeType": {
+        "default": "unknown_volume_type",
+        "enum": [
+          "unknown_volume_type",
+          "l_ssd",
+          "scratch"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "l_ssd": "Local SSD volume",
+            "scratch": "Scratch volume",
+            "unknown_volume_type": "Volume type is unknown"
+          }
+        }
+      },
+      "scaleway.instance.v2alpha1.VolumeType": {
+        "properties": {
+          "max_size": {
+            "description": "Maximum size of the volume in bytes.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "min_size": {
+            "description": "Minimum size of the volume in bytes.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume.VolumeType",
+            "description": "Name of the volume type."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "min_size",
+          "max_size"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "This API allows you to manage Instance local and scratch volumes.",
+    "title": "Instance Volume API",
+    "version": "v2alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/instance/v2alpha1/zones/{zone}/snapshots": {
+      "get": {
+        "description": "List all snapshots of an Organization.",
+        "operationId": "ListSnapshots",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token for pagination.",
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of snapshots to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Field to sort by.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListSnapshotsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter by Project ID.",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by specific snapshot IDs.",
+            "in": "query",
+            "name": "snapshot_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by name.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by base volume ID.",
+            "in": "query",
+            "name": "base_volume_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListSnapshotsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List snapshots",
+        "tags": [
+          "Snapshots"
+        ]
+      },
+      "post": {
+        "description": "Create a snapshot from a specified l_ssd volume.",
+        "operationId": "CreateSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "base_volume_id": {
+                    "description": "ID of the base volume.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Project ID of the snapshot.",
+                    "type": "string"
+                  },
+                  "public": {
+                    "description": "Whether the snapshot should be public.",
+                    "type": "boolean"
+                  },
+                  "tags": {
+                    "description": "Tags associated with the snapshot.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "base_volume_id",
+                  "public"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a snapshot from a specified volume",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/snapshots/import-from-object-storage": {
+      "post": {
+        "description": "Import a snapshot from a QCOW2 file stored in Object Storage.",
+        "operationId": "ImportSnapshotFromObjectStorage",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bucket": {
+                    "description": "Object Storage bucket name.",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Name of the snapshot.",
+                    "type": "string"
+                  },
+                  "object_key": {
+                    "description": "Object key.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Project ID of the snapshot.",
+                    "type": "string"
+                  },
+                  "size": {
+                    "description": "Size of the imported snapshot in bytes. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags associated with the snapshot.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "volume_type": {
+                    "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot.VolumeType",
+                    "description": "Volume type of the snapshot."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "bucket",
+                  "object_key",
+                  "size",
+                  "volume_type"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Import a snapshot from Object Storage",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/snapshots/{snapshot_id}": {
+      "delete": {
+        "description": "Delete a specified snapshot.",
+        "operationId": "DeleteSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the snapshot to delete.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      },
+      "get": {
+        "description": "Get details of a specified snapshot.",
+        "operationId": "GetSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the snapshot to retrieve.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      },
+      "patch": {
+        "description": "Update the properties of a snapshot.",
+        "operationId": "UpdateSnapshot",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the snapshot to update.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "New name for the snapshot.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "public": {
+                    "description": "Whether the snapshot should be public.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "New tags for the snapshot.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "public"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a snapshot",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/snapshots/{snapshot_id}/export-to-object-storage": {
+      "post": {
+        "description": "Export a snapshot to a specified Object Storage bucket in the same region.",
+        "operationId": "ExportSnapshotToObjectStorage",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the snapshot to export.",
+            "in": "path",
+            "name": "snapshot_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "bucket": {
+                    "description": "Object Storage bucket name.",
+                    "type": "string"
+                  },
+                  "object_key": {
+                    "description": "Object key.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "bucket",
+                  "object_key"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Snapshot"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Export a snapshot to Object Storage",
+        "tags": [
+          "Snapshots"
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/volume-types": {
+      "get": {
+        "description": "List all volume types and their technical details.",
+        "operationId": "ListVolumeTypes",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token for pagination.",
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of items to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListVolumeTypesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List volume types",
+        "tags": [
+          "Volume Types"
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/volumes": {
+      "get": {
+        "operationId": "ListVolumes",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Token for pagination.",
+            "in": "query",
+            "name": "page_token",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of items to return per page.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Field to order the results by.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListVolumesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Filter by Project ID.",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by specific volume IDs.",
+            "in": "query",
+            "name": "volume_ids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by volume name.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter by tags.",
+            "in": "query",
+            "name": "tags",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Filter by volume type.",
+            "in": "query",
+            "name": "volume_type",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume.VolumeType"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.ListVolumesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List volumes",
+        "tags": [
+          "Volumes"
+        ]
+      },
+      "post": {
+        "description": "Create a volume of a specified type.",
+        "operationId": "CreateVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "base_snapshot_id": {
+                    "description": "ID of the base snapshot used for this volume.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Volume name.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "Project ID to which the volume belongs.",
+                    "type": "string"
+                  },
+                  "size": {
+                    "description": "Volume size in bytes. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "Tags associated with the volume.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "volume_type": {
+                    "$ref": "#/components/schemas/scaleway.instance.v2alpha1.CreateVolumeRequest.VolumeType",
+                    "description": "Type of the volume."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name",
+                  "tags",
+                  "size",
+                  "base_snapshot_id",
+                  "volume_type"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a volume",
+        "tags": [
+          "Volumes"
+        ]
+      }
+    },
+    "/instance/v2alpha1/zones/{zone}/volumes/{volume_id}": {
+      "delete": {
+        "description": "Delete a specified volume.",
+        "operationId": "DeleteVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the volume to delete.",
+            "in": "path",
+            "name": "volume_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a volume",
+        "tags": [
+          "Volumes"
+        ]
+      },
+      "get": {
+        "description": "Get a specified volume.",
+        "operationId": "GetVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the volume to retrieve.",
+            "in": "path",
+            "name": "volume_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a volume",
+        "tags": [
+          "Volumes"
+        ]
+      },
+      "patch": {
+        "description": "Update the properties of a specified volume.",
+        "operationId": "UpdateVolume",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "fr-par-3",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3",
+                "it-mil-1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the volume to update.",
+            "in": "path",
+            "name": "volume_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "New name for the volume.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "size": {
+                    "description": "New size for the volume. (in bytes)",
+                    "format": "uint64",
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "tags": {
+                    "description": "New tags for the volume.",
+                    "type": [
+                      "array",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "tags",
+                  "size"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.instance.v2alpha1.Volume"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a volume",
+        "tags": [
+          "Volumes"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "All volume types available in a specified zone.\nEach of these types will contain all the capabilities and constraints of the volume (min size, max size, snapshot).\n",
+      "name": "Volume Types"
+    },
+    {
+      "description": "A volume is where you store your data inside your Instance. It\nappears as a block device on Linux that you can use to create\na filesystem and mount it.\n\nThe Instance API only supports `l_ssd` and `scratch` volume types.\nBlock storage volumes can also be attached to Instances, these volumes are\nmanaged by the SBS API (https://www.scaleway.com/en/developers/api/block/).\n\nMinimum and maximum volume sizes for each volume type can be queried\nfrom the zone `/volume-types` API endpoint.\n\nEach type of volume is also subject to a global quota for the sum of all the\nvolumes. This quota depends on the level of support and may be\nchanged on demand.\n\nWhen using multiple block devices, it's advised to mount them by\nusing their UUID instead of their device name. A device name is\nsubject to change depending on the volumes order. Block devices\nUUIDs can be found in `/dev/disk/by-id/`.\n",
+      "name": "Volumes"
+    },
+    {
+      "description": "Snapshots contain the data of a specified l_ssd volume at a particular point in time.\nThe data can include the Instance's operating system,\nconfiguration information and/or files stored on the volume.\n\nl_ssd volumes can be created from snapshots.\n",
+      "name": "Snapshots"
+    }
+  ]
+}

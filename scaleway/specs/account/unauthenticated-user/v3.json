@@ -1,0 +1,2051 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.account.v3.Account": {
+        "properties": {
+          "email": {
+            "description": "Email used for the account request.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Request creation id. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the account.",
+            "pattern": "^srn://account\\.[^/]+/accounts/[^/]+$",
+            "type": "string"
+          },
+          "token": {
+            "description": "Token used to validate the account without email validation.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "email",
+          "token",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.Account.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "personal",
+          "corporate",
+          "startup",
+          "consultant",
+          "association"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "association": "Association account",
+            "consultant": "Consultant account",
+            "corporate": "Professional account",
+            "personal": "Personal account",
+            "startup": "Startup account",
+            "unknown_type": "Unknown type"
+          }
+        }
+      },
+      "scaleway.account.v3.AuthenticationResponse": {
+        "properties": {
+          "raw_id": {
+            "description": "Unique identifier of the key used by the authenticator.",
+            "type": "string"
+          },
+          "response": {
+            "$ref": "#/components/schemas/scaleway.account.v3.AuthenticatorAssertionResponse",
+            "description": "Response provided by the authenticator to the authentication challenge."
+          }
+        },
+        "required": [
+          "response"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "raw_id",
+          "response"
+        ]
+      },
+      "scaleway.account.v3.AuthenticatorAssertionResponse": {
+        "properties": {
+          "authenticator_data": {
+            "description": "Data about the authenticator that performed the authentication.",
+            "type": "string"
+          },
+          "client_data_json": {
+            "description": "JSON representation of the client data.",
+            "type": "string"
+          },
+          "signature": {
+            "description": "Signature by the authenticator key of the authentication ceremony data.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "client_data_json",
+          "authenticator_data",
+          "signature"
+        ]
+      },
+      "scaleway.account.v3.CreateAccountRequest.EmailValidationMethod": {
+        "default": "unknown_email_validation_method",
+        "enum": [
+          "unknown_email_validation_method",
+          "magic_link",
+          "authentication_code"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.CreateAccountRequest.OIDC": {
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "identity_provider": {
+            "$ref": "#/components/schemas/scaleway.account.v3.OIDCIdentityProvider"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "identity_provider",
+          "access_token"
+        ]
+      },
+      "scaleway.account.v3.CreateAccountRequest.OrganizationOrigin": {
+        "default": "unknown_organization_origin",
+        "enum": [
+          "unknown_organization_origin",
+          "direct",
+          "dedibox",
+          "web_cloud",
+          "account",
+          "book_my_name"
+        ],
+        "type": "string"
+      },
+      "scaleway.account.v3.CreateLoginSessionRequest.AuthenticationCode": {
+        "properties": {
+          "code": {
+            "description": "6 digits code sent by email.",
+            "type": "string"
+          },
+          "email": {
+            "description": "Email of the user.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "email",
+          "code"
+        ]
+      },
+      "scaleway.account.v3.CreateLoginSessionRequest.OIDC": {
+        "properties": {
+          "account_redirect_uri": {
+            "description": "URI to which the identity provider will redirect after the authentication phase.",
+            "type": "string"
+          },
+          "code": {
+            "description": "Code received from the identity provider.",
+            "type": "string"
+          },
+          "identity_provider": {
+            "$ref": "#/components/schemas/scaleway.account.v3.OIDCIdentityProvider",
+            "description": "Identity provider to connect with."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "code",
+          "identity_provider",
+          "account_redirect_uri"
+        ]
+      },
+      "scaleway.account.v3.CreateLoginSessionRequest.Password": {
+        "properties": {
+          "captcha": {
+            "description": "Captcha response.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "description": "Email of the user.",
+            "type": "string"
+          },
+          "password": {
+            "description": "Password of the user.",
+            "type": "string"
+          },
+          "redirect_url": {
+            "description": "Origin of the login request.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "email",
+          "password",
+          "redirect_url",
+          "captcha"
+        ]
+      },
+      "scaleway.account.v3.CreateLoginSessionRequest.Passwordless": {
+        "properties": {
+          "email": {
+            "description": "Email of the user.",
+            "type": "string"
+          },
+          "token": {
+            "description": "Token of the magic link.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "email",
+          "token"
+        ]
+      },
+      "scaleway.account.v3.FinishWebAuthnAuthenticationRequest": {
+        "properties": {
+          "authentication_response": {
+            "$ref": "#/components/schemas/scaleway.account.v3.AuthenticationResponse",
+            "description": "WebAuthn response to the authentication ceremony."
+          },
+          "ceremony_id": {
+            "description": "ID of the authentication ceremony to finish.",
+            "type": "string"
+          },
+          "origin": {
+            "description": "The domain on which the authentication is occurring.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "authentication_response"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "ceremony_id",
+          "authentication_response",
+          "origin"
+        ]
+      },
+      "scaleway.account.v3.InitiateAuthenticationCodeLoginResponse": {
+        "type": "object"
+      },
+      "scaleway.account.v3.InitiateOIDCLoginResponse": {
+        "properties": {
+          "security_token": {
+            "description": "Security token to check when receiving a code from the identity provider.",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL to redirect the user to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "security_token"
+        ]
+      },
+      "scaleway.account.v3.InitiateOIDCSignupResponse": {
+        "properties": {
+          "security_token": {
+            "description": "Security token to check when receiving a code from the identity provider.",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL to redirect the user to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "url",
+          "security_token"
+        ]
+      },
+      "scaleway.account.v3.JWT": {
+        "properties": {
+          "audience_id": {
+            "description": "IAM user ID of the JWT audience.",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Creation date of the JWT. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "expires_at": {
+            "description": "Expiration date of the JWT. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ip": {
+            "description": "Source IP address for the JWT creation. (IP address)",
+            "example": "1.2.3.4",
+            "type": "string"
+          },
+          "issuer_id": {
+            "description": "IAM user ID of the JWT issuer.",
+            "type": "string"
+          },
+          "jti": {
+            "description": "JTI of the JWT.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Renewal date of the JWT. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "user_agent": {
+            "description": "User agent for the JWT creation.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "jti",
+          "issuer_id",
+          "audience_id",
+          "created_at",
+          "updated_at",
+          "expires_at",
+          "ip",
+          "user_agent"
+        ]
+      },
+      "scaleway.account.v3.LogInOrganizationsResponse": {
+        "properties": {
+          "organizations_login_information": {
+            "description": "List of organizations and their associated login information.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.OrganizationLogin"
+            },
+            "type": "array"
+          },
+          "webauthn": {
+            "description": "Precisely one of webauthn can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.account.v3.LogInOrganizationsResponse.WebAuthnMetadata"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "method_metadata"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "organizations_login_information",
+          "webauthn"
+        ]
+      },
+      "scaleway.account.v3.LogInOrganizationsResponse.WebAuthnMetadata": {
+        "properties": {
+          "uv_verified_set": {
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "uv_verified_set"
+        ]
+      },
+      "scaleway.account.v3.LogInResponse": {
+        "properties": {
+          "jwt": {
+            "$ref": "#/components/schemas/scaleway.account.v3.JWT",
+            "description": "Data of the JWT created by the login request."
+          },
+          "renew_token": {
+            "description": "Encoded JWT renew token.",
+            "type": "string"
+          },
+          "token": {
+            "description": "Encoded JWT token.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "jwt",
+          "token",
+          "renew_token"
+        ]
+      },
+      "scaleway.account.v3.LoginSession": {
+        "properties": {
+          "id": {
+            "description": "ID of the login session.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id"
+        ]
+      },
+      "scaleway.account.v3.OIDCIdentityProvider": {
+        "default": "unknown_identity_provider",
+        "enum": [
+          "unknown_identity_provider",
+          "google",
+          "microsoft",
+          "github"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "github": "Sign in with GitHub",
+            "google": "Sign in with Google",
+            "microsoft": "Sign in with Microsoft",
+            "unknown_identity_provider": "Unknown identity provider"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.CorporateIndustry": {
+        "default": "unknown_corporate_industry",
+        "enum": [
+          "unknown_corporate_industry",
+          "consulting_services",
+          "cybersecurity_software",
+          "ecommerce_retail",
+          "education",
+          "energy",
+          "financial_services_insurance",
+          "gaming_entertainment",
+          "hospitality_leisure",
+          "lifescience_healthcare_pharmaceuticals",
+          "manufacturing",
+          "media_press_tv",
+          "public_sector",
+          "telecommunications",
+          "technology",
+          "other"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "consulting_services": "Consulting & Services",
+            "cybersecurity_software": "Cybersecurity & software",
+            "ecommerce_retail": "E-commerce & retail",
+            "education": "Education",
+            "energy": "Energy",
+            "financial_services_insurance": "Financial Services & Insurance",
+            "gaming_entertainment": "Gaming & Entertainment",
+            "hospitality_leisure": "Hospitality & Leisure",
+            "lifescience_healthcare_pharmaceuticals": "Lifescience, Healthcare & Pharmaceuticals",
+            "manufacturing": "Manufacturing",
+            "media_press_tv": "Media - Press & TV",
+            "other": "Other",
+            "public_sector": "Public Sector",
+            "technology": "Technology",
+            "telecommunications": "Telecommunications",
+            "unknown_corporate_industry": "Unknown corporate industry"
+          }
+        }
+      },
+      "scaleway.account.v3.Organization.Type": {
+        "default": "unknown_type",
+        "enum": [
+          "unknown_type",
+          "individual",
+          "professional",
+          "internal"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "individual": "Individual",
+            "internal": "Internal",
+            "professional": "Professional",
+            "unknown_type": "Unknown type"
+          }
+        }
+      },
+      "scaleway.account.v3.OrganizationLogin": {
+        "properties": {
+          "jwt": {
+            "$ref": "#/components/schemas/scaleway.account.v3.JWT",
+            "description": "Data of the JWT created by the login request."
+          },
+          "organization_id": {
+            "description": "ID of the organization. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "organization_name": {
+            "description": "Name of the organization.",
+            "type": "string"
+          },
+          "renew_token": {
+            "description": "Encoded JWT renew token.",
+            "type": "string"
+          },
+          "token": {
+            "description": "Encoded JWT token.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "organization_id",
+          "organization_name",
+          "jwt",
+          "token",
+          "renew_token"
+        ]
+      },
+      "scaleway.account.v3.OrganizationSummary": {
+        "properties": {
+          "corporate_industry": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.CorporateIndustry",
+            "description": "Organization Corporate Industry."
+          },
+          "id": {
+            "description": "ID of the Organization. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_startup": {
+            "deprecated": true,
+            "description": "Deprecated. Defines whether the organization is a startup.",
+            "type": "boolean"
+          },
+          "locked": {
+            "description": "Defines whether we have locking warnings.",
+            "type": "boolean"
+          },
+          "mfa_enforced": {
+            "description": "Defines whether MFA is required for the Organization.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the Organization.",
+            "type": "string"
+          },
+          "organization_type": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.Type",
+            "description": "Organization Type."
+          },
+          "owner": {
+            "description": "Defines whether the user_id created the Organization.",
+            "type": "boolean"
+          },
+          "picture_link": {
+            "description": "Organization's picture URL.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "srn": {
+            "description": "The SRN of the organization.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "owner",
+          "locked",
+          "mfa_enforced",
+          "picture_link",
+          "organization_type",
+          "corporate_industry",
+          "is_startup",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.PersonalOrganization": {
+        "properties": {
+          "newsletter_subscription": {
+            "description": "Defines whether the user wants to be subscribed to the Scaleway mailing list.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "newsletter_subscription"
+        ]
+      },
+      "scaleway.account.v3.ProfessionalOrganization": {
+        "properties": {
+          "corporate_industry": {
+            "$ref": "#/components/schemas/scaleway.account.v3.Organization.CorporateIndustry",
+            "description": "Main industry the organization is associated with."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "corporate_industry"
+        ]
+      },
+      "scaleway.account.v3.PublicKeyCredentialDescriptor": {
+        "properties": {
+          "id": {
+            "description": "Unique identifier of the key.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id"
+        ]
+      },
+      "scaleway.account.v3.PublicKeyCredentialRequestOptions": {
+        "properties": {
+          "allow_credentials": {
+            "description": "List of credentials, if any, which can be used to perform the ceremony.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.PublicKeyCredentialDescriptor"
+            },
+            "type": "array"
+          },
+          "challenge": {
+            "description": "Random bytes constituting the challenge to solve for the credentials assertion.",
+            "type": "string"
+          },
+          "timeout": {
+            "description": "Maximum duration of the authentication ceremony (milliseconds).",
+            "format": "uint32",
+            "type": "integer"
+          },
+          "user_verification": {
+            "$ref": "#/components/schemas/scaleway.account.v3.UserVerificationRequirement",
+            "description": "User verification requirement for this authentication ceremony."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "challenge",
+          "timeout",
+          "allow_credentials",
+          "user_verification"
+        ]
+      },
+      "scaleway.account.v3.ResendAuthenticationCodeRequest.Operation": {
+        "default": "unknown_operation",
+        "enum": [
+          "unknown_operation",
+          "sign_up",
+          "sign_in"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "sign_in": "Sign in operation",
+            "sign_up": "Sign up operation",
+            "unknown_operation": "Unknown operation"
+          }
+        }
+      },
+      "scaleway.account.v3.StartWebAuthnAuthenticationResponse": {
+        "properties": {
+          "id": {
+            "description": "ID of the ceremony which will be needed for completion.",
+            "type": "string"
+          },
+          "public_key_credential_request": {
+            "$ref": "#/components/schemas/scaleway.account.v3.PublicKeyCredentialRequestOptions",
+            "description": "WebAuthn challenge to solve to finish the ceremony."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "public_key_credential_request"
+        ]
+      },
+      "scaleway.account.v3.User": {
+        "properties": {
+          "created_at": {
+            "description": "Date the user was created. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "description": "Email of the user.",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "First name of the user.",
+            "type": "string"
+          },
+          "has_password": {
+            "description": "Defines whether the user has a password set.",
+            "type": "boolean"
+          },
+          "id": {
+            "description": "ID of the user. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_professional_email": {
+            "description": "Defines whether the user has a professional email or not.",
+            "type": "boolean"
+          },
+          "last_name": {
+            "description": "Last name of the user.",
+            "type": "string"
+          },
+          "locale": {
+            "$ref": "#/components/schemas/scaleway.std.LanguageCode",
+            "description": "Locale of the user."
+          },
+          "mfa": {
+            "description": "Defines whether multi-factor authentication is enabled for the user.",
+            "type": "boolean"
+          },
+          "mfa_methods": {
+            "$ref": "#/components/schemas/scaleway.account.v3.UserMFAMethods",
+            "description": "Defines for each multi-factor authentication method whether the user has it enabled or not."
+          },
+          "phone_number": {
+            "description": "Phone number of the user.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the usr.",
+            "pattern": "^srn://account\\.[^/]+/users/[^/]+$",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Date the user was updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "first_name",
+          "last_name",
+          "email",
+          "phone_number",
+          "created_at",
+          "updated_at",
+          "mfa",
+          "mfa_methods",
+          "locale",
+          "has_password",
+          "is_professional_email",
+          "srn"
+        ]
+      },
+      "scaleway.account.v3.UserMFAMethods": {
+        "properties": {
+          "totp": {
+            "description": "True if the user has setup a TOTP.",
+            "type": "boolean"
+          },
+          "web_authn": {
+            "description": "True if the user has at least one WebAuthn authenticator.",
+            "type": "boolean"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "totp",
+          "web_authn"
+        ]
+      },
+      "scaleway.account.v3.UserVerificationRequirement": {
+        "default": "user_verification_requirement_unknown",
+        "enum": [
+          "user_verification_requirement_unknown",
+          "user_verification_requirement_required",
+          "user_verification_requirement_preferred",
+          "user_verification_requirement_discouraged"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "user_verification_requirement_discouraged": "User verification is discouraged (e.g., when already verified)",
+            "user_verification_requirement_preferred": "User verification is preferred but not required",
+            "user_verification_requirement_required": "User verification is required",
+            "user_verification_requirement_unknown": "Unknown or unspecified requirement"
+          }
+        }
+      },
+      "scaleway.account.v3.ValidateAccountResponse": {
+        "properties": {
+          "login_informations": {
+            "description": "List of organizations with their login information (JWT tokens) for auto-login after account validation.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.account.v3.OrganizationLogin"
+            },
+            "type": "array"
+          },
+          "organization_summary": {
+            "$ref": "#/components/schemas/scaleway.account.v3.OrganizationSummary",
+            "description": "Summary of the organization created for the user."
+          },
+          "user": {
+            "$ref": "#/components/schemas/scaleway.account.v3.User",
+            "description": "User created."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "user",
+          "organization_summary",
+          "login_informations"
+        ]
+      },
+      "scaleway.account.v3.ValidateAuthenticationCodeSignUpResponse": {
+        "properties": {
+          "first_name": {
+            "description": "First name of the user.",
+            "type": "string"
+          },
+          "last_name": {
+            "description": "Last name of the user.",
+            "type": "string"
+          },
+          "secret": {
+            "description": "Secret authenticating the user.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "secret",
+          "first_name",
+          "last_name"
+        ]
+      },
+      "scaleway.account.v3.ValidateOIDCSignupResponse": {
+        "properties": {
+          "access_token": {
+            "description": "Access token to get user's protected resources.",
+            "type": "string"
+          },
+          "email": {
+            "description": "Email to sign-up.",
+            "type": "string"
+          },
+          "first_name": {
+            "description": "User first name as reported by the OIDC provider.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_name": {
+            "description": "User last name as reported by the OIDC provider.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "email",
+          "access_token",
+          "first_name",
+          "last_name"
+        ]
+      },
+      "scaleway.std.LanguageCode": {
+        "default": "unknown_language_code",
+        "enum": [
+          "unknown_language_code",
+          "en_US",
+          "fr_FR",
+          "de_DE"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "The User API allows you to manage a user without authentication.",
+    "title": "Unauthenticated User API",
+    "version": "v3"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/account/v3/accounts": {
+      "post": {
+        "operationId": "CreateAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "captcha": {
+                    "description": "Captcha.\nCaptcha validation code. This is required as an anti-fraud measure.",
+                    "type": "string"
+                  },
+                  "email": {
+                    "description": "Email of the user.\nPrecisely one of email, oidc can be set.",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "method"
+                  },
+                  "email_validation_method": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.CreateAccountRequest.EmailValidationMethod",
+                    "description": "In case of account creation by email, we can choose to receive a magic_link or an authentication_code by email.\nBy default a magic_link will be sent."
+                  },
+                  "first_name": {
+                    "description": "First name of the user.",
+                    "type": "string"
+                  },
+                  "last_name": {
+                    "description": "Last name of the user.",
+                    "type": "string"
+                  },
+                  "oidc": {
+                    "description": "OpenID Connect authentication information that allows a user to authenticate through an external identity provider.\nIf this field is used, the `email` field must not be set.\nPrecisely one of email, oidc can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.CreateAccountRequest.OIDC"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "method"
+                  },
+                  "origin": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.CreateAccountRequest.OrganizationOrigin",
+                    "description": "Origin of the organization creation request."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "oidc",
+                  "captcha",
+                  "email_validation_method",
+                  "origin",
+                  "first_name",
+                  "last_name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.Account"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new user request",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/accounts/{email}/notify": {
+      "post": {
+        "operationId": "NotifyAccount",
+        "parameters": [
+          {
+            "description": "Email associated to the user account.",
+            "in": "path",
+            "name": "email",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Send the validation email for the user request",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/finish-webauthn-authentication": {
+      "post": {
+        "operationId": "FinishWebAuthnAuthentication",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "authentication_response": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.AuthenticationResponse",
+                    "description": "WebAuthn response to the authentication ceremony."
+                  },
+                  "ceremony_id": {
+                    "description": "ID of the authentication ceremony to finish.",
+                    "type": "string"
+                  },
+                  "origin": {
+                    "description": "The domain on which the authentication is occurring.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "authentication_response"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "ceremony_id",
+                  "authentication_response",
+                  "origin"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.LogInOrganizationsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Finish a WebAuthn authentication ceremony and log in. Supports passkey authentication without email.",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/initiate-authentication-code-login": {
+      "post": {
+        "operationId": "InitiateAuthenticationCodeLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "Email of the user to login.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.InitiateAuthenticationCodeLoginResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Initiate an authentication code login attempt and send an email with the code to the user",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/initiate-oidc-login": {
+      "post": {
+        "operationId": "InitiateOIDCLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_redirect_uri": {
+                    "description": "URI to which the identity provider will redirect after the authentication phase.",
+                    "type": "string"
+                  },
+                  "identity_provider": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.OIDCIdentityProvider",
+                    "description": "Identity provider to connect with."
+                  },
+                  "redirect_url": {
+                    "description": "URL to redirect to after login.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "identity_provider",
+                  "redirect_url",
+                  "account_redirect_uri"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.InitiateOIDCLoginResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Initiate a OpenID connect login",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/initiate-oidc-signup": {
+      "post": {
+        "operationId": "InitiateOIDCSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_redirect_uri": {
+                    "description": "URI to which the identity provider will redirect after the authentication phase.",
+                    "type": "string"
+                  },
+                  "identity_provider": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.OIDCIdentityProvider",
+                    "description": "Identity provider to connect with."
+                  },
+                  "redirect_url": {
+                    "description": "URL to redirect the user to after login.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "identity_provider",
+                  "redirect_url",
+                  "account_redirect_uri"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.InitiateOIDCSignupResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Initiate an OpenID sign-up",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/initiate-passwordless-login": {
+      "post": {
+        "operationId": "InitiatePasswordlessLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "Email of the user.",
+                    "type": "string"
+                  },
+                  "redirect_url": {
+                    "description": "Origin of the login request.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "redirect_url"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Send a magic link for passwordless login",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/login": {
+      "post": {
+        "operationId": "LogIn",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "login_session_id": {
+                    "description": "ID of the login session.",
+                    "type": "string"
+                  },
+                  "organization_id": {
+                    "description": "Optional organization_id to specify the organization we want to log in.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "otp": {
+                    "description": "OTP of the user.\nPrecisely one of otp, webauthn can be set.",
+                    "pattern": "^[A-Z0-9]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "mfa"
+                  },
+                  "webauthn": {
+                    "description": "WebAuthn response to the authentication ceremony.\nPrecisely one of otp, webauthn can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.FinishWebAuthnAuthenticationRequest"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "mfa"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "login_session_id",
+                  "otp",
+                  "organization_id",
+                  "webauthn"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.LogInResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Log in with a session",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/login-organizations": {
+      "post": {
+        "operationId": "LogInOrganizations",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "login_session_id": {
+                    "description": "ID of the login session.",
+                    "type": "string"
+                  },
+                  "otp": {
+                    "description": "OTP of the user.\nPrecisely one of otp, webauthn can be set.",
+                    "pattern": "^[A-Z0-9]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "x-one-of": "mfa"
+                  },
+                  "webauthn": {
+                    "description": "WebAuthn response to the authentication ceremony.\nPrecisely one of otp, webauthn can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.FinishWebAuthnAuthenticationRequest"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "mfa"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "login_session_id",
+                  "otp",
+                  "webauthn"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.LogInOrganizationsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Log in to retrieve all organizations",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/login-session": {
+      "post": {
+        "operationId": "CreateLoginSession",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "oneOf": [
+                  {
+                    "required": [
+                      "password"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "passwordless"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "oidc"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "authentication_code"
+                    ]
+                  }
+                ],
+                "properties": {
+                  "authentication_code": {
+                    "description": "One of password, passwordless, oidc, authentication_code is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.CreateLoginSessionRequest.AuthenticationCode"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "method"
+                  },
+                  "oidc": {
+                    "description": "Log in with OpenID Connect.\nOne of password, passwordless, oidc, authentication_code is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.CreateLoginSessionRequest.OIDC"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "method"
+                  },
+                  "password": {
+                    "description": "Log in with password.\nOne of password, passwordless, oidc, authentication_code is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.CreateLoginSessionRequest.Password"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "method"
+                  },
+                  "passwordless": {
+                    "description": "Log in with passwordless.\nOne of password, passwordless, oidc, authentication_code is required.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.CreateLoginSessionRequest.Passwordless"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "method"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password",
+                  "passwordless",
+                  "oidc",
+                  "authentication_code"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.LoginSession"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a login session",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/resend-authentication-code": {
+      "post": {
+        "operationId": "ResendAuthenticationCode",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "Email of the user.",
+                    "type": "string"
+                  },
+                  "operation": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.ResendAuthenticationCodeRequest.Operation",
+                    "description": "Sign up or sign in operation."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "operation"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Resend an authentication code for sign in or sign up operation",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/reset-password": {
+      "post": {
+        "operationId": "ResetPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "description": "New password.",
+                    "type": "string"
+                  },
+                  "token": {
+                    "description": "Token received to reset the password.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "token",
+                  "password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Reset password",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/send-reset-password-email": {
+      "post": {
+        "operationId": "SendResetPasswordEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "captcha": {
+                    "description": "Captcha response.",
+                    "type": "string"
+                  },
+                  "email": {
+                    "description": "Email associated to the user account.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "captcha"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Send reset password link as an email",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/start-webauthn-authentication": {
+      "post": {
+        "operationId": "StartWebAuthnAuthentication",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "login_session_id": {
+                    "description": "ID of the login session.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "origin": {
+                    "description": "The domain on which the authentication is occurring.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "login_session_id",
+                  "origin"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.StartWebAuthnAuthenticationResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Start a WebAuthn authentication ceremony to use MFA for the LogIn API request.",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/users/{account_root_user_id}/reject-email-update": {
+      "post": {
+        "operationId": "RejectEmailUpdate",
+        "parameters": [
+          {
+            "description": "ID of the user.",
+            "in": "path",
+            "name": "account_root_user_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "token": {
+                    "description": "Token received to reject the email update.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "token"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Reject email update",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/users/{account_root_user_id}/validate-email-update": {
+      "post": {
+        "operationId": "ValidateEmailUpdate",
+        "parameters": [
+          {
+            "description": "ID of the user.",
+            "in": "path",
+            "name": "account_root_user_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "token": {
+                    "description": "Token received to validate the email update.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "token"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Validate email update",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/validate-account": {
+      "post": {
+        "operationId": "ValidateAccount",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_type": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.Account.Type",
+                    "description": "Type of the account."
+                  },
+                  "country_code": {
+                    "description": "Country code of the organization (ISO 3166-2).",
+                    "pattern": "[A-Z]{2}",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "email": {
+                    "description": "Email used for the account request.",
+                    "type": "string"
+                  },
+                  "organization_name": {
+                    "description": "Name of the organization.",
+                    "type": "string"
+                  },
+                  "personal_organization": {
+                    "description": "Details of the personal organization.\nPrecisely one of professional_organization, personal_organization can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.PersonalOrganization"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "organization_type"
+                  },
+                  "professional_organization": {
+                    "description": "Details of the professional organization.\nPrecisely one of professional_organization, personal_organization can be set.",
+                    "oneOf": [
+                      {
+                        "$ref": "#/components/schemas/scaleway.account.v3.ProfessionalOrganization"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ],
+                    "x-one-of": "organization_type"
+                  },
+                  "token": {
+                    "description": "Token received to validate the account.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "token",
+                  "professional_organization",
+                  "personal_organization",
+                  "account_type",
+                  "organization_name",
+                  "country_code"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ValidateAccountResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Validate the user request",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/validate-authentication-code-sign-up": {
+      "post": {
+        "operationId": "ValidateAuthenticationCodeSignUp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "code": {
+                    "description": "Authentication code sent by email.",
+                    "type": "string"
+                  },
+                  "email": {
+                    "description": "Email of the user.",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email",
+                  "code"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ValidateAuthenticationCodeSignUpResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Validate an authentication code during a sign up workflow",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    },
+    "/account/v3/validate-oidc-signup": {
+      "post": {
+        "operationId": "ValidateOIDCSignup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "account_redirect_uri": {
+                    "description": "URI to which the identity provider will redirect after the authentication phase.",
+                    "type": "string"
+                  },
+                  "code": {
+                    "description": "Authorization code returned initially by the identity provider.",
+                    "type": "string"
+                  },
+                  "identity_provider": {
+                    "$ref": "#/components/schemas/scaleway.account.v3.OIDCIdentityProvider",
+                    "description": "Identity provider to connect with."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "identity_provider",
+                  "code",
+                  "account_redirect_uri"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.ValidateOIDCSignupResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Validate an OpenID connect during sign-up",
+        "tags": [
+          "Unauthenticated User"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Methods to manage a user without authentication",
+      "name": "Unauthenticated User"
+    }
+  ]
+}

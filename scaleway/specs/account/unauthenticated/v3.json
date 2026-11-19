@@ -1,0 +1,114 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.account.v3.PasswordStrength": {
+        "properties": {
+          "score": {
+            "$ref": "#/components/schemas/scaleway.account.v3.PasswordStrength.Score"
+          },
+          "time_to_crack": {
+            "description": "(in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "score",
+          "time_to_crack"
+        ]
+      },
+      "scaleway.account.v3.PasswordStrength.Score": {
+        "default": "unknown_score",
+        "enum": [
+          "unknown_score",
+          "very_weak",
+          "weak",
+          "medium",
+          "strong",
+          "very_strong"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "medium": "Medium",
+            "strong": "Strong",
+            "unknown_score": "Unknown score",
+            "very_strong": "Very strong",
+            "very_weak": "Very weak",
+            "weak": "Weak"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "Unauthenticated API",
+    "version": "v3"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/account/v3/compute-password-strength": {
+      "post": {
+        "operationId": "ComputePasswordStrength",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "password": {
+                    "type": "string"
+                  },
+                  "user_inputs": {
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "password",
+                  "user_inputs"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.account.v3.PasswordStrength"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ]
+}

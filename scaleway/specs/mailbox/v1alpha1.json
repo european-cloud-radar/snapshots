@@ -1,0 +1,2133 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.mailbox.v1alpha1.Alias": {
+        "properties": {
+          "created_at": {
+            "description": "Date and time of alias creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Description of the alias.",
+            "type": "string"
+          },
+          "email": {
+            "description": "Email address of the alias as local_part@domain.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the alias. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "mailbox_id": {
+            "description": "ID of the mailbox to which the alias belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias.Status",
+            "description": "Current status of the alias."
+          },
+          "updated_at": {
+            "description": "Date and time when the alias was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "email",
+          "mailbox_id",
+          "description",
+          "status",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.Alias.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "provisioning",
+          "deleting",
+          "ready"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "deleting": "The alias is being deleted.",
+            "provisioning": "The alias is being provisioned.",
+            "ready": "The alias is ready to use.",
+            "unknown_status": "If unspecified, the status is unknown by default."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.BatchCreateMailboxesRequest.MailboxParameters": {
+        "properties": {
+          "local_part": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "local_part",
+          "password"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.BatchCreateMailboxesResponse": {
+        "properties": {
+          "mailboxes": {
+            "description": "Mailboxes created.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "mailboxes"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.Domain": {
+        "properties": {
+          "created_at": {
+            "description": "Date and time of domain creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique identifier of the domain. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "imap_url": {
+            "description": "URL of the domain's IMAP service.",
+            "type": "string"
+          },
+          "mailbox_total_count": {
+            "description": "Number of mailboxes of the domain.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "name": {
+            "description": "Fully qualified domain name.",
+            "type": "string"
+          },
+          "organization_id": {
+            "description": "ID of the Organization to which the domain belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "pop3_url": {
+            "description": "URL of the domain's POP3 service.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the Project to which the domain belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "smtp_url": {
+            "description": "URL of the domain's SMTP service.",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Domain.Status",
+            "description": "Status of the domain."
+          },
+          "updated_at": {
+            "description": "Date and time of the domain's last update. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "webmail_url": {
+            "description": "URL of the domain's webmail.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "project_id",
+          "organization_id",
+          "name",
+          "status",
+          "mailbox_total_count",
+          "created_at",
+          "updated_at",
+          "webmail_url",
+          "imap_url",
+          "pop3_url",
+          "smtp_url"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.Domain.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "waiting_validation",
+          "validating",
+          "validation_failed",
+          "provisioning",
+          "ready",
+          "deleting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "The domain was just registered, but the validation records are not yet available.",
+            "deleting": "The domain is in the process of being deleted.",
+            "provisioning": "The domain is validated and in the process of being provisioned.",
+            "ready": "The domain is ready to be used and accept mailbox creations.",
+            "unknown_status": "If unspecified, the status is unknown by default.",
+            "validating": "The domain is in the process of validating.",
+            "waiting_validation": "The domain is registered but not yet validated."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.DomainRecord": {
+        "properties": {
+          "created_at": {
+            "description": "Date and time of record creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dns_name": {
+            "description": "DNS name of the record.",
+            "type": "string"
+          },
+          "dns_type": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord.DNSType",
+            "description": "DNS type of the record."
+          },
+          "dns_value": {
+            "description": "DNS value of the record.",
+            "type": "string"
+          },
+          "domain_id": {
+            "description": "ID of the domain to which the record belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "error": {
+            "description": "Error associated in case the record is not valid.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique identifier of the DNS record. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord.Level",
+            "description": "Level of requirement of the record."
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord.Status",
+            "description": "Status of the record."
+          },
+          "updated_at": {
+            "description": "Date and time of record last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "domain_id",
+          "status",
+          "level",
+          "dns_type",
+          "dns_name",
+          "dns_value",
+          "error",
+          "created_at",
+          "updated_at"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.DomainRecord.DNSType": {
+        "default": "unknown_dns_type",
+        "enum": [
+          "unknown_dns_type",
+          "cname_dns_type",
+          "mx_dns_type",
+          "srv_dns_type",
+          "txt_dns_type"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "cname_dns_type": "CNAME DNS record type.",
+            "mx_dns_type": "MX DNS record type.",
+            "srv_dns_type": "SRV DNS record type.",
+            "txt_dns_type": "TXT DNS record type.",
+            "unknown_dns_type": "If unspecified, the record's DNS type is unknown by default."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.DomainRecord.Level": {
+        "default": "unknown_level",
+        "enum": [
+          "unknown_level",
+          "required",
+          "recommended",
+          "optional"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "optional": "A record is optional.",
+            "recommended": "A record is recommended.",
+            "required": "A record is required to validate the domain.",
+            "unknown_level": "If unspecified, the record level is unknown by default."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.DomainRecord.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "validating",
+          "valid",
+          "invalid",
+          "not_found"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "invalid": "The record is found in the domain's DNS zone, but it is not valid.",
+            "not_found": "The record cannot be found in the domain's DNS zone.",
+            "unknown_status": "If unspecified, the status is unknown by default.",
+            "valid": "The record is found in the domain's DNS zone and is valid.",
+            "validating": "The record is in the process of being validated."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.Forwarding": {
+        "properties": {
+          "created_at": {
+            "description": "Date and time of forwarding rule creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "email": {
+            "description": "Destination email address to which incoming emails are forwarded.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the forwarding rule. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "mailbox_id": {
+            "description": "ID of the mailbox to which the forwarding rule belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding.Status",
+            "description": "Status of the forwarding rule."
+          },
+          "updated_at": {
+            "description": "Date and time when the forwarding rule was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "created_at",
+          "updated_at",
+          "mailbox_id",
+          "email",
+          "status"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.Forwarding.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "provisioning",
+          "ready",
+          "updating",
+          "deleting"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "deleting": "The forwarding rule is being deleted.",
+            "provisioning": "The forwarding rule is being provisioned.",
+            "ready": "The forwarding rule is ready to use.",
+            "unknown_status": "If unspecified, the status is unknown by default.",
+            "updating": "The forwarding rule is being updated."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.GetDomainRecordsResponse": {
+        "properties": {
+          "autoconfig": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record designed to automatically configure an email client with the appropriate mail server settings using a standardized XML file format."
+          },
+          "autodiscover": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record designed to automate the discovery of server settings to configure email clients like Outlook."
+          },
+          "caldav": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that allows clients to interact with calendar data stored on a server."
+          },
+          "carddav": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that allows clients to interact with contact data stored on a server."
+          },
+          "dkim": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that allows the DKIM email authentication method to be employed to verify the authenticity of an email message."
+          },
+          "dmarc": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that provides a mechanism for email receivers to determine if incoming messages are legitimate and were sent from authorized sources."
+          },
+          "domain_validation": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that provides a unique token to validate a domain ownership."
+          },
+          "imap": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that allows accessing the mailbox with the IMAP protocol."
+          },
+          "mx": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that directs emails to a mail server."
+          },
+          "pop3": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that allows accessing the mailbox with the POP3 protocol."
+          },
+          "spf": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that lists all the servers authorized to send emails from a particular domain."
+          },
+          "submission": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.DomainRecord",
+            "description": "Record that allows the use of the SMTP submission mechanism."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "autoconfig",
+          "autodiscover",
+          "caldav",
+          "carddav",
+          "dkim",
+          "dmarc",
+          "domain_validation",
+          "imap",
+          "mx",
+          "pop3",
+          "spf",
+          "submission"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.ListAliasesRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc",
+          "name_desc",
+          "name_asc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order).",
+            "created_at_desc": "Order by creation date (descending chronological order).",
+            "name_asc": "Order by name (ascending alphabetical order).",
+            "name_desc": "Order by name (descending alphabetical order).",
+            "updated_at_asc": "Order by last update date (ascending chronological order).",
+            "updated_at_desc": "Order by last update date (descending chronological order)."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.ListAliasesResponse": {
+        "properties": {
+          "aliases": {
+            "description": "Single page of aliases matching the requested criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of aliases that match the request (without pagination).",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "aliases"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.ListDomainsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc",
+          "name_desc",
+          "name_asc",
+          "mailbox_total_count_desc",
+          "mailbox_total_count_asc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order).",
+            "created_at_desc": "Order by creation date (descending chronological order).",
+            "mailbox_total_count_asc": "Order by name (ascending numerical order).",
+            "mailbox_total_count_desc": "Order by mailbox total count (descending numerical order).",
+            "name_asc": "Order by name (ascending alphabetical order).",
+            "name_desc": "Order by name (descending alphabetical order).",
+            "updated_at_asc": "Order by last update date (ascending chronological order).",
+            "updated_at_desc": "Order by last update date (descending chronological order)."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.ListDomainsResponse": {
+        "properties": {
+          "domains": {
+            "description": "Single page of domains matching the requested criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Domain"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of domains that match the request (without pagination).",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "domains"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.ListForwardingsRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc",
+          "email_desc",
+          "email_asc"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "created_at_asc": "Order by creation date (ascending chronological order).",
+            "created_at_desc": "Order by creation date (descending chronological order).",
+            "email_asc": "Order by destination email address (ascending alphabetical order).",
+            "email_desc": "Order by destination email address (descending alphabetical order).",
+            "updated_at_asc": "Order by last update date (ascending chronological order).",
+            "updated_at_desc": "Order by last update date (descending chronological order)."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.ListForwardingsResponse": {
+        "properties": {
+          "forwardings": {
+            "description": "Single page of forwarding rules matching the requested criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of forwarding rules that match the request (without pagination).",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "forwardings"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.ListMailboxesRequest.OrderBy": {
+        "default": "created_at_desc",
+        "enum": [
+          "created_at_desc",
+          "created_at_asc",
+          "updated_at_desc",
+          "updated_at_asc",
+          "email_desc",
+          "email_asc"
+        ],
+        "type": "string"
+      },
+      "scaleway.mailbox.v1alpha1.ListMailboxesResponse": {
+        "properties": {
+          "mailboxes": {
+            "description": "Mailboxes matching the requested criteria.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "description": "Number of mailboxes that match the request (without pagination).",
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "total_count",
+          "mailboxes"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.Mailbox": {
+        "properties": {
+          "created_at": {
+            "description": "Date and time of mailbox creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deletion_scheduled_at": {
+            "description": "Date and time of the unrecoverable mailbox deletion. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "domain_id": {
+            "description": "ID of the domain to which the mailbox belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "email": {
+            "description": "Email address of the mailbox as local_part@domain.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the mailbox. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "next_subscription_period": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox.SubscriptionPeriod",
+            "description": "Next subscription renewal period, it can be monthly or yearly or canceled if the subscription has been canceled."
+          },
+          "next_subscription_period_starts_at": {
+            "description": "Date and time when the next subscription period starts. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "organization_id": {
+            "description": "ID of the Organization to which the mailbox belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "ID of the Project to which the mailbox belongs. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox.Status",
+            "description": "Status of the mailbox."
+          },
+          "subscription_period": {
+            "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox.SubscriptionPeriod",
+            "description": "Subscription renewal period, it can be monthly, yearly or canceled if the subscription has been canceled."
+          },
+          "subscription_period_started_at": {
+            "description": "Date and time of subscription period start. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "Date and time when the mailbox was last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "project_id",
+          "organization_id",
+          "domain_id",
+          "email",
+          "status",
+          "subscription_period",
+          "subscription_period_started_at",
+          "next_subscription_period",
+          "next_subscription_period_starts_at",
+          "created_at",
+          "updated_at",
+          "deletion_scheduled_at"
+        ]
+      },
+      "scaleway.mailbox.v1alpha1.Mailbox.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "creating",
+          "waiting_payment",
+          "waiting_domain",
+          "ready",
+          "deletion_scheduled",
+          "locked",
+          "renewing",
+          "deleting",
+          "restoring",
+          "payment_failed"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "creating": "The mailbox is being created.",
+            "deletion_scheduled": "The mailbox is planned to be deleted.",
+            "locked": "The mailbox is locked (e.g billing issue)",
+            "payment_failed": "The payment of the mailbox failed.",
+            "ready": "The mailbox is ready to use.",
+            "renewing": "The mailbox is renewing the payment for a new period.",
+            "unknown_status": "If unspecified, the status is unknown by default.",
+            "waiting_domain": "The mailbox is waiting for the domain to be properly configured.",
+            "waiting_payment": "The mailbox is waiting for payment."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.Mailbox.SubscriptionPeriod": {
+        "default": "unknown_subscription_period",
+        "enum": [
+          "unknown_subscription_period",
+          "canceled",
+          "monthly",
+          "yearly"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "canceled": "The subscription has been canceled.",
+            "monthly": "The subscription is monthly.",
+            "unknown_subscription_period": "If unspecified, the subscription period is unknown by default.",
+            "yearly": "The subscription is yearly."
+          }
+        }
+      },
+      "scaleway.mailbox.v1alpha1.MailboxForwarding": {
+        "properties": {
+          "created_at": {
+            "description": "Date and time of the forwarding settings creation. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enabled": {
+            "description": "Whether forwarding is enabled for the mailbox. When disabled, no emails are forwarded.",
+            "type": "boolean"
+          },
+          "keep_copy": {
+            "description": "Whether to keep a copy of forwarded emails in the local mailbox.",
+            "type": "boolean"
+          },
+          "mailbox_id": {
+            "description": "ID of the mailbox to which the forwarding settings belong. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Date and time when the forwarding settings were last updated. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "mailbox_id",
+          "keep_copy",
+          "enabled",
+          "created_at",
+          "updated_at"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Mailbox is a professional email service allowing you to create and manage email accounts using your own domain.\nIt supports standard email protocols such as IMAP and SMTP, allowing access from most email clients (webmail, desktop or mobile applications).\n\nMailbox also supports calendar and contact synchronization using CalDAV and CardDAV.\n\n## Concepts\n\nRefer to our [dedicated concepts page](https://www.scaleway.com/en/docs/mailbox/concepts/) to find definitions of the different terms referring to Scaleway Mailbox.\n\n## Quickstart\n\n### Incoming and outgoing protocols\n\n- **Incoming server `IMAP`** — Read, update, and delete your emails\n  - **Port:** 993\n  - **Encryption:** SSL/TLS\n  - **Hostname:** imap.{yourdomain}\n\n- **Incoming server `POP3`** — Download and manage your emails locally\n  - **Port:** 995\n  - **Encryption:** SSL/TLS\n  - **Hostname:** pop3.{yourdomain}\n\n- **Outgoing server `SMTP`** — Send your emails\n  - **Port:** 465\n  - **Encryption:** SSL/TLS\n  - **Hostname:** smtp.{yourdomain}\n\n## Technical limitations\n\n### Mailbox quotas\n\n- Mailbox storage: up to 20 GB per mailbox (for emails, attachments, and mailbox folders).\n- Number of Mailboxes: 20 Mailbox email accounts per project (during Beta phase). If you need to create more mailboxes, contact the [Scaleway Support team](https://console.scaleway.com/support/tickets/create?for=product&productName=mailbox&category=product).\n\n### Message limits\n\n- `message` (the maximum number of messages that can be submitted per SMTP session): 10\n- `size` (the maximum size of a message): 104857600 bytes (100 MiB)\n- `received-headers` (the maximum number of received headers that a message can contain): 50\n\n### Supported ESMTP extensions\n\nMailbox SMTP relay supports the following [ESMTP extensions](https://www.iana.org/assignments/mail-parameters/mail-parameters.txt):\n\n- 8BITMIME\n- BINARYMIME\n- CHUNKING\n- ENHANCEDSTATUSCODES\n- NO-SOLICITING\n- PIPELINING\n- REQUIRETLS\n- SIZE 104857600\n- SMTPUTF8\n- STARTTLS\n\n## Going further\n\nFor more information about Mailbox, you can check out the following pages:\n\n- [Mailbox Documentation](https://www.scaleway.com/en/docs/mailbox/)\n- [Scaleway Slack Community](https://scaleway-community.slack.com/) join the #mailbox-beta channel\n- [Contact our support team](https://console.scaleway.com/support/tickets/create?for=product&productName=mailbox&category=product).",
+    "title": "Mailbox API",
+    "version": "v1alpha1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/mailbox/v1alpha1/aliases": {
+      "get": {
+        "operationId": "ListAliases",
+        "parameters": [
+          {
+            "description": "Order aliases by specific criteria.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListAliasesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Requested page number. Value must be greater or equal to 1.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Requested page size. Value must be between 1 and 100.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "ID of the mailbox for which to list aliases. (UUID format)",
+            "in": "query",
+            "name": "mailbox_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "(Optional) Filter aliases by their status.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias.Status"
+            }
+          },
+          {
+            "description": "Project ID to filter on. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListAliasesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List aliases for a mailbox.",
+        "tags": [
+          "Aliases"
+        ]
+      },
+      "post": {
+        "operationId": "CreateAlias",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "(Optional) Description of the alias.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "local_part": {
+                    "description": "Local part of the email address (e.g. local_part@domain.com).",
+                    "type": "string"
+                  },
+                  "mailbox_id": {
+                    "description": "ID of the mailbox to associate with the alias. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "local_part",
+                  "mailbox_id",
+                  "description"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create an alias for a mailbox.",
+        "tags": [
+          "Aliases"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/aliases/{alias_id}": {
+      "delete": {
+        "operationId": "DeleteAlias",
+        "parameters": [
+          {
+            "description": "ID of the alias to delete. (UUID format)",
+            "in": "path",
+            "name": "alias_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an alias by its ID.",
+        "tags": [
+          "Aliases"
+        ]
+      },
+      "get": {
+        "operationId": "GetAlias",
+        "parameters": [
+          {
+            "description": "ID of the alias to get. (UUID format)",
+            "in": "path",
+            "name": "alias_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get an alias by its ID.",
+        "tags": [
+          "Aliases"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateAlias",
+        "parameters": [
+          {
+            "description": "ID of the alias to update. (UUID format)",
+            "in": "path",
+            "name": "alias_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "(Optional) Description of the alias.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "description"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Alias"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an alias by its ID.",
+        "tags": [
+          "Aliases"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/batch-create-mailboxes": {
+      "post": {
+        "operationId": "BatchCreateMailboxes",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "domain_id": {
+                    "description": "ID of the domain in which to create the mailboxes. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  },
+                  "mailboxes": {
+                    "description": "Parameters for the mailboxes to create.",
+                    "items": {
+                      "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.BatchCreateMailboxesRequest.MailboxParameters"
+                    },
+                    "type": "array"
+                  },
+                  "subscription_period": {
+                    "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox.SubscriptionPeriod",
+                    "description": "Subscription renewal period, it can be monthly or yearly."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "mailboxes",
+                  "domain_id",
+                  "subscription_period"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.BatchCreateMailboxesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create one or more mailboxes.",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/domains": {
+      "get": {
+        "description": "The return list can be filtered with request parameters.",
+        "operationId": "ListDomains",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListDomainsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "(UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "statuses",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Domain.Status"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListDomainsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List domains in an organization.",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "post": {
+        "description": "You must specify a `project_id` and a `domain_name` to register a domain in a specific Project.",
+        "operationId": "CreateDomain",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Fully qualified domain name.",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "ID of the project to which the domain belongs. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "project_id",
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Register a domain in a project.",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/domains/{domain_id}": {
+      "delete": {
+        "operationId": "DeleteDomain",
+        "parameters": [
+          {
+            "description": "ID of the domain to delete. (UUID format)",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a domain by its ID.",
+        "tags": [
+          "Domains"
+        ]
+      },
+      "get": {
+        "operationId": "GetDomain",
+        "parameters": [
+          {
+            "description": "ID of the domain to get. (UUID format)",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Domain"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a domain by its ID.",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/domains/{domain_id}/records": {
+      "get": {
+        "operationId": "GetDomainRecords",
+        "parameters": [
+          {
+            "description": "(Optional) ID of the domain in which to get the records. (UUID format)",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.GetDomainRecordsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get domain records by its ID.",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/domains/{domain_id}/validate-records": {
+      "post": {
+        "operationId": "ValidateDomainRecords",
+        "parameters": [
+          {
+            "description": "ID of the domain with which to validate the records. (UUID format)",
+            "in": "path",
+            "name": "domain_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Validate domain records by its ID.",
+        "tags": [
+          "Domains"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/forwardings": {
+      "get": {
+        "description": "The return list can be filtered with request parameters.",
+        "operationId": "ListForwardings",
+        "parameters": [
+          {
+            "description": "Order forwardings by specific criteria.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListForwardingsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Requested page number. Value must be greater or equal to 1.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Requested page size. Value must be between 1 and 100.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "(Optional) ID of the mailbox for which to list forwarding rules. (UUID format)",
+            "in": "query",
+            "name": "mailbox_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "(Optional) Filter forwarding rules by their status.",
+            "in": "query",
+            "name": "status",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding.Status"
+            }
+          },
+          {
+            "description": "ID of the Project to filter on. (UUID format)\nOne of project_id, organization_id is required.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "ID of the Organization to filter on. (UUID format)\nOne of project_id, organization_id is required.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListForwardingsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List forwarding rules in an organization.",
+        "tags": [
+          "Forwardings"
+        ]
+      },
+      "post": {
+        "description": "All incoming emails to the mailbox will be redirected to the specified destination email address.\nA mailbox can have up to 5 forwarding rules. Forwarding to the mailbox's own email address is not allowed.",
+        "operationId": "CreateForwarding",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "Destination email address to which incoming emails will be forwarded. Must not be the same as the mailbox's own email address.",
+                    "type": "string"
+                  },
+                  "mailbox_id": {
+                    "description": "ID of the mailbox for which to create the forwarding rule. (UUID format)",
+                    "example": "6170692e-7363-616c-6577-61792e636f6d",
+                    "type": "string"
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "mailbox_id",
+                  "email"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a forwarding rule for a mailbox.",
+        "tags": [
+          "Forwardings"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/forwardings/{forwarding_id}": {
+      "delete": {
+        "operationId": "DeleteForwarding",
+        "parameters": [
+          {
+            "description": "ID of the forwarding rule to delete. (UUID format)",
+            "in": "path",
+            "name": "forwarding_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a forwarding rule by its ID.",
+        "tags": [
+          "Forwardings"
+        ]
+      },
+      "get": {
+        "operationId": "GetForwarding",
+        "parameters": [
+          {
+            "description": "ID of the forwarding rule to get. (UUID format)",
+            "in": "path",
+            "name": "forwarding_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a forwarding rule by its ID.",
+        "tags": [
+          "Forwardings"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateForwarding",
+        "parameters": [
+          {
+            "description": "ID of the forwarding rule to update. (UUID format)",
+            "in": "path",
+            "name": "forwarding_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "email": {
+                    "description": "(Optional) New destination email address for the forwarding rule. Must not be the same as the mailbox's own email address.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "email"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Forwarding"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a forwarding rule's destination email address by its ID.",
+        "tags": [
+          "Forwardings"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/mailboxes": {
+      "get": {
+        "description": "The return list can be filtered with request parameters.",
+        "operationId": "ListMailboxes",
+        "parameters": [
+          {
+            "description": "Order matching mailbox by different criteria.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListMailboxesRequest.OrderBy"
+            }
+          },
+          {
+            "description": "Requested page number. Value must be greater or equal to 1.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Requested page size. Value must be between 1 and 1000.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "(Optional) ID of the domain in which to list the mailboxes. (UUID format)",
+            "in": "query",
+            "name": "domain_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          },
+          {
+            "description": "(Optional) Filter mailboxes by their statuses.",
+            "in": "query",
+            "name": "statuses",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox.Status"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "(Optional) Search term to filter mailboxes on name and local_part.",
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "(Optional) Project ID to filter mailboxes on. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.ListMailboxesResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List mailboxes in an organization.",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/mailboxes/{mailbox_id}": {
+      "delete": {
+        "operationId": "DeleteMailbox",
+        "parameters": [
+          {
+            "description": "ID of the mailbox to delete. (UUID format)",
+            "in": "path",
+            "name": "mailbox_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete a mailbox by its ID.",
+        "tags": [
+          "Mailboxes"
+        ]
+      },
+      "get": {
+        "operationId": "GetMailbox",
+        "parameters": [
+          {
+            "description": "ID of the mailbox to get. (UUID format)",
+            "in": "path",
+            "name": "mailbox_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a mailbox by its ID.",
+        "tags": [
+          "Mailboxes"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateMailbox",
+        "parameters": [
+          {
+            "description": "ID of the mailbox to update. (UUID format)",
+            "in": "path",
+            "name": "mailbox_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "new_password": {
+                    "description": "(Optional) New password of the mailbox.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "subscription_period": {
+                    "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox.SubscriptionPeriod",
+                    "description": "(Optional) New subscription period for the mailbox."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "subscription_period",
+                  "new_password"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a mailbox subscription period or password with its ID.",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/mailboxes/{mailbox_id}/forwarding": {
+      "get": {
+        "operationId": "GetMailboxForwarding",
+        "parameters": [
+          {
+            "description": "ID of the mailbox to get the forwarding settings for. (UUID format)",
+            "in": "path",
+            "name": "mailbox_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.MailboxForwarding"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateMailboxForwarding",
+        "parameters": [
+          {
+            "description": "ID of the mailbox to update the forwarding settings for. (UUID format)",
+            "in": "path",
+            "name": "mailbox_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enabled": {
+                    "description": "(Optional) Enable or disable forwarding for the mailbox.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  },
+                  "keep_copy": {
+                    "description": "(Optional) Whether to keep a copy of forwarded emails in the local mailbox.",
+                    "type": [
+                      "boolean",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "keep_copy",
+                  "enabled"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.MailboxForwarding"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
+    "/mailbox/v1alpha1/mailboxes/{mailbox_id}/restore": {
+      "post": {
+        "operationId": "RestoreMailbox",
+        "parameters": [
+          {
+            "description": "ID of the mailbox to restore. (UUID format)",
+            "in": "path",
+            "name": "mailbox_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mailbox.v1alpha1.Mailbox"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Restore a mailbox in deletion scheduled status by its ID.",
+        "tags": [
+          "Mailboxes"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "This section shows how to list, create and delete mailbox domains.\n",
+      "name": "Domains"
+    },
+    {
+      "description": "This section shows how to list, create and delete mailboxes.\n",
+      "name": "Mailboxes"
+    },
+    {
+      "description": "This section shows how to manage email aliases rules for mailboxes.\n",
+      "name": "Aliases"
+    },
+    {
+      "description": "This section shows how to manage email forwarding rules for mailboxes.\n",
+      "name": "Forwardings"
+    }
+  ]
+}

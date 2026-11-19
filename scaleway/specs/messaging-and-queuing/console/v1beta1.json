@@ -1,0 +1,150 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.mnq.v1beta1.GetProtocolsResponse": {
+        "properties": {
+          "protocols": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.mnq.v1beta1.Protocol"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "protocols"
+        ]
+      },
+      "scaleway.mnq.v1beta1.Protocol": {
+        "properties": {
+          "active": {
+            "description": "Protocol status.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "credentials": {
+            "description": "Number of credentials for this protocol.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "project_id": {
+            "description": "(UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "The region you want to target",
+            "type": "string"
+          },
+          "resources": {
+            "description": "Number of resources, only used for NATS protocol.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "type": {
+            "$ref": "#/components/schemas/scaleway.mnq.v1beta1.Protocol.Type",
+            "description": "Protocol type."
+          }
+        },
+        "required": [
+          "type",
+          "active",
+          "region",
+          "credentials",
+          "project_id"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "type",
+          "active",
+          "region",
+          "credentials",
+          "project_id",
+          "resources"
+        ]
+      },
+      "scaleway.mnq.v1beta1.Protocol.Type": {
+        "default": "unknown",
+        "enum": [
+          "unknown",
+          "nats",
+          "sqs",
+          "sns"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Provides information for the console about all MnQ protocols of a user.",
+    "title": "MnQ Console API",
+    "version": "v1beta1"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/mnq/v1beta1/regions/{region}/protocols": {
+      "get": {
+        "operationId": "GetProtocols",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Get protocols info for this project ID. (UUID format)",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.mnq.v1beta1.GetProtocolsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get information about all MnQ protocols"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ]
+}
