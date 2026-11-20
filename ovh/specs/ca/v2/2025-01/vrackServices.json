@@ -821,6 +821,7 @@
     "/vrackServices/reference/compatibleManagedServiceType": {
       "get": {
         "description": "Returns the types of managed services that can get a Service Endpoint, as IAM resource types.",
+        "operationId": "getVrackServicesCompatibleManagedServiceTypes",
         "parameters": [
           {
             "description": "Pagination cursor",
@@ -889,6 +890,7 @@
     "/vrackServices/reference/region": {
       "get": {
         "description": "Returns the regions where vRack Services is available.",
+        "operationId": "getVrackServicesRegions",
         "parameters": [
           {
             "description": "Pagination cursor",
@@ -964,6 +966,7 @@
     "/vrackServices/resource": {
       "get": {
         "description": "Returns the vRack Services of the account, each with its requested and current configuration.",
+        "operationId": "getAllVrackServices",
         "parameters": [
           {
             "description": "Pagination cursor",
@@ -1159,6 +1162,7 @@
     "/vrackServices/resource/{vrackServicesId}": {
       "get": {
         "description": "Returns the requested and current configuration of the vRack Services: region, associated vRack, subnets with their Service Endpoints, status and running tasks.",
+        "operationId": "getVrackService",
         "parameters": [
           {
             "description": "Vrack services ID",
@@ -1502,6 +1506,7 @@
       },
       "put": {
         "description": "Replaces the target specification of the vRack Services, subnets and Service Endpoints, and applies it asynchronously.\n\nIt is the unique route handling any update on the vRack Services configuration. It works as following:\n1. You define a new target specification in the request payload,\n2. If this specification is validated, you get the resource with updated `targetSpec` and `checksum` values in return,\n3. The request is processed by one or several **asynchronous** tasks that aims to reconciliate the `currentState` with the `targetSpec`\n\n### Asynchronous processing\n* To follow this processing, the VrackServices resource can be polled with `GET /vrackServices/resource/{vrackServicesId}`<br>As soon as its `resourceStatus` is *READY*, the requested specification can be considered as applied to the vRack Services.\n* The `checksum` helps on detecting concurrency cases on update requests. If the polled `checksum` value differs from the one returned in response of your initial request, it means that processing of your request is completed and another request is being processed.\n* In case of processing error (i.e. `resourceStatus` in *ERROR*), the current vRack Services configuration is still active, but modification requests will be refused until the intervention of the support.\n* An overview on the asynchronous task(s) is available via the `currentTasks` attribute.<br>More details on a task are provided by the route `GET /vrackServices/resource/{vrackServicesId}/task/{taskId}`\n\n### Seamless configuration actions\nThe request can combine any of the following seamless actions (meaning there won't be any cut of the service while updating):\n* create a Subnet\n* delete a Subnet without any Service Endpoint\n* update a Subnet:\n  * create one or several Service Endpoints\n\n**Note** that a Subnet with several Service Endpoints can be created in the same payload\n\n### Not seamless configuration actions\nThe modification of the Subnet characteristics listed below **WILL** result in a service cut while processing the update as they are interpreted as the deletion of the existing Subnet and creation of a new Subnet with provided characteristics. The IPs that were given to the Managed Services will be reelected and may as a result change:\n* modifications on the Subnet `ServiceRange`\n* modifications on the Subnet `Vlan`\n* modifications on the Subnet `CIDR` \n\nThe embedded Service Endpoints will be also deleted and re-created which implies a flapping accessibility in the vRack for every related managed services.  \n**Note** that deleting a Subnet will also delete embedded Service Endpoints\n\nThe `vrackId` is a read-only attribute as the association vRack/vRackServices is handled by the [vRack API](console-preview/?section=%2Fvrack&branch=v1)",
+        "operationId": "editVrackService",
         "parameters": [
           {
             "description": "Vrack services ID",
@@ -2087,6 +2092,7 @@
     "/vrackServices/resource/{vrackServicesId}/eligibleManagedService": {
       "get": {
         "description": "Returns, by type, the managed services that can get a Service Endpoint in the vRack Services. Only services in the same region are eligible.",
+        "operationId": "getVrackServiceEligibleManagedServices",
         "parameters": [
           {
             "description": "Pagination cursor",
@@ -2191,6 +2197,7 @@
     "/vrackServices/resource/{vrackServicesId}/task": {
       "get": {
         "description": "Returns the asynchronous operations run on the vRack Services, with their status and progress steps.",
+        "operationId": "getAllVrackServiceTasks",
         "parameters": [
           {
             "description": "Pagination cursor",
@@ -2266,6 +2273,7 @@
     "/vrackServices/resource/{vrackServicesId}/task/{taskId}": {
       "get": {
         "description": "Returns the type, status, progress steps and errors of the task.",
+        "operationId": "getVrackServiceTask",
         "parameters": [
           {
             "description": "Task ID",
