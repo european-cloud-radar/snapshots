@@ -3059,6 +3059,37 @@
           "firing"
         ]
       },
+      "scaleway.audit_trail.v1alpha1.Trail": {
+        "properties": {
+          "cockpit": {
+            "$ref": "#/components/schemas/scaleway.audit_trail.v1alpha1.Trail.Cockpit",
+            "description": "The Cockpit destination of the trail. When set, Audit Trail events are pushed to the targeted Cockpit project. When null, forwarding is disabled."
+          },
+          "organization_id": {
+            "description": "ID of the Organization the trail belongs to. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "organization_id",
+          "cockpit"
+        ]
+      },
+      "scaleway.audit_trail.v1alpha1.Trail.Cockpit": {
+        "properties": {
+          "target_project_id": {
+            "description": "ID of the Project under which the Organization's Audit Trail events are pushed to Cockpit. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "target_project_id"
+        ]
+      },
       "scaleway.audit_trail.v1alpha1.VpcConnectorInfo": {
         "properties": {
           "target_vpc_id": {
@@ -5288,6 +5319,119 @@
           }
         ],
         "summary": "Test a custom alert rule"
+      }
+    },
+    "/audit-trail/v1alpha1/regions/{region}/trails/{organization_id}": {
+      "get": {
+        "description": "Retrieve the trail of a specified Organization, including Cockpit's target Project ID to which Audit Trail events are pushed. You must specify the `organization_id`.",
+        "operationId": "GetTrail",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Organization whose trail is to be retrieved.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.audit_trail.v1alpha1.Trail"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a trail"
+      },
+      "patch": {
+        "description": "Update the destination of the trail of a specified Organization. Set the `cockpit` destination to change the `target_project_id` to which Audit Trail events are pushed. An omitted or `null` `cockpit` clears the destination and disables forwarding.",
+        "operationId": "UpdateTrail",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par",
+                "nl-ams"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "ID of the Organization whose trail is to be updated.",
+            "in": "path",
+            "name": "organization_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cockpit": {
+                    "$ref": "#/components/schemas/scaleway.audit_trail.v1alpha1.Trail.Cockpit",
+                    "description": "The new Cockpit destination of the trail, used to update the target Project ID to which its Audit Trail events are pushed.\nAn omitted or `null` `cockpit` clears the destination and disables forwarding."
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "cockpit"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.audit_trail.v1alpha1.Trail"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update a trail"
       }
     }
   },
