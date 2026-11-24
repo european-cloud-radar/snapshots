@@ -82,6 +82,11 @@
             },
             "type": "array"
           },
+          "srn": {
+            "description": "SRN of the cluster.",
+            "pattern": "^srn://kafka\\.[^/]+/regions/[^/]+/clusters/[^/]+$",
+            "type": "string"
+          },
           "status": {
             "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.Cluster.Status",
             "description": "Status of the Kafka cluster."
@@ -129,7 +134,8 @@
           "updated_at",
           "region",
           "multi_az",
-          "mono_az"
+          "mono_az",
+          "srn"
         ]
       },
       "scaleway.kafka.v1alpha1.Cluster.MonoAZDetails": {
@@ -275,6 +281,15 @@
               }
             ],
             "x-one-of": "details"
+          },
+          "region": {
+            "description": "Region of the endpoint.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the endpoint.",
+            "pattern": "^srn://kafka\\.[^/]+/regions/[^/]+/endpoints/[^/]+$",
+            "type": "string"
           }
         },
         "type": "object",
@@ -283,7 +298,9 @@
           "dns_records",
           "port",
           "private_network",
-          "public_network"
+          "public_network",
+          "srn",
+          "region"
         ]
       },
       "scaleway.kafka.v1alpha1.Endpoint.PrivateNetworkDetails": {
@@ -486,6 +503,15 @@
             "description": "Node type name identifier.",
             "type": "string"
           },
+          "region": {
+            "description": "Region on which the node type is available.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the node type.",
+            "pattern": "^srn://kafka\\.[^/]+/regions/[^/]+/node-types/[^/]+$",
+            "type": "string"
+          },
           "stock_status": {
             "$ref": "#/components/schemas/scaleway.kafka.v1alpha1.NodeType.Stock",
             "description": "Current stock status for the node type."
@@ -506,7 +532,9 @@
           "available_volume_types",
           "disabled",
           "beta",
-          "cluster_range"
+          "cluster_range",
+          "srn",
+          "region"
         ]
       },
       "scaleway.kafka.v1alpha1.NodeType.Stock": {
@@ -556,13 +584,30 @@
       },
       "scaleway.kafka.v1alpha1.User": {
         "properties": {
+          "cluster_id": {
+            "description": "ID of the user's cluster.",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the cluster associated with the user.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the user.",
+            "pattern": "^srn://kafka\\.[^/]+/regions/[^/]+/clusters/[^/]+/users/[^/]+$",
+            "type": "string"
+          },
           "username": {
+            "description": "Name of the user.",
             "type": "string"
           }
         },
         "type": "object",
         "x-properties-order": [
-          "username"
+          "username",
+          "cluster_id",
+          "region",
+          "srn"
         ]
       },
       "scaleway.kafka.v1alpha1.Version": {
@@ -583,6 +628,15 @@
               "null"
             ]
           },
+          "region": {
+            "description": "Region of the version.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "SRN of the version.",
+            "pattern": "^srn://kafka\\.[^/]+/regions/[^/]+/versions/[^/]+$",
+            "type": "string"
+          },
           "version": {
             "description": "Kafka version.",
             "type": "string"
@@ -592,7 +646,9 @@
         "x-properties-order": [
           "version",
           "end_of_life_at",
-          "available_settings"
+          "available_settings",
+          "srn",
+          "region"
         ]
       },
       "scaleway.kafka.v1alpha1.Version.AvailableSetting": {
