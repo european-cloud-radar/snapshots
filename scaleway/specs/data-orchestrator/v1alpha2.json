@@ -1,0 +1,1977 @@
+{
+  "components": {
+    "schemas": {
+      "scaleway.data_orchestrator.v1alpha2.CreateWorkflowDefinitionRequest.CronScheduleConfig": {
+        "properties": {
+          "overlap": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ScheduleOverlapPolicy"
+          },
+          "schedule": {
+            "type": "string"
+          },
+          "timezone_identifier": {
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone_identifier",
+          "overlap"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.CreateWorkflowDefinitionRequest.WorkflowVersionConfig": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "name": {
+            "pattern": "^[A-Za-z0-9-_]{3,50}$",
+            "type": "string"
+          },
+          "workflow_dsl": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "name",
+          "description",
+          "workflow_dsl"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.CronSchedule": {
+        "properties": {
+          "overlap": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ScheduleOverlapPolicy",
+            "description": "Controls what happens when an WorkflowDefinition would be started by a Schedule."
+          },
+          "schedule": {
+            "description": "UNIX cron schedule to run workflow (e.g., '* * * * *').",
+            "type": "string"
+          },
+          "timezone_identifier": {
+            "description": "Timezone identifier for the cron schedule, in tz database format (e.g., 'Europe/Paris').",
+            "type": "string"
+          }
+        },
+        "required": [
+          "schedule",
+          "timezone_identifier",
+          "overlap"
+        ],
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone_identifier",
+          "overlap"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.DefaultTask": {
+        "properties": {
+          "error_message": {
+            "description": "Error message of the task run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask.DefaultRunReason",
+            "description": "Current reason of the task run."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "reason",
+          "error_message"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.DefaultTask.DefaultRunReason": {
+        "default": "unknown_default_run_reason",
+        "enum": [
+          "unknown_default_run_reason",
+          "timeout",
+          "cancellation",
+          "technical_error",
+          "functional_error"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.ListWorkflowDefinitionsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "name_asc",
+          "name_desc",
+          "updated_at_asc",
+          "updated_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.ListWorkflowDefinitionsResponse": {
+        "properties": {
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          },
+          "workflow_definitions": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowDefinition"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "workflow_definitions",
+          "total_count"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.ListWorkflowRunsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc",
+          "terminated_at_asc",
+          "terminated_at_desc",
+          "duration_asc",
+          "duration_desc",
+          "workflow_definition_name_asc",
+          "workflow_definition_name_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.ListWorkflowRunsResponse": {
+        "properties": {
+          "total_count": {
+            "description": "Total count of workflow runs.",
+            "format": "uint64",
+            "type": "integer"
+          },
+          "workflow_runs": {
+            "description": "List workflow runs.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRun"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "workflow_runs",
+          "total_count"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.ObjectStorageTask": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "error_message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ObjectStorageTask.Reason"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "action",
+          "reason",
+          "error_message"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.ObjectStorageTask.Reason": {
+        "default": "unknown_default_run_reason",
+        "enum": [
+          "unknown_default_run_reason",
+          "timeout",
+          "cancellation",
+          "technical_error",
+          "functional_error"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask": {
+        "properties": {
+          "action": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask.Action",
+            "description": "Action used on the serverless-container deployment."
+          },
+          "container_id": {
+            "description": "Unique identifier of the serverless-container deployment.",
+            "type": "string"
+          },
+          "error_message": {
+            "description": "Error message of the task run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_url": {
+            "description": "Image deployed with the serverless-container.",
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask.Reason",
+            "description": "Current reason of the task run."
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask.Status",
+            "description": "Status of the serverless-container deployment."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "container_id",
+          "image_url",
+          "status",
+          "action",
+          "reason",
+          "error_message"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask.Action": {
+        "default": "unknown_action",
+        "enum": [
+          "unknown_action",
+          "deploy",
+          "delete",
+          "get"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask.Reason": {
+        "default": "unknown_reason",
+        "enum": [
+          "unknown_reason",
+          "timeout",
+          "cancellation",
+          "technical_error",
+          "functional_error"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask.Status": {
+        "default": "unknown_status",
+        "enum": [
+          "unknown_status",
+          "ready",
+          "deleting",
+          "error",
+          "updating",
+          "creating",
+          "locked",
+          "upgrading",
+          "rebalancing",
+          "triggering"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.RunStatus": {
+        "default": "unknown_run_status",
+        "enum": [
+          "unknown_run_status",
+          "initialized",
+          "validated",
+          "queued",
+          "running",
+          "succeeded",
+          "failed",
+          "interrupting",
+          "interrupted",
+          "pausing",
+          "paused"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.ScheduleOverlapPolicy": {
+        "default": "unknown_schedule_overlap_policy",
+        "enum": [
+          "unknown_schedule_overlap_policy",
+          "forbid",
+          "buffer_one",
+          "buffer_all",
+          "allow_all"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.ServerlessJobsTask": {
+        "properties": {
+          "error_message": {
+            "description": "Error message of the serverless-job run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exit_code": {
+            "description": "Exit code of the serverless-job run.",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "job_definition_id": {
+            "description": "Unique identifier of the serverless-job definition.",
+            "type": "string"
+          },
+          "job_run_id": {
+            "description": "Unique identifier of the serverless-job run.",
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ServerlessJobsTask.ServerlessJobRunReason",
+            "description": "Terminated reason of the serverless-job run."
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "job_definition_id",
+          "job_run_id",
+          "reason",
+          "exit_code",
+          "error_message"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.ServerlessJobsTask.ServerlessJobRunReason": {
+        "default": "unknown_serverless_job_run_reason",
+        "enum": [
+          "unknown_serverless_job_run_reason",
+          "invalid_request",
+          "timeout",
+          "cancellation",
+          "technical_error",
+          "image_not_found",
+          "invalid_image",
+          "memory_usage_exceeded",
+          "storage_usage_exceeded",
+          "exited_with_error",
+          "secret_disabled",
+          "secret_not_found",
+          "quota_exceeded"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.TaskRun": {
+        "properties": {
+          "call_http_task_run_details": {
+            "description": "Task run details for a call http task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "call_serverless_container_task_run_details": {
+            "description": "Task run details for a call-serverless-container task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "created_at": {
+            "description": "Creation date of the task run. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "description": "Run duration of the task run. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "generative_api_task_run_details": {
+            "description": "Task run details for a generative-api task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "object_storage_task_run_details": {
+            "description": "Task run details for a Object Storage task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ObjectStorageTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "output": {
+            "description": "Output of the task run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "raise_task_run_details": {
+            "description": "Task run details for a raise task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "run_iteration": {
+            "description": "Run iteration of the task (in loop or retry).",
+            "format": "int32",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "run_serverless_container_task_run_details": {
+            "description": "Task run details for a run-serverless-container task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunServerlessContainersTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "serverless_function_task_run_details": {
+            "description": "Task run details for a serverless-function task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "serverless_job_task_run_details": {
+            "description": "Task run details for a serverless-job task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ServerlessJobsTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "set_task_run_details": {
+            "description": "Task run details for a set task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunStatus",
+            "description": "Status of the task run."
+          },
+          "task_name": {
+            "description": "Unique identifier of the task.",
+            "type": "string"
+          },
+          "terminated_at": {
+            "description": "Terminated date of the task run. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "updated_at": {
+            "description": "Last modification date of the task run. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "wait_task_run_details": {
+            "description": "Task run details for a wait task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.DefaultTask"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "x-one-of": "task_run_details"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "task_name",
+          "created_at",
+          "updated_at",
+          "terminated_at",
+          "duration",
+          "status",
+          "output",
+          "serverless_job_task_run_details",
+          "raise_task_run_details",
+          "set_task_run_details",
+          "call_http_task_run_details",
+          "wait_task_run_details",
+          "serverless_function_task_run_details",
+          "run_serverless_container_task_run_details",
+          "call_serverless_container_task_run_details",
+          "object_storage_task_run_details",
+          "generative_api_task_run_details",
+          "run_iteration"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.TriggerType": {
+        "default": "unknown_trigger_type",
+        "enum": [
+          "unknown_trigger_type",
+          "manual",
+          "scheduled"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.UpdateWorkflowDefinitionRequest.CronScheduleConfig": {
+        "properties": {
+          "overlap": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ScheduleOverlapPolicy"
+          },
+          "schedule": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timezone_identifier": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "schedule",
+          "timezone_identifier",
+          "overlap"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.WorkflowDefinition": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the workflow definition. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cron_schedule": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.CronSchedule",
+            "description": "Configure a cron for the workflow."
+          },
+          "description": {
+            "description": "Description of the workflow definition.",
+            "type": "string"
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "description": "Environment variables of the workflow.",
+            "properties": {
+              "<environment_variableKey>": {
+                "description": "Environment variables of the workflow.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "last_run": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRunInfo",
+            "description": "Last workflow run information."
+          },
+          "name": {
+            "description": "Name of the workflow definition.",
+            "type": "string"
+          },
+          "project_id": {
+            "description": "Project ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "region": {
+            "description": "Region of the workflow.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the workflow definition.",
+            "pattern": "^srn://data-orchestrator\\.[^/]+/regions/[^/]+/workflow-definitions/[^/]+$",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last modification date of the workflow definition. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "versions": {
+            "description": "Versions of workflow.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowVersion"
+            },
+            "type": "array"
+          },
+          "workflow_timeout": {
+            "description": "Timeout of the workflow in seconds. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "description",
+          "project_id",
+          "created_at",
+          "updated_at",
+          "versions",
+          "cron_schedule",
+          "environment_variables",
+          "workflow_timeout",
+          "last_run",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.WorkflowRun": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the workflow run. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration": {
+            "description": "Run duration of the workflow run. (in seconds)",
+            "example": "2.5s",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "environment_variables": {
+            "additionalProperties": true,
+            "description": "Environment variables of the workflow run.",
+            "properties": {
+              "<environment_variableKey>": {
+                "description": "Environment variables of the workflow run.",
+                "type": "string"
+              }
+            },
+            "type": "object"
+          },
+          "error_message": {
+            "description": "Error message of the workflow run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "output": {
+            "description": "Output of the workflow run.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "description": "Unique identifier of the project. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRunReason",
+            "description": "Current reason of the workflow run."
+          },
+          "region": {
+            "description": "Region of the workflow run.",
+            "type": "string"
+          },
+          "srn": {
+            "description": "The SRN of the workflow run.",
+            "pattern": "^srn://data-orchestrator\\.[^/]+/regions/[^/]+/workflow-runs/[^/]+$",
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunStatus",
+            "description": "Current status of the workflow run."
+          },
+          "task_runs": {
+            "description": "Task runs of the workflow run.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.TaskRun"
+            },
+            "type": "array"
+          },
+          "terminated_at": {
+            "description": "Terminated date of the workflow run. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trigger_type": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.TriggerType",
+            "description": "Type of trigger that started the workflow run."
+          },
+          "updated_at": {
+            "description": "Last modification date of the workflow run. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workflow_definition_id": {
+            "description": "Unique identifier of the workflow definition. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "workflow_definition_name": {
+            "description": "Name of the workflow definition.",
+            "type": "string"
+          },
+          "workflow_dsl": {
+            "description": "DSL of workflow in YAML format based from https://open-workflow-specification.org/schemas/1.0.3/workflow.yaml.",
+            "type": "string"
+          },
+          "workflow_version_id": {
+            "description": "Unique identifier of the workflow version. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "workflow_definition_id",
+          "workflow_definition_name",
+          "workflow_version_id",
+          "project_id",
+          "trigger_type",
+          "created_at",
+          "updated_at",
+          "terminated_at",
+          "duration",
+          "status",
+          "reason",
+          "task_runs",
+          "environment_variables",
+          "workflow_dsl",
+          "output",
+          "error_message",
+          "region",
+          "srn"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.WorkflowRunInfo": {
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRunReason",
+            "description": "Workflow run reason."
+          },
+          "status": {
+            "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunStatus",
+            "description": "Workflow run status."
+          },
+          "workflow_run_id": {
+            "description": "Workflow run ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "workflow_run_id",
+          "status",
+          "reason"
+        ]
+      },
+      "scaleway.data_orchestrator.v1alpha2.WorkflowRunReason": {
+        "default": "unknown_workflow_run_reason",
+        "enum": [
+          "unknown_workflow_run_reason",
+          "timeout",
+          "cancellation",
+          "technical_error",
+          "functional_error",
+          "not_found"
+        ],
+        "type": "string"
+      },
+      "scaleway.data_orchestrator.v1alpha2.WorkflowVersion": {
+        "properties": {
+          "created_at": {
+            "description": "Creation date of the workflow version. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deleted_at": {
+            "description": "Deleted date of the workflow version. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "description": "Description of the workflow version.",
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "is_current": {
+            "description": "Indicate if the version is the current selected by the workflow to run.",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Name of the workflow version.",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "Last modification date of the workflow version. (RFC 3339 format)",
+            "example": "2022-03-22T12:34:56.123456Z",
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workflow_dsl": {
+            "description": "DSL of workflow in YAML format based from https://open-workflow-specification.org/schemas/1.0.3/workflow.yaml.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "name",
+          "description",
+          "created_at",
+          "updated_at",
+          "deleted_at",
+          "workflow_dsl",
+          "is_current"
+        ]
+      }
+    },
+    "securitySchemes": {
+      "scaleway": {
+        "in": "header",
+        "name": "X-Auth-Token",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "description": "Welcome to the Scaleway **Data Orchestrator** API. Data Orchestrator is designed to help you automate, schedule, and manage data workflows across various systems and environments. It is vendor-neutral and open-source, as it is based on the [Open Workflow Specification](https://open-workflow-specification.org/).\n\nA **workflow** is a structured sequence of action and logic tasks that defines an end-to-end data process. You define the workflow once, and Data Orchestrator takes care of running it reliably and gives you full visibility on every execution.\n\n<Message type=\"note\">\nData Orchestrator is currently in **Public Beta**. During this Beta period, workflows run Scaleway Serverless Jobs, Serverless Functions, Serverless Containers, HTTP calls, Object Storage, and Generative API.\n</Message>\n\n## Concepts\n\n### Workflow definition\n\nA **Workflow definition** is the declarative blueprint of a workflow, typically described in YAML. It specifies the tasks, dependencies, conditions and execution parameters, and holds the workflow DSL, its environment variables and an optional cron schedule. It is version-controlled, reusable and portable across environments.\n\n### Workflow version\n\nA **Workflow version** is a versioned snapshot of a workflow definition. Workflow definitions are versioned so you can evolve your workflow while keeping full control over which version is executed. The `is_current` flag designates the version selected to run.\n\n### Workflow run\n\nA **Workflow run** is the runtime instance of a workflow definition. It tracks the state, logs and results of every task, providing full observability and auditability. Runs can succeed, fail or be paused, with detailed insights for debugging.\n\n### Task\n\nA **task** is a unit of work inside a workflow. Two categories of tasks exist:\n\n- **Action tasks** perform concrete work: **Serverless Jobs** (long-running batch processes), **Serverless Functions** (lightweight event-driven code), **Serverless Containers**, **HTTP calls**, **Object Storage** and **Generative API**.\n- **Logic tasks** control the flow and decision-making within a workflow: **Switch**, **Fork** and **Try-catch**.\n\n### Trigger\n\nA **trigger** is the event that initiates a workflow run. Triggers can be:\n\n- **Manual** — the run is started by the user via the console or the API (ideal for testing).\n- **Schedule** — automatic execution based on time, set with a cron expression and its timezone.\n\n## Getting started\n\n1. Make sure you have a Scaleway account and an [API key](https://www.scaleway.com/en/docs/iam/how-to/create-api-keys/) with the necessary IAM permissions, and export your credentials:\n\n    ```bash\n    export SCW_SECRET_KEY=\"<API secret key>\"\n    export SCW_DEFAULT_REGION=\"fr-par\"\n    export SCW_PROJECT_ID=\"<Scaleway Project ID>\"\n    ```\n\n2. **Create a workflow definition**: a workflow definition holds the workflow DSL and its configuration:\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      -H \"Content-Type: application/json\" \\\n      \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/$SCW_DEFAULT_REGION/workflow-definitions\" \\\n      -d '{\n        \"name\": \"my-first-workflow\",\n        \"project_id\": \"'\"$SCW_PROJECT_ID\"'\",\n        \"workflow_version\": {\n          \"name\": \"v1\",\n          \"workflow_dsl\": \"version: 1.0.3\\nname: my-first-workflow\\n\"\n        }\n      }'\n    ```\n\n3. **Start a workflow run** on your definition:\n\n    ```bash\n    curl -X POST \\\n      -H \"X-Auth-Token: $SCW_SECRET_KEY\" \\\n      \"https://api.scaleway.com/data-orchestrator/v1alpha2/regions/$SCW_DEFAULT_REGION/workflow-definitions/<workflow-definition-id>/start\"\n    ```\n\n4. **Follow your run**: list your workflow runs and inspect their status, task runs and output.\n\n## Technical information\n\n### Availability\n\nThe Data Orchestrator API is regional. It is available in the following region:\n\n- **Paris** — `fr-par`\n\n## Going further\n\nFor more information about Data Orchestrator, check out:\n\n- Our [Data Orchestrator documentation](https://www.scaleway.com/en/docs/data-orchestrator/)\n- The [Data Orchestrator Quickstart](https://www.scaleway.com/en/docs/data-orchestrator/quickstart/)\n- The [Open Workflow Specification](https://open-workflow-specification.org/) used for the workflow DSL.",
+    "title": "Managed DATA ORCHESTRATOR API",
+    "version": "v1alpha2"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions": {
+      "get": {
+        "operationId": "ListWorkflowDefinitions",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ListWorkflowDefinitionsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "pattern": "^[A-Za-z0-9-_]+$",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "statuses",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunStatus"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "(RFC 3339 format)",
+            "in": "query",
+            "name": "created_after",
+            "schema": {
+              "example": "2022-03-22T12:34:56.123456Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "(RFC 3339 format)",
+            "in": "query",
+            "name": "created_before",
+            "schema": {
+              "example": "2022-03-22T12:34:56.123456Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trigger_types",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.TriggerType"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "(UUID format)\nPrecisely one of project_id, organization_id can be set.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "(UUID format)\nPrecisely one of project_id, organization_id can be set.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "example": "6170692e-7363-616c-6577-61792e636f6d",
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ListWorkflowDefinitionsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all your workflow definitions with filters",
+        "tags": [
+          "Workflow definitions"
+        ]
+      },
+      "post": {
+        "operationId": "CreateWorkflowDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cron_schedule": {
+                    "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.CreateWorkflowDefinitionRequest.CronScheduleConfig",
+                    "description": "Configure a cron for the workflow."
+                  },
+                  "description": {
+                    "description": "Description of the workflow.",
+                    "type": "string"
+                  },
+                  "environment_variables": {
+                    "additionalProperties": true,
+                    "description": "Environment variables of the workflow.",
+                    "properties": {
+                      "<environment_variableKey>": {
+                        "description": "Environment variables of the workflow.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "name": {
+                    "description": "Name of the workflow definition.",
+                    "pattern": "^[A-Za-z0-9-_]{3,50}$",
+                    "type": "string"
+                  },
+                  "project_id": {
+                    "description": "UUID of the Scaleway Project containing the workflow.",
+                    "type": "string"
+                  },
+                  "workflow_timeout": {
+                    "description": "Timeout of the workflow in seconds. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "workflow_version": {
+                    "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.CreateWorkflowDefinitionRequest.WorkflowVersionConfig",
+                    "description": "Version of the workflow definition."
+                  }
+                },
+                "required": [
+                  "name",
+                  "project_id",
+                  "workflow_version"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description",
+                  "project_id",
+                  "environment_variables",
+                  "workflow_timeout",
+                  "cron_schedule",
+                  "workflow_version"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowDefinition"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Create a new workflow definition in a specified Project",
+        "tags": [
+          "Workflow definitions"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}": {
+      "delete": {
+        "operationId": "DeleteWorkflowDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow definition to delete.",
+            "in": "path",
+            "name": "workflow_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing workflow definition by its unique identifier",
+        "tags": [
+          "Workflow definitions"
+        ]
+      },
+      "get": {
+        "operationId": "GetWorkflowDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow definition to get.",
+            "in": "path",
+            "name": "workflow_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowDefinition"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a workflow definition by its unique identifier",
+        "tags": [
+          "Workflow definitions"
+        ]
+      },
+      "patch": {
+        "operationId": "UpdateWorkflowDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow definition to update.",
+            "in": "path",
+            "name": "workflow_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "cron_schedule": {
+                    "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.UpdateWorkflowDefinitionRequest.CronScheduleConfig",
+                    "description": "Configure a cron for the workflow."
+                  },
+                  "description": {
+                    "description": "Description of the workflow.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "environment_variables": {
+                    "description": "Environment variables of the workflow.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the workflow definition.",
+                    "pattern": "^[A-Za-z0-9-_]+$",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "workflow_timeout": {
+                    "description": "Timeout of the workflow in seconds. (in seconds)",
+                    "example": "2.5s",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description",
+                  "environment_variables",
+                  "workflow_timeout",
+                  "cron_schedule"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowDefinition"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing workflow definition by its unique identifier",
+        "tags": [
+          "Workflow definitions"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-definitions/{workflow_definition_id}/start": {
+      "post": {
+        "operationId": "StartWorkflowDefinition",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow definition to start.",
+            "in": "path",
+            "name": "workflow_definition_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "environment_variables": {
+                    "description": "Contextual environment variables for this specific workflow run.",
+                    "properties": {
+                      "<key>": {
+                        "type": "string"
+                      }
+                    },
+                    "type": [
+                      "object",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "environment_variables"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Run an existing workflow definition using its unique identifier and create a new workflow run",
+        "tags": [
+          "Workflow definitions"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs": {
+      "get": {
+        "operationId": "ListWorkflowRuns",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "int32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ListWorkflowRunsRequest.OrderBy"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workflow_definition_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "statuses",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.RunStatus"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "(RFC 3339 format)",
+            "in": "query",
+            "name": "created_after",
+            "schema": {
+              "example": "2022-03-22T12:34:56.123456Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "description": "(RFC 3339 format)",
+            "in": "query",
+            "name": "created_before",
+            "schema": {
+              "example": "2022-03-22T12:34:56.123456Z",
+              "format": "date-time",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trigger_types",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.TriggerType"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "workflow_definition_name",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Precisely one of project_id, organization_id can be set.",
+            "in": "query",
+            "name": "project_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          },
+          {
+            "description": "Precisely one of project_id, organization_id can be set.",
+            "in": "query",
+            "name": "organization_id",
+            "schema": {
+              "type": "string",
+              "x-one-of": "scope"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.ListWorkflowRunsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List all your workflow runs with filters",
+        "tags": [
+          "Workflow runs"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}": {
+      "delete": {
+        "operationId": "DeleteWorkflowRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow run to delete.",
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Delete an existing workflow run by its unique identifier",
+        "tags": [
+          "Workflow runs"
+        ]
+      },
+      "get": {
+        "operationId": "GetWorkflowRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow run to get.",
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Get a workflow run by its unique identifier",
+        "tags": [
+          "Workflow runs"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}/pause": {
+      "post": {
+        "operationId": "PauseWorkflowRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow run to pause.",
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Pause a workflow run using its unique identifier",
+        "tags": [
+          "Workflow runs"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}/resume": {
+      "post": {
+        "operationId": "ResumeWorkflowRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow run to resume.",
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Resume a workflow run using its unique identifier",
+        "tags": [
+          "Workflow runs"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-runs/{workflow_run_id}/terminate": {
+      "post": {
+        "operationId": "TerminateWorkflowRun",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow run to terminate.",
+            "in": "path",
+            "name": "workflow_run_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowRun"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Terminate a workflow run using its unique identifier",
+        "tags": [
+          "Workflow runs"
+        ]
+      }
+    },
+    "/data-orchestrator/v1alpha2/regions/{region}/workflow-versions/{workflow_version_id}": {
+      "patch": {
+        "operationId": "UpdateWorkflowVersion",
+        "parameters": [
+          {
+            "description": "The region you want to target",
+            "in": "path",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "UUID of the workflow version to update.",
+            "in": "path",
+            "name": "workflow_version_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "description": {
+                    "description": "Description of the workflow version.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "name": {
+                    "description": "Name of the workflow version.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "workflow_dsl": {
+                    "description": "DSL of workflow in YAML format based from https://open-workflow-specification.org/schemas/1.0.3/workflow.yaml.",
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "type": "object",
+                "x-properties-order": [
+                  "name",
+                  "description",
+                  "workflow_dsl"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.data_orchestrator.v1alpha2.WorkflowVersion"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Update an existing workflow version by its unique identifier",
+        "tags": [
+          "Workflow versions"
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.scaleway.com"
+    }
+  ],
+  "tags": [
+    {
+      "description": "A Workflow definition is a template for a data_orchestrator. It contains all the information necessary to run the workflow. The definition acts as a blueprint for workflow runs",
+      "name": "Workflow definitions"
+    },
+    {
+      "description": "A Workflow run is an execution of a Workflow definition. It contains all the information about the execution",
+      "name": "Workflow runs"
+    },
+    {
+      "description": "A Workflow version is Workflow definition version.",
+      "name": "Workflow versions"
+    }
+  ]
+}
