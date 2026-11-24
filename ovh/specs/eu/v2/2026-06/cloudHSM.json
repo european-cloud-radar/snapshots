@@ -1,0 +1,823 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "cloudHSM.reference.Region": {
+        "description": "A region where a Cloud HSM service can be ordered",
+        "properties": {
+          "certifications": {
+            "description": "Certifications held by the region",
+            "items": {
+              "$ref": "#/components/schemas/observability.setting.infrastructure.CertificationLevelEnum"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Unique identifier of the region",
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/location.TypeEnum"
+              }
+            ],
+            "description": "General typology of the region",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "cloudHSM.resource.CurrentState": {
+        "description": "Current state of a Cloud HSM service, as observed by the platform",
+        "properties": {
+          "partitions": {
+            "description": "Partitions provisioned for the service, one per HSM appliance hosting it",
+            "items": {
+              "$ref": "#/components/schemas/cloudHSM.resource.Partition"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region where the Cloud HSM service is deployed",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "cloudHSM.resource.Partition": {
+        "description": "A partition of a Cloud HSM service on one HSM appliance",
+        "properties": {
+          "az": {
+            "description": "Availability zone of the HSM appliance hosting the partition, when the service region is split into availability zones. Null when `region` is set.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "endpoint": {
+            "description": "Endpoint of the HSM gateway through which the partition is reached. May be null on backup partition.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the partition",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "model": {
+            "description": "Model of the HSM appliance hosting the partition",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "Region of the HSM appliance hosting the partition, when the service region is not split into availability zones. Null when `az` is set.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vendor": {
+            "description": "Vendor of the HSM appliance hosting the partition",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "cloudHSM.resource.Response": {
+        "description": "A Cloud HSM service",
+        "properties": {
+          "createdAt": {
+            "description": "Date the Cloud HSM service was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudHSM.resource.CurrentState"
+              }
+            ],
+            "description": "Current state of the Cloud HSM service: its region and the partitions provisioned for it",
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the Cloud HSM service",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Readiness of the Cloud HSM service. Partitions can be used only in `READY` status.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date of the last update of the Cloud HSM service. Null when it was never updated since its creation.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "cloudHSM.resource.ResponseWithIAM": {
+        "description": "A Cloud HSM service",
+        "properties": {
+          "createdAt": {
+            "description": "Date the Cloud HSM service was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudHSM.resource.CurrentState"
+              }
+            ],
+            "description": "Current state of the Cloud HSM service: its region and the partitions provisioned for it",
+            "readOnly": true
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the Cloud HSM service",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Readiness of the Cloud HSM service. Partitions can be used only in `READY` status.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date of the last update of the Cloud HSM service. Null when it was never updated since its creation.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.RegionEnum": {
+        "description": "OVHcloud region identifier",
+        "enum": [
+          "af-north-lz-rba",
+          "ap-south-mum",
+          "ap-southeast-sgp",
+          "ap-southeast-syd",
+          "ca-east-bhs",
+          "ca-east-tor",
+          "eu-central-lz-buh",
+          "eu-central-lz-prg",
+          "eu-central-lz-sof",
+          "eu-central-waw",
+          "eu-north-lz-cph",
+          "eu-north-lz-hel",
+          "eu-north-lz-osl",
+          "eu-north-lz-sto",
+          "eu-south-lz-lis",
+          "eu-south-lz-mad",
+          "eu-south-lz-mil",
+          "eu-south-mil",
+          "eu-west-eri",
+          "eu-west-gra",
+          "eu-west-gra-snc",
+          "eu-west-lim",
+          "eu-west-lz-ams",
+          "eu-west-lz-bru",
+          "eu-west-lz-dln",
+          "eu-west-lz-lux",
+          "eu-west-lz-mnc",
+          "eu-west-lz-mrs",
+          "eu-west-lz-vie",
+          "eu-west-lz-zrh",
+          "eu-west-par",
+          "eu-west-rbx",
+          "eu-west-rbx-snc",
+          "eu-west-sbg",
+          "eu-west-sbg-snc",
+          "us-central-lz-slc",
+          "us-central-lz-stl",
+          "us-east-lz-atl",
+          "us-east-lz-bos",
+          "us-east-lz-chi",
+          "us-east-lz-dal",
+          "us-east-lz-mia",
+          "us-east-lz-nyc",
+          "us-east-vin",
+          "us-west-hil",
+          "us-west-lz-den",
+          "us-west-lz-lax",
+          "us-west-lz-pao",
+          "us-west-lz-phx",
+          "us-west-lz-sea"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "location.TypeEnum": {
+        "description": "Typology of the region",
+        "enum": [
+          "LOCAL-ZONE",
+          "REGION-1-AZ",
+          "REGION-3-AZ"
+        ],
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "observability.setting.infrastructure.CertificationLevelEnum": {
+        "description": "Certification level",
+        "enum": [
+          "HDS",
+          "PCI_DSS",
+          "SNC",
+          "SOC2",
+          "STANDARD",
+          "TRUSTED_ZONE"
+        ],
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/cloudHSM/reference/regions": {
+      "get": {
+        "description": "Returns the regions where a service can be ordered, with the certifications and the type of each region.",
+        "operationId": "getCloudHsmRegions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Get region information example": {
+                    "summary": "Response body containing region information",
+                    "value": [
+                      {
+                        "certifications": [
+                          "PCI_DSS"
+                        ],
+                        "id": "eu-west-gra",
+                        "type": "REGION-1-AZ"
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/cloudHSM.reference.Region"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List regions",
+        "tags": [
+          "References"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Cloud HSM",
+            "References@@@10"
+          ]
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/cloudHSM/resource": {
+      "get": {
+        "description": "Returns the Cloud HSM services, each with its region and its partitions.",
+        "operationId": "getAllCloudHsmServices",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Simple example": {
+                    "value": [
+                      {
+                        "createdAt": "2026-10-01T09:30:00Z",
+                        "currentState": {
+                          "partitions": [
+                            {
+                              "az": "eu-west-par-a",
+                              "endpoint": "eu-west-par-a.cloudhsm.ovh.net:5696",
+                              "id": "1b3f2c8e-6a7d-4f5e-9c2b-3d4e5f6a7b8c",
+                              "model": "Luna 7",
+                              "vendor": "Thales"
+                            },
+                            {
+                              "az": "eu-west-par-b",
+                              "endpoint": "eu-west-par-b.cloudhsm.ovh.net:5696",
+                              "id": "2c4a3d9f-7b8e-4a6f-8d3c-4e5f6a7b8c9d",
+                              "model": "Luna 7",
+                              "vendor": "Thales"
+                            },
+                            {
+                              "az": "eu-west-par-c",
+                              "endpoint": "eu-west-par-c.cloudhsm.ovh.net:5696",
+                              "id": "12bce19d-1ae3-4679-ad1f-2aa5fee02132",
+                              "model": "Luna 7",
+                              "vendor": "Thales"
+                            }
+                          ],
+                          "region": "eu-west-par"
+                        },
+                        "id": "699048b5-e49e-4869-98a6-5bae91444db1",
+                        "resourceStatus": "READY",
+                        "updatedAt": "2026-10-15T14:02:11Z"
+                      },
+                      {
+                        "createdAt": "2026-10-28T08:00:00Z",
+                        "currentState": {
+                          "partitions": [
+                            {
+                              "endpoint": "eu-west-sbg-a.cloudhsm.ovh.net:5696",
+                              "id": "3d5b4eaf-8c9f-4b7a-9e4d-5f6a7b8c9d0e",
+                              "model": "Luna 7",
+                              "region": "eu-west-sbg",
+                              "vendor": "Thales"
+                            },
+                            {
+                              "endpoint": "eu-west-sbg-b.cloudhsm.ovh.net:5696",
+                              "id": "4e6c5fb0-9d0a-4c8b-8f5e-6a7b8c9d0e1f",
+                              "model": "Luna 7",
+                              "region": "eu-west-sbg",
+                              "vendor": "Thales"
+                            },
+                            {
+                              "id": "5f7d60c1-ae1b-4d9c-9a6f-7b8c9d0e1f2a",
+                              "model": "Luna 7",
+                              "region": "eu-west-rbx",
+                              "vendor": "Thales"
+                            }
+                          ],
+                          "region": "eu-west-sbg"
+                        },
+                        "id": "a39652b2-5e02-4fef-9d78-ae67fec4d46e",
+                        "resourceStatus": "CREATING",
+                        "updatedAt": null
+                      }
+                    ]
+                  }
+                },
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/cloudHSM.resource.ResponseWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List Cloud HSM services",
+        "tags": [
+          "Resources"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Cloud HSM@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "cloudHSM:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/cloudHSM/resource/{cloudHSMId}": {
+      "get": {
+        "description": "Returns the Cloud HSM service, its region and its partitions, one per HSM appliance.",
+        "operationId": "getCloudHsmService",
+        "parameters": [
+          {
+            "description": "Cloud hsmid",
+            "in": "path",
+            "name": "cloudHSMId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Simple example": {
+                    "value": {
+                      "createdAt": "2026-10-01T09:30:00Z",
+                      "currentState": {
+                        "partitions": [
+                          {
+                            "az": "eu-west-par-a",
+                            "endpoint": "eu-west-par-a.cloudhsm.ovh.net:5696",
+                            "id": "1b3f2c8e-6a7d-4f5e-9c2b-3d4e5f6a7b8c",
+                            "model": "Luna 7",
+                            "vendor": "Thales"
+                          },
+                          {
+                            "az": "eu-west-par-b",
+                            "endpoint": "eu-west-par-b.cloudhsm.ovh.net:5696",
+                            "id": "2c4a3d9f-7b8e-4a6f-8d3c-4e5f6a7b8c9d",
+                            "model": "Luna 7",
+                            "vendor": "Thales"
+                          },
+                          {
+                            "az": "eu-west-par-c",
+                            "endpoint": "eu-west-par-c.cloudhsm.ovh.net:5696",
+                            "id": "12bce19d-1ae3-4679-ad1f-2aa5fee02132",
+                            "model": "Luna 7",
+                            "vendor": "Thales"
+                          }
+                        ],
+                        "region": "eu-west-par"
+                      },
+                      "id": "699048b5-e49e-4869-98a6-5bae91444db1",
+                      "resourceStatus": "READY",
+                      "updatedAt": "2026-10-15T14:02:11Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/cloudHSM.resource.ResponseWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a Cloud HSM service",
+        "tags": [
+          "Resources"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Cloud HSM@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "cloudHSM:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.eu.ovhcloud.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Missing description",
+      "name": "References",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Resources",
+      "x-tag-expanded": false
+    }
+  ]
+}

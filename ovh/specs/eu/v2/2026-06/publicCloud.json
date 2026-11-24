@@ -2057,6 +2057,60 @@
         ],
         "type": "string"
       },
+      "publicCloud.database.Capabilities": {
+        "description": "Options available to create a managed database or analytics service",
+        "properties": {
+          "disks": {
+            "description": "Disk types available with their performance specifications",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.capabilities.DiskType"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "engines": {
+            "description": "Database engines available",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.EngineCapability"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "flavors": {
+            "description": "Compute flavors available",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.capabilities.Flavor"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "options": {
+            "description": "Options available",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.capabilities.Option"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Service plans available",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.capabilities.Plan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "regions": {
+            "description": "Regions available",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.capabilities.Region"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "publicCloud.database.CategoryEnum": {
         "description": "Database Category of the managed database and analytics service",
         "enum": [
@@ -7192,6 +7246,15 @@
             "readOnly": true,
             "type": "array"
           },
+          "capabilities": {
+            "description": "Actions the OVHcloud Manager can offer on the instance, one entry per `InstanceManagerActionNameEnum` value, in a fixed display order. Omitted when the response answers a create, an update, a delete or an action, or when the data needed to compute it cannot be read.",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.instance.InstanceManagerAction"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
           "flavor": {
             "allOf": [
               {
@@ -7461,6 +7524,73 @@
           "region"
         ],
         "type": "object"
+      },
+      "publicCloud.instance.InstanceManagerAction": {
+        "description": "Availability of one action the OVHcloud Manager can offer on the instance",
+        "properties": {
+          "enabled": {
+            "description": "Whether the action can currently be performed",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceManagerActionNameEnum"
+              }
+            ],
+            "description": "Manager action the entry refers to",
+            "readOnly": true
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceManagerActionReasonEnum"
+              }
+            ],
+            "description": "Why the action is disabled. Omitted when `enabled` is `true`. When several reasons apply, only the first is given, in this order: `INVALID_STATUS` or `TASK_IN_PROGRESS`, `UNAVAILABLE_IN_REGION`, `UNSUPPORTED_FLAVOR`, `UNSUPPORTED_IN_LOCAL_ZONE`, `HAS_PUBLIC_IP`, `ALREADY_MONTHLY_BILLED`.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.instance.InstanceManagerActionNameEnum": {
+        "description": "Action that the OVHcloud Manager can offer on an instance. `ACTIVATE_MONTHLY_BILLING`: switch the instance from hourly to monthly billing. `ASSIGN_FLOATING_IP`: attach a floating IP to the instance. `CREATE_AUTOBACKUP`: schedule automatic backups of the instance. `CREATE_BACKUP`: create a backup of the instance now. `DELETE`: delete the instance. `DETAILS`: open the detail page of the instance. `EDIT`: open the edit page of the instance. `HARD_REBOOT`: restart the instance with a power cycle. `REINSTALL`: reinstall the operating system of the instance. `RESCUE`: start the instance in rescue mode. `RESUME`: restore a suspended instance. `SHELVE`: power off the instance and release its compute resources. `SOFT_REBOOT`: restart the operating system of the instance. `START`: power on a stopped instance. `STOP`: power off the instance. `UNRESCUE`: return the instance from rescue mode to normal operation. `UNSHELVE`: restore a shelved instance. `VNC`: open the VNC console of the instance.",
+        "enum": [
+          "ACTIVATE_MONTHLY_BILLING",
+          "ASSIGN_FLOATING_IP",
+          "CREATE_AUTOBACKUP",
+          "CREATE_BACKUP",
+          "DELETE",
+          "DETAILS",
+          "EDIT",
+          "HARD_REBOOT",
+          "REINSTALL",
+          "RESCUE",
+          "RESUME",
+          "SHELVE",
+          "SOFT_REBOOT",
+          "START",
+          "STOP",
+          "UNRESCUE",
+          "UNSHELVE",
+          "VNC"
+        ],
+        "type": "string"
+      },
+      "publicCloud.instance.InstanceManagerActionReasonEnum": {
+        "description": "Reason a Manager action of an instance is disabled. `ALREADY_MONTHLY_BILLED`: the instance already uses monthly billing. `HAS_PUBLIC_IP`: the instance already has a public IP, on the public network (Ext-Net) or as a floating IP. `INVALID_STATUS`: the status of the instance does not allow the action, for example `START` on a running instance. `TASK_IN_PROGRESS`: an operation is in progress on the instance, for example a reboot or a reinstall. `UNAVAILABLE_IN_REGION`: the product that the action needs is not available in the region of the instance. `UNSUPPORTED_FLAVOR`: the flavor of the instance does not support the action, for example a bare-metal flavor. `UNSUPPORTED_IN_LOCAL_ZONE`: the action is not available in a Local Zone.",
+        "enum": [
+          "ALREADY_MONTHLY_BILLED",
+          "HAS_PUBLIC_IP",
+          "INVALID_STATUS",
+          "TASK_IN_PROGRESS",
+          "UNAVAILABLE_IN_REGION",
+          "UNSUPPORTED_FLAVOR",
+          "UNSUPPORTED_IN_LOCAL_ZONE"
+        ],
+        "type": "string"
       },
       "publicCloud.instance.InstanceNetwork": {
         "description": "Observed network interface attached to an instance, with full details as reported by the backend. Used in currentState. The creation/update side declares interfaces through InstanceNetworkRef.",
@@ -37161,6 +37291,70 @@
           }
         ],
         "x-response-identifier": "id"
+      }
+    },
+    "/publicCloud/project/{projectId}/managedAnalytics/capabilities": {
+      "get": {
+        "description": "Returns the disk types, engines, flavors, options, plans and regions available for Analytics services. Each list is the one returned by the capabilities route of the same name.",
+        "operationId": "getManagedAnalyticsCapabilities",
+        "parameters": [
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.database.Capabilities"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get Analytics capabilities",
+        "tags": [
+          "Managed Analytics",
+          "Capabilities & availability"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Project Management",
+            "Service references",
+            "Analytics"
+          ],
+          [
+            "Public Cloud",
+            "Analytics",
+            "Service references@@@25"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:analytics/capabilities/get",
+            "required": true
+          }
+        ]
       }
     },
     "/publicCloud/project/{projectId}/managedAnalytics/capabilities/disks": {
@@ -74057,6 +74251,70 @@
           }
         ],
         "x-response-identifier": "id"
+      }
+    },
+    "/publicCloud/project/{projectId}/managedDatabase/capabilities": {
+      "get": {
+        "description": "Returns the disk types, engines, flavors, options, plans and regions available for Databases services. Each list is the one returned by the capabilities route of the same name.",
+        "operationId": "getManagedDatabaseCapabilities",
+        "parameters": [
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.database.Capabilities"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get Databases capabilities",
+        "tags": [
+          "Managed Databases",
+          "Capabilities & availability"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Project Management",
+            "Service references",
+            "Databases"
+          ],
+          [
+            "Public Cloud",
+            "Databases",
+            "Service references@@@25"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:database/capabilities/get",
+            "required": true
+          }
+        ]
       }
     },
     "/publicCloud/project/{projectId}/managedDatabase/capabilities/disks": {
