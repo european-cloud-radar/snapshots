@@ -6526,6 +6526,84 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.domain.HighlightedExtension": {
+        "description": "Domain extension the subsidiary highlights, with its prices",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "extension": {
+            "description": "Domain extension (for example .com, .fr)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "hasMultiyearPromotion": {
+            "description": "Whether a multi-year promotion is currently applied to this extension",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "hasPromotion": {
+            "description": "Whether a promotion is currently applied to this extension",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "planCode": {
+            "description": "Plan code of the extension in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "prices": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.domain.Prices"
+              }
+            ],
+            "description": "Prices of the domain operations available for this extension",
+            "readOnly": true
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.domain.Promotion"
+              }
+            ],
+            "description": "Promotion currently applied to this extension",
+            "nullable": true,
+            "readOnly": true
+          },
+          "renewalLabel": {
+            "description": "Renewal price worded for the website, incl. or excl. tax like the subsidiary shows its prices (for example Renouvellement 8,99 € HT). Empty when the extension has no renewal price.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.domain.HighlightedExtensionList": {
+        "description": "Highlighted domain extensions of a subsidiary",
+        "properties": {
+          "extensions": {
+            "description": "Highlighted extensions, in the order of the highlighted extensions list",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.domain.HighlightedExtension"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Number of highlighted extensions",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.domain.MultiyearPeriod": {
         "description": "Totals of a domain extension over a commitment of several years",
         "properties": {
@@ -36472,6 +36550,48 @@
           }
         },
         "summary": "List available domain names close to a domain name, with their prices",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/domain/highlighted": {
+      "get": {
+        "description": "Returns the domain extensions the subsidiary highlights, in the order of its highlighted extensions list. Each extension comes with its prices and running promotion from the public domain catalog, and with its renewal price worded for the website.",
+        "operationId": "getOrderCatalogFormattedDomainHighlighted",
+        "parameters": [
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.domain.HighlightedExtensionList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the highlighted domain extensions of a subsidiary, with their prices",
         "x-badges": [
           {
             "color": "green",

@@ -40,6 +40,14 @@
       "cloudHSM.resource.CurrentState": {
         "description": "Current state of a Cloud HSM service, as observed by the platform",
         "properties": {
+          "ipAllowlist": {
+            "description": "Source IP ranges allowed to send KMIP requests to the Cloud HSM service. Empty when any IP is allowed.",
+            "items": {
+              "$ref": "#/components/schemas/cloudHSM.resource.IpRange"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
           "partitions": {
             "description": "Partitions provisioned for the service, one per HSM appliance hosting it",
             "items": {
@@ -58,6 +66,28 @@
             "readOnly": true
           }
         },
+        "type": "object"
+      },
+      "cloudHSM.resource.IpRange": {
+        "description": "A source IP range allowed to send KMIP requests to a Cloud HSM service",
+        "properties": {
+          "cidr": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "IPv4 or IPv6 range in CIDR notation, for example 203.0.113.0/24. A single address is written as a /32 or /128 range. Host bits must be zero."
+          },
+          "description": {
+            "description": "Free text describing the range. Omitted when no description is set. At most 255 characters.",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "cidr"
+        ],
         "type": "object"
       },
       "cloudHSM.resource.Partition": {
@@ -107,6 +137,11 @@
       "cloudHSM.resource.Response": {
         "description": "A Cloud HSM service",
         "properties": {
+          "checksum": {
+            "description": "Hash of `targetSpec`. Send it back in the body of a PUT request to detect concurrent updates.",
+            "readOnly": true,
+            "type": "string"
+          },
           "createdAt": {
             "description": "Date the Cloud HSM service was created",
             "format": "date-time",
@@ -119,7 +154,7 @@
                 "$ref": "#/components/schemas/cloudHSM.resource.CurrentState"
               }
             ],
-            "description": "Current state of the Cloud HSM service: its region and the partitions provisioned for it",
+            "description": "Current state of the Cloud HSM service: its region, its partitions and its IP allowlist",
             "readOnly": true
           },
           "id": {
@@ -137,6 +172,15 @@
             "description": "Readiness of the Cloud HSM service. Partitions can be used only in `READY` status.",
             "readOnly": true
           },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudHSM.resource.TargetSpec"
+              }
+            ],
+            "description": "Target specification of the Cloud HSM service, which holds its IP allowlist",
+            "readOnly": true
+          },
           "updatedAt": {
             "description": "Date of the last update of the Cloud HSM service. Null when it was never updated since its creation.",
             "format": "date-time",
@@ -150,6 +194,11 @@
       "cloudHSM.resource.ResponseWithIAM": {
         "description": "A Cloud HSM service",
         "properties": {
+          "checksum": {
+            "description": "Hash of `targetSpec`. Send it back in the body of a PUT request to detect concurrent updates.",
+            "readOnly": true,
+            "type": "string"
+          },
           "createdAt": {
             "description": "Date the Cloud HSM service was created",
             "format": "date-time",
@@ -162,7 +211,7 @@
                 "$ref": "#/components/schemas/cloudHSM.resource.CurrentState"
               }
             ],
-            "description": "Current state of the Cloud HSM service: its region and the partitions provisioned for it",
+            "description": "Current state of the Cloud HSM service: its region, its partitions and its IP allowlist",
             "readOnly": true
           },
           "iam": {
@@ -190,6 +239,15 @@
             "description": "Readiness of the Cloud HSM service. Partitions can be used only in `READY` status.",
             "readOnly": true
           },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudHSM.resource.TargetSpec"
+              }
+            ],
+            "description": "Target specification of the Cloud HSM service, which holds its IP allowlist",
+            "readOnly": true
+          },
           "updatedAt": {
             "description": "Date of the last update of the Cloud HSM service. Null when it was never updated since its creation.",
             "format": "date-time",
@@ -198,6 +256,44 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "cloudHSM.resource.TargetSpec": {
+        "description": "Target specification of a Cloud HSM service, as requested by the customer",
+        "properties": {
+          "ipAllowlist": {
+            "description": "Source IP ranges allowed to send KMIP requests to the Cloud HSM service. When empty, any IP is allowed. The list replaces the one currently set. At most 100 ranges.",
+            "items": {
+              "$ref": "#/components/schemas/cloudHSM.resource.IpRange"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "ipAllowlist"
+        ],
+        "type": "object"
+      },
+      "cloudHSM.resource.UpdateRequest": {
+        "description": "Request body to update a Cloud HSM service",
+        "properties": {
+          "checksum": {
+            "description": "Hash of `targetSpec`, as returned by the last read. The request is refused with a 412 when it differs from the current one. When omitted, the update is applied without this check.",
+            "nullable": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/cloudHSM.resource.TargetSpec"
+              }
+            ],
+            "description": "New target specification of the Cloud HSM service. It replaces the current one."
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
         "type": "object"
       },
       "common.RegionEnum": {
@@ -604,8 +700,14 @@
                   "Simple example": {
                     "value": [
                       {
+                        "checksum": "38032c9c7ae536b32cdb72ed20212627b1c5ead33897c84fd70ceb3d71010fe2",
                         "createdAt": "2026-10-01T09:30:00Z",
                         "currentState": {
+                          "ipAllowlist": [
+                            {
+                              "cidr": "198.51.100.7/32"
+                            }
+                          ],
                           "partitions": [
                             {
                               "az": "eu-west-par-a",
@@ -633,11 +735,20 @@
                         },
                         "id": "699048b5-e49e-4869-98a6-5bae91444db1",
                         "resourceStatus": "READY",
+                        "targetSpec": {
+                          "ipAllowlist": [
+                            {
+                              "cidr": "198.51.100.7/32"
+                            }
+                          ]
+                        },
                         "updatedAt": "2026-10-15T14:02:11Z"
                       },
                       {
+                        "checksum": "8fbed1ef9f17a0ea6daad2f3b2be55291a94838aff2eded2be6352cb63505b6e",
                         "createdAt": "2026-10-28T08:00:00Z",
                         "currentState": {
+                          "ipAllowlist": [],
                           "partitions": [
                             {
                               "endpoint": "eu-west-sbg-a.cloudhsm.ovh.net:5696",
@@ -664,6 +775,9 @@
                         },
                         "id": "a39652b2-5e02-4fef-9d78-ae67fec4d46e",
                         "resourceStatus": "CREATING",
+                        "targetSpec": {
+                          "ipAllowlist": []
+                        },
                         "updatedAt": null
                       }
                     ]
@@ -732,8 +846,14 @@
                 "examples": {
                   "Simple example": {
                     "value": {
+                      "checksum": "38032c9c7ae536b32cdb72ed20212627b1c5ead33897c84fd70ceb3d71010fe2",
                       "createdAt": "2026-10-01T09:30:00Z",
                       "currentState": {
+                        "ipAllowlist": [
+                          {
+                            "cidr": "198.51.100.7/32"
+                          }
+                        ],
                         "partitions": [
                           {
                             "az": "eu-west-par-a",
@@ -761,6 +881,13 @@
                       },
                       "id": "699048b5-e49e-4869-98a6-5bae91444db1",
                       "resourceStatus": "READY",
+                      "targetSpec": {
+                        "ipAllowlist": [
+                          {
+                            "cidr": "198.51.100.7/32"
+                          }
+                        ]
+                      },
                       "updatedAt": "2026-10-15T14:02:11Z"
                     }
                   }
@@ -797,6 +924,153 @@
         "x-iam-actions": [
           {
             "name": "cloudHSM:apiovh:resource/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Replaces the target specification of the Cloud HSM service. Its only setting is the IP allowlist. This list holds the source IP ranges allowed to send KMIP (Key Management Interoperability Protocol) requests to the service.\n\nThe request is a full replacement. The `ipAllowlist` sent replaces the one currently set. To add a range, send the current list plus the new range. An empty list allows any IP.\n\nThe `checksum` protects your change against concurrent updates. To use it:\n1. Get the service. Keep its `checksum` and its `targetSpec`.\n2. Send the new `targetSpec` with that `checksum`.\n3. When the service changed since your read, the request is refused with a 412 (`ChecksumMismatch`). Get the service again and redo your change.\n\nWhen the `checksum` is omitted, the update is applied without this check, and it can overwrite a concurrent change.\n\nThe update is done when the response is sent. The response carries the new `targetSpec` and its new `checksum`. The ranges are returned as stored, in normalized form and sorted by address.\n\nA new IP allowlist is enforced within 30 seconds, on new connections and on the connections already open.\n\nThe service must be in `READY` status.",
+        "operationId": "editCloudHsmService",
+        "parameters": [
+          {
+            "description": "Cloud hsmid",
+            "in": "path",
+            "name": "cloudHSMId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Add a range to the IP allowlist": {
+                  "value": {
+                    "checksum": "38032c9c7ae536b32cdb72ed20212627b1c5ead33897c84fd70ceb3d71010fe2",
+                    "targetSpec": {
+                      "ipAllowlist": [
+                        {
+                          "cidr": "198.51.100.7/32"
+                        },
+                        {
+                          "cidr": "203.0.113.0/24",
+                          "description": "Office in Roubaix"
+                        }
+                      ]
+                    }
+                  }
+                },
+                "Remove every range without checking the checksum": {
+                  "value": {
+                    "targetSpec": {
+                      "ipAllowlist": []
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/cloudHSM.resource.UpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Simple example": {
+                    "value": {
+                      "checksum": "e21e89e9a38b5d01a7f829f200eccdb7ce6837cc63f37275dc1d239232fdf12d",
+                      "createdAt": "2026-10-01T09:30:00Z",
+                      "currentState": {
+                        "ipAllowlist": [
+                          {
+                            "cidr": "198.51.100.7/32"
+                          },
+                          {
+                            "cidr": "203.0.113.0/24",
+                            "description": "Office in Roubaix"
+                          }
+                        ],
+                        "partitions": [
+                          {
+                            "az": "eu-west-par-a",
+                            "endpoint": "eu-west-par-a.cloudhsm.ovh.net:5696",
+                            "id": "1b3f2c8e-6a7d-4f5e-9c2b-3d4e5f6a7b8c",
+                            "model": "Luna 7",
+                            "vendor": "Thales"
+                          },
+                          {
+                            "az": "eu-west-par-b",
+                            "endpoint": "eu-west-par-b.cloudhsm.ovh.net:5696",
+                            "id": "2c4a3d9f-7b8e-4a6f-8d3c-4e5f6a7b8c9d",
+                            "model": "Luna 7",
+                            "vendor": "Thales"
+                          },
+                          {
+                            "az": "eu-west-par-c",
+                            "endpoint": "eu-west-par-c.cloudhsm.ovh.net:5696",
+                            "id": "12bce19d-1ae3-4679-ad1f-2aa5fee02132",
+                            "model": "Luna 7",
+                            "vendor": "Thales"
+                          }
+                        ],
+                        "region": "eu-west-par"
+                      },
+                      "id": "699048b5-e49e-4869-98a6-5bae91444db1",
+                      "resourceStatus": "READY",
+                      "targetSpec": {
+                        "ipAllowlist": [
+                          {
+                            "cidr": "198.51.100.7/32"
+                          },
+                          {
+                            "cidr": "203.0.113.0/24",
+                            "description": "Office in Roubaix"
+                          }
+                        ]
+                      },
+                      "updatedAt": "2026-11-12T14:02:11Z"
+                    }
+                  }
+                },
+                "schema": {
+                  "$ref": "#/components/schemas/cloudHSM.resource.Response"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a Cloud HSM service",
+        "tags": [
+          "Resources"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Security",
+            "Cloud HSM@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "cloudHSM:apiovh:resource/edit",
             "required": true
           }
         ]

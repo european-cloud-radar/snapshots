@@ -2033,6 +2033,71 @@
         },
         "type": "object"
       },
+      "publicCloud.instance.InstanceBilling": {
+        "description": "Observed billing of the instance",
+        "properties": {
+          "period": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBillingPeriodEnum"
+              }
+            ],
+            "description": "Billing period of the instance. `MONTHLY` as soon as a monthly subscription exists, whatever its status. `HOURLY` otherwise.",
+            "readOnly": true
+          },
+          "since": {
+            "description": "Start of the monthly billing. Null when the instance is billed hourly.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBillingStatusEnum"
+              }
+            ],
+            "description": "State of the monthly subscription. Null when the instance is billed hourly.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.instance.InstanceBillingPeriodEnum": {
+        "description": "Billing period of an instance. `HOURLY`: billed for each hour the instance exists. `MONTHLY`: billed at a fixed monthly rate. An instance can move from `HOURLY` to `MONTHLY`. It cannot move back once its monthly subscription exists.",
+        "enum": [
+          "HOURLY",
+          "MONTHLY"
+        ],
+        "type": "string"
+      },
+      "publicCloud.instance.InstanceBillingSpec": {
+        "description": "Requested billing of the instance",
+        "properties": {
+          "period": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBillingPeriodEnum"
+              }
+            ],
+            "description": "Billing period of the instance. `MONTHLY` subscribes the instance to monthly billing. A flavor that cannot be billed monthly is rejected with `400 InvalidParameter`. Once `currentState.billing.period` is `MONTHLY`, monthly billing cannot be undone, and `HOURLY` is rejected with `400 InvalidParameter`."
+          }
+        },
+        "required": [
+          "period"
+        ],
+        "type": "object"
+      },
+      "publicCloud.instance.InstanceBillingStatusEnum": {
+        "description": "State of the monthly billing of an instance. `ACTIVATION_PENDING`: the monthly subscription is requested but not active yet. `ACTIVE`: the monthly subscription is in place.",
+        "enum": [
+          "ACTIVATION_PENDING",
+          "ACTIVE"
+        ],
+        "type": "string"
+      },
       "publicCloud.instance.InstanceCreation": {
         "description": "Instance creation payload. Request body for creating a Public Cloud instance (POST). It wraps the desired InstanceTargetSpec, which carries every settable field including those that become immutable once the instance exists (location, sshKeyName, placement group). userData (cloud-init) is write-only — never echoed back on GET/LIST — and, unlike those fields, remains mutable after creation via PUT, though any change to it reinstalls the instance.",
         "properties": {
@@ -2060,6 +2125,16 @@
             },
             "readOnly": true,
             "type": "array"
+          },
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBilling"
+              }
+            ],
+            "description": "Observed billing of the instance. Null in the responses of creation and update, and when the billing could not be read.",
+            "nullable": true,
+            "readOnly": true
           },
           "capabilities": {
             "description": "Actions the OVHcloud Manager can offer on the instance, one entry per `InstanceManagerActionNameEnum` value, in a fixed display order. Omitted when the response answers a create, an update, a delete or an action, or when the data needed to compute it cannot be read.",
@@ -2526,6 +2601,16 @@
       "publicCloud.instance.InstanceReadTargetSpec": {
         "description": "Desired instance specification as returned on read. Last target specification requested for the instance, as returned on read (GET/LIST). It mirrors InstanceTargetSpec but relaxes the create-only constraints: fields that are mandatory at creation are not required here, and image is nullable because boot-from-volume instances have no image.",
         "properties": {
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBillingSpec"
+              }
+            ],
+            "description": "Requested billing of the instance. Null when the instance is billed hourly. Its period is `MONTHLY` when the instance moved to monthly billing outside this API.",
+            "nullable": true,
+            "readOnly": true
+          },
           "flavor": {
             "allOf": [
               {
@@ -2686,6 +2771,15 @@
       "publicCloud.instance.InstanceTargetSpec": {
         "description": "Desired instance specification (creation). User-controlled specification of a compute instance, as supplied on creation (POST). It carries every settable field, including fields that become immutable once the instance exists (location, sshKeyName, group). Networks, volumes and shares are declarative lists: on update, the requested topology is reconciled by diffing these lists against the current attachments. The PUT route uses a reduced InstanceUpdateTargetSpec that only exposes the mutable fields.",
         "properties": {
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBillingSpec"
+              }
+            ],
+            "description": "Billing of the instance. When omitted, the instance is billed hourly.",
+            "nullable": true
+          },
           "flavor": {
             "allOf": [
               {
@@ -2808,6 +2902,15 @@
       "publicCloud.instance.InstanceUpdateTargetSpec": {
         "description": "Desired instance specification (update). Reduced target specification used on the PUT route, exposing only the fields that can change after creation. Immutable, create-only fields are intentionally absent: location, sshKeyName and the placement group cannot be changed once the instance exists. Networks, volumes and shares remain declarative: the requested topology is reconciled by diffing these lists against the current attachments.",
         "properties": {
+          "billing": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceBillingSpec"
+              }
+            ],
+            "description": "Billing of the instance. When omitted, the current billing is kept.",
+            "nullable": true
+          },
           "flavor": {
             "allOf": [
               {
@@ -18944,7 +19047,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "### Create an instance\n\nProvisions a new instance from the supplied `targetSpec`. Creation is asynchronous: the resource starts in `CREATING` and becomes `READY` once the backend has booted it. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty.\n\n### Create-time-only fields (immutable afterward)\nSeveral fields can be set only at creation and can never be changed later:\n* `location` — the region (and optional availability zone) the instance is deployed in.\n* `sshKeyName` — the SSH key injected into the instance at boot.\n* `group` — placement / instance-group membership. It binds the instance to an existing instance group (Nova server group) for `AFFINITY` / `ANTI_AFFINITY` scheduling. Server-group membership is fixed by OpenStack at boot and cannot be added, removed, or changed afterward — there is no group `PUT`.\n\n### User data (cloud-init)\n`targetSpec.userData` is a base64-encoded (strict standard encoding) cloud-init payload handed to the instance at boot through the OpenStack metadata service / config drive, and interpreted by cloud-init inside the guest image. The encoded string must be at most 65535 bytes. It is write-only: the value is never returned by `GET`/`LIST`. It is also not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service. Only a non-reversible fingerprint of the value is retained, for change detection. Unlike the create-time-only fields above, `userData` can be changed later via `PUT`. See the `PUT` route for the destructive semantics of doing so.\n\n### Declarative `volumes`\n`targetSpec.volumes` is a declarative list of block-volume references attached to the instance. Supply the volumes to attach at boot. On a subsequent `PUT` the list is diffed to attach or detach volumes (see the `PUT` route). There is no imperative attach/detach endpoint.\n\n### Boot source: image or volume\nAn instance needs exactly one boot source:\n* `targetSpec.image` — the instance boots from that image on the local disk of its flavor.\n* one entry of `targetSpec.volumes` with `role: BOOT`, with `image` omitted — the instance boots from that existing block storage volume. The volume must be bootable, `available`, not multi-attach, and in the instance's region. A bootable volume can be created from an image with `createFrom.imageId` on the block storage volume route. At most one entry may be `BOOT`, and the other volumes of the list are attached once the instance is running.\n\nSetting both an image and a boot volume, or neither, is rejected. The boot volume is chosen at creation only: it cannot be detached or replaced afterward, and it is kept when the instance is deleted. An instance booted from a volume has `image` set to null and cannot be rebuilt: `PUT` rejects a new `image` or a change of `userData` for it.\n\n### Declarative `shares`\n`targetSpec.shares` is a declarative list of filesystem (Manila share) attachments. Each entry references a share plus an optional per-entry `accessLevel` (defaults to `READ_WRITE`). At creation, each attach creates a Manila IP access rule for the instance's interface on the share's network. The instance must have an interface on that network. As with volumes, the list is reconciled by diffing on `PUT`.\n\n### Declarative `networks` and public IPs\n`targetSpec.networks` is a declarative list of network interfaces. Each entry is `{id?, subnetId?, ip?, autoAssignPublicIp?}`, and the fields you set decide what it means:\n* `{\"autoAssignPublicIp\": true}` — a public (Ext-Net) interface with a platform-assigned public IP. At most one entry may set it.\n* `{\"ip\": \"...\"}` without a network `id` — a public IP the project already owns: either an existing additional IP (also known as a failover IP), or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several are allowed, and they may coexist with an `autoAssignPublicIp` entry.\n* `{\"id\": \"...\", \"subnetId\": \"...\"}` — a private interface whose fixed address is assigned by IPAM.\n* `{\"id\": \"...\", \"subnetId\": \"...\", \"ip\": \"...\"}` — a private interface where `ip` pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an existing floating IP to associate with that interface (the floating IP must already exist).\n\nAny entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action, including floating IP associations.\n\nIn `currentState.networks` the shape is different: there is one entry per network plus at most one id-less entry for the public (Ext-Net) interface, and every address is reported through that entry's `addresses` list. There is no scalar `ip`. Each address carries a `type`: `FIXED` for an address configured on the interface itself (a private fixed address, whether IPAM-assigned or pinned, and the Ext-Net address), `FLOATING` for a floating IP associated with the interface, and `ADDITIONAL` for an additional IP routed to the public interface (additional IPs no longer form their own entry). `autoAssignPublicIp` is never echoed back, because the backend cannot distinguish a platform-assigned address from a pinned one.",
+        "description": "### Create an instance\n\nProvisions a new instance from the supplied `targetSpec`. Creation is asynchronous: the resource starts in `CREATING` and becomes `READY` once the backend has booted it. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty.\n\n### Create-time-only fields (immutable afterward)\nSeveral fields can be set only at creation and can never be changed later:\n* `location` — the region (and optional availability zone) the instance is deployed in.\n* `sshKeyName` — the SSH key injected into the instance at boot.\n* `group` — placement / instance-group membership. It binds the instance to an existing instance group (Nova server group) for `AFFINITY` / `ANTI_AFFINITY` scheduling. Server-group membership is fixed by OpenStack at boot and cannot be added, removed, or changed afterward — there is no group `PUT`.\n\n### User data (cloud-init)\n`targetSpec.userData` is a base64-encoded (strict standard encoding) cloud-init payload handed to the instance at boot through the OpenStack metadata service / config drive, and interpreted by cloud-init inside the guest image. The encoded string must be at most 65535 bytes. It is write-only: the value is never returned by `GET`/`LIST`. It is also not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service. Only a non-reversible fingerprint of the value is retained, for change detection. Unlike the create-time-only fields above, `userData` can be changed later via `PUT`. See the `PUT` route for the destructive semantics of doing so.\n\n### Declarative `volumes`\n`targetSpec.volumes` is a declarative list of block-volume references attached to the instance. Supply the volumes to attach at boot. On a subsequent `PUT` the list is diffed to attach or detach volumes (see the `PUT` route). There is no imperative attach/detach endpoint.\n\n### Boot source: image or volume\nAn instance needs exactly one boot source:\n* `targetSpec.image` — the instance boots from that image on the local disk of its flavor.\n* one entry of `targetSpec.volumes` with `role: BOOT`, with `image` omitted — the instance boots from that existing block storage volume. The volume must be bootable, `available`, not multi-attach, and in the instance's region. A bootable volume can be created from an image with `createFrom.imageId` on the block storage volume route. At most one entry may be `BOOT`, and the other volumes of the list are attached once the instance is running.\n\nSetting both an image and a boot volume, or neither, is rejected. The boot volume is chosen at creation only: it cannot be detached or replaced afterward, and it is kept when the instance is deleted. An instance booted from a volume has `image` set to null and cannot be rebuilt: `PUT` rejects a new `image` or a change of `userData` for it.\n\n### Declarative `shares`\n`targetSpec.shares` is a declarative list of filesystem (Manila share) attachments. Each entry references a share plus an optional per-entry `accessLevel` (defaults to `READ_WRITE`). At creation, each attach creates a Manila IP access rule for the instance's interface on the share's network. The instance must have an interface on that network. As with volumes, the list is reconciled by diffing on `PUT`.\n\n### Declarative `networks` and public IPs\n`targetSpec.networks` is a declarative list of network interfaces. Each entry is `{id?, subnetId?, ip?, autoAssignPublicIp?}`, and the fields you set decide what it means:\n* `{\"autoAssignPublicIp\": true}` — a public (Ext-Net) interface with a platform-assigned public IP. At most one entry may set it.\n* `{\"ip\": \"...\"}` without a network `id` — a public IP the project already owns: either an existing additional IP (also known as a failover IP), or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several are allowed, and they may coexist with an `autoAssignPublicIp` entry.\n* `{\"id\": \"...\", \"subnetId\": \"...\"}` — a private interface whose fixed address is assigned by IPAM.\n* `{\"id\": \"...\", \"subnetId\": \"...\", \"ip\": \"...\"}` — a private interface where `ip` pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an existing floating IP to associate with that interface (the floating IP must already exist).\n\nAny entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action, including floating IP associations.\n\nIn `currentState.networks` the shape is different: there is one entry per network plus at most one id-less entry for the public (Ext-Net) interface, and every address is reported through that entry's `addresses` list. There is no scalar `ip`. Each address carries a `type`: `FIXED` for an address configured on the interface itself (a private fixed address, whether IPAM-assigned or pinned, and the Ext-Net address), `FLOATING` for a floating IP associated with the interface, and `ADDITIONAL` for an additional IP routed to the public interface (additional IPs no longer form their own entry). `autoAssignPublicIp` is never echoed back, because the backend cannot distinguish a platform-assigned address from a pinned one.\n\n### Monthly billing (`billing`)\nWhen omitted, `billing` defaults to hourly billing. `billing: {\"period\": \"MONTHLY\"}` subscribes the instance to monthly billing once the instance is created. A flavor that cannot be billed monthly is rejected with a `400 InvalidParameter` before anything is created. `currentState.billing` shows the observed period, the subscription status and its start date.",
         "operationId": "createInstance",
         "parameters": [
           {
@@ -19541,7 +19644,7 @@
         "x-response-identifier": "id"
       },
       "put": {
-        "description": "### Update an instance\n\nThis is the single, declarative route for changing an instance. You do not call verb-specific endpoints. Instead you submit a new desired `targetSpec` and the API derives the operations to perform from the diff against the current specification. (Imperative power/lifecycle operations such as reboot, start, stop, and rescue live on the separate `.../instance/{instanceId}/action` route.)\n\n### Asynchronous, desired-state model\n1. You send the new `targetSpec`, optionally together with the `checksum` from your last `GET`.\n2. If accepted, you immediately get back the instance with the updated `targetSpec` and a new `checksum`. `resourceStatus` becomes `UPDATING`.\n3. One or more asynchronous tasks reconcile `currentState` toward `targetSpec`. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty to know the change has been applied.\n\n### Operations derived from the diff\n* Rename — changing `name` renames the instance.\n* Resize (flavor) — changing `flavor` migrates the instance to the new flavor.\n* Volume attach / detach — done declaratively by diffing the `volumes` list: adding a volume reference attaches that volume, removing one detaches it. There is no imperative attach/detach endpoint — the diff is the only mechanism. The boot volume of an instance booted from a volume (`role: BOOT`) must stay in the list: it cannot be detached, and no other volume can become `BOOT`.\n* Network attach / detach — done declaratively by diffing the `networks` list, whose entries are `{id?, subnetId?, ip?, autoAssignPublicIp?}`: a platform-assigned Ext-Net IP (`{\"autoAssignPublicIp\": true}`, at most one entry), a public IP the project already owns — additional IP or project Ext-Net IP in the instance's region — (`{\"ip\"}`, no network `id`), a private interface with an IPAM address (`{\"id\", \"subnetId\"}`), or a private interface with `ip` either pinning its fixed address (address inside the subnet CIDR) or associating an existing floating IP (address outside it). Any entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action.\n* Filesystem (share) attach / detach — done declaratively by diffing the `shares` list. Adding an entry attaches the share: it creates a Manila IP access rule for the instance's interface on the share's network, so the instance must already have an interface on that network or the attach errors. Removing an entry detaches the share: the matching access rule is removed, and the detach is idempotent. Each entry's `accessLevel` defaults to `READ_WRITE`. Caveat: managing per-share access rules directly on the share resource *and* attaching the same share instance-side here is unsupported — the share will report `OUT_OF_SYNC`.\n\n### Immutable fields (excluded from update)\n`location`, `sshKeyName`, and `group` are set only at creation and are not part of the update. In particular, placement-group (`group`) membership cannot change post-create. OpenStack/Nova server groups are immutable and there is deliberately no group `PUT`. The boot source is fixed at creation too: an instance booted from a volume keeps `image` null, so a `PUT` carrying an `image` or changing `userData` is rejected for it, since both require a rebuild from an image.\n\n### Destructive update (`userData`)\nChanging `targetSpec.userData` reinstalls the instance — a Nova rebuild on its current image — which wipes the root disk and all data on it. Semantics are tri-state: omitting the field (or sending `null`) keeps the current value unchanged, an empty string `\"\"` clears it, and any other value replaces it. Both the clear and the replace trigger the reinstall. An instance with no `image` (boot-from-volume) has nothing to rebuild onto, so a `userData` change on it is rejected with a `400 InvalidParameter`.\n\n### Optimistic concurrency (`checksum`)\nThe `checksum` guards against lost updates and is optional. When you send it, it must match the server-side value: if another request modified the instance since your last `GET`, the checksum no longer matches and the request is rejected with a checksum-mismatch error (`ChecksumMismatch`). Re-`GET` the instance and retry against the fresh state. When you omit it (or send an empty string), the check is skipped and the update is forced (last-write-wins).",
+        "description": "### Update an instance\n\nThis is the single, declarative route for changing an instance. You do not call verb-specific endpoints. Instead you submit a new desired `targetSpec` and the API derives the operations to perform from the diff against the current specification. (Imperative power/lifecycle operations such as reboot, start, stop, and rescue live on the separate `.../instance/{instanceId}/action` route.)\n\n### Asynchronous, desired-state model\n1. You send the new `targetSpec`, optionally together with the `checksum` from your last `GET`.\n2. If accepted, you immediately get back the instance with the updated `targetSpec` and a new `checksum`. `resourceStatus` becomes `UPDATING`.\n3. One or more asynchronous tasks reconcile `currentState` toward `targetSpec`. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty to know the change has been applied.\n\n### Operations derived from the diff\n* Rename — changing `name` renames the instance.\n* Resize (flavor) — changing `flavor` migrates the instance to the new flavor.\n* Volume attach / detach — done declaratively by diffing the `volumes` list: adding a volume reference attaches that volume, removing one detaches it. There is no imperative attach/detach endpoint — the diff is the only mechanism. The boot volume of an instance booted from a volume (`role: BOOT`) must stay in the list: it cannot be detached, and no other volume can become `BOOT`.\n* Network attach / detach — done declaratively by diffing the `networks` list, whose entries are `{id?, subnetId?, ip?, autoAssignPublicIp?}`: a platform-assigned Ext-Net IP (`{\"autoAssignPublicIp\": true}`, at most one entry), a public IP the project already owns — additional IP or project Ext-Net IP in the instance's region — (`{\"ip\"}`, no network `id`), a private interface with an IPAM address (`{\"id\", \"subnetId\"}`), or a private interface with `ip` either pinning its fixed address (address inside the subnet CIDR) or associating an existing floating IP (address outside it). Any entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action.\n* Filesystem (share) attach / detach — done declaratively by diffing the `shares` list. Adding an entry attaches the share: it creates a Manila IP access rule for the instance's interface on the share's network, so the instance must already have an interface on that network or the attach errors. Removing an entry detaches the share: the matching access rule is removed, and the detach is idempotent. Each entry's `accessLevel` defaults to `READ_WRITE`. Caveat: managing per-share access rules directly on the share resource *and* attaching the same share instance-side here is unsupported — the share will report `OUT_OF_SYNC`.\n\n### Immutable fields (excluded from update)\n`location`, `sshKeyName`, and `group` are set only at creation and are not part of the update. In particular, placement-group (`group`) membership cannot change post-create. OpenStack/Nova server groups are immutable and there is deliberately no group `PUT`. The boot source is fixed at creation too: an instance booted from a volume keeps `image` null, so a `PUT` carrying an `image` or changing `userData` is rejected for it, since both require a rebuild from an image.\n\n### Destructive update (`userData`)\nChanging `targetSpec.userData` reinstalls the instance — a Nova rebuild on its current image — which wipes the root disk and all data on it. Semantics are tri-state: omitting the field (or sending `null`) keeps the current value unchanged, an empty string `\"\"` clears it, and any other value replaces it. Both the clear and the replace trigger the reinstall. An instance with no `image` (boot-from-volume) has nothing to rebuild onto, so a `userData` change on it is rejected with a `400 InvalidParameter`.\n\n### Optimistic concurrency (`checksum`)\nThe `checksum` guards against lost updates and is optional. When you send it, it must match the server-side value: if another request modified the instance since your last `GET`, the checksum no longer matches and the request is rejected with a checksum-mismatch error (`ChecksumMismatch`). Re-`GET` the instance and retry against the fresh state. When you omit it (or send an empty string), the check is skipped and the update is forced (last-write-wins).\n\n### Monthly billing (`billing`)\nSetting `billing.period` to `MONTHLY` on an hourly instance subscribes it to monthly billing. A flavor that cannot be billed monthly is rejected with a `400 InvalidParameter`. While `currentState.billing.period` is still `HOURLY`, a `READY` instance is reported `OUT_OF_SYNC` and `billing.period` can be set back to `HOURLY`. Once `currentState.billing.period` is `MONTHLY`, monthly billing cannot be undone, and `HOURLY` is rejected with a `400 InvalidParameter`. When omitted, `billing` keeps the current billing.",
         "operationId": "editInstance",
         "parameters": [
           {
