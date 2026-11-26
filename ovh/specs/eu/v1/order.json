@@ -5635,6 +5635,1426 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.AccountOffer": {
+        "description": "Account of an offer, with its mailbox size, the number of accounts it is sold for and its price tiers",
+        "properties": {
+          "formattedPrice": {
+            "description": "Price of the account formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Price of the account formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the account",
+            "readOnly": true,
+            "type": "string"
+          },
+          "maxAccounts": {
+            "description": "Highest number of accounts that can be ordered. Null when unbounded.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "minAccounts": {
+            "description": "Lowest number of accounts that can be ordered",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthly": {
+            "description": "Monthly equivalent of the account's cheapest term for the lowest number of accounts, in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Monthly equivalent in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Commercial name of the account, when the catalog has one",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the account in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois/compte)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois/compte)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "prices": {
+            "description": "Price tiers of the account, by billing term or by range of number of accounts",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.PriceTier"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "product": {
+            "description": "Catalog product the account sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "storage": {
+            "description": "Mailbox size, worded for the subsidiary (for example 50 Go)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "storageGB": {
+            "description": "Mailbox size in GB",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.AccountPlan": {
+        "description": "Offer sold by account, as the website's product cards show it, with the price per account, the price of the offer itself when it is not free, and every account",
+        "properties": {
+          "accounts": {
+            "description": "Accounts the offer is sold with",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.AccountOffer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "brick": {
+            "description": "Product line the order catalog files the offer under (for example Exchange). Null when the catalog gives none.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "brickSubtype": {
+            "description": "Variant of the product line (for example Private Exchange). Null when the catalog gives none.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "formattedPrice": {
+            "description": "Advertised price per account formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Advertised price per account incl. tax, worded like the subsidiary's website (for example soit 1,19 €)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetup": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetupVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "infrastructure": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.InfrastructurePrice"
+              }
+            ],
+            "description": "Monthly price of the offer itself, billed once on top of the accounts. Null when free.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "invoiceName": {
+            "description": "Invoice name of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Advertised price per account in microcents (1/100 000 000 of a currency unit), excl. tax. It is the monthly equivalent of the cheapest account.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Advertised price per account in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Commercial name of the offer (for example Email Pro, Hosted Exchange)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the offer in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "pricePrefix": {
+            "description": "Word the subsidiary's website puts before the advertised price (for example À partir de)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois/compte)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois/compte)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "product": {
+            "description": "Catalog product the offer sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "setup": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "setupPromotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SetupPromotion"
+              }
+            ],
+            "description": "Promotion on the setup fee",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.AccountPlanList": {
+        "description": "Page of a formatted public catalog sold by account",
+        "properties": {
+          "count": {
+            "description": "Number of offers in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Offers of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.AccountPlan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of offers matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.Feature": {
+        "description": "Commercial feature of an offer",
+        "properties": {
+          "name": {
+            "description": "Name of the feature",
+            "readOnly": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Value of the feature",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.InfrastructurePrice": {
+        "description": "Monthly price of an offer itself, billed once on top of its accounts",
+        "properties": {
+          "formattedPrice": {
+            "description": "Monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Monthly price formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois)",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.MonthlyPromotion": {
+        "description": "Running discount on the monthly price of an offer",
+        "properties": {
+          "description": {
+            "description": "Description of the promotion in the order catalog",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "discountedMonthly": {
+            "description": "Monthly price during the promotion in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "discountedMonthlyVat": {
+            "description": "Monthly price during the promotion in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "endDate": {
+            "description": "End date of the promotion. Null when the promotion has no end date.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedDiscountedMonthly": {
+            "description": "Monthly price during the promotion formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedDiscountedMonthlyVat": {
+            "description": "Monthly price during the promotion formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "months": {
+            "description": "Number of months the discount lasts. Zero when it lasts for the whole subscription.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Name of the promotion in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "percentage": {
+            "description": "Saving on the regular monthly price in percent, rounded down",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.OneOffPrice": {
+        "description": "One-off amount, such as a hardware purchase, a shipping option, a setup fee or a deposit",
+        "properties": {
+          "formattedPrice": {
+            "description": "Amount formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Amount formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Amount in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceVat": {
+            "description": "Amount in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.Option": {
+        "description": "Priced choice of an addon family, billed by term, by use or once",
+        "properties": {
+          "formattedPrice": {
+            "description": "Price of the choice formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Price of the choice formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "included": {
+            "description": "Whether the choice is the free one of a mandatory family, that is what the offer includes",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the choice",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Commercial name of the choice, when the catalog has one",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the choice in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Price of the choice in microcents (1/100 000 000 of a currency unit), excl. tax. It is per term for a rental as `priceUnit` says, per unit of use for a consumption, or once for a purchase.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois, HT)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois, TTC)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceVat": {
+            "description": "Price of the choice in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "prices": {
+            "description": "Volume tiers of a rental priced by quantity. Null when the rental has a single price.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.PriceTier"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "pricingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.cart.GenericProductPricingTypeEnum"
+              }
+            ],
+            "description": "How the choice is billed. `rental`: billed by term. `consumption`: billed by use. `purchase`: billed once.",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Catalog product the choice sells",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.OptionFamily": {
+        "description": "Addon family of an offer, with its priced choices",
+        "properties": {
+          "choices": {
+            "description": "Choices of the family, by ascending price",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.Option"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "exclusive": {
+            "description": "Whether only one choice of the family can be ordered",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "family": {
+            "description": "Name of the addon family in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "mandatory": {
+            "description": "Whether the offer must be ordered with a choice of the family",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.Plan": {
+        "description": "Offer of a formatted public plan catalog, as the website's product cards show it",
+        "properties": {
+          "brick": {
+            "description": "Product line the order catalog files the offer under (for example Cloud DB Instances, Microsoft 365). Null when the catalog gives none.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "features": {
+            "description": "Commercial features of the offer (for example number of websites)",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.Feature"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "formattedPrice": {
+            "description": "Advertised monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Advertised monthly price incl. tax, worded like the subsidiary's website (for example soit 3,59 €)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetup": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetupVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "maxQuantity": {
+            "description": "Highest number of units that can be ordered. Null when unbounded.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "minQuantity": {
+            "description": "Lowest number of units that can be ordered",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthly": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Commercial name of the offer, its invoice name when the catalog has none",
+            "readOnly": true,
+            "type": "string"
+          },
+          "options": {
+            "description": "Priced addon families of the offer, by family name",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.OptionFamily"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "planCode": {
+            "description": "Plan code of the offer in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "pricePrefix": {
+            "description": "Word the subsidiary's website puts before the advertised price (for example À partir de)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "prices": {
+            "description": "Billing terms of the offer, by ascending length",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.PriceTier"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "product": {
+            "description": "Catalog product the offer sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "setup": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "setupPromotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SetupPromotion"
+              }
+            ],
+            "description": "Promotion on the setup fee",
+            "nullable": true,
+            "readOnly": true
+          },
+          "technical": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.Technical"
+              }
+            ],
+            "description": "Technical specifications of the offer's product",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.PlanList": {
+        "description": "Page of a formatted public plan catalog",
+        "properties": {
+          "count": {
+            "description": "Number of offers in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Offers of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.Plan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of offers matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.PriceTier": {
+        "description": "Price tier of an offer or an option, by billing term or by quantity range, with its total and its monthly equivalent",
+        "properties": {
+          "commitment": {
+            "description": "Commitment of the term in months",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "description": {
+            "description": "Description of the pricing in the order catalog",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedMonthly": {
+            "description": "Monthly equivalent formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedMonthlyVat": {
+            "description": "Monthly equivalent formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedTotal": {
+            "description": "Total of the term formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedTotalVat": {
+            "description": "Total of the term formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "interval": {
+            "description": "Length of the term, in intervalUnit",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "intervalUnit": {
+            "description": "Unit of the term length (for example month)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "maxQuantity": {
+            "description": "Highest quantity of the tier. Null when unbounded.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "minQuantity": {
+            "description": "Lowest quantity of the tier",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "mode": {
+            "description": "Pricing mode in the order catalog (for example default, upfront12)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Monthly equivalent in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Monthly equivalent in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "phase": {
+            "description": "Phase within the pricing mode: 1 is the first term, 2 the renewal",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "total": {
+            "description": "Total of the term in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "totalVat": {
+            "description": "Total of the term in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.SetupPromotion": {
+        "description": "Promotion on the setup fee of an offer",
+        "properties": {
+          "discountedSetup": {
+            "description": "Setup fee after the promotion in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "endDate": {
+            "description": "End date of the promotion. Null when the promotion has no end date.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedDiscountedSetup": {
+            "description": "Setup fee after the promotion formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedOriginalSetup": {
+            "description": "Setup fee before the promotion formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "originalSetup": {
+            "description": "Setup fee before the promotion in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.ReductionTypeEnum"
+              }
+            ],
+            "description": "Type of the promotion. `percentage`: takes a rate off the setup fee. `forced_amount`: replaces the setup fee. `fixed_amount`: takes an amount off the setup fee.",
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value of the promotion, read with `type`. For `percentage`, it is the rate in percent, and 100 makes the setup free. For `forced_amount`, it is the new setup fee. For `fixed_amount`, it is the amount taken off. Both amounts are in microcents (1/100 000 000 of a currency unit), excl. tax.",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.Technical": {
+        "description": "Technical specifications of the product an offer sells",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalBandwidth"
+              }
+            ],
+            "description": "Public bandwidth",
+            "nullable": true,
+            "readOnly": true
+          },
+          "cpu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalCPU"
+              }
+            ],
+            "description": "Processor",
+            "nullable": true,
+            "readOnly": true
+          },
+          "gpu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalGPU"
+              }
+            ],
+            "description": "Graphics processor",
+            "nullable": true,
+            "readOnly": true
+          },
+          "headset": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadset"
+              }
+            ],
+            "description": "Specifications of a headset, with its connections, battery, range and noise cancellation. Null when the product is not a headset.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalMemory"
+              }
+            ],
+            "description": "Memory (RAM) of the product, with its size, type and frequency. Null when the catalog does not describe it.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "os": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalOS"
+              }
+            ],
+            "description": "Operating system",
+            "nullable": true,
+            "readOnly": true
+          },
+          "server": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalServer"
+              }
+            ],
+            "description": "Server hardware of the product, with its processor, frame, range and included services. Null when the product is not a dedicated server.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "storage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalStorage"
+              }
+            ],
+            "description": "Storage of the product, with its disks and RAID. Null when the catalog does not describe it.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vrack": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalBandwidth"
+              }
+            ],
+            "description": "Private bandwidth (vRack)",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalBandwidth": {
+        "description": "Bandwidth of a product",
+        "properties": {
+          "burst": {
+            "description": "Burst bandwidth in Mbps. Null when the bandwidth has no burst.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "guaranteed": {
+            "description": "Whether the bandwidth is guaranteed",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "level": {
+            "description": "Bandwidth in Mbps. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "limit": {
+            "description": "Traffic limit in TB. Null when the traffic is not limited.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "shared": {
+            "description": "Whether the bandwidth is shared",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "traffic": {
+            "description": "Included traffic in GB. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "unlimited": {
+            "description": "Whether the traffic is unlimited",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalCPU": {
+        "description": "Processor of a product",
+        "properties": {
+          "boost": {
+            "description": "Boost frequency in GHz. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "number"
+          },
+          "brand": {
+            "description": "Brand of the processor. Empty when the catalog does not give it.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "cores": {
+            "description": "Number of cores. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "frequency": {
+            "description": "Base frequency in GHz. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "number"
+          },
+          "model": {
+            "description": "Model of the processor. Empty when the catalog does not give it.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of processors. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "score": {
+            "description": "Benchmark score",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "threads": {
+            "description": "Number of threads. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "type": {
+            "description": "Type of the processor (for example shared, dedicated)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalDisk": {
+        "description": "Disk of a product",
+        "properties": {
+          "capacity": {
+            "description": "Capacity of the disk, in sizeUnit when the catalog states one (for example GiB), in the order catalog's unit for the product otherwise (GB for servers)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "interface": {
+            "description": "Interface of the disk",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of disks",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sizeUnit": {
+            "description": "Unit of the capacity",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "technology": {
+            "description": "Technology of the disk (for example SSD)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalGPU": {
+        "description": "Graphics processor of a product",
+        "properties": {
+          "brand": {
+            "description": "Brand of the graphics processor",
+            "readOnly": true,
+            "type": "string"
+          },
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalGPUMemory"
+              }
+            ],
+            "description": "Memory of the graphics processor",
+            "nullable": true,
+            "readOnly": true
+          },
+          "model": {
+            "description": "Model of the graphics processor",
+            "readOnly": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of graphics processors",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalGPUMemory": {
+        "description": "Memory of a graphics processor",
+        "properties": {
+          "size": {
+            "description": "Memory size in GB",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalHeadset": {
+        "description": "Specifications of a headset, in the order catalog's codes",
+        "properties": {
+          "audioFeatures": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadsetAudioFeatures"
+              }
+            ],
+            "description": "Audio features of the headset, with its noise cancellation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "battery": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadsetBattery"
+              }
+            ],
+            "description": "Battery of the headset, with its talk times",
+            "nullable": true,
+            "readOnly": true
+          },
+          "certifications": {
+            "description": "Certifications of the headset, in the order catalog's codes",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "connectivity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadsetConnectivity"
+              }
+            ],
+            "description": "Connections",
+            "nullable": true,
+            "readOnly": true
+          },
+          "earpiece": {
+            "description": "Earpieces of the headset, for example binaural (two) or monaural (one)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "hasChargingStand": {
+            "description": "Whether the headset is sold with its charging stand. Null when the catalog does not say.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "range": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadsetRange"
+              }
+            ],
+            "description": "Wireless range",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalHeadsetAudioFeatures": {
+        "description": "Audio features of a headset",
+        "properties": {
+          "noiseCancellation": {
+            "description": "Noise cancellation of the headset, for example microphone or anc-hybrid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalHeadsetBattery": {
+        "description": "Battery of a headset",
+        "properties": {
+          "talkTime": {
+            "description": "Talk times, one per connection or condition",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadsetTalkTime"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalHeadsetConnectivity": {
+        "description": "Connections of a headset",
+        "properties": {
+          "bluetoothMaxDevices": {
+            "description": "Number of Bluetooth devices the headset can pair with at once",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "connection": {
+            "description": "Connections of the headset (for example usb, bluetooth, dect)",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "hasUsbDongle": {
+            "description": "Whether the headset comes with a USB dongle",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalHeadsetRange": {
+        "description": "Wireless range of a headset",
+        "properties": {
+          "unit": {
+            "description": "Unit of the range (for example m)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Range, in unit",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalHeadsetTalkTime": {
+        "description": "Talk time of a headset on one connection or in one condition",
+        "properties": {
+          "condition": {
+            "description": "Condition of the talk time (for example anc-on)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "mode": {
+            "description": "Connection of the talk time (for example bluetooth, dect)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "unit": {
+            "description": "Unit of the talk time (for example h)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Talk time, read with `unit` (for example 32 with the unit h is 32 hours)",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalMemory": {
+        "description": "Memory of a product",
+        "properties": {
+          "ecc": {
+            "description": "Whether the memory has error correction (ECC). False when the catalog does not say.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "frequency": {
+            "description": "Memory frequency in MHz. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "ramType": {
+            "description": "Memory technology, for example DDR4 or DDR5. Empty when the catalog does not give it.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "Memory size in GB",
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalOS": {
+        "description": "Operating system of a product",
+        "properties": {
+          "features": {
+            "description": "Features of the operating system",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.TechnicalOSFeature"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalOSFeature": {
+        "description": "Feature of an operating system",
+        "properties": {
+          "name": {
+            "description": "Name of the feature",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalServer": {
+        "description": "Server of a product",
+        "properties": {
+          "cpu": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalCPU"
+              }
+            ],
+            "description": "Processor of the server",
+            "nullable": true,
+            "readOnly": true
+          },
+          "frame": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalServerFrame"
+              }
+            ],
+            "description": "Frame of the server",
+            "nullable": true,
+            "readOnly": true
+          },
+          "range": {
+            "description": "Range of the server",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "services": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalServerServices"
+              }
+            ],
+            "description": "Services included with the server",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalServerFrame": {
+        "description": "Frame of a server",
+        "properties": {
+          "dualPowerSupply": {
+            "description": "Whether the server has a dual power supply",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "model": {
+            "description": "Model of the frame",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "Size of the frame",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalServerServices": {
+        "description": "Services included with a server",
+        "properties": {
+          "antiddos": {
+            "description": "Anti-DDoS protection included with the server, for example standard or game. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "includedBackup": {
+            "description": "Included backup storage in GB. Null when the server includes none.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sla": {
+            "description": "Service level agreement in percent",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalStorage": {
+        "description": "Storage of a product",
+        "properties": {
+          "disks": {
+            "description": "Disks of the product, one entry per group of identical disks. Null when the catalog does not list them.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.TechnicalDisk"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "hotSwap": {
+            "description": "Whether the disks can be swapped hot",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "raid": {
+            "description": "RAID of the disks, for example Soft RAID, Hard RAID or none. Empty when the catalog does not give it.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.baremetalServers.AddonRef": {
         "description": "Addon of the order catalog",
         "properties": {
@@ -6270,6 +7690,177 @@
           "incl"
         ],
         "type": "string"
+      },
+      "order.catalog.formatted.cloud.Addon": {
+        "description": "Add-on a Public Cloud project is billed for (instance, database, storage...), with its prices",
+        "properties": {
+          "billing": {
+            "description": "Billing part of the plan code, consumption (pay as you go) or monthly.postpaid (monthly billing). It comes after the period it counts when there is one, for example hour.consumption.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "brick": {
+            "description": "Commercial range of the add-on",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "brickSubtype": {
+            "description": "Commercial sub-range of the add-on",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "family": {
+            "description": "Addon family of the project plan selling the add-on (for example instance, databases, storage)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the add-on",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Commercial name of the add-on, unique within its family (for example b3-8)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the add-on in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "prices": {
+            "description": "Prices of the add-on. The first one is the price the catalog displays, and the others are the same price over longer periods.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.cloud.Price"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "product": {
+            "description": "Plan code without its billing and location parts, shared by the add-ons that differ by them only (for example b3-8)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "regions": {
+            "description": "Regions the add-on is sold in",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "tags": {
+            "description": "Tags of the add-on in the order catalog (for example active, legacy, is_new)",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "variant": {
+            "description": "Location part of the plan code in lowercase, for example 3az, lz, lz.eu or a region. Null when the add-on is sold in the standard regions.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.cloud.AddonList": {
+        "description": "Page of the public Public Cloud catalog",
+        "properties": {
+          "count": {
+            "description": "Number of add-ons in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Add-ons of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.cloud.Addon"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of add-ons matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.cloud.Price": {
+        "description": "Price of a Public Cloud add-on, written like the website",
+        "properties": {
+          "catalog": {
+            "description": "Whether this is the price the catalog displays, the one the website's [cloud:<plan code>:price] tokens write",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "estimate": {
+            "description": "Whether this monthly price is computed from a shorter billing period, at 730 hours a month",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "formattedPrice": {
+            "description": "Price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Price formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "period": {
+            "description": "Period the price is paid for, for example hour or month. Null when the price is per quantity, for example per GiB transferred or per million tokens.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the price. It is the add-on's plan code for the price the catalog displays, and <plan code>@<period> for the same price over another period, for example b3-8.consumption@month.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/heure). Empty when the price is free or included.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax. Empty when the price is free or included.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "valueVat": {
+            "description": "Price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
       },
       "order.catalog.formatted.domain.AlternativeName": {
         "description": "Available domain name with the first-year price of its extension",
@@ -7875,6 +9466,935 @@
             "nullable": true,
             "readOnly": true,
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.ispPublic.Commitment": {
+        "description": "Setup fee of an internet access for one commitment length",
+        "properties": {
+          "formattedPrice": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the commitment",
+            "readOnly": true,
+            "type": "string"
+          },
+          "months": {
+            "description": "Length of the commitment in months",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "planCode": {
+            "description": "Plan code of the commitment in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceVat": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.ispPublic.Plan": {
+        "description": "Internet access offer (dedicated fiber FTTO, shared fiber FTTH, xDSL), as the website's offer cards show it",
+        "properties": {
+          "commitments": {
+            "description": "Setup fee for each commitment length, by ascending length",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.ispPublic.Commitment"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "formattedPrice": {
+            "description": "Advertised monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Advertised monthly price incl. tax, worded like the subsidiary's website (for example soit 3,59 €)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetup": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetupVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "options": {
+            "description": "Option families of the offer (for example grt, modem, voipline, shipping), by family name",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.OptionFamily"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "orderLink": {
+            "description": "Order funnel link of the offer",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the offer in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "product": {
+            "description": "Catalog product the offer sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.MonthlyPromotion"
+              }
+            ],
+            "description": "Running discount on the monthly price. Null when there is no running discount.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "setup": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "setupPromotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SetupPromotion"
+              }
+            ],
+            "description": "Promotion on the setup fee",
+            "nullable": true,
+            "readOnly": true
+          },
+          "technical": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.ispPublic.Technical"
+              }
+            ],
+            "description": "Access speeds. Null when the catalog does not state them.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "technology": {
+            "description": "Access technology: FTTO (dedicated fiber), FTTH (shared fiber) or xDSL. Empty when the catalog product is none of them.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.ispPublic.PlanList": {
+        "description": "Page of the public internet access catalog",
+        "properties": {
+          "count": {
+            "description": "Number of offers in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Internet access offers of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.ispPublic.Plan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of offers matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.ispPublic.Technical": {
+        "description": "Access speeds of an internet access. Dedicated fiber (FTTO) is symmetric with guaranteed speeds. Shared fiber (FTTH) states maximum download speeds only.",
+        "properties": {
+          "dedicated": {
+            "description": "Whether the speeds are guaranteed (dedicated fiber)",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "download": {
+            "description": "Download speed, worded for the subsidiary (for example 1 Gbit/s)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "downloadMbps": {
+            "description": "Download speed in Mbps",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "upload": {
+            "description": "Upload speed, worded for the subsidiary",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "uploadMbps": {
+            "description": "Upload speed in Mbps",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.otb.HardwareOption": {
+        "description": "Box an OverTheBox service can be ordered with, bought once, with its shipping options",
+        "properties": {
+          "formattedPrice": {
+            "description": "Price of the box formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Price of the box formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the box",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the box in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Price of the box in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceVat": {
+            "description": "Price of the box in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "product": {
+            "description": "Catalog product of the box",
+            "readOnly": true,
+            "type": "string"
+          },
+          "shipping": {
+            "description": "Shipping options of the box",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.otb.ShippingOption"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "shippingMandatory": {
+            "description": "Whether a shipping option must be ordered with the box",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.otb.Plan": {
+        "description": "OverTheBox service offer, as the website's offer cards show it, with the boxes it can be ordered with",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "formattedPrice": {
+            "description": "Advertised monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Advertised monthly price incl. tax, worded like the subsidiary's website (for example soit 3,59 €)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetup": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetupVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "hardware": {
+            "description": "Boxes the service can be ordered with, in catalog order",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.otb.HardwareOption"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "hardwareMandatory": {
+            "description": "Whether a box must be ordered with the service",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the offer",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Commercial tier of the service (for example Starter, Business)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "orderLink": {
+            "description": "Order funnel link of the offer",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the offer in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "product": {
+            "description": "Catalog product the offer sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "setup": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "setupPromotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SetupPromotion"
+              }
+            ],
+            "description": "Promotion on the setup fee",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.otb.PlanList": {
+        "description": "Page of the public OverTheBox catalog",
+        "properties": {
+          "count": {
+            "description": "Number of offers in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "OverTheBox service offers of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.otb.Plan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of offers matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.otb.ShippingOption": {
+        "description": "Shipping option of an OverTheBox box",
+        "properties": {
+          "formattedPrice": {
+            "description": "Price of the shipping formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Price of the shipping formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the shipping option",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the shipping option in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Price of the shipping in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceVat": {
+            "description": "Price of the shipping in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "product": {
+            "description": "Catalog product of the shipping option",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.telephony.LineDetails": {
+        "description": "Call plan of a VoIP line, read from its plan code",
+        "properties": {
+          "kind": {
+            "description": "Kind of line (for example sip, sipphone for a line with a phone, ipcentrex)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "mobileHours": {
+            "description": "Monthly allowance of calls to mobiles in hours. Zero when calls to mobiles are unlimited or not included.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "mobileUnlimited": {
+            "description": "Whether calls to mobiles are unlimited",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "offer": {
+            "description": "Pricing scheme (for example priceplan with calls included, individual billed per second)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "vip": {
+            "description": "Whether the line is a VIP one",
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.telephony.Plan": {
+        "description": "Plan of the telephony catalog (VoIP line, SIP trunk, phone, accessory, billing account), as the website's cards show it",
+        "properties": {
+          "brick": {
+            "description": "Product line the order catalog files the plan under (for example phone, accessory). Null when the catalog gives none.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "brickSubtype": {
+            "description": "Device category, for example desk-phone, cordless-handset or headset",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "commercialName": {
+            "description": "Name of the device in the order catalog",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "country": {
+            "description": "Country of a line or SIP trunk (for example fr, be)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "deposit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.OneOffPrice"
+              }
+            ],
+            "description": "Refundable deposit of a phone, in the website's typography",
+            "nullable": true,
+            "readOnly": true
+          },
+          "description": {
+            "description": "Description of the plan's pricing in the order catalog",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPrice": {
+            "description": "Advertised monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Advertised monthly price incl. tax, worded like the subsidiary's website (for example soit 3,59 €)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetup": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetupVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "headset": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalHeadset"
+              }
+            ],
+            "description": "Specifications of a headset, in the order catalog's codes",
+            "nullable": true,
+            "readOnly": true
+          },
+          "invoiceName": {
+            "description": "Invoice name of the plan",
+            "readOnly": true,
+            "type": "string"
+          },
+          "line": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.telephony.LineDetails"
+              }
+            ],
+            "description": "Call plan of a line",
+            "nullable": true,
+            "readOnly": true
+          },
+          "monthly": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "name": {
+            "description": "Display name. It is the name of the device for phones and accessories, and the invoice name otherwise.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "options": {
+            "description": "Addon families of the plan, with their priced choices",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.OptionFamily"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "orderLink": {
+            "description": "Order funnel link of the plan",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the plan in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "product": {
+            "description": "Catalog product the offer sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "purchase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.OneOffPrice"
+              }
+            ],
+            "description": "Price of an accessory, in the website's typography",
+            "nullable": true,
+            "readOnly": true
+          },
+          "setup": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "setupPromotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SetupPromotion"
+              }
+            ],
+            "description": "Promotion on the setup fee",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.telephony.PlanTypeEnum"
+              }
+            ],
+            "description": "Type of the plan",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.telephony.PlanList": {
+        "description": "Page of the public telephony catalog",
+        "properties": {
+          "count": {
+            "description": "Number of plans in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Telephony plans of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.telephony.Plan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of plans matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.telephony.PlanTypeEnum": {
+        "description": "Type of a telephony plan, derived from its plan code. `accessory`: an accessory, for example a headset. `account`: a billing account plan. `line`: a VoIP line. `other`: any other plan. `phone`: a phone sold under deposit. `trunk`: a SIP trunk.",
+        "enum": [
+          "accessory",
+          "account",
+          "line",
+          "other",
+          "phone",
+          "trunk"
+        ],
+        "type": "string"
+      },
+      "order.catalog.formatted.vps.Plan": {
+        "description": "VPS plan, as the website's product cards show it",
+        "properties": {
+          "brick": {
+            "description": "Commercial range of the plan (for example VPS Model 1)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "formattedPrice": {
+            "description": "Advertised monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Advertised monthly price incl. tax, worded like the subsidiary's website (for example soit 3,59 €)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetup": {
+            "description": "Setup fee formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedSetupVat": {
+            "description": "Setup fee formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the plan",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Advertised monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "orderLink": {
+            "description": "Order funnel link of the plan, relative to the order site (for example /vps/configurator/?planCode=vps-2025-model1)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the plan in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "pricePrefix": {
+            "description": "Word the subsidiary's website puts before the advertised price (for example À partir de)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "prices": {
+            "description": "Renew prices of the plan, one per commitment length",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.vps.PriceTier"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "product": {
+            "description": "Catalog product the plan sells",
+            "readOnly": true,
+            "type": "string"
+          },
+          "setup": {
+            "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "setupPromotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SetupPromotion"
+              }
+            ],
+            "description": "Promotion on the setup fee",
+            "nullable": true,
+            "readOnly": true
+          },
+          "technical": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.Technical"
+              }
+            ],
+            "description": "Technical specifications of the plan's product",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.vps.PlanList": {
+        "description": "Page of the public VPS catalog",
+        "properties": {
+          "count": {
+            "description": "Number of plans in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "VPS plans of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.vps.Plan"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of plans matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.vps.PriceTier": {
+        "description": "Renew price of a VPS plan for one commitment length, as a monthly amount",
+        "properties": {
+          "commitment": {
+            "description": "Commitment in months, 0 without commitment",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "formattedPrice": {
+            "description": "Monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Monthly price formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "mode": {
+            "description": "Pricing mode in the order catalog (for example default, upfront12)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "monthly": {
+            "description": "Monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "monthlyVat": {
+            "description": "Monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
           }
         },
         "type": "object"
@@ -36234,6 +38754,72 @@
         ]
       }
     },
+    "/order/catalog/formatted/cdn": {
+      "get": {
+        "description": "Returns the offers of the public CDN catalog for a subsidiary. Only the Europe subsidiaries are served. Each offer comes with the monthly price of the CDN infrastructure and its option families, such as backends and cache rules priced by volume, or one-off traffic quotas. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedCdn",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example infrastructure_plan)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public CDN catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
     "/order/catalog/formatted/cloud": {
       "get": {
         "deprecated": true,
@@ -36277,6 +38863,146 @@
           ]
         ],
         "x-replacement-route": "/order/catalog/public/cloud"
+      }
+    },
+    "/order/catalog/formatted/cloudDB": {
+      "get": {
+        "description": "Returns the offers of the public Web Cloud Databases catalog for a subsidiary. Only the Europe subsidiaries are served. The instances come by ascending price, advertised at their monthly price, with their 1 to 12-month terms and the memory and storage of their technical specifications. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedCloudDb",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example cloud-db-512-instance,cloud-db-1024-instance)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Web Cloud Databases catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/cloudPlans": {
+      "get": {
+        "description": "Returns the add-ons a Public Cloud project is billed for, for a subsidiary, such as instances, databases, object and block storage or AI. Each add-on comes with its location variant, its billing and the price the website displays. The same price also comes over longer periods (per minute, per hour, per month at 730 hours), each under its own plan code, <plan code>@<period> for a converted one. Supports family and plan code filters and pagination. This catalog is named cloud in /order/catalog/list and in the catalog parameter of /order/catalog/plancodes/list and /order/catalog/tokens/*. /order/catalog/formatted/cloud is the deprecated Public Cloud catalog of the cart.",
+        "operationId": "getOrderCatalogFormattedCloudPlans",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return only the add-ons of these families, comma-separated, case-insensitive (for example instance,databases)",
+            "in": "query",
+            "name": "families",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the add-ons with these plan codes, comma-separated (for example b3-8.consumption)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.cloud.AddonList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the add-ons of the Public Cloud catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
       }
     },
     "/order/catalog/formatted/dedicated": {
@@ -36906,6 +39632,204 @@
         ]
       }
     },
+    "/order/catalog/formatted/emailpro": {
+      "get": {
+        "description": "Returns the offers of the public Email Pro catalog for a subsidiary. Only the Europe subsidiaries are served. Each offer is advertised at its cheapest monthly price per account and comes with every account and its price tiers. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedEmailPro",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example emailpro)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.AccountPlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Email Pro catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/exchange": {
+      "get": {
+        "description": "Returns the offers of the public Exchange catalog for a subsidiary, Hosted Exchange and Private Exchange. Only the Europe subsidiaries are served. Each offer is advertised at its cheapest monthly price per account. It comes with the price of the private server and with every account, its mailbox size, number of accounts and billing terms. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedExchange",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example exchange_hosted,exchange_private)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.AccountPlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Exchange catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/exchangeEnterprise": {
+      "get": {
+        "description": "Returns the offers of the public Exchange Enterprise (Trusted Exchange) catalog for a subsidiary. Only the Europe subsidiaries are served. Each offer is advertised at its cheapest entry price per account. It comes with every account, its mailbox size and its monthly price per account by volume tier. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedExchangeEnterprise",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example exchange)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.AccountPlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Trusted Exchange catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
     "/order/catalog/formatted/ip": {
       "get": {
         "operationId": "getOrderCatalogFormattedIp",
@@ -36937,6 +39861,72 @@
           {
             "color": "blue",
             "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/ispPublic": {
+      "get": {
+        "description": "Returns the internet access offers of the public catalog, such as dedicated fiber (FTTO), shared fiber (FTTH) and xDSL. Only FR is served. Each offer comes with its monthly price and its running promotion, its setup fee for each commitment length, its access speeds and its priced option families. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedIspPublic",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example dedicatedfiber-1g,profiber)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.ispPublic.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public internet access catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-developer-hub-navigation": [
@@ -37179,6 +40169,204 @@
           }
         },
         "summary": "Retrieve information of Logs Data Platform catalog",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/managedCMS": {
+      "get": {
+        "description": "Returns the offers of the public Managed Hosting for WordPress catalog for a subsidiary. Only FR, ES and PL are served. The packs are advertised at their monthly price and come with every billing term, their features and their storage. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedManagedCms",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example managed-cms-1,managed-cms-10)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Managed Hosting for WordPress catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/officePrepaid": {
+      "get": {
+        "description": "Returns the offers of the public Microsoft 365 catalog for a subsidiary. Every Europe subsidiary is served except MA, TN and SN. The Microsoft 365 Apps for Business and Apps for Enterprise licenses are advertised at their monthly price and come with every billing term and the number of licenses they are sold for. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedOfficePrepaid",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example microsoft-365-apps-for-business-pp-nce)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Microsoft 365 catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/otb": {
+      "get": {
+        "description": "Returns the service offers of the public OverTheBox catalog. Only FR is served. Each offer comes with its monthly price and the boxes and shipping options it can be ordered with. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedOtb",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example otb-starter-service,otb-business-service)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.otb.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public OverTheBox catalog for a subsidiary",
         "x-badges": [
           {
             "color": "green",
@@ -37512,6 +40700,72 @@
         ]
       }
     },
+    "/order/catalog/formatted/privateSQL": {
+      "get": {
+        "description": "Returns the offers of the public Private SQL catalog for a subsidiary. Only the Europe subsidiaries are served. The instances come by ascending price, advertised at their monthly price, with their 1 to 12-month terms and the memory and storage of their technical specifications. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedPrivateSql",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example private-sql-512-instance,private-sql-1024-instance)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Private SQL catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
     "/order/catalog/formatted/reseller": {
       "get": {
         "operationId": "getOrderCatalogFormattedReseller",
@@ -37543,6 +40797,154 @@
           {
             "color": "blue",
             "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/telephony": {
+      "get": {
+        "description": "Returns the plans of the public telephony catalog. Only FR is served. The plans are VoIP lines with their call plan, SIP trunks, phones with their deposit, accessories and billing account plans, with their priced option families. Supports type, country and plan code filters and pagination.",
+        "operationId": "getOrderCatalogFormattedTelephony",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Return only the lines and SIP trunks of these countries, comma-separated and case-insensitive (for example FR,BE)",
+            "in": "query",
+            "name": "countries",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the plans with these plan codes, comma-separated (for example line-sip-fr-priceplan-fr-3h,phone-yealink-t53-v3)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Return only the plans of these types, comma-separated, among line, trunk, phone, accessory, account and other",
+            "in": "query",
+            "name": "types",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.telephony.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the plans of the public telephony catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/videocenter": {
+      "get": {
+        "description": "Returns the offers of the public Video Center catalog for a subsidiary. Only the Europe subsidiaries are served. The Video Center Plus and Pro plans are billed yearly, advertised by month, and come with their features. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedVideocenter",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example video-center-plus,video-center-pro)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Video Center catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-developer-hub-navigation": [
@@ -37598,6 +41000,72 @@
         "x-replacement-route": "/order/catalog/public/vps"
       }
     },
+    "/order/catalog/formatted/vpsPlans": {
+      "get": {
+        "description": "Returns the plans of the public VPS catalog for a subsidiary, as the website's product cards show them. Each plan comes with its advertised monthly price, its renewal price for each commitment length, its technical specifications and its order funnel link. Supports a plan code filter and pagination. This catalog is named vps in /order/catalog/list and in the catalog parameter of /order/catalog/plancodes/list and /order/catalog/tokens/*. /order/catalog/formatted/vps is the deprecated VPS catalog of the cart.",
+        "operationId": "getOrderCatalogFormattedVpsPlans",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the plans with these plan codes, comma-separated (for example vps-2025-model1,vps-2025-model2)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.vps.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the plans of the public VPS catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
     "/order/catalog/formatted/webHosting": {
       "get": {
         "description": "Web hosting offers of the public catalog for a subsidiary, as the website's product cards show them: advertised monthly price, promotional first term and renewal price, every billing term, the prices per commitment (12, 24 or 48 months) with the saving on the shortest one, commercial features, technical specifications and order funnel link. Plan code filter and pagination.",
@@ -37650,6 +41118,72 @@
           }
         },
         "summary": "List the web hosting offers of the public catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/zimbra": {
+      "get": {
+        "description": "Returns the offers of the public Zimbra catalog for a subsidiary. Only the Europe subsidiaries are served. The Zimbra Starter and Pro accounts are advertised at their cheapest monthly equivalent per account and come with every billing term and their mailbox size. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedZimbra",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the offers with these plan codes, comma-separated (for example zimbra-account-pp-starter,zimbra-account-pp-pro)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the offers of the public Zimbra catalog for a subsidiary",
         "x-badges": [
           {
             "color": "green",
