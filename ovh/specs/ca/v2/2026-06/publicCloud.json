@@ -22114,7 +22114,7 @@
         "type": "object"
       },
       "publicCloud.storage.swift.ContainerObject": {
-        "description": "An object stored in a Swift object storage container",
+        "description": "An entry of a Swift container listing: an object, or a common prefix when `delimiter` is set",
         "properties": {
           "contentType": {
             "description": "MIME type of the object content (Content-Type header), for example image/png",
@@ -22126,14 +22126,20 @@
             "readOnly": true,
             "type": "string"
           },
+          "isCommonPrefix": {
+            "description": "Whether the entry is a common prefix (virtual directory) and not an object. True only when `delimiter` is set. For a common prefix, `size` is 0 and `contentType` and `etag` are empty.",
+            "readOnly": true,
+            "type": "boolean"
+          },
           "key": {
-            "description": "Object key, which is its full path within the container, for example documents/report.pdf",
+            "description": "Object key, which is its full path within the container, for example documents/report.pdf. For a common prefix, the key up to and including the delimiter, for example documents/.",
             "readOnly": true,
             "type": "string"
           },
           "lastModifiedAt": {
-            "description": "Last modification timestamp of the object",
+            "description": "Last modification timestamp of the object. Null when `isCommonPrefix` is true.",
             "format": "date-time",
+            "nullable": true,
             "readOnly": true,
             "type": "string"
           },
@@ -33694,7 +33700,7 @@
     },
     "/publicCloud/project/{projectId}/managedAnalytics/availability": {
       "get": {
-        "description": "Returns the combinations of Analytics engine, version, plan and region that can be ordered, with their specifications. Use clusterId with action and target to get the options available for an existing service, for example the plans it can be updated to.",
+        "description": "Returns the combinations of Analytics engine, version, plan and region that can be ordered, with their specifications. Use `clusterId` with `action` and `target` to get the options available for an existing service, for example the plans it can be updated to. The `engine`, `region` and `lifecycle` query parameters narrow the list. Each parameter can be repeated, for example `?engine=KAFKA&engine=OPENSEARCH`. Repeated values of the same parameter are combined with OR, and different parameters are combined with AND. A Databases engine, for example `POSTGRESQL`, is rejected with a `400 InvalidParameter`.",
         "operationId": "getManagedAnalyticsAvailabilities",
         "parameters": [
           {
@@ -33731,12 +33737,45 @@
             }
           },
           {
+            "description": "Engines to return. When omitted, every engine is returned.",
+            "in": "query",
+            "name": "engine",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/publicCloud.database.EngineEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Lifecycle statuses to return. When omitted, every status is returned.",
+            "in": "query",
+            "name": "lifecycle",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/publicCloud.database.availability.StatusEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "Project ID",
             "in": "path",
             "name": "projectId",
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              },
+              "type": "array"
             }
           },
           {
@@ -53011,7 +53050,7 @@
     },
     "/publicCloud/project/{projectId}/managedDatabase/availability": {
       "get": {
-        "description": "Returns the combinations of Databases engine, version, plan and region that can be ordered, with their specifications. Use clusterId with action and target to get the options available for an existing service, for example the plans it can be updated to.",
+        "description": "Returns the combinations of Databases engine, version, plan and region that can be ordered, with their specifications. Use `clusterId` with `action` and `target` to get the options available for an existing service, for example the plans it can be updated to. The `engine`, `region` and `lifecycle` query parameters narrow the list. Each parameter can be repeated, for example `?engine=POSTGRESQL&engine=MYSQL`. Repeated values of the same parameter are combined with OR, and different parameters are combined with AND. An Analytics engine, for example `KAFKA`, is rejected with a `400 InvalidParameter`.",
         "operationId": "getManagedDatabaseAvailabilities",
         "parameters": [
           {
@@ -53048,12 +53087,45 @@
             }
           },
           {
+            "description": "Engines to return. When omitted, every engine is returned.",
+            "in": "query",
+            "name": "engine",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/publicCloud.database.EngineEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Lifecycle statuses to return. When omitted, every status is returned.",
+            "in": "query",
+            "name": "lifecycle",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/publicCloud.database.availability.StatusEnum"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "Project ID",
             "in": "path",
             "name": "projectId",
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              },
+              "type": "array"
             }
           },
           {
@@ -86938,7 +87010,7 @@
     },
     "/publicCloud/project/{projectId}/storage/swift/container/{containerId}/object": {
       "get": {
-        "description": "Returns the objects of the container, at most 500 per page. Filter by key prefix, and page with the marker: the key of the last object of the previous page.",
+        "description": "Returns the objects of the container, at most 500 per page. Filter by key prefix, group keys into common prefixes (virtual directories) with a delimiter, and page with the marker: the key of the last entry of the previous page.",
         "operationId": "getSwiftObjects",
         "parameters": [
           {
@@ -86967,7 +87039,15 @@
             }
           },
           {
-            "description": "Maximum number of objects to return. Defaults to 500. At most 500.",
+            "description": "Single character that groups keys into common prefixes (virtual directories), for example `/`. Every key that contains it after `prefix` is returned once, as an entry whose `key` is cut after the delimiter and whose `isCommonPrefix` is true. When omitted, every key is returned. The character is at most U+00FE.",
+            "in": "query",
+            "name": "delimiter",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum number of entries to return. Defaults to 500. At most 500.",
             "in": "query",
             "name": "limit",
             "schema": {
@@ -86975,7 +87055,7 @@
             }
           },
           {
-            "description": "Only return objects whose keys sort after this one. Pass the key of the last object of the previous page to get the next page.",
+            "description": "Only return entries whose keys sort after this one. Pass the key of the last entry of the previous page to get the next page.",
             "in": "query",
             "name": "marker",
             "schema": {
