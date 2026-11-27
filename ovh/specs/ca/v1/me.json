@@ -236,6 +236,26 @@
             "nullable": true,
             "readOnly": true
           },
+          "keystoneClientCreatedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientCreatedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_CLIENT_CREATED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneClientDeletedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientDeletedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_CLIENT_DELETED events",
+            "nullable": true,
+            "readOnly": true
+          },
           "keystoneUserCreatedDetails": {
             "allOf": [
               {
@@ -461,6 +481,16 @@
       "audit.LogAuthDetails": {
         "description": "Authentication details",
         "properties": {
+          "keystoneTokenDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogAuthKeystoneTokenDetails"
+              }
+            ],
+            "description": "OpenStack Keystone token details, when the action was done with one",
+            "nullable": true,
+            "readOnly": true
+          },
           "userDetails": {
             "allOf": [
               {
@@ -469,6 +499,52 @@
             ],
             "description": "authenticated user details",
             "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogAuthKeystoneTokenDetails": {
+        "description": "OpenStack Keystone token behind an action",
+        "properties": {
+          "account": {
+            "description": "Account whose authority the token uses",
+            "readOnly": true,
+            "type": "string"
+          },
+          "clientId": {
+            "description": "Identifier of the application credential the token was issued by. Null when the token was not issued by an application credential.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "domain": {
+            "description": "Keystone domain of the Keystone user acting",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "keystoneUserId": {
+            "description": "Keystone identifier of the Keystone user acting",
+            "readOnly": true,
+            "type": "string"
+          },
+          "method": {
+            "description": "Authentication method the token was issued with",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Identifier of the Public Cloud project the token is scoped to. Null when the token is not scoped to a project.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user acting",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
           }
         },
         "type": "object"
@@ -607,6 +683,164 @@
             "description": "Group details before update",
             "nullable": true,
             "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneClientAccessRule": {
+        "description": "OpenStack API call allowed to the tokens of an application credential",
+        "properties": {
+          "id": {
+            "description": "Identifier of the access rule",
+            "readOnly": true,
+            "type": "string"
+          },
+          "method": {
+            "description": "HTTP method",
+            "readOnly": true,
+            "type": "string"
+          },
+          "path": {
+            "description": "Path pattern",
+            "readOnly": true,
+            "type": "string"
+          },
+          "service": {
+            "description": "Catalog service type",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneClientCreatedDetails": {
+        "description": "specific fields for KEYSTONE_CLIENT_CREATED events",
+        "properties": {
+          "clientCreatedAt": {
+            "description": "Application credential's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "clientId": {
+            "description": "Identifier of the application credential",
+            "readOnly": true,
+            "type": "string"
+          },
+          "clientName": {
+            "description": "Name of the application credential",
+            "readOnly": true,
+            "type": "string"
+          },
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientDetails"
+              }
+            ],
+            "description": "Application credential details after creation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user owning the application credential",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneClientDeletedDetails": {
+        "description": "specific fields for KEYSTONE_CLIENT_DELETED events",
+        "properties": {
+          "clientCreatedAt": {
+            "description": "Application credential's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "clientId": {
+            "description": "Identifier of the application credential",
+            "readOnly": true,
+            "type": "string"
+          },
+          "clientName": {
+            "description": "Name of the application credential",
+            "readOnly": true,
+            "type": "string"
+          },
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneClientDetails"
+              }
+            ],
+            "description": "Application credential details before deletion",
+            "nullable": true,
+            "readOnly": true
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user owning the application credential",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneClientDetails": {
+        "description": "specific fields for KEYSTONE_CLIENT events",
+        "properties": {
+          "accessRules": {
+            "description": "Access rules of the application credential",
+            "items": {
+              "$ref": "#/components/schemas/audit.LogKeystoneClientAccessRule"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "description": {
+            "description": "Description of the application credential",
+            "readOnly": true,
+            "type": "string"
+          },
+          "expiresAt": {
+            "description": "Application credential's expiration date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "projectId": {
+            "description": "Identifier of the Public Cloud project the application credential is bound to",
+            "readOnly": true,
+            "type": "string"
+          },
+          "roles": {
+            "description": "IAM roles of the application credential",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "unrestricted": {
+            "description": "Whether the tokens of the application credential may manage application credentials and trusts",
+            "readOnly": true,
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -1343,6 +1577,8 @@
           "GROUP_CREATED",
           "GROUP_DELETED",
           "GROUP_MODIFIED",
+          "KEYSTONE_CLIENT_CREATED",
+          "KEYSTONE_CLIENT_DELETED",
           "KEYSTONE_USER_CREATED",
           "KEYSTONE_USER_DELETED",
           "KEYSTONE_USER_MODIFIED",

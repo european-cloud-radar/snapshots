@@ -5747,6 +5747,22 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.CatalogEntry": {
+        "description": "Formatted public catalog, served at /order/catalog/formatted/{catalog} (vps at vpsPlans, cloud at cloudPlans)",
+        "properties": {
+          "catalog": {
+            "description": "Name of the catalog, for example webHosting. It is the catalog parameter of the plan code and token routes. The catalog is served at /order/catalog/formatted/{catalog}, except vps and cloud, which are served at vpsPlans and cloudPlans.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "label": {
+            "description": "Human-readable name of the catalog (for example Web hosting)",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.Feature": {
         "description": "Commercial feature of an offer",
         "properties": {
@@ -6172,6 +6188,72 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.PlanPriceTokens": {
+        "description": "Price tokens of a plan, its price as the website's content tokens [<catalog>:<plan>:price:<token>] write it",
+        "properties": {
+          "invoiceName": {
+            "description": "Invoice name of the plan",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "tokens": {
+            "description": "Price of the plan in every price token, for example raw (the amount), onlyCurrency (the formatted amount) or plain (the amount with its unit)",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.Token"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.PlanRef": {
+        "description": "Plan served by a formatted public catalog",
+        "properties": {
+          "invoiceName": {
+            "description": "Name the plan is invoiced under. It is the commercial name for servers and the extension for domains.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.PlanSpecTokens": {
+        "description": "Specification tokens of a plan, grouped by specification",
+        "properties": {
+          "invoiceName": {
+            "description": "Invoice name of the plan",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "specs": {
+            "description": "Specifications of the plan with their tokens. When empty, the plan has no technical data.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.SpecTokens"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.PriceTier": {
         "description": "Price tier of an offer or an option, by billing term or by quantity range, with its total and its monthly equivalent",
         "properties": {
@@ -6307,6 +6389,42 @@
           }
         },
         "type": "object"
+      },
+      "order.catalog.formatted.SpecTokens": {
+        "description": "Tokens of one specification of a plan, as the website's content tokens [<catalog>:<plan>:specs:<spec>:<token>] write them",
+        "properties": {
+          "spec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.SpecificationEnum"
+              }
+            ],
+            "description": "Specification the tokens describe",
+            "readOnly": true
+          },
+          "tokens": {
+            "description": "Values of the specification, one per token (for example default, raw, range)",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.Token"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.SpecificationEnum": {
+        "description": "Specification of a plan in the content tokens of the website",
+        "enum": [
+          "bandwidth",
+          "cpu",
+          "gpu",
+          "memory",
+          "storage",
+          "vrack"
+        ],
+        "type": "string"
       },
       "order.catalog.formatted.Technical": {
         "description": "Technical specifications of the product an offer sells",
@@ -6912,6 +7030,22 @@
           },
           "raid": {
             "description": "RAID of the disks, for example Soft RAID, Hard RAID or none. Empty when the catalog does not give it.",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.Token": {
+        "description": "Value of a plan as the website's content tokens write it",
+        "properties": {
+          "token": {
+            "description": "Name of the token, the last part of the content token (plain in [vps:<plan>:price:plain])",
+            "readOnly": true,
+            "type": "string"
+          },
+          "value": {
+            "description": "Value of the token, worded and formatted for the subsidiary",
             "readOnly": true,
             "type": "string"
           }
@@ -33919,6 +34053,94 @@
         ]
       }
     },
+    "/order/catalog/list": {
+      "get": {
+        "description": "Returns the formatted public catalogs with their human-readable names. Their names are the values of the catalog parameter of /order/catalog/plancodes/list and /order/catalog/tokens/*. Each catalog is served at /order/catalog/formatted/{catalog}, except vps and cloud, which are served at /order/catalog/formatted/vpsPlans and /order/catalog/formatted/cloudPlans. /order/catalog/formatted/vps and /order/catalog/formatted/cloud are the deprecated catalogs of the cart.",
+        "operationId": "getOrderCatalogList",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/order.catalog.formatted.CatalogEntry"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the formatted public catalogs",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/plancodes/list": {
+      "get": {
+        "description": "Returns the plans a formatted public catalog serves for a subsidiary, with the name they are invoiced under, sorted by plan code. The eco servers that are sold out or coming soon are listed too.",
+        "operationId": "getOrderCatalogPlancodesList",
+        "parameters": [
+          {
+            "description": "Name of the formatted catalog, as /order/catalog/list lists it (for example webHosting)",
+            "in": "query",
+            "name": "catalog",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/order.catalog.formatted.PlanRef"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the plan codes of a formatted public catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
     "/order/catalog/private/domainReseller": {
       "get": {
         "operationId": "getOrderCatalogPrivateDomainReseller",
@@ -36111,6 +36333,146 @@
           }
         },
         "summary": "Retrieve zimbra catalog",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/tokens/price": {
+      "get": {
+        "description": "Returns the price of the given plans of a formatted public catalog, as the website's content tokens [<catalog>:<plan>:price:<token>] write it for the subsidiary. The tokens are raw, onlyCurrency, plain, plainWithPriceConversion and onlyCurrencyWithUnit (the amount and its unit, without the starting-at prefix). Unknown plan codes are left out. The eco servers that are sold out or coming soon are served too. With range, it returns the cheapest orderable plan of the range instead (eco), whose price is the starting price of the range.",
+        "operationId": "getOrderCatalogTokensPrice",
+        "parameters": [
+          {
+            "description": "Name of the formatted catalog, as /order/catalog/list lists it (for example webHosting)",
+            "in": "query",
+            "name": "catalog",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Plan codes of the plans, comma-separated (for example vps-2025-model1,vps-2025-model2). Required when range is omitted.",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Commercial range whose cheapest orderable plan is returned, case-insensitive (for example kimsufi, rise), for the catalogs that have ranges. With planCodes, the cheapest orderable of these plans in the range. Required when planCodes is omitted.",
+            "in": "query",
+            "name": "range",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/order.catalog.formatted.PlanPriceTokens"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the price tokens of plans of a formatted public catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/tokens/specs": {
+      "get": {
+        "description": "Returns the specifications of the given plans of a formatted public catalog, as the website's content tokens [<catalog>:<plan>:specs:<spec>:<token>] write them for the subsidiary. They are grouped by specification (cpu, memory, storage, bandwidth, vrack, gpu). A plan without technical data has no specification. Unknown plan codes are left out. The eco servers that are sold out or coming soon are served too. With range, it returns the cheapest orderable plan of the range instead (eco).",
+        "operationId": "getOrderCatalogTokensSpecs",
+        "parameters": [
+          {
+            "description": "Name of the formatted catalog, as /order/catalog/list lists it (for example webHosting)",
+            "in": "query",
+            "name": "catalog",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Plan codes of the plans, comma-separated (for example 24rise01-v2,24rise02-v2). Required when range is omitted.",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Commercial range whose cheapest orderable plan is returned, case-insensitive (for example kimsufi, rise), for the catalogs that have ranges. With planCodes, the cheapest orderable of these plans in the range. Required when planCodes is omitted.",
+            "in": "query",
+            "name": "range",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/order.catalog.formatted.PlanSpecTokens"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the specification tokens of plans of a formatted public catalog for a subsidiary",
         "x-badges": [
           {
             "color": "green",

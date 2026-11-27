@@ -12517,6 +12517,11 @@
             "readOnly": true,
             "type": "boolean"
           },
+          "isReservable": {
+            "description": "Whether capacity can be reserved for the flavor with a capacity reservation",
+            "readOnly": true,
+            "type": "boolean"
+          },
           "location": {
             "allOf": [
               {
@@ -16414,7 +16419,7 @@
         "type": "object"
       },
       "publicCloud.storage.swift.ContainerPresignedURL": {
-        "description": "A presigned (temporary) URL granting a read of one object in a Swift container without credentials",
+        "description": "A presigned (temporary) URL granting one HTTP method on one object in a Swift container without credentials",
         "properties": {
           "expiresAt": {
             "description": "Timestamp after which the URL is refused",
@@ -16433,11 +16438,11 @@
                 "$ref": "#/components/schemas/publicCloud.storage.swift.ContainerPresignedURLMethodEnum"
               }
             ],
-            "description": "HTTP method the URL is valid for. Always GET.",
+            "description": "HTTP method the URL is valid for",
             "readOnly": true
           },
           "url": {
-            "description": "Temporary URL that downloads the object with a GET request, without credentials, until expiresAt",
+            "description": "Temporary URL to call with `method`, without credentials, until `expiresAt`",
             "readOnly": true,
             "type": "string"
           }
@@ -16445,7 +16450,7 @@
         "type": "object"
       },
       "publicCloud.storage.swift.ContainerPresignedURLCreation": {
-        "description": "Request body for creating a presigned (temporary) URL to download an object from a Swift container without credentials",
+        "description": "Request body for creating a presigned (temporary) URL to download, upload or delete an object in a Swift container without credentials",
         "properties": {
           "expiresIn": {
             "description": "Lifetime of the URL in seconds. Defaults to 3600 (one hour). At most 604800 (seven days).",
@@ -16453,8 +16458,17 @@
             "type": "integer"
           },
           "key": {
-            "description": "Key of the object to grant access to, as its full path within the container, for example documents/report.pdf. The object does not need to exist yet.",
+            "description": "Key of the object to grant access to, as its full path within the container, for example documents/report.pdf. For `GET`, the object must exist. For `PUT` and `DELETE`, only the container must exist.",
             "type": "string"
+          },
+          "method": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.storage.swift.ContainerPresignedURLMethodEnum"
+              }
+            ],
+            "description": "HTTP method the URL is valid for. Defaults to `GET`.",
+            "nullable": true
           }
         },
         "required": [
@@ -16463,9 +16477,11 @@
         "type": "object"
       },
       "publicCloud.storage.swift.ContainerPresignedURLMethodEnum": {
-        "description": "Possible HTTP methods for a Swift presigned (temporary) URL. Only GET is supported: the URL grants a read of one object.",
+        "description": "Possible HTTP methods for a Swift presigned (temporary) URL. `DELETE`: deletes one object. `GET`: downloads one object. `PUT`: uploads one object.",
         "enum": [
-          "GET"
+          "DELETE",
+          "GET",
+          "PUT"
         ],
         "type": "string"
       },
@@ -46719,7 +46735,7 @@
     },
     "/publicCloud/project/{projectId}/storage/swift/container/{containerId}/presign": {
       "post": {
-        "description": "Creates a temporary URL to download one object without credentials. The URL expires after the given time, one hour by default and seven days at most.",
+        "description": "Creates a temporary URL to call one HTTP method on one object without credentials. `GET`: downloads the object. `PUT`: uploads the object. `DELETE`: deletes the object. The URL expires after the given time. It defaults to one hour and is at most seven days.",
         "operationId": "createSwiftContainerPresignedUrl",
         "parameters": [
           {
