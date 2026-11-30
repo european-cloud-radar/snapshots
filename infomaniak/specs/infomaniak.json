@@ -15375,6 +15375,49 @@
         "type": "object",
         "x-ref": "Subtitle"
       },
+      "1527df96_Subtitlestatus": {
+        "description": "One AI subtitle row status: exactly one of pending / ready / failed — the callbacks are the only writer of the columns the states derive from.",
+        "properties": {
+          "failed_at": {
+            "description": "the failure ISO-8601 UTC timestamp, null while pending or ready",
+            "example": "2026-11-26T10:30:00.000000Z",
+            "title": "failed_at",
+            "type": "string",
+            "x-optional": true
+          },
+          "language": {
+            "description": "lowercase ISO 639-1 code — null while the transcript own language is unattributed",
+            "example": "en",
+            "title": "language",
+            "type": "string",
+            "x-optional": true
+          },
+          "ready_at": {
+            "description": "the commit ISO-8601 UTC timestamp, null while pending or failed",
+            "example": "2026-11-26T10:00:00.000000Z",
+            "title": "ready_at",
+            "type": "string",
+            "x-optional": true
+          },
+          "status": {
+            "description": "the row state",
+            "enum": [
+              "failed",
+              "pending",
+              "ready"
+            ],
+            "example": "ready",
+            "title": "status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status"
+        ],
+        "title": "Subtitle status",
+        "type": "object",
+        "x-ref": "Subtitlestatus"
+      },
       "1527df96_Tag": {
         "properties": {
           "color": {
@@ -15536,6 +15579,38 @@
         "title": "Thumbnail",
         "type": "object",
         "x-ref": "Thumbnail"
+      },
+      "1527df96_Transcriptionstatus": {
+        "description": "The AI transcription status of a media: the pending/ready/failed Subtitle rows ARE the flow state — no submission is made, the endpoint reads only.",
+        "properties": {
+          "status": {
+            "description": "the derived global state — pending wins (something is still running), then failed (attention needed), then ready",
+            "enum": [
+              "failed",
+              "none",
+              "pending",
+              "ready"
+            ],
+            "example": "pending",
+            "title": "status",
+            "type": "string"
+          },
+          "subtitles": {
+            "description": "the media AI subtitle rows, id order",
+            "items": {
+              "$ref": "#/components/schemas/1527df96_Subtitlestatus"
+            },
+            "title": "subtitles",
+            "type": "array"
+          }
+        },
+        "required": [
+          "status",
+          "subtitles"
+        ],
+        "title": "Transcription status",
+        "type": "object",
+        "x-ref": "Transcriptionstatus"
       },
       "1527df96_UsageStatement": {
         "properties": {
@@ -118372,6 +118447,7 @@
                     "enum": [
                       "dbaas",
                       "kaas",
+                      "media-conversion",
                       "s3aas"
                     ],
                     "example": "kaas",
@@ -119276,6 +119352,7 @@
                     "enum": [
                       "dbaas",
                       "kaas",
+                      "media-conversion",
                       "s3aas"
                     ],
                     "example": "kaas",
@@ -254860,6 +254937,56 @@
         "x-visible": true
       }
     },
+    "/2/vod/media/{media}/subtitles/generate": {
+      "post": {
+        "description": "Queues the AI transcription of the media's source: the generation is\nasynchronous, its state rides the transcription-status endpoint and\nthe response is 202.\n\nA 409 error is returned when a generation is already running\n(subtitle_generation_already_in_progress) or when a valid AI subtitle\nalready exists — delete it to regenerate (subtitle_already_generated).\nA 422 error is returned when the media has no resolvable source to\ntranscribe (subtitle_source_unavailable).",
+        "operationId": "VODGenerateAISubtitlesV2",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "media",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Accepted"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Generate AI subtitles.",
+        "tags": [
+          "V3 > Subtitle"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
     "/2/vod/media/{media}/suggest": {
       "post": {
         "description": "Attach a list of media that will be suggested during\nplayback once the current media is over.",
@@ -254927,6 +255054,56 @@
         "summary": "Attach suggested media.",
         "tags": [
           "V3 > Media"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/vod/media/{media}/summary": {
+      "get": {
+        "description": "Queues the AI summary of the media's published AI transcript: the\nmedia's description is written from the summary document when the\ncallbacks commit it, and the response is 202.\n\nA 409 error is returned when the media has no published AI transcript\nto summarize (media_summary_transcript_unavailable).",
+        "operationId": "VODSummarizeTheMediaV2",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "media",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Accepted"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Summarize the media.",
+        "tags": [
+          "V3 > Subtitle"
         ],
         "x-auth-user": true,
         "x-badges": [],
@@ -255184,6 +255361,63 @@
         "summary": "Creates a new token.",
         "tags": [
           "V3 > Media"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/vod/media/{media}/transcription-status": {
+      "get": {
+        "operationId": "VODGetTheAITranscriptionStatusOfTheMediaV2",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "media",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/1527df96_Transcriptionstatus"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get the AI transcription status of the media.",
+        "tags": [
+          "V3 > Subtitle"
         ],
         "x-auth-user": true,
         "x-badges": [],
@@ -262374,6 +262608,96 @@
           }
         ],
         "summary": "Update subtitle details.",
+        "tags": [
+          "V3 > Subtitle"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/vod/subtitles/{subtitle}/translations": {
+      "post": {
+        "description": "Queues the translation of a ready AI subtitle into the requested\nlanguages and answers 202 with the launched targets and the skipped\nones (a valid translation already exists).\n\nA 409 error is returned when a generation or translation is already\nrunning for the media (subtitle_translation_already_in_progress).\nA 422 error is returned when the source subtitle is not a ready AI\nsubtitle (subtitle_translation_source_unavailable).",
+        "operationId": "VODTranslateAnAISubtitleV2",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "subtitle",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "languages": {
+                    "enum": [
+                      "de",
+                      "en",
+                      "es",
+                      "fr",
+                      "it"
+                    ],
+                    "items": {
+                      "enum": [
+                        "de",
+                        "en",
+                        "es",
+                        "fr",
+                        "it"
+                      ],
+                      "maxLength": 2,
+                      "minLength": 2,
+                      "title": "item",
+                      "type": "string"
+                    },
+                    "minItems": 1,
+                    "title": "languages",
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "languages"
+                ],
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Accepted"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Translate an AI subtitle.",
         "tags": [
           "V3 > Subtitle"
         ],
