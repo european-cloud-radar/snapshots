@@ -2145,6 +2145,59 @@
         },
         "type": "object"
       },
+      "telephony.DeviceMove": {
+        "description": "Outcome of a device move",
+        "properties": {
+          "detachedServiceNames": {
+            "description": "Lines the move left with no device",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "exchangedMacAddress": {
+            "description": "MAC address of the device this line had, now on fromServiceName, null for a plain move",
+            "nullable": true,
+            "type": "string"
+          },
+          "fromServiceName": {
+            "description": "Line the device left, which receives the device this line had in an exchange",
+            "type": "string"
+          },
+          "macAddress": {
+            "description": "MAC address of the device now on this line",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "telephony.DeviceMoveTarget": {
+        "description": "A line the device can be moved to",
+        "properties": {
+          "billingAccount": {
+            "description": "Name of the billing account the line belongs to",
+            "type": "string"
+          },
+          "currentDevice": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/telephony.MovableDevice"
+              }
+            ],
+            "description": "The device currently serving the line, null when it has none. When it has one, moving a device onto the line exchanges the two",
+            "nullable": true
+          },
+          "description": {
+            "description": "Description of the line",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "International phone number of the line (e.g. 0033972000001), its name in the routes of the line",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "telephony.DiagnosticReport": {
         "description": "Relevant informations of the service detected from the MOS or the signal leg in SIP/MGCP protocol.",
         "properties": {
@@ -3861,6 +3914,49 @@
         ],
         "type": "string"
       },
+      "telephony.MovableDevice": {
+        "description": "A device that can be moved, with the lines it serves today",
+        "properties": {
+          "brand": {
+            "description": "Brand and model of the device",
+            "type": "string"
+          },
+          "description": {
+            "description": "Commercial name of the model",
+            "type": "string"
+          },
+          "lines": {
+            "description": "Lines the device serves today. A moved device serves only the line it is moved onto: it leaves every one of these",
+            "items": {
+              "$ref": "#/components/schemas/telephony.MovableDeviceLine"
+            },
+            "type": "array"
+          },
+          "macAddress": {
+            "description": "MAC address of the device",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "telephony.MovableDeviceLine": {
+        "description": "A line served by a device that can be moved",
+        "properties": {
+          "billingAccount": {
+            "description": "Name of the billing account the line belongs to",
+            "type": "string"
+          },
+          "description": {
+            "description": "Description of the line",
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "International phone number of the line (e.g. 0033972000001), its name in the routes of the line",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "telephony.Number": {
         "description": "Additional number",
         "properties": {
@@ -5040,6 +5136,40 @@
           "Whisper to all participants"
         ],
         "type": "string"
+      },
+      "telephony.Page_telephony.DeviceMoveTarget": {
+        "description": "A page of a listing",
+        "properties": {
+          "items": {
+            "description": "Items of the requested page",
+            "items": {
+              "$ref": "#/components/schemas/telephony.DeviceMoveTarget"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "Number of items across every page",
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "telephony.Page_telephony.MovableDevice": {
+        "description": "A page of a listing",
+        "properties": {
+          "items": {
+            "description": "Items of the requested page",
+            "items": {
+              "$ref": "#/components/schemas/telephony.MovableDevice"
+            },
+            "type": "array"
+          },
+          "total": {
+            "description": "Number of items across every page",
+            "type": "integer"
+          }
+        },
+        "type": "object"
       },
       "telephony.PcsFile": {
         "description": "Telephony API related file hosted",
@@ -27491,6 +27621,181 @@
         ]
       }
     },
+    "/telephony/{billingAccount}/line/{serviceName}/movableDevices": {
+      "get": {
+        "description": "Phones you can move onto this line. To move one, call moveDevice on this line. Refused if the line already has a phone: list the lines its phone can be moved to with moveTargets instead. You need the right to move a phone to see this list",
+        "parameters": [
+          {
+            "description": "The name of your billingAccount",
+            "in": "path",
+            "name": "billingAccount",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of records per page, capped at 500",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of records to skip",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on the MAC address or the brand of the devices",
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/telephony.Page_telephony.MovableDevice"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Phones you can move onto this line",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Telephony",
+            "SIP Lines",
+            "Line Settings@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "voip:apiovh:line/movableDevices/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/telephony/{billingAccount}/line/{serviceName}/moveDevice": {
+      "post": {
+        "description": "Move a phone onto this line. If the line already has a phone, the two phones swap lines. A moved phone keeps only its new line: its other lines are left without a phone, and its function keys, phonebooks and settings are reset. You need the right to move a phone",
+        "parameters": [
+          {
+            "description": "The name of your billingAccount",
+            "in": "path",
+            "name": "billingAccount",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "fromServiceName": {
+                    "description": "When the two phones swap lines, the line of the moved phone that gets the other phone. By default, the main line of the moved phone",
+                    "type": "string"
+                  },
+                  "ipAddress": {
+                    "$ref": "#/components/schemas/ipv4",
+                    "description": "Public IP address the moved phone will connect from. Only this address can download the phone's configuration. By default, the address is learned when the phone first connects. In a swap, the other phone always learns its address"
+                  },
+                  "macAddress": {
+                    "description": "MAC address of the phone to move onto this line (format: AABBCCDDEEFF)",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "macAddress"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/telephony.DeviceMove"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Move a phone onto this line",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Telephony",
+            "Billing Accounts",
+            "Account Settings"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "voip:apiovh:line/moveDevice",
+            "required": true
+          }
+        ]
+      }
+    },
     "/telephony/{billingAccount}/line/{serviceName}/offer": {
       "get": {
         "description": "Get the line offer. Returns the public offer of the line: its name, its description and its price. It replaces the deprecated offers property of the line.",
@@ -28412,6 +28717,92 @@
         "x-iam-actions": [
           {
             "name": "voip:apiovh:line/phone/merchandiseAvailable/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/telephony/{billingAccount}/line/{serviceName}/phone/moveTargets": {
+      "get": {
+        "description": "Lines you can move the phone of this line to. To move it, call moveDevice on the chosen line, with fromServiceName set to this line. You need the right to move a phone to see this list",
+        "parameters": [
+          {
+            "description": "The name of your billingAccount",
+            "in": "path",
+            "name": "billingAccount",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of records per page, capped at 500",
+            "in": "query",
+            "name": "limit",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of records to skip",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter on the phone number of the lines, international (0033...), with a plus (+33...) or national (09...), whole or in part, or on their description",
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/telephony.Page_telephony.DeviceMoveTarget"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Lines you can move the phone of this line to",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Web Cloud",
+            "Telephony",
+            "SIP Lines",
+            "Phones & Softphones@@@140"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "voip:apiovh:line/phone/moveTargets/get",
             "required": true
           }
         ]
