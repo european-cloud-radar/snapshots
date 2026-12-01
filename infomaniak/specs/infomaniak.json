@@ -18446,70 +18446,41 @@
         "type": "object",
         "x-ref": "api_dns_api_resource"
       },
-      "2f8071fd_api_dns_delegated_sub_domain_zone": {
-        "description": "Delegated sub domain zone informations",
+      "2f8071fd_api_dns_cluster_zone_listing": {
         "properties": {
-          "dnssec": {
-            "description": "DNSSEC informations",
-            "properties": {
-              "is_enabled": {
-                "description": "Is DNSSEC enabled",
-                "title": "is_enabled",
-                "type": "boolean"
-              }
-            },
-            "required": [
-              "is_enabled"
-            ],
-            "title": "dnssec",
-            "type": "object"
+          "has_more": {
+            "description": "Whether more pages are available after this one",
+            "title": "has_more",
+            "type": "boolean"
           },
-          "fqdn": {
-            "description": "Fully Qualified Domain Name",
-            "example": "sub.example.com",
-            "title": "fqdn",
-            "type": "string"
-          },
-          "id": {
-            "description": "The identifier of the zone",
-            "title": "id",
+          "items_per_page": {
+            "description": "Number of items per page",
+            "title": "items_per_page",
             "type": "integer"
           },
-          "nameservers": {
-            "description": "Nameservers for the zone",
+          "page": {
+            "description": "Number of the current page",
+            "title": "page",
+            "type": "integer"
+          },
+          "zones": {
+            "description": "The zones of the cluster for the current page",
             "items": {
-              "description": "Nameservers for the zone",
-              "title": "nameservers",
-              "type": "string"
+              "$ref": "#/components/schemas/2f8071fd_api_dns_zone_resource"
             },
-            "title": "nameservers",
+            "title": "zones",
             "type": "array"
-          },
-          "records": {
-            "description": "Records in the zone",
-            "items": {
-              "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record"
-            },
-            "title": "records",
-            "type": "array",
-            "x-conditional": true
-          },
-          "skel": {
-            "description": "Skel file for the zone",
-            "title": "skel",
-            "type": "string",
-            "x-conditional": true
           }
         },
         "required": [
-          "dnssec",
-          "fqdn",
-          "id",
-          "nameservers"
+          "has_more",
+          "items_per_page",
+          "page",
+          "zones"
         ],
-        "title": "Delegated sub domain zone",
+        "title": "Cluster zone listing",
         "type": "object",
-        "x-ref": "api_dns_delegated_sub_domain_zone"
+        "x-ref": "api_dns_cluster_zone_listing"
       },
       "2f8071fd_api_dns_dns_record": {
         "properties": {
@@ -19100,6 +19071,81 @@
         "type": "object",
         "x-ref": "api_dns_dns_record_description"
       },
+      "2f8071fd_api_dns_dns_record_dto": {
+        "properties": {
+          "description": {
+            "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_description",
+            "x-conditional": true,
+            "x-optional": true
+          },
+          "dyndns_id": {
+            "description": "If any, the dyndns user identifier related to the dns record",
+            "title": "dyndns_id",
+            "type": "integer",
+            "x-optional": true
+          },
+          "id": {
+            "description": "The identifier of the dns record",
+            "title": "id",
+            "type": "integer"
+          },
+          "source": {
+            "description": "The source of the dns record",
+            "title": "source",
+            "type": "string"
+          },
+          "source_idn": {
+            "description": "The full idn of the dns record",
+            "example": "record.example.com",
+            "title": "source_idn",
+            "type": "string",
+            "x-conditional": true
+          },
+          "target": {
+            "description": "The dns record target",
+            "title": "target",
+            "type": "string"
+          },
+          "ttl": {
+            "description": "The TTL of the dns record",
+            "title": "ttl",
+            "type": "integer"
+          },
+          "type": {
+            "description": "The type of the dns record",
+            "enum": [
+              "A",
+              "AAAA",
+              "CAA",
+              "CNAME",
+              "DNAME",
+              "DNSKEY",
+              "DS",
+              "MX",
+              "NS",
+              "PTR",
+              "SMIMEA",
+              "SOA",
+              "SRV",
+              "SSHFP",
+              "TLSA",
+              "TXT"
+            ],
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "ttl",
+          "type"
+        ],
+        "title": "Dns record",
+        "type": "object",
+        "x-ref": "api_dns_dns_record_dto"
+      },
       "2f8071fd_api_dns_dnssec_export": {
         "properties": {
           "dnssec_data": {
@@ -19235,6 +19281,64 @@
         "title": "Zone",
         "type": "object",
         "x-ref": "api_dns_zone"
+      },
+      "2f8071fd_api_dns_zone_resource": {
+        "description": "Zone informations",
+        "properties": {
+          "dnssec": {
+            "description": "DNSSEC informations",
+            "properties": {
+              "is_enabled": {
+                "description": "Is DNSSEC enabled",
+                "title": "is_enabled",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "is_enabled"
+            ],
+            "title": "dnssec",
+            "type": "object"
+          },
+          "fqdn": {
+            "description": "Fully Qualified Domain Name",
+            "example": "example.com",
+            "title": "fqdn",
+            "type": "string"
+          },
+          "id": {
+            "description": "The identifier of the zone",
+            "title": "id",
+            "type": "integer"
+          },
+          "records": {
+            "description": "Records in the zone",
+            "items": {
+              "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_dto"
+            },
+            "title": "records",
+            "type": "array",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "records"
+            ]
+          },
+          "skel": {
+            "description": "Skel file for the zone",
+            "title": "skel",
+            "type": "string",
+            "x-conditional": true
+          }
+        },
+        "required": [
+          "dnssec",
+          "fqdn",
+          "id"
+        ],
+        "title": "Zone",
+        "type": "object",
+        "x-ref": "api_dns_zone_resource"
       },
       "2fa5ecbb_File": {
         "description": "Use this information to download a given file with the URL: https://infomaniak.com/en/storage/{container_uuid}/download/{file_uuid}",
@@ -294897,6 +295001,7 @@
       "name": "Domain & Zone",
       "tags": [
         "Zone",
+        "Zone > Cluster",
         "Zone > Direct Api",
         "Zone > Direct Api Dns Record",
         "Zone > Dns Record"
