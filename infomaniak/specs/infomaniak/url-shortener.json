@@ -1,0 +1,746 @@
+{
+  "components": {
+    "schemas": {
+      "0af64ecb_QuotaReturn": {
+        "properties": {
+          "limit": {
+            "example": 500,
+            "type": "integer"
+          },
+          "quota": {
+            "example": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "quota",
+          "limit"
+        ],
+        "title": "Quota return",
+        "type": "object"
+      },
+      "0af64ecb_ShortUrl": {
+        "properties": {
+          "expiration_date": {
+            "example": 1633435186,
+            "title": "Expiration date (timestamp)",
+            "type": "integer"
+          },
+          "url": {
+            "example": "https://www.infomaniak.com",
+            "title": "The url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "Short url",
+        "type": "object"
+      },
+      "0af64ecb_ShortUrlReturn": {
+        "properties": {
+          "code": {
+            "example": "czhS2Gn",
+            "title": "Short url code",
+            "type": "string"
+          },
+          "created_at": {
+            "example": 1633435186,
+            "title": "Created date",
+            "type": "integer"
+          },
+          "expiration_date": {
+            "example": 1633435186,
+            "title": "Expiration date",
+            "type": "integer"
+          },
+          "url": {
+            "title": "The url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "code",
+          "url",
+          "created_at",
+          "expiration_date"
+        ],
+        "title": "Short url return",
+        "type": "object"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/1/url-shortener": {
+      "get": {
+        "deprecated": true,
+        "description": "This endpoint allows you to fetch your short urls.\n",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "order_by": {
+                    "enum": [
+                      "code",
+                      "url",
+                      "created_at",
+                      "expiration_date"
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "order_direction": {
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "per_page": {
+                    "maximum": 500,
+                    "minimum": 1,
+                    "nullable": true,
+                    "type": "integer"
+                  },
+                  "search": {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "current_page": {
+                      "example": 1,
+                      "type": "integer"
+                    },
+                    "data": {
+                      "example": [],
+                      "items": {
+                        "$ref": "#/components/schemas/0af64ecb_ShortUrlReturn"
+                      },
+                      "type": "array"
+                    },
+                    "first_page_url": {
+                      "example": "http://localhost?page=1",
+                      "format": "url",
+                      "type": "string"
+                    },
+                    "from": {
+                      "example": null,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "next_page_url": {
+                      "example": null,
+                      "format": "url",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "path": {
+                      "example": "http://localhost",
+                      "format": "url",
+                      "type": "string"
+                    },
+                    "per_page": {
+                      "example": 50,
+                      "type": "integer"
+                    },
+                    "prev_page_url": {
+                      "example": null,
+                      "format": "url",
+                      "nullable": true,
+                      "type": "string"
+                    },
+                    "to": {
+                      "example": null,
+                      "nullable": true,
+                      "type": "integer"
+                    },
+                    "total": {
+                      "example": 12,
+                      "nullable": true,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List short urls",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      },
+      "post": {
+        "deprecated": false,
+        "description": "This endpoint allows you to create a short url.\n",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/0af64ecb_ShortUrl"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/0af64ecb_ShortUrlReturn"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Default Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "example": 422,
+                              "type": "string"
+                            },
+                            "context": {
+                              "type": "object"
+                            },
+                            "description": {
+                              "example": "422 : The given data was invalid.",
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "result": {
+                          "example": "failure",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create a short url",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/url-shortener/quota": {
+      "get": {
+        "deprecated": true,
+        "description": "This endpoint allows you to fetch your short url quota.\n",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/0af64ecb_ShortUrlReturn"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get short url quota",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/url-shortener/{short_url_code}": {
+      "put": {
+        "deprecated": false,
+        "description": "This endpoint allows you to update a short url expiration date.\n",
+        "parameters": [
+          {
+            "description": "Short url code",
+            "in": "path",
+            "name": "short_url_code",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "expiration_date": {
+                    "example": 1633435186,
+                    "title": "Expiration date",
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/0af64ecb_ShortUrlReturn"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Default Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "example": 422,
+                              "type": "string"
+                            },
+                            "context": {
+                              "type": "object"
+                            },
+                            "description": {
+                              "example": "422 : The given data was invalid.",
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "result": {
+                          "example": "failure",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update a short url",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/2/url-shortener": {
+      "get": {
+        "deprecated": false,
+        "description": "This endpoint allows you to fetch your short urls.\n",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "order_by": {
+                    "enum": [
+                      "code",
+                      "url",
+                      "created_at",
+                      "expiration_date"
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "order_direction": {
+                    "enum": [
+                      "ASC",
+                      "DESC"
+                    ],
+                    "nullable": true,
+                    "type": "string"
+                  },
+                  "per_page": {
+                    "maximum": 500,
+                    "minimum": 1,
+                    "nullable": true,
+                    "type": "integer"
+                  },
+                  "search": {
+                    "nullable": true,
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "items": {
+                        "$ref": "#/components/schemas/0af64ecb_ShortUrlReturn"
+                      },
+                      "type": "array"
+                    },
+                    "items_per_page": {
+                      "example": 1,
+                      "nullable": false,
+                      "type": "integer"
+                    },
+                    "page": {
+                      "example": 1,
+                      "nullable": false,
+                      "type": "integer"
+                    },
+                    "pages": {
+                      "example": 1,
+                      "nullable": false,
+                      "type": "integer"
+                    },
+                    "result": {
+                      "description": "Result of the HTTP request",
+                      "enum": [
+                        "success",
+                        "error"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    },
+                    "total": {
+                      "example": 10,
+                      "nullable": false,
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List short urls",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 2,
+        "x-visible": true
+      },
+      "post": {
+        "deprecated": false,
+        "description": "This endpoint allows you to create a short url.\n",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/0af64ecb_ShortUrl"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/0af64ecb_ShortUrlReturn"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Default Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "example": 422,
+                              "type": "string"
+                            },
+                            "context": {
+                              "type": "object"
+                            },
+                            "description": {
+                              "example": "422 : The given data was invalid.",
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "result": {
+                          "example": "failure",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create a short url",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/2/url-shortener/quota": {
+      "get": {
+        "deprecated": false,
+        "description": "This endpoint allows you to fetch your short url quota.\n",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data": {
+                      "$ref": "#/components/schemas/0af64ecb_QuotaReturn"
+                    },
+                    "result": {
+                      "description": "Result of the HTTP request",
+                      "enum": [
+                        "success",
+                        "error"
+                      ],
+                      "example": "success",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Default Response"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get short url quota",
+        "tags": [
+          "Short url"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "chk"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 2,
+        "x-visible": true
+      }
+    }
+  }
+}

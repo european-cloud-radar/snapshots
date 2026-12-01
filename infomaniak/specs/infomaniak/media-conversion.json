@@ -1,0 +1,5542 @@
+{
+  "components": {
+    "schemas": {
+      "a9a5e581_Callback": {
+        "properties": {
+          "active": {
+            "description": "Whether the callback is enabled",
+            "oneOf": [
+              {
+                "title": "bool",
+                "type": "boolean"
+              },
+              {
+                "title": "boolean"
+              }
+            ],
+            "title": "active",
+            "type": "object"
+          },
+          "auth_config": {
+            "description": "Authentication parameters object",
+            "title": "auth_config",
+            "type": "object",
+            "x-optional": true
+          },
+          "auth_type": {
+            "description": "Authentication scheme (none, basic, bearer, etc.)",
+            "oneOf": [
+              {
+                "title": "string",
+                "type": "string"
+              },
+              {
+                "format": "timestamp",
+                "title": "timestamp",
+                "type": "integer"
+              }
+            ],
+            "title": "auth_type",
+            "type": "object"
+          },
+          "headers": {
+            "description": "Additional HTTP headers sent with requests",
+            "oneOf": [
+              {
+                "title": "object",
+                "type": "object"
+              },
+              {
+                "title": "array",
+                "type": "array"
+              }
+            ],
+            "title": "headers",
+            "type": "object",
+            "x-optional": true
+          },
+          "id": {
+            "title": "id",
+            "type": "string"
+          },
+          "label": {
+            "description": "Human-readable label for the callback configuration",
+            "title": "label",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "method": {
+            "description": "HTTP method used for the request",
+            "oneOf": [
+              {
+                "title": "string",
+                "type": "string"
+              },
+              {
+                "format": "timestamp",
+                "title": "timestamp",
+                "type": "integer"
+              }
+            ],
+            "title": "method",
+            "type": "object"
+          },
+          "retry_backoff_ms": {
+            "description": "Backoff delay between retries in milliseconds",
+            "oneOf": [
+              {
+                "title": "int",
+                "type": "integer"
+              },
+              {
+                "title": "integer",
+                "type": "integer"
+              }
+            ],
+            "title": "retry_backoff_ms",
+            "type": "object"
+          },
+          "retry_max": {
+            "description": "Maximum number of retry attempts on failure",
+            "oneOf": [
+              {
+                "title": "int",
+                "type": "integer"
+              },
+              {
+                "title": "integer",
+                "type": "integer"
+              }
+            ],
+            "title": "retry_max",
+            "type": "object"
+          },
+          "subscriptions": {
+            "description": "Event subscriptions tied to this callback",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_CallbackSubscription"
+            },
+            "title": "subscriptions",
+            "type": "array",
+            "x-optional": true
+          },
+          "timeout_ms": {
+            "description": "Request timeout in milliseconds",
+            "oneOf": [
+              {
+                "title": "int",
+                "type": "integer"
+              },
+              {
+                "title": "integer",
+                "type": "integer"
+              }
+            ],
+            "title": "timeout_ms",
+            "type": "object"
+          },
+          "url": {
+            "description": "Target URL called when the callback fires",
+            "title": "url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "auth_type",
+          "id",
+          "label",
+          "method",
+          "retry_backoff_ms",
+          "retry_max",
+          "timeout_ms",
+          "url"
+        ],
+        "title": "Callback",
+        "type": "object",
+        "x-ref": "Callback"
+      },
+      "a9a5e581_CallbackSubscription": {
+        "properties": {
+          "activity": {
+            "description": "Activity type that triggers this subscription",
+            "enum": [
+              "BackupToDisk",
+              "CaptureVideoFrame",
+              "CreateAudioPreviewClip",
+              "CreateAudioSampleSegment",
+              "CreateThumbnailStrip",
+              "CreateVideoPreviewClip",
+              "CreateVideoSampleSegment",
+              "DetectSceneChanges",
+              "DispatchCallbacks",
+              "ExtractAudioTrack",
+              "GenerateSummary",
+              "NotifyProgression",
+              "ProbeMedia",
+              "PublishFile",
+              "RenderAudioWaveform",
+              "SelectHardware",
+              "TranscodeMedia",
+              "TranscribeAudio",
+              "TranslateSubtitle",
+              "ValidateProto"
+            ],
+            "title": "activity",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "enabled": {
+            "description": "Whether this subscription is active",
+            "title": "enabled",
+            "type": "boolean"
+          },
+          "event": {
+            "description": "Event kind that triggers the callback",
+            "enum": [
+              "completed",
+              "failed",
+              "progress",
+              "started"
+            ],
+            "title": "event",
+            "type": "string"
+          },
+          "job_type": {
+            "description": "Job type that triggers this subscription",
+            "format": "enum",
+            "title": "job_type",
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "workflow": {
+            "description": "Workflow type that triggers this subscription",
+            "enum": [
+              "CaptureVideoFrame",
+              "CreateAudioPreviewClip",
+              "CreateAudioSampleSegment",
+              "CreateThumbnailStrip",
+              "CreateVideoPreviewClip",
+              "CreateVideoSampleSegment",
+              "DetectSceneChanges",
+              "DispatchCallbacks",
+              "DispatchProgression",
+              "EnrichMediaMetadata",
+              "GenerateSummary",
+              "ProcessUploadedMedia",
+              "RenderAudioWaveform",
+              "TranscodeMedia",
+              "TranscribeAudio",
+              "TranslateSubtitle"
+            ],
+            "title": "workflow",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "activity",
+          "enabled",
+          "event",
+          "job_type",
+          "workflow"
+        ],
+        "title": "CallbackSubscription",
+        "type": "object",
+        "x-ref": "CallbackSubscription"
+      },
+      "a9a5e581_Converter": {
+        "properties": {
+          "id": {
+            "title": "id",
+            "type": "string"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/a9a5e581_ConverterMetadata",
+            "x-optional": true
+          },
+          "name": {
+            "description": "Converter project name",
+            "title": "name",
+            "type": "string"
+          },
+          "outputGroups": {
+            "description": "Defined transcoding output format groups",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_OutputGroupExcerpt"
+            },
+            "title": "outputGroups",
+            "type": "array"
+          },
+          "pack": {
+            "$ref": "#/components/schemas/a9a5e581_PackExcerpt"
+          },
+          "pcloud": {
+            "$ref": "#/components/schemas/a9a5e581_Relation"
+          },
+          "project": {
+            "$ref": "#/components/schemas/a9a5e581_Relation"
+          },
+          "storages": {
+            "description": "Connected storage destinations",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_StorageExcerpt"
+            },
+            "title": "storages",
+            "type": "array"
+          },
+          "tags": {
+            "description": "Labels attached to the converter",
+            "title": "tags",
+            "type": "string",
+            "x-optional": true
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "outputGroups",
+          "pack",
+          "pcloud",
+          "project",
+          "storages"
+        ],
+        "title": "Converter",
+        "type": "object",
+        "x-ref": "Converter"
+      },
+      "a9a5e581_ConverterConsumption": {
+        "properties": {
+          "consumption_price": {
+            "description": "Total price for the consumed time",
+            "title": "consumption_price",
+            "type": "number"
+          },
+          "consumption_seconds": {
+            "description": "Total encoding time consumed in seconds",
+            "title": "consumption_seconds",
+            "type": "number"
+          },
+          "period_from": {
+            "description": "Start of the billing period",
+            "example": "2024-01-01T00:00:00Z",
+            "title": "period_from",
+            "type": "string"
+          },
+          "period_to": {
+            "description": "End of the billing period",
+            "example": "2024-01-31T23:59:59Z",
+            "title": "period_to",
+            "type": "string"
+          },
+          "spans": {
+            "description": "Daily breakdown of consumption",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_ConverterConsumptionSpan"
+            },
+            "title": "spans",
+            "type": "array"
+          }
+        },
+        "required": [
+          "consumption_price",
+          "consumption_seconds",
+          "period_from",
+          "period_to",
+          "spans"
+        ],
+        "title": "Converter Consumption",
+        "type": "object",
+        "x-ref": "ConverterConsumption"
+      },
+      "a9a5e581_ConverterConsumptionSpan": {
+        "properties": {
+          "consumption_price": {
+            "description": "Price for this span",
+            "title": "consumption_price",
+            "type": "number"
+          },
+          "consumption_seconds": {
+            "description": "Encoding time consumed in this span",
+            "title": "consumption_seconds",
+            "type": "number"
+          },
+          "ends_at": {
+            "description": "Span end timestamp",
+            "example": "2024-01-31T23:59:59Z",
+            "title": "ends_at",
+            "type": "string",
+            "x-optional": true
+          },
+          "pack": {
+            "$ref": "#/components/schemas/a9a5e581_Relation"
+          },
+          "price_changes": {
+            "description": "Applied price changes during the span",
+            "title": "price_changes",
+            "type": "string"
+          },
+          "starts_at": {
+            "description": "Span start timestamp",
+            "example": "2024-01-01T00:00:00Z",
+            "title": "starts_at",
+            "type": "string"
+          }
+        },
+        "required": [
+          "consumption_price",
+          "consumption_seconds",
+          "pack",
+          "price_changes",
+          "starts_at"
+        ],
+        "title": "Converter Consumption Span",
+        "type": "object",
+        "x-ref": "ConverterConsumptionSpan"
+      },
+      "a9a5e581_ConverterMetadata": {
+        "properties": {
+          "storage_resolution_strategy": {
+            "description": "Strategy used to resolve storage paths",
+            "format": "enum",
+            "title": "storage_resolution_strategy",
+            "type": "object",
+            "x-optional": true
+          }
+        },
+        "title": "Converter Metadata",
+        "type": "object",
+        "x-ref": "ConverterMetadata"
+      },
+      "a9a5e581_OutputGroup": {
+        "properties": {
+          "definition": {
+            "description": "JSON schema defining output parameters",
+            "title": "definition",
+            "type": "object"
+          },
+          "id": {
+            "title": "id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the output format group",
+            "title": "name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "definition",
+          "id",
+          "name"
+        ],
+        "title": "OutputGroup",
+        "type": "object",
+        "x-ref": "OutputGroup"
+      },
+      "a9a5e581_OutputGroupExcerpt": {
+        "properties": {
+          "id": {
+            "description": "Unique identifier",
+            "title": "id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Human-readable name",
+            "title": "name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Output Group Excerpt",
+        "type": "object",
+        "x-ref": "OutputGroupExcerpt"
+      },
+      "a9a5e581_Pack": {
+        "properties": {
+          "description": {
+            "description": "Pack description",
+            "title": "description",
+            "type": "string"
+          },
+          "id": {
+            "title": "id",
+            "type": "string"
+          },
+          "meta": {
+            "description": "Pack metadata: features with their availability and billing rules",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/a9a5e581_PackMeta"
+              },
+              {
+                "title": "object",
+                "type": "object"
+              }
+            ],
+            "title": "meta",
+            "type": "object"
+          },
+          "name": {
+            "description": "Subscription pack name",
+            "title": "name",
+            "type": "string"
+          },
+          "price": {
+            "description": "Price per second of the pack",
+            "title": "price",
+            "type": "number"
+          }
+        },
+        "required": [
+          "description",
+          "id",
+          "meta",
+          "name",
+          "price"
+        ],
+        "title": "Pack",
+        "type": "object",
+        "x-ref": "Pack"
+      },
+      "a9a5e581_PackExcerpt": {
+        "properties": {
+          "id": {
+            "description": "Unique identifier",
+            "title": "id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Human-readable name",
+            "title": "name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "Pack Excerpt",
+        "type": "object",
+        "x-ref": "PackExcerpt"
+      },
+      "a9a5e581_PackFeature": {
+        "properties": {
+          "included": {
+            "description": "Whether the feature is included in the pack",
+            "title": "included",
+            "type": "boolean"
+          },
+          "label": {
+            "description": "Feature name",
+            "title": "label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "included",
+          "label",
+          "rules"
+        ],
+        "title": "Pack Feature",
+        "type": "object",
+        "x-ref": "PackFeature"
+      },
+      "a9a5e581_PackMeta": {
+        "properties": {
+          "features": {
+            "description": "Pack features included in the subscription",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_PackFeature"
+            },
+            "title": "features",
+            "type": "array"
+          }
+        },
+        "required": [
+          "features"
+        ],
+        "title": "Pack Meta",
+        "type": "object",
+        "x-ref": "PackMeta"
+      },
+      "a9a5e581_Relation": {
+        "properties": {
+          "created_at": {
+            "description": "Creation timestamp",
+            "example": "2024-01-15T10:30:00Z",
+            "title": "created_at",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "date"
+            ]
+          },
+          "id": {
+            "description": "Unique identifier",
+            "title": "id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Display name",
+            "title": "name",
+            "type": "string",
+            "x-optional": true
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "title": "Relation",
+        "type": "object",
+        "x-ref": "Relation"
+      },
+      "a9a5e581_Storage": {
+        "properties": {
+          "id": {
+            "title": "id",
+            "type": "string"
+          },
+          "managed": {
+            "description": "Whether the storage is managed by the platform",
+            "title": "managed",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Human-readable storage name",
+            "title": "name",
+            "type": "string"
+          },
+          "settings": {
+            "description": "Storage-specific connection settings object",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/a9a5e581_StorageS3"
+              },
+              {
+                "$ref": "#/components/schemas/a9a5e581_StorageFTP"
+              },
+              {
+                "$ref": "#/components/schemas/a9a5e581_StorageSFTP"
+              },
+              {
+                "$ref": "#/components/schemas/a9a5e581_StorageKDrive"
+              },
+              {
+                "$ref": "#/components/schemas/a9a5e581_StorageVOD"
+              }
+            ],
+            "title": "settings",
+            "type": "object"
+          },
+          "type": {
+            "description": "Storage kind (s3, ftp, sftp, kdrive, vod)",
+            "oneOf": [
+              {
+                "title": "string",
+                "type": "string"
+              },
+              {
+                "format": "timestamp",
+                "title": "timestamp",
+                "type": "integer"
+              }
+            ],
+            "title": "type",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "managed",
+          "name",
+          "settings",
+          "type"
+        ],
+        "title": "Storage",
+        "type": "object",
+        "x-ref": "Storage"
+      },
+      "a9a5e581_StorageExcerpt": {
+        "properties": {
+          "id": {
+            "description": "Unique identifier",
+            "title": "id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Human-readable name",
+            "title": "name",
+            "type": "string"
+          },
+          "type": {
+            "description": "Storage kind",
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "title": "Storage Excerpt",
+        "type": "object",
+        "x-ref": "StorageExcerpt"
+      },
+      "a9a5e581_StorageFTP": {
+        "properties": {
+          "host": {
+            "description": "FTP server hostname",
+            "example": "ftp.example.com",
+            "title": "host",
+            "type": "string"
+          },
+          "username": {
+            "description": "FTP username",
+            "example": "user",
+            "title": "username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "username"
+        ],
+        "title": "StorageFTP",
+        "type": "object",
+        "x-ref": "StorageFTP"
+      },
+      "a9a5e581_StorageKDrive": {
+        "properties": {
+          "drive_id": {
+            "description": "kDrive identifier",
+            "example": "67890",
+            "title": "drive_id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "drive_id"
+        ],
+        "title": "StorageKDrive",
+        "type": "object",
+        "x-ref": "StorageKDrive"
+      },
+      "a9a5e581_StorageS3": {
+        "properties": {
+          "access_key": {
+            "description": "Access key identifier",
+            "example": "AKIAIOSFODNN7EXAMPLE",
+            "title": "access_key",
+            "type": "string"
+          },
+          "region": {
+            "description": "AWS region or equivalent",
+            "example": "eu-west-1",
+            "title": "region",
+            "type": "string"
+          },
+          "secret_key": {
+            "description": "Secret access key",
+            "example": "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+            "title": "secret_key",
+            "type": "string"
+          },
+          "url": {
+            "description": "S3-compatible endpoint URL",
+            "example": "https://s3.example.com",
+            "title": "url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "access_key",
+          "region",
+          "secret_key",
+          "url"
+        ],
+        "title": "StorageS3",
+        "type": "object",
+        "x-ref": "StorageS3"
+      },
+      "a9a5e581_StorageSFTP": {
+        "properties": {
+          "host": {
+            "description": "SFTP server hostname",
+            "example": "sftp.example.com",
+            "title": "host",
+            "type": "string"
+          },
+          "username": {
+            "description": "SFTP username",
+            "example": "user",
+            "title": "username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "host",
+          "username"
+        ],
+        "title": "StorageSFTP",
+        "type": "object",
+        "x-ref": "StorageSFTP"
+      },
+      "a9a5e581_StorageVOD": {
+        "properties": {
+          "vod_id": {
+            "description": "VOD platform identifier",
+            "example": "12345",
+            "title": "vod_id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vod_id"
+        ],
+        "title": "StorageVOD",
+        "type": "object",
+        "x-ref": "StorageVOD"
+      },
+      "a9a5e581_WorkflowActivity": {
+        "properties": {
+          "attempt": {
+            "description": "Retry attempt number",
+            "title": "attempt",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duration": {
+            "description": "Elapsed execution time in seconds",
+            "title": "duration",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "error_message": {
+            "description": "Client-safe failure message, prefixed with the failure category (e.g. [SOURCE_UNREACHABLE])",
+            "title": "error_message",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "finished_at": {
+            "description": "When the activity completed",
+            "example": "2024-01-15T10:32:18Z",
+            "title": "finished_at",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "description": "Activity identifier",
+            "title": "id",
+            "type": "string"
+          },
+          "retry_state": {
+            "description": "Retry state code",
+            "title": "retry_state",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "run_id": {
+            "description": "Parent workflow run identifier",
+            "title": "run_id",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scheduled_at": {
+            "description": "When the activity was scheduled",
+            "example": "2024-01-15T10:30:05Z",
+            "title": "scheduled_at",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "started_at": {
+            "description": "When the activity started executing",
+            "example": "2024-01-15T10:30:06Z",
+            "title": "started_at",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "description": "Activity execution status",
+            "enum": [
+              "canceled",
+              "completed",
+              "failed",
+              "started",
+              "timed_out"
+            ],
+            "title": "status",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "task_queue": {
+            "description": "Queue the activity was dispatched to",
+            "title": "task_queue",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "type": {
+            "description": "Activity type name",
+            "title": "type",
+            "type": "string"
+          },
+          "worker_identity": {
+            "description": "Worker that processed the activity",
+            "title": "worker_identity",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "attempt",
+          "duration",
+          "error_message",
+          "finished_at",
+          "id",
+          "retry_state",
+          "run_id",
+          "scheduled_at",
+          "started_at",
+          "status",
+          "task_queue",
+          "type",
+          "worker_identity"
+        ],
+        "title": "Workflow Activity",
+        "type": "object",
+        "x-ref": "WorkflowActivity"
+      },
+      "a9a5e581_WorkflowDAG": {
+        "properties": {
+          "degraded": {
+            "description": "True when the graph was rebuilt from activity history (no memo)",
+            "title": "degraded",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "edges": {
+            "description": "Directed happens-before edges between nodes",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_WorkflowDAGEdge"
+            },
+            "title": "edges",
+            "type": "array",
+            "x-optional": true
+          },
+          "nodes": {
+            "description": "Ordered list of execution steps in the plan",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_WorkflowDAGNode"
+            },
+            "title": "nodes",
+            "type": "array",
+            "x-optional": true
+          }
+        },
+        "title": "Workflow DAG",
+        "type": "object",
+        "x-ref": "WorkflowDAG"
+      },
+      "a9a5e581_WorkflowDAGEdge": {
+        "properties": {
+          "from": {
+            "description": "Source node id of the dependency",
+            "title": "from",
+            "type": "string"
+          },
+          "to": {
+            "description": "Destination node id of the dependency",
+            "title": "to",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "title": "Workflow DAG Edge",
+        "type": "object",
+        "x-ref": "WorkflowDAGEdge"
+      },
+      "a9a5e581_WorkflowDAGNode": {
+        "properties": {
+          "details": {
+            "description": "Human-readable execution-time annotation attached to the node; empty until the step has run",
+            "title": "details",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "group": {
+            "description": "Output group name this node belongs to; empty for shared nodes (e.g. probes) not tied to a single output group",
+            "title": "group",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "id": {
+            "description": "Stable node identifier inside the graph (e.g. n0, n1)",
+            "title": "id",
+            "type": "string"
+          },
+          "name": {
+            "description": "Activity or step type name as registered by the workflow engine",
+            "title": "name",
+            "type": "string"
+          },
+          "progress_exempt": {
+            "description": "When true the step does not count toward overall progress",
+            "title": "progress_exempt",
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "progress_id": {
+            "description": "Predictable step instance id used to map live progress events to this node (e.g. ProbeMedia-0)",
+            "title": "progress_id",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "progress_topic": {
+            "description": "RPS MQTT topic to subscribe to for per-instance progress updates",
+            "title": "progress_topic",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "type": {
+            "description": "Dispatch kind: activity, local_activity or workflow",
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type"
+        ],
+        "title": "Workflow DAG Node",
+        "type": "object",
+        "x-ref": "WorkflowDAGNode"
+      },
+      "a9a5e581_WorkflowRun": {
+        "properties": {
+          "activities": {
+            "description": "Ordered list of activity attempts in this run",
+            "items": {
+              "$ref": "#/components/schemas/a9a5e581_WorkflowActivity"
+            },
+            "title": "activities",
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "attempts": {
+            "description": "Number of past runs for this workflow id (starts at 1)",
+            "title": "attempts",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "dag": {
+            "$ref": "#/components/schemas/a9a5e581_WorkflowDAG",
+            "x-optional": true
+          },
+          "failure_message": {
+            "description": "Client-safe failure message, prefixed with the failure category (e.g. [SOURCE_UNREACHABLE])",
+            "title": "failure_message",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "finished_at": {
+            "description": "When the workflow execution finished (null when running)",
+            "example": "2024-01-15T10:35:42Z",
+            "title": "finished_at",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "memo": {
+            "description": "Arbitrary key-value data persisted with the execution",
+            "title": "memo",
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "name": {
+            "description": "Workflow type name (e.g. TranscodeMediaWorkflow)",
+            "title": "name",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payload": {
+            "description": "Original input arguments forwarded to the workflow",
+            "title": "payload",
+            "type": [
+              "array",
+              "null"
+            ],
+            "x-optional": true
+          },
+          "run_id": {
+            "description": "Unique run identifier (one per execution attempt)",
+            "title": "run_id",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "search_attributes": {
+            "$ref": "#/components/schemas/a9a5e581_WorkflowSearchAttributes",
+            "x-optional": true
+          },
+          "started_at": {
+            "description": "When the workflow execution started",
+            "example": "2024-01-15T10:30:00Z",
+            "title": "started_at",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "description": "Current execution status: running, completed, failed or cancelled",
+            "enum": [
+              "canceled",
+              "completed",
+              "failed",
+              "in_progress",
+              "terminated"
+            ],
+            "title": "status",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "workflow_id": {
+            "description": "Unique workflow identifier",
+            "title": "workflow_id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "activities",
+          "finished_at",
+          "name",
+          "run_id",
+          "started_at",
+          "status",
+          "workflow_id"
+        ],
+        "title": "Workflow Run",
+        "type": "object",
+        "x-ref": "WorkflowRun"
+      },
+      "a9a5e581_WorkflowSearchAttributes": {
+        "properties": {
+          "authorId": {
+            "description": "User identifier of the workflow author",
+            "title": "authorId",
+            "type": "integer",
+            "x-optional": true
+          },
+          "contextId": {
+            "description": "IkContextId search attribute",
+            "title": "contextId",
+            "type": "string",
+            "x-optional": true
+          },
+          "inputStorageIds": {
+            "description": "IkInputStorageIds search attribute: [\"storage-1\", \"storage-2\"]",
+            "title": "inputStorageIds",
+            "type": "array",
+            "x-optional": true
+          },
+          "name": {
+            "description": "IkName search attribute",
+            "title": "name",
+            "type": "string",
+            "x-optional": true
+          },
+          "outputStorageIds": {
+            "description": "IkOutputStorageIds search attribute: [\"storage-3\"]",
+            "title": "outputStorageIds",
+            "type": "array",
+            "x-optional": true
+          },
+          "resourceId": {
+            "description": "IkResourceId search attribute",
+            "title": "resourceId",
+            "type": "string",
+            "x-optional": true
+          },
+          "service": {
+            "description": "IkService search attribute",
+            "title": "service",
+            "type": "string",
+            "x-optional": true
+          },
+          "tags": {
+            "description": "IkTags search attribute: [\"urgent\", \"customer-a\"]",
+            "title": "tags",
+            "type": "array",
+            "x-optional": true
+          },
+          "tenantId": {
+            "description": "IkTenantId search attribute",
+            "title": "tenantId",
+            "type": "string",
+            "x-optional": true
+          }
+        },
+        "title": "Workflow Search Attributes",
+        "type": "object",
+        "x-ref": "WorkflowSearchAttributes"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/1/public_clouds/media_conversion/accounts/{account}/converters": {
+      "get": {
+        "description": "Retrieves a paginated or collection list of converters associated with the provided user account.",
+        "operationId": "mediaConversionListConverters",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "account",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_Converter"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List converters.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/callbacks/{callback}": {
+      "delete": {
+        "description": "Deletes the specified callback and its subscriptions.",
+        "operationId": "mediaConversionDeleteCallback",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "callback",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete callback.",
+        "tags": [
+          "Callback"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:callbacks:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves the details of a specific callback.",
+        "operationId": "mediaConversionShowCallback",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "callback",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Callback"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show callback.",
+        "tags": [
+          "Callback"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:callbacks:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "patch": {
+        "description": "Updates the specified callback with the provided data.",
+        "operationId": "mediaConversionUpdateCallbackPatch",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "callback",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "active": {
+                    "description": "Whether the callback is used. Inactive callbacks are ignored.",
+                    "type": "boolean"
+                  },
+                  "auth": {
+                    "properties": {
+                      "config": {
+                        "description": "Authentication configuration of the webhook call (token, user, pass, key_name, key_value).",
+                        "items": {
+                          "pattern": [
+                            "",
+                            "^[^\\r\\n]*$"
+                          ],
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "type": {
+                        "description": "Authentication type of the webhook call.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "headers": {
+                    "description": "Extra headers sent with every webhook call.",
+                    "items": {
+                      "pattern": [
+                        "",
+                        "^[^\\r\\n]*$"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "label": {
+                    "description": "Descriptive name of the callback (documentation only).",
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "method": {
+                    "description": "HTTP method used to call the webhook endpoint.",
+                    "enum": [
+                      "GET",
+                      "PATCH",
+                      "POST",
+                      "PUT"
+                    ],
+                    "type": "string"
+                  },
+                  "retry_backoff_ms": {
+                    "description": "Backoff in milliseconds between webhook retries.",
+                    "maximum": 60000,
+                    "minimum": 100,
+                    "type": "integer"
+                  },
+                  "retry_max": {
+                    "description": "Maximum number of retries when the webhook call fails.",
+                    "maximum": 10,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "subscriptions": {
+                    "description": "Events the webhook subscribes to, each targeting a workflow or an activity depending on the event type.",
+                    "items": {
+                      "properties": {
+                        "activity": {
+                          "description": "Activity targeted by the subscription (required for progress, forbidden for workflow events).",
+                          "type": "string"
+                        },
+                        "event": {
+                          "description": "Subscribed event type.",
+                          "type": "string"
+                        },
+                        "workflow": {
+                          "description": "Workflow targeted by the subscription (required for workflow events, forbidden for progress).",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "event"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "timeout_ms": {
+                    "description": "Timeout in milliseconds of a single webhook call.",
+                    "maximum": 300000,
+                    "minimum": 1000,
+                    "type": "integer"
+                  },
+                  "url": {
+                    "description": "Webhook endpoint URL called on the subscribed events.",
+                    "format": "url",
+                    "maxLength": 2048,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Callback"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update callback.",
+        "tags": [
+          "Callback"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:callbacks:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Updates the specified callback with the provided data.",
+        "operationId": "mediaConversionUpdateCallback",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "callback",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "active": {
+                    "description": "Whether the callback is used. Inactive callbacks are ignored.",
+                    "type": "boolean"
+                  },
+                  "auth": {
+                    "properties": {
+                      "config": {
+                        "description": "Authentication configuration of the webhook call (token, user, pass, key_name, key_value).",
+                        "items": {
+                          "pattern": [
+                            "",
+                            "^[^\\r\\n]*$"
+                          ],
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "type": {
+                        "description": "Authentication type of the webhook call.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "headers": {
+                    "description": "Extra headers sent with every webhook call.",
+                    "items": {
+                      "pattern": [
+                        "",
+                        "^[^\\r\\n]*$"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "label": {
+                    "description": "Descriptive name of the callback (documentation only).",
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "method": {
+                    "description": "HTTP method used to call the webhook endpoint.",
+                    "enum": [
+                      "GET",
+                      "PATCH",
+                      "POST",
+                      "PUT"
+                    ],
+                    "type": "string"
+                  },
+                  "retry_backoff_ms": {
+                    "description": "Backoff in milliseconds between webhook retries.",
+                    "maximum": 60000,
+                    "minimum": 100,
+                    "type": "integer"
+                  },
+                  "retry_max": {
+                    "description": "Maximum number of retries when the webhook call fails.",
+                    "maximum": 10,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "subscriptions": {
+                    "description": "Events the webhook subscribes to, each targeting a workflow or an activity depending on the event type.",
+                    "items": {
+                      "properties": {
+                        "activity": {
+                          "description": "Activity targeted by the subscription (required for progress, forbidden for workflow events).",
+                          "type": "string"
+                        },
+                        "event": {
+                          "description": "Subscribed event type.",
+                          "type": "string"
+                        },
+                        "workflow": {
+                          "description": "Workflow targeted by the subscription (required for workflow events, forbidden for progress).",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "event"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "timeout_ms": {
+                    "description": "Timeout in milliseconds of a single webhook call.",
+                    "maximum": 300000,
+                    "minimum": 1000,
+                    "type": "integer"
+                  },
+                  "url": {
+                    "description": "Webhook endpoint URL called on the subscribed events.",
+                    "format": "url",
+                    "maxLength": 2048,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Callback"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update callback.",
+        "tags": [
+          "Callback"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:callbacks:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/converters/{converter}": {
+      "delete": {
+        "description": "Deletes the specified converter and its associated cloud computing service.",
+        "operationId": "mediaConversionDeleteConverter",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete converter.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves the details of a specific converter.",
+        "operationId": "mediaConversionShowConverter",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Converter"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show converter.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "patch": {
+        "description": "Updates the specified converter with the provided data.",
+        "operationId": "mediaConversionUpdateConverterPatch",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "pack": {
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "pack"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Converter"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update converter.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Updates the specified converter with the provided data.",
+        "operationId": "mediaConversionUpdateConverter",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "pack": {
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "pack"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Converter"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update converter.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/converters/{converter}/callbacks": {
+      "get": {
+        "description": "Retrieves a paginated or collection list of callbacks associated with the provided converter.",
+        "operationId": "mediaConversionListCallbacks",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_Callback"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List callbacks.",
+        "tags": [
+          "Callback"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:callbacks:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Creates a new webhook callback for the provided converter.",
+        "operationId": "mediaConversionCreateCallback",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "active": {
+                    "description": "Whether the callback is used. Inactive callbacks are ignored.",
+                    "type": "boolean"
+                  },
+                  "auth": {
+                    "properties": {
+                      "config": {
+                        "description": "Authentication configuration of the webhook call (token, user, pass, key_name, key_value).",
+                        "items": {
+                          "pattern": [
+                            "",
+                            "^[^\\r\\n]*$"
+                          ],
+                          "type": "string"
+                        },
+                        "type": "array"
+                      },
+                      "type": {
+                        "description": "Authentication type of the webhook call.",
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "headers": {
+                    "description": "Extra headers sent with every webhook call.",
+                    "items": {
+                      "pattern": [
+                        "",
+                        "^[^\\r\\n]*$"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "label": {
+                    "description": "Descriptive name of the callback (documentation only).",
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "method": {
+                    "description": "HTTP method used to call the webhook endpoint.",
+                    "enum": [
+                      "GET",
+                      "PATCH",
+                      "POST",
+                      "PUT"
+                    ],
+                    "type": "string"
+                  },
+                  "retry_backoff_ms": {
+                    "description": "Backoff in milliseconds between webhook retries.",
+                    "maximum": 60000,
+                    "minimum": 100,
+                    "type": "integer"
+                  },
+                  "retry_max": {
+                    "description": "Maximum number of retries when the webhook call fails.",
+                    "maximum": 10,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "subscriptions": {
+                    "description": "Events the webhook subscribes to, each targeting a workflow or an activity depending on the event type.",
+                    "items": {
+                      "properties": {
+                        "activity": {
+                          "description": "Activity targeted by the subscription (required for progress, forbidden for workflow events).",
+                          "type": "string"
+                        },
+                        "event": {
+                          "description": "Subscribed event type.",
+                          "type": "string"
+                        },
+                        "workflow": {
+                          "description": "Workflow targeted by the subscription (required for workflow events, forbidden for progress).",
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "event"
+                      ],
+                      "type": "object"
+                    },
+                    "type": "array"
+                  },
+                  "timeout_ms": {
+                    "description": "Timeout in milliseconds of a single webhook call.",
+                    "maximum": 300000,
+                    "minimum": 1000,
+                    "type": "integer"
+                  },
+                  "url": {
+                    "description": "Webhook endpoint URL called on the subscribed events.",
+                    "format": "url",
+                    "maxLength": 2048,
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "url"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Callback"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create callback.",
+        "tags": [
+          "Callback"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:callbacks:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/converters/{converter}/output_groups": {
+      "delete": {
+        "description": "Deletes multiple output groups associated with the provided converter.",
+        "operationId": "mediaConversionDeleteOutputGroupsInBulk",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "atomic",
+            "schema": {
+              "title": "atomic",
+              "type": "boolean"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "items",
+            "required": true,
+            "schema": {
+              "title": "items",
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete output groups in bulk.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves a paginated or collection list of output groups associated with the provided converter.",
+        "operationId": "mediaConversionListOutputGroups",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_OutputGroup"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List output groups.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Creates a new output group associated with the provided converter.",
+        "operationId": "mediaConversionCreateOutputGroup",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Human-readable name for this output group. Used for identification in logs and monitoring.",
+                    "maxLength": 255,
+                    "pattern": [
+                      "",
+                      "^[^\\x00\\r\\n]*$"
+                    ],
+                    "type": "string"
+                  },
+                  "outputs": {
+                    "description": "Individual output renditions within this group. Each output produces one file/variant.",
+                    "items": {
+                      "properties": {
+                        "audioDescriptions": {
+                          "description": "Audio encoding settings for this output. Supports multiple audio tracks (e.g., multiple languages).",
+                          "items": {
+                            "properties": {
+                              "codecSettings": {
+                                "description": "Codec settings for this audio track.",
+                                "properties": {
+                                  "bitrate": {
+                                    "description": "Bitrate in bits per second for the audio stream. Set to 0 to use default/auto bitrate based on codec.<br/>This field must be greater than `0`.",
+                                    "exclusiveMinimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "codec": {
+                                    "description": "The audio codec to use for encoding.",
+                                    "enum": [
+                                      "AUDIO_CODEC_AAC",
+                                      "AUDIO_CODEC_FLAC",
+                                      "AUDIO_CODEC_MP3",
+                                      "AUDIO_CODEC_OPUS",
+                                      "AUDIO_CODEC_PASSTHROUGH",
+                                      "AUDIO_CODEC_UNSPECIFIED",
+                                      "AUDIO_CODEC_VORBIS"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "sampleRate": {
+                                    "description": "Sample rate in Hertz (Hz). Common values: 44100 (CD quality), 48000 (professional video). Set to 0 to use default based on codec.<br/>This field must be greater than `0`.",
+                                    "exclusiveMinimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "inputSelectorKey": {
+                                "description": "Key to identify which input audio selector to use. Must match a key from the Input's audio_selectors.",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "captionDescriptions": {
+                          "description": "Caption/subtitle outputs for this rendition. Each entry is sourced either from an existing input caption selector (input_selector_key) or produced by automatic transcription, optionally followed by translation. Delivery depends on delivery_mode: STREAM = muxed into the container, FILE = a standalone sidecar file, BURN_IN = rendered into the video pixels (no subtitle file or stream).",
+                          "items": {
+                            "properties": {
+                              "deliveryMode": {
+                                "description": "How this caption is delivered (stream / file / burn-in). Unspecified resolves automatically: stream when the container supports it, else file.",
+                                "enum": [
+                                  "CAPTION_DELIVERY_MODE_BURN_IN",
+                                  "CAPTION_DELIVERY_MODE_FILE",
+                                  "CAPTION_DELIVERY_MODE_STREAM",
+                                  "CAPTION_DELIVERY_MODE_UNSPECIFIED"
+                                ],
+                                "type": "string"
+                              },
+                              "format": {
+                                "description": "Output subtitle format. Only SOURCE_TYPE_SRT and SOURCE_TYPE_WEBVTT are valid here. Defaults to the container's caption format when it streams one (e.g. WebVTT for HLS), else SRT.",
+                                "enum": [
+                                  "SOURCE_TYPE_DVB_SUB",
+                                  "SOURCE_TYPE_EMBEDDED",
+                                  "SOURCE_TYPE_SMI",
+                                  "SOURCE_TYPE_SRT",
+                                  "SOURCE_TYPE_UNSPECIFIED",
+                                  "SOURCE_TYPE_WEBVTT"
+                                ],
+                                "type": "string"
+                              },
+                              "inputSelectorKey": {
+                                "description": "Key to identify which input caption selector to source this track from. Must match a key from the Input's captions_selectors. When set, takes the existing caption (embedded/SRT/WebVTT/etc.) instead of running transcription; still combinable with target_language to translate an existing source caption. When unset, falls back to automatic transcription from the audio.",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              },
+                              "nameModifier": {
+                                "description": "Suffix appended to the output filename (before extension). Example: \".fr\" produces \"video.fr.srt\".",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              },
+                              "sourceLanguage": {
+                                "description": "Language of the source audio/subtitle, ISO 639-2/B three-letter code (e.g. \"eng\", \"fre\"). Empty lets the transcription model auto-detect the language; when sourcing from a caption selector it labels the output track's language.",
+                                "pattern": [
+                                  "",
+                                  "^[a-z]{3}$"
+                                ],
+                                "type": "string"
+                              },
+                              "targetLanguage": {
+                                "description": "Language to translate the subtitle into, ISO 639-2/B three-letter code (e.g. \"fre\"). Empty means no translation: the subtitle stays in its source language.",
+                                "pattern": [
+                                  "",
+                                  "^[a-z]{3}$"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "containerSettings": {
+                          "description": "Container format settings for this output.",
+                          "properties": {
+                            "format": {
+                              "description": "The container format to use.",
+                              "enum": [
+                                "CONTAINER_FORMAT_F4V",
+                                "CONTAINER_FORMAT_M3U8",
+                                "CONTAINER_FORMAT_MATROSKA",
+                                "CONTAINER_FORMAT_MP4",
+                                "CONTAINER_FORMAT_MPD",
+                                "CONTAINER_FORMAT_PASSTHROUGH",
+                                "CONTAINER_FORMAT_UNSPECIFIED",
+                                "CONTAINER_FORMAT_WEBM"
+                              ],
+                              "type": "string"
+                            },
+                            "moovPlacement": {
+                              "description": "Placement of the moov atom for MP4 files.",
+                              "enum": [
+                                "MOOV_PLACEMENT_PROGRESSIVE_DOWNLOAD",
+                                "MOOV_PLACEMENT_UNSPECIFIED"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "extension": {
+                          "description": "File extension for the output file (without dot). Example: \"mp4\", \"mov\", \"m3u8\"",
+                          "pattern": [
+                            "",
+                            "^[a-zA-Z0-9]",
+                            "$"
+                          ],
+                          "type": "string"
+                        },
+                        "nameModifier": {
+                          "description": "Suffix appended to the output filename (before extension). Example: \"_720p\" produces \"video_720p.mp4\" Use to distinguish multiple outputs in the same group.",
+                          "pattern": [
+                            "",
+                            "^[^\\x00\\r\\n]*$"
+                          ],
+                          "type": "string"
+                        },
+                        "videoDescription": {
+                          "description": "Video encoding settings for this output.",
+                          "properties": {
+                            "codecSettings": {
+                              "description": "Video codec configuration.",
+                              "properties": {
+                                "bitrate": {
+                                  "description": "Target bitrate in bits per second. Higher values produce better quality but larger files.<br/>This field must be greater than `0`.",
+                                  "exclusiveMinimum": 0,
+                                  "type": "integer"
+                                },
+                                "codec": {
+                                  "description": "Video codec to use for encoding.",
+                                  "enum": [
+                                    "VIDEO_CODEC_AV1",
+                                    "VIDEO_CODEC_H264",
+                                    "VIDEO_CODEC_H265",
+                                    "VIDEO_CODEC_MPEG2",
+                                    "VIDEO_CODEC_PASSTHROUGH",
+                                    "VIDEO_CODEC_UNSPECIFIED",
+                                    "VIDEO_CODEC_VP8",
+                                    "VIDEO_CODEC_VP9"
+                                  ],
+                                  "type": "string"
+                                },
+                                "compressionLevel": {
+                                  "description": "Level constraint for decoder compatibility; see the CompressionLevel enum.",
+                                  "enum": [
+                                    "COMPRESSION_LEVEL_LEVEL_1",
+                                    "COMPRESSION_LEVEL_LEVEL_1_1",
+                                    "COMPRESSION_LEVEL_LEVEL_1_2",
+                                    "COMPRESSION_LEVEL_LEVEL_1_3",
+                                    "COMPRESSION_LEVEL_LEVEL_2",
+                                    "COMPRESSION_LEVEL_LEVEL_2_1",
+                                    "COMPRESSION_LEVEL_LEVEL_2_2",
+                                    "COMPRESSION_LEVEL_LEVEL_3",
+                                    "COMPRESSION_LEVEL_LEVEL_3_1",
+                                    "COMPRESSION_LEVEL_LEVEL_3_2",
+                                    "COMPRESSION_LEVEL_LEVEL_4",
+                                    "COMPRESSION_LEVEL_LEVEL_4_1",
+                                    "COMPRESSION_LEVEL_LEVEL_4_2",
+                                    "COMPRESSION_LEVEL_LEVEL_5",
+                                    "COMPRESSION_LEVEL_LEVEL_5_1",
+                                    "COMPRESSION_LEVEL_LEVEL_5_2",
+                                    "COMPRESSION_LEVEL_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "framerate": {
+                                  "description": "Output framerate specification.",
+                                  "properties": {
+                                    "denominator": {
+                                      "description": "Denominator of the framerate fraction (e.g., 1001 for 29.97fps).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "numerator": {
+                                      "description": "Numerator of the framerate fraction (e.g., 30000 for 29.97fps as 30000/1001).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "gopSettings": {
+                                  "description": "Group of Pictures (GOP) structure settings.",
+                                  "properties": {
+                                    "bFramesBetweenReferenceFrames": {
+                                      "description": "Number of B-frames between reference frames. Higher values improve compression but increase decoding complexity.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "closedGopCadence": {
+                                      "description": "How often to insert a closed GOP (in GOP units). A closed GOP starts with an I-frame that does not reference previous frames.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "gopModeControl": {
+                                      "description": "How the GOP size is specified and controlled.",
+                                      "enum": [
+                                        "GOP_MODE_CONTROL_AUTO",
+                                        "GOP_MODE_CONTROL_SPECIFIED_FRAMES",
+                                        "GOP_MODE_CONTROL_SPECIFIED_SECONDS",
+                                        "GOP_MODE_CONTROL_UNSPECIFIED"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "gopReferenceBFrames": {
+                                      "description": "Whether B-frames can be used as reference frames. Enabling can improve compression but may reduce compatibility.",
+                                      "type": "boolean"
+                                    },
+                                    "gopSize": {
+                                      "description": "Size of the GOP in frames (if gop_mode_control is SPECIFIED_FRAMES) or seconds (if gop_mode_control is SPECIFIED_SECONDS).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "numberOfReferenceFrames": {
+                                      "description": "Number of reference frames to use for motion compensation. Higher values can improve quality but increase decoding requirements.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "profile": {
+                                  "description": "Output profile tier: selects the encoder profile and constrains the output pixel format (chroma layout and bit depth); see the Profile enum.",
+                                  "enum": [
+                                    "PROFILE_LEGACY",
+                                    "PROFILE_PASSTHROUGH",
+                                    "PROFILE_PRO_420P",
+                                    "PROFILE_PRO_420P_10B",
+                                    "PROFILE_PRO_422P",
+                                    "PROFILE_PRO_422P_10B",
+                                    "PROFILE_PRO_444P",
+                                    "PROFILE_PRO_444P_10B",
+                                    "PROFILE_PRO_ADAPTATIVE",
+                                    "PROFILE_PRO_ADAPTATIVE_10B",
+                                    "PROFILE_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "qualityTuningLevel": {
+                                  "description": "Quality/compression tradeoff setting.",
+                                  "enum": [
+                                    "QUALITY_TUNING_LEVEL_MULTI_PASS_HQ",
+                                    "QUALITY_TUNING_LEVEL_SINGLE_PASS",
+                                    "QUALITY_TUNING_LEVEL_SINGLE_PASS_HQ",
+                                    "QUALITY_TUNING_LEVEL_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "rateControlMode": {
+                                  "description": "Rate control algorithm for bitrate management.",
+                                  "enum": [
+                                    "RATE_CONTROL_MODE_ABR",
+                                    "RATE_CONTROL_MODE_CBR",
+                                    "RATE_CONTROL_MODE_QVBR",
+                                    "RATE_CONTROL_MODE_UNSPECIFIED",
+                                    "RATE_CONTROL_MODE_VBR"
+                                  ],
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "height": {
+                              "description": "Output height in pixels.<br/>This field must be greater than `0`.",
+                              "exclusiveMinimum": 0,
+                              "type": "integer"
+                            },
+                            "scalingBehavior": {
+                              "description": "How to scale/crop input to fit output dimensions.",
+                              "enum": [
+                                "SCALING_BEHAVIOR_DEFAULT",
+                                "SCALING_BEHAVIOR_FILL",
+                                "SCALING_BEHAVIOR_FIT",
+                                "SCALING_BEHAVIOR_FIT_NO_UPSCALE",
+                                "SCALING_BEHAVIOR_STRETCH_TO_OUTPUT",
+                                "SCALING_BEHAVIOR_UNSPECIFIED"
+                              ],
+                              "type": "string"
+                            },
+                            "width": {
+                              "description": "Output width in pixels.<br/>This field must be greater than `0`.",
+                              "exclusiveMinimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_OutputGroup"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create output group.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/converters/{converter}/storages": {
+      "delete": {
+        "description": "Deletes multiple storages associated with the provided converter.",
+        "operationId": "mediaConversionDeleteStoragesInBulk",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "atomic",
+            "schema": {
+              "title": "atomic",
+              "type": "boolean"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "items",
+            "required": true,
+            "schema": {
+              "title": "items",
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete storages in bulk.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves a paginated or collection list of storages associated with the provided converter.",
+        "operationId": "mediaConversionListStorages",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List storages.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Creates a new storage associated with the provided converter.",
+        "operationId": "mediaConversionCreateStorage",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Storage"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create storage.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/converters/{converter}/storages/test": {
+      "post": {
+        "description": "Tests the connection to a new storage before it is created.",
+        "operationId": "mediaConversionPreviewStorageConnection",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Preview storage connection.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/converters/{converter}/workflows": {
+      "get": {
+        "description": "Retrieves a cursor-paginated list of workflows associated with the provided converter.",
+        "operationId": "mediaConversionListWorkflows",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "cursor",
+            "schema": {
+              "pattern": [
+                "",
+                "^[A-Za-z0-9_-]",
+                "$"
+              ],
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "enum": [
+                "execution_date",
+                "name",
+                "status"
+              ],
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "order",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "f",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_WorkflowRun"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List workflows.",
+        "tags": [
+          "Workflow"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:workflows:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Creates and starts a new workflow of the specified type associated with the provided converter.",
+        "operationId": "mediaConversionCreateWorkflow",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "converter",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_WorkflowRun"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create workflow.",
+        "tags": [
+          "Workflow"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:workflows:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/output_groups/{outputGroup}": {
+      "delete": {
+        "description": "Deletes the specified output group.",
+        "operationId": "mediaConversionDeleteOutputGroup",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "outputGroup",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete output group.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves the details of a specific output group.",
+        "operationId": "mediaConversionShowOutputGroup",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "outputGroup",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_OutputGroup"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show output group.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "patch": {
+        "description": "Updates the specified output group with the provided data.",
+        "operationId": "mediaConversionUpdateOutputGroupPatch",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "outputGroup",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Human-readable name for this output group. Used for identification in logs and monitoring.",
+                    "maxLength": 255,
+                    "pattern": [
+                      "",
+                      "^[^\\x00\\r\\n]*$"
+                    ],
+                    "type": "string"
+                  },
+                  "outputs": {
+                    "description": "Individual output renditions within this group. Each output produces one file/variant.",
+                    "items": {
+                      "properties": {
+                        "audioDescriptions": {
+                          "description": "Audio encoding settings for this output. Supports multiple audio tracks (e.g., multiple languages).",
+                          "items": {
+                            "properties": {
+                              "codecSettings": {
+                                "description": "Codec settings for this audio track.",
+                                "properties": {
+                                  "bitrate": {
+                                    "description": "Bitrate in bits per second for the audio stream. Set to 0 to use default/auto bitrate based on codec.<br/>This field must be greater than `0`.",
+                                    "exclusiveMinimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "codec": {
+                                    "description": "The audio codec to use for encoding.",
+                                    "enum": [
+                                      "AUDIO_CODEC_AAC",
+                                      "AUDIO_CODEC_FLAC",
+                                      "AUDIO_CODEC_MP3",
+                                      "AUDIO_CODEC_OPUS",
+                                      "AUDIO_CODEC_PASSTHROUGH",
+                                      "AUDIO_CODEC_UNSPECIFIED",
+                                      "AUDIO_CODEC_VORBIS"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "sampleRate": {
+                                    "description": "Sample rate in Hertz (Hz). Common values: 44100 (CD quality), 48000 (professional video). Set to 0 to use default based on codec.<br/>This field must be greater than `0`.",
+                                    "exclusiveMinimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "inputSelectorKey": {
+                                "description": "Key to identify which input audio selector to use. Must match a key from the Input's audio_selectors.",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "captionDescriptions": {
+                          "description": "Caption/subtitle outputs for this rendition. Each entry is sourced either from an existing input caption selector (input_selector_key) or produced by automatic transcription, optionally followed by translation. Delivery depends on delivery_mode: STREAM = muxed into the container, FILE = a standalone sidecar file, BURN_IN = rendered into the video pixels (no subtitle file or stream).",
+                          "items": {
+                            "properties": {
+                              "deliveryMode": {
+                                "description": "How this caption is delivered (stream / file / burn-in). Unspecified resolves automatically: stream when the container supports it, else file.",
+                                "enum": [
+                                  "CAPTION_DELIVERY_MODE_BURN_IN",
+                                  "CAPTION_DELIVERY_MODE_FILE",
+                                  "CAPTION_DELIVERY_MODE_STREAM",
+                                  "CAPTION_DELIVERY_MODE_UNSPECIFIED"
+                                ],
+                                "type": "string"
+                              },
+                              "format": {
+                                "description": "Output subtitle format. Only SOURCE_TYPE_SRT and SOURCE_TYPE_WEBVTT are valid here. Defaults to the container's caption format when it streams one (e.g. WebVTT for HLS), else SRT.",
+                                "enum": [
+                                  "SOURCE_TYPE_DVB_SUB",
+                                  "SOURCE_TYPE_EMBEDDED",
+                                  "SOURCE_TYPE_SMI",
+                                  "SOURCE_TYPE_SRT",
+                                  "SOURCE_TYPE_UNSPECIFIED",
+                                  "SOURCE_TYPE_WEBVTT"
+                                ],
+                                "type": "string"
+                              },
+                              "inputSelectorKey": {
+                                "description": "Key to identify which input caption selector to source this track from. Must match a key from the Input's captions_selectors. When set, takes the existing caption (embedded/SRT/WebVTT/etc.) instead of running transcription; still combinable with target_language to translate an existing source caption. When unset, falls back to automatic transcription from the audio.",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              },
+                              "nameModifier": {
+                                "description": "Suffix appended to the output filename (before extension). Example: \".fr\" produces \"video.fr.srt\".",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              },
+                              "sourceLanguage": {
+                                "description": "Language of the source audio/subtitle, ISO 639-2/B three-letter code (e.g. \"eng\", \"fre\"). Empty lets the transcription model auto-detect the language; when sourcing from a caption selector it labels the output track's language.",
+                                "pattern": [
+                                  "",
+                                  "^[a-z]{3}$"
+                                ],
+                                "type": "string"
+                              },
+                              "targetLanguage": {
+                                "description": "Language to translate the subtitle into, ISO 639-2/B three-letter code (e.g. \"fre\"). Empty means no translation: the subtitle stays in its source language.",
+                                "pattern": [
+                                  "",
+                                  "^[a-z]{3}$"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "containerSettings": {
+                          "description": "Container format settings for this output.",
+                          "properties": {
+                            "format": {
+                              "description": "The container format to use.",
+                              "enum": [
+                                "CONTAINER_FORMAT_F4V",
+                                "CONTAINER_FORMAT_M3U8",
+                                "CONTAINER_FORMAT_MATROSKA",
+                                "CONTAINER_FORMAT_MP4",
+                                "CONTAINER_FORMAT_MPD",
+                                "CONTAINER_FORMAT_PASSTHROUGH",
+                                "CONTAINER_FORMAT_UNSPECIFIED",
+                                "CONTAINER_FORMAT_WEBM"
+                              ],
+                              "type": "string"
+                            },
+                            "moovPlacement": {
+                              "description": "Placement of the moov atom for MP4 files.",
+                              "enum": [
+                                "MOOV_PLACEMENT_PROGRESSIVE_DOWNLOAD",
+                                "MOOV_PLACEMENT_UNSPECIFIED"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "extension": {
+                          "description": "File extension for the output file (without dot). Example: \"mp4\", \"mov\", \"m3u8\"",
+                          "pattern": [
+                            "",
+                            "^[a-zA-Z0-9]",
+                            "$"
+                          ],
+                          "type": "string"
+                        },
+                        "nameModifier": {
+                          "description": "Suffix appended to the output filename (before extension). Example: \"_720p\" produces \"video_720p.mp4\" Use to distinguish multiple outputs in the same group.",
+                          "pattern": [
+                            "",
+                            "^[^\\x00\\r\\n]*$"
+                          ],
+                          "type": "string"
+                        },
+                        "videoDescription": {
+                          "description": "Video encoding settings for this output.",
+                          "properties": {
+                            "codecSettings": {
+                              "description": "Video codec configuration.",
+                              "properties": {
+                                "bitrate": {
+                                  "description": "Target bitrate in bits per second. Higher values produce better quality but larger files.<br/>This field must be greater than `0`.",
+                                  "exclusiveMinimum": 0,
+                                  "type": "integer"
+                                },
+                                "codec": {
+                                  "description": "Video codec to use for encoding.",
+                                  "enum": [
+                                    "VIDEO_CODEC_AV1",
+                                    "VIDEO_CODEC_H264",
+                                    "VIDEO_CODEC_H265",
+                                    "VIDEO_CODEC_MPEG2",
+                                    "VIDEO_CODEC_PASSTHROUGH",
+                                    "VIDEO_CODEC_UNSPECIFIED",
+                                    "VIDEO_CODEC_VP8",
+                                    "VIDEO_CODEC_VP9"
+                                  ],
+                                  "type": "string"
+                                },
+                                "compressionLevel": {
+                                  "description": "Level constraint for decoder compatibility; see the CompressionLevel enum.",
+                                  "enum": [
+                                    "COMPRESSION_LEVEL_LEVEL_1",
+                                    "COMPRESSION_LEVEL_LEVEL_1_1",
+                                    "COMPRESSION_LEVEL_LEVEL_1_2",
+                                    "COMPRESSION_LEVEL_LEVEL_1_3",
+                                    "COMPRESSION_LEVEL_LEVEL_2",
+                                    "COMPRESSION_LEVEL_LEVEL_2_1",
+                                    "COMPRESSION_LEVEL_LEVEL_2_2",
+                                    "COMPRESSION_LEVEL_LEVEL_3",
+                                    "COMPRESSION_LEVEL_LEVEL_3_1",
+                                    "COMPRESSION_LEVEL_LEVEL_3_2",
+                                    "COMPRESSION_LEVEL_LEVEL_4",
+                                    "COMPRESSION_LEVEL_LEVEL_4_1",
+                                    "COMPRESSION_LEVEL_LEVEL_4_2",
+                                    "COMPRESSION_LEVEL_LEVEL_5",
+                                    "COMPRESSION_LEVEL_LEVEL_5_1",
+                                    "COMPRESSION_LEVEL_LEVEL_5_2",
+                                    "COMPRESSION_LEVEL_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "framerate": {
+                                  "description": "Output framerate specification.",
+                                  "properties": {
+                                    "denominator": {
+                                      "description": "Denominator of the framerate fraction (e.g., 1001 for 29.97fps).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "numerator": {
+                                      "description": "Numerator of the framerate fraction (e.g., 30000 for 29.97fps as 30000/1001).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "gopSettings": {
+                                  "description": "Group of Pictures (GOP) structure settings.",
+                                  "properties": {
+                                    "bFramesBetweenReferenceFrames": {
+                                      "description": "Number of B-frames between reference frames. Higher values improve compression but increase decoding complexity.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "closedGopCadence": {
+                                      "description": "How often to insert a closed GOP (in GOP units). A closed GOP starts with an I-frame that does not reference previous frames.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "gopModeControl": {
+                                      "description": "How the GOP size is specified and controlled.",
+                                      "enum": [
+                                        "GOP_MODE_CONTROL_AUTO",
+                                        "GOP_MODE_CONTROL_SPECIFIED_FRAMES",
+                                        "GOP_MODE_CONTROL_SPECIFIED_SECONDS",
+                                        "GOP_MODE_CONTROL_UNSPECIFIED"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "gopReferenceBFrames": {
+                                      "description": "Whether B-frames can be used as reference frames. Enabling can improve compression but may reduce compatibility.",
+                                      "type": "boolean"
+                                    },
+                                    "gopSize": {
+                                      "description": "Size of the GOP in frames (if gop_mode_control is SPECIFIED_FRAMES) or seconds (if gop_mode_control is SPECIFIED_SECONDS).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "numberOfReferenceFrames": {
+                                      "description": "Number of reference frames to use for motion compensation. Higher values can improve quality but increase decoding requirements.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "profile": {
+                                  "description": "Output profile tier: selects the encoder profile and constrains the output pixel format (chroma layout and bit depth); see the Profile enum.",
+                                  "enum": [
+                                    "PROFILE_LEGACY",
+                                    "PROFILE_PASSTHROUGH",
+                                    "PROFILE_PRO_420P",
+                                    "PROFILE_PRO_420P_10B",
+                                    "PROFILE_PRO_422P",
+                                    "PROFILE_PRO_422P_10B",
+                                    "PROFILE_PRO_444P",
+                                    "PROFILE_PRO_444P_10B",
+                                    "PROFILE_PRO_ADAPTATIVE",
+                                    "PROFILE_PRO_ADAPTATIVE_10B",
+                                    "PROFILE_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "qualityTuningLevel": {
+                                  "description": "Quality/compression tradeoff setting.",
+                                  "enum": [
+                                    "QUALITY_TUNING_LEVEL_MULTI_PASS_HQ",
+                                    "QUALITY_TUNING_LEVEL_SINGLE_PASS",
+                                    "QUALITY_TUNING_LEVEL_SINGLE_PASS_HQ",
+                                    "QUALITY_TUNING_LEVEL_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "rateControlMode": {
+                                  "description": "Rate control algorithm for bitrate management.",
+                                  "enum": [
+                                    "RATE_CONTROL_MODE_ABR",
+                                    "RATE_CONTROL_MODE_CBR",
+                                    "RATE_CONTROL_MODE_QVBR",
+                                    "RATE_CONTROL_MODE_UNSPECIFIED",
+                                    "RATE_CONTROL_MODE_VBR"
+                                  ],
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "height": {
+                              "description": "Output height in pixels.<br/>This field must be greater than `0`.",
+                              "exclusiveMinimum": 0,
+                              "type": "integer"
+                            },
+                            "scalingBehavior": {
+                              "description": "How to scale/crop input to fit output dimensions.",
+                              "enum": [
+                                "SCALING_BEHAVIOR_DEFAULT",
+                                "SCALING_BEHAVIOR_FILL",
+                                "SCALING_BEHAVIOR_FIT",
+                                "SCALING_BEHAVIOR_FIT_NO_UPSCALE",
+                                "SCALING_BEHAVIOR_STRETCH_TO_OUTPUT",
+                                "SCALING_BEHAVIOR_UNSPECIFIED"
+                              ],
+                              "type": "string"
+                            },
+                            "width": {
+                              "description": "Output width in pixels.<br/>This field must be greater than `0`.",
+                              "exclusiveMinimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_OutputGroup"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update output group.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Updates the specified output group with the provided data.",
+        "operationId": "mediaConversionUpdateOutputGroup",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "outputGroup",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "description": "Human-readable name for this output group. Used for identification in logs and monitoring.",
+                    "maxLength": 255,
+                    "pattern": [
+                      "",
+                      "^[^\\x00\\r\\n]*$"
+                    ],
+                    "type": "string"
+                  },
+                  "outputs": {
+                    "description": "Individual output renditions within this group. Each output produces one file/variant.",
+                    "items": {
+                      "properties": {
+                        "audioDescriptions": {
+                          "description": "Audio encoding settings for this output. Supports multiple audio tracks (e.g., multiple languages).",
+                          "items": {
+                            "properties": {
+                              "codecSettings": {
+                                "description": "Codec settings for this audio track.",
+                                "properties": {
+                                  "bitrate": {
+                                    "description": "Bitrate in bits per second for the audio stream. Set to 0 to use default/auto bitrate based on codec.<br/>This field must be greater than `0`.",
+                                    "exclusiveMinimum": 0,
+                                    "type": "integer"
+                                  },
+                                  "codec": {
+                                    "description": "The audio codec to use for encoding.",
+                                    "enum": [
+                                      "AUDIO_CODEC_AAC",
+                                      "AUDIO_CODEC_FLAC",
+                                      "AUDIO_CODEC_MP3",
+                                      "AUDIO_CODEC_OPUS",
+                                      "AUDIO_CODEC_PASSTHROUGH",
+                                      "AUDIO_CODEC_UNSPECIFIED",
+                                      "AUDIO_CODEC_VORBIS"
+                                    ],
+                                    "type": "string"
+                                  },
+                                  "sampleRate": {
+                                    "description": "Sample rate in Hertz (Hz). Common values: 44100 (CD quality), 48000 (professional video). Set to 0 to use default based on codec.<br/>This field must be greater than `0`.",
+                                    "exclusiveMinimum": 0,
+                                    "type": "integer"
+                                  }
+                                },
+                                "type": "object"
+                              },
+                              "inputSelectorKey": {
+                                "description": "Key to identify which input audio selector to use. Must match a key from the Input's audio_selectors.",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "captionDescriptions": {
+                          "description": "Caption/subtitle outputs for this rendition. Each entry is sourced either from an existing input caption selector (input_selector_key) or produced by automatic transcription, optionally followed by translation. Delivery depends on delivery_mode: STREAM = muxed into the container, FILE = a standalone sidecar file, BURN_IN = rendered into the video pixels (no subtitle file or stream).",
+                          "items": {
+                            "properties": {
+                              "deliveryMode": {
+                                "description": "How this caption is delivered (stream / file / burn-in). Unspecified resolves automatically: stream when the container supports it, else file.",
+                                "enum": [
+                                  "CAPTION_DELIVERY_MODE_BURN_IN",
+                                  "CAPTION_DELIVERY_MODE_FILE",
+                                  "CAPTION_DELIVERY_MODE_STREAM",
+                                  "CAPTION_DELIVERY_MODE_UNSPECIFIED"
+                                ],
+                                "type": "string"
+                              },
+                              "format": {
+                                "description": "Output subtitle format. Only SOURCE_TYPE_SRT and SOURCE_TYPE_WEBVTT are valid here. Defaults to the container's caption format when it streams one (e.g. WebVTT for HLS), else SRT.",
+                                "enum": [
+                                  "SOURCE_TYPE_DVB_SUB",
+                                  "SOURCE_TYPE_EMBEDDED",
+                                  "SOURCE_TYPE_SMI",
+                                  "SOURCE_TYPE_SRT",
+                                  "SOURCE_TYPE_UNSPECIFIED",
+                                  "SOURCE_TYPE_WEBVTT"
+                                ],
+                                "type": "string"
+                              },
+                              "inputSelectorKey": {
+                                "description": "Key to identify which input caption selector to source this track from. Must match a key from the Input's captions_selectors. When set, takes the existing caption (embedded/SRT/WebVTT/etc.) instead of running transcription; still combinable with target_language to translate an existing source caption. When unset, falls back to automatic transcription from the audio.",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              },
+                              "nameModifier": {
+                                "description": "Suffix appended to the output filename (before extension). Example: \".fr\" produces \"video.fr.srt\".",
+                                "pattern": [
+                                  "",
+                                  "^[^\\x00\\r\\n]*$"
+                                ],
+                                "type": "string"
+                              },
+                              "sourceLanguage": {
+                                "description": "Language of the source audio/subtitle, ISO 639-2/B three-letter code (e.g. \"eng\", \"fre\"). Empty lets the transcription model auto-detect the language; when sourcing from a caption selector it labels the output track's language.",
+                                "pattern": [
+                                  "",
+                                  "^[a-z]{3}$"
+                                ],
+                                "type": "string"
+                              },
+                              "targetLanguage": {
+                                "description": "Language to translate the subtitle into, ISO 639-2/B three-letter code (e.g. \"fre\"). Empty means no translation: the subtitle stays in its source language.",
+                                "pattern": [
+                                  "",
+                                  "^[a-z]{3}$"
+                                ],
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "containerSettings": {
+                          "description": "Container format settings for this output.",
+                          "properties": {
+                            "format": {
+                              "description": "The container format to use.",
+                              "enum": [
+                                "CONTAINER_FORMAT_F4V",
+                                "CONTAINER_FORMAT_M3U8",
+                                "CONTAINER_FORMAT_MATROSKA",
+                                "CONTAINER_FORMAT_MP4",
+                                "CONTAINER_FORMAT_MPD",
+                                "CONTAINER_FORMAT_PASSTHROUGH",
+                                "CONTAINER_FORMAT_UNSPECIFIED",
+                                "CONTAINER_FORMAT_WEBM"
+                              ],
+                              "type": "string"
+                            },
+                            "moovPlacement": {
+                              "description": "Placement of the moov atom for MP4 files.",
+                              "enum": [
+                                "MOOV_PLACEMENT_PROGRESSIVE_DOWNLOAD",
+                                "MOOV_PLACEMENT_UNSPECIFIED"
+                              ],
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "extension": {
+                          "description": "File extension for the output file (without dot). Example: \"mp4\", \"mov\", \"m3u8\"",
+                          "pattern": [
+                            "",
+                            "^[a-zA-Z0-9]",
+                            "$"
+                          ],
+                          "type": "string"
+                        },
+                        "nameModifier": {
+                          "description": "Suffix appended to the output filename (before extension). Example: \"_720p\" produces \"video_720p.mp4\" Use to distinguish multiple outputs in the same group.",
+                          "pattern": [
+                            "",
+                            "^[^\\x00\\r\\n]*$"
+                          ],
+                          "type": "string"
+                        },
+                        "videoDescription": {
+                          "description": "Video encoding settings for this output.",
+                          "properties": {
+                            "codecSettings": {
+                              "description": "Video codec configuration.",
+                              "properties": {
+                                "bitrate": {
+                                  "description": "Target bitrate in bits per second. Higher values produce better quality but larger files.<br/>This field must be greater than `0`.",
+                                  "exclusiveMinimum": 0,
+                                  "type": "integer"
+                                },
+                                "codec": {
+                                  "description": "Video codec to use for encoding.",
+                                  "enum": [
+                                    "VIDEO_CODEC_AV1",
+                                    "VIDEO_CODEC_H264",
+                                    "VIDEO_CODEC_H265",
+                                    "VIDEO_CODEC_MPEG2",
+                                    "VIDEO_CODEC_PASSTHROUGH",
+                                    "VIDEO_CODEC_UNSPECIFIED",
+                                    "VIDEO_CODEC_VP8",
+                                    "VIDEO_CODEC_VP9"
+                                  ],
+                                  "type": "string"
+                                },
+                                "compressionLevel": {
+                                  "description": "Level constraint for decoder compatibility; see the CompressionLevel enum.",
+                                  "enum": [
+                                    "COMPRESSION_LEVEL_LEVEL_1",
+                                    "COMPRESSION_LEVEL_LEVEL_1_1",
+                                    "COMPRESSION_LEVEL_LEVEL_1_2",
+                                    "COMPRESSION_LEVEL_LEVEL_1_3",
+                                    "COMPRESSION_LEVEL_LEVEL_2",
+                                    "COMPRESSION_LEVEL_LEVEL_2_1",
+                                    "COMPRESSION_LEVEL_LEVEL_2_2",
+                                    "COMPRESSION_LEVEL_LEVEL_3",
+                                    "COMPRESSION_LEVEL_LEVEL_3_1",
+                                    "COMPRESSION_LEVEL_LEVEL_3_2",
+                                    "COMPRESSION_LEVEL_LEVEL_4",
+                                    "COMPRESSION_LEVEL_LEVEL_4_1",
+                                    "COMPRESSION_LEVEL_LEVEL_4_2",
+                                    "COMPRESSION_LEVEL_LEVEL_5",
+                                    "COMPRESSION_LEVEL_LEVEL_5_1",
+                                    "COMPRESSION_LEVEL_LEVEL_5_2",
+                                    "COMPRESSION_LEVEL_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "framerate": {
+                                  "description": "Output framerate specification.",
+                                  "properties": {
+                                    "denominator": {
+                                      "description": "Denominator of the framerate fraction (e.g., 1001 for 29.97fps).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "numerator": {
+                                      "description": "Numerator of the framerate fraction (e.g., 30000 for 29.97fps as 30000/1001).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "gopSettings": {
+                                  "description": "Group of Pictures (GOP) structure settings.",
+                                  "properties": {
+                                    "bFramesBetweenReferenceFrames": {
+                                      "description": "Number of B-frames between reference frames. Higher values improve compression but increase decoding complexity.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "closedGopCadence": {
+                                      "description": "How often to insert a closed GOP (in GOP units). A closed GOP starts with an I-frame that does not reference previous frames.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "gopModeControl": {
+                                      "description": "How the GOP size is specified and controlled.",
+                                      "enum": [
+                                        "GOP_MODE_CONTROL_AUTO",
+                                        "GOP_MODE_CONTROL_SPECIFIED_FRAMES",
+                                        "GOP_MODE_CONTROL_SPECIFIED_SECONDS",
+                                        "GOP_MODE_CONTROL_UNSPECIFIED"
+                                      ],
+                                      "type": "string"
+                                    },
+                                    "gopReferenceBFrames": {
+                                      "description": "Whether B-frames can be used as reference frames. Enabling can improve compression but may reduce compatibility.",
+                                      "type": "boolean"
+                                    },
+                                    "gopSize": {
+                                      "description": "Size of the GOP in frames (if gop_mode_control is SPECIFIED_FRAMES) or seconds (if gop_mode_control is SPECIFIED_SECONDS).<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    },
+                                    "numberOfReferenceFrames": {
+                                      "description": "Number of reference frames to use for motion compensation. Higher values can improve quality but increase decoding requirements.<br/>This field must be greater than `0`.",
+                                      "exclusiveMinimum": 0,
+                                      "type": "integer"
+                                    }
+                                  },
+                                  "type": "object"
+                                },
+                                "profile": {
+                                  "description": "Output profile tier: selects the encoder profile and constrains the output pixel format (chroma layout and bit depth); see the Profile enum.",
+                                  "enum": [
+                                    "PROFILE_LEGACY",
+                                    "PROFILE_PASSTHROUGH",
+                                    "PROFILE_PRO_420P",
+                                    "PROFILE_PRO_420P_10B",
+                                    "PROFILE_PRO_422P",
+                                    "PROFILE_PRO_422P_10B",
+                                    "PROFILE_PRO_444P",
+                                    "PROFILE_PRO_444P_10B",
+                                    "PROFILE_PRO_ADAPTATIVE",
+                                    "PROFILE_PRO_ADAPTATIVE_10B",
+                                    "PROFILE_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "qualityTuningLevel": {
+                                  "description": "Quality/compression tradeoff setting.",
+                                  "enum": [
+                                    "QUALITY_TUNING_LEVEL_MULTI_PASS_HQ",
+                                    "QUALITY_TUNING_LEVEL_SINGLE_PASS",
+                                    "QUALITY_TUNING_LEVEL_SINGLE_PASS_HQ",
+                                    "QUALITY_TUNING_LEVEL_UNSPECIFIED"
+                                  ],
+                                  "type": "string"
+                                },
+                                "rateControlMode": {
+                                  "description": "Rate control algorithm for bitrate management.",
+                                  "enum": [
+                                    "RATE_CONTROL_MODE_ABR",
+                                    "RATE_CONTROL_MODE_CBR",
+                                    "RATE_CONTROL_MODE_QVBR",
+                                    "RATE_CONTROL_MODE_UNSPECIFIED",
+                                    "RATE_CONTROL_MODE_VBR"
+                                  ],
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "height": {
+                              "description": "Output height in pixels.<br/>This field must be greater than `0`.",
+                              "exclusiveMinimum": 0,
+                              "type": "integer"
+                            },
+                            "scalingBehavior": {
+                              "description": "How to scale/crop input to fit output dimensions.",
+                              "enum": [
+                                "SCALING_BEHAVIOR_DEFAULT",
+                                "SCALING_BEHAVIOR_FILL",
+                                "SCALING_BEHAVIOR_FIT",
+                                "SCALING_BEHAVIOR_FIT_NO_UPSCALE",
+                                "SCALING_BEHAVIOR_STRETCH_TO_OUTPUT",
+                                "SCALING_BEHAVIOR_UNSPECIFIED"
+                              ],
+                              "type": "string"
+                            },
+                            "width": {
+                              "description": "Output width in pixels.<br/>This field must be greater than `0`.",
+                              "exclusiveMinimum": 0,
+                              "type": "integer"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    "minItems": 1,
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_OutputGroup"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update output group.",
+        "tags": [
+          "OutputGroup"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:output_groups:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/packs": {
+      "get": {
+        "description": "Retrieves a paginated or collection list of packs.",
+        "operationId": "mediaConversionListPacks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_Pack"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "summary": "List packs.",
+        "tags": [
+          "Pack"
+        ],
+        "x-badges": [],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/packs/{pack}": {
+      "get": {
+        "description": "Retrieves the details of a specific Pack.",
+        "operationId": "mediaConversionShowPack",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "pack",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Pack"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "summary": "Show pack.",
+        "tags": [
+          "Pack"
+        ],
+        "x-badges": [],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/projects/{project}/converters": {
+      "delete": {
+        "description": "Deletes multiple converters associated with the provided project.",
+        "operationId": "mediaConversionDeleteConvertersInBulk",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "atomic",
+            "schema": {
+              "title": "atomic",
+              "type": "boolean"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "items",
+            "required": true,
+            "schema": {
+              "title": "items",
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "pack": {
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "pack"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete converters in bulk.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves a paginated or collection list of converters associated with the provided project.",
+        "operationId": "1MediaConversionProjectsProjectConvertersGet",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_Converter"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List converters.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Creates a new media converter associated with the provided project.",
+        "operationId": "mediaConversionCreateConverter",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "maxLength": 255,
+                    "type": "string"
+                  },
+                  "pack": {
+                    "format": "uuid",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name",
+                  "pack"
+                ],
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Converter"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Create converter.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/runs/{run}": {
+      "get": {
+        "description": "Retrieves the details of a single run by its (namespace-unique) run id.",
+        "operationId": "mediaConversionShowRun",
+        "parameters": [
+          {
+            "description": "The workflow run id.",
+            "explode": true,
+            "in": "path",
+            "name": "run",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_WorkflowRun"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show run.",
+        "tags": [
+          "Workflow"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/runs/{run}/payload": {
+      "get": {
+        "description": "Fetches the input payload stored for the given workflow run id.",
+        "operationId": "mediaConversionRetrieveThePayloadOfAWorkflowRun",
+        "parameters": [
+          {
+            "description": "The workflow run id.",
+            "explode": true,
+            "in": "path",
+            "name": "run",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Retrieve the payload of a workflow run.",
+        "tags": [
+          "Workflow"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:workflows:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/storages/{storage}": {
+      "delete": {
+        "description": "Deletes the specified storage.",
+        "operationId": "mediaConversionDeleteStorage",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "storage",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete storage.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieves the details of a specific storage.",
+        "operationId": "mediaConversionShowStorage",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "storage",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Storage"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show storage.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "patch": {
+        "description": "Updates the specified storage with the provided data.",
+        "operationId": "mediaConversionUpdateStoragePatch",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "storage",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Storage"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update storage.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Updates the specified storage with the provided data.",
+        "operationId": "mediaConversionUpdateStorage",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "storage",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_Storage"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update storage.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/storages/{storage}/browse": {
+      "get": {
+        "description": "Lists the contents of a directory within the specified storage. When the\nstorage backend paginates upstream, pagination params are forwarded\n(`cursor` for kDrive, `page`/`per_page` for VOD) and the upstream\npagination metadata is echoed in the response envelope.",
+        "operationId": "mediaConversionBrowseStorageDirectory",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "storage",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "path",
+            "schema": {
+              "pattern": "^[^\\x00-\\x1F]*$",
+              "title": "path",
+              "type": "string"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Browse storage directory.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/storages/{storage}/test": {
+      "post": {
+        "description": "Tests the connection to the specified storage.",
+        "operationId": "mediaConversionTestStorageConnection",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "storage",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Test storage connection.",
+        "tags": [
+          "Storage"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:storages:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/workflows/{workflow}": {
+      "patch": {
+        "description": "Executes the specified action on the workflow (cancel, terminate, or restart).",
+        "operationId": "mediaConversionRunWorkflowActionPatch",
+        "parameters": [
+          {
+            "description": "The workflow identifier.",
+            "explode": true,
+            "in": "path",
+            "name": "workflow",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "\"cancel\"",
+                      "\"restart\"",
+                      "\"terminate\""
+                    ],
+                    "title": "action",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_WorkflowRun"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Run workflow action.",
+        "tags": [
+          "Workflow"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Executes the specified action on the workflow (cancel, terminate, or restart).",
+        "operationId": "mediaConversionRunWorkflowAction",
+        "parameters": [
+          {
+            "description": "The workflow identifier.",
+            "explode": true,
+            "in": "path",
+            "name": "workflow",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "\"cancel\"",
+                      "\"restart\"",
+                      "\"terminate\""
+                    ],
+                    "title": "action",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "action"
+                ],
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/a9a5e581_WorkflowRun"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Run workflow action.",
+        "tags": [
+          "Workflow"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:write"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/public_clouds/media_conversion/{publicCloud}/converters": {
+      "get": {
+        "description": "Retrieves a paginated or collection list of converters associated with the provided public cloud.",
+        "operationId": "1MediaConversionPublicCloudConvertersGet",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "publicCloud",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/a9a5e581_Converter"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "4XX": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Client error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List converters.",
+        "tags": [
+          "Converter"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "media_conversion:converters:read"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    }
+  }
+}

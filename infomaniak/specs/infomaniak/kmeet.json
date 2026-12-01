@@ -1,0 +1,524 @@
+{
+  "components": {
+    "schemas": {
+      "afdc46e4_CalendarEventAttendees": {
+        "properties": {
+          "address": {
+            "example": "myemail@ik.me",
+            "title": "Email address",
+            "type": "string"
+          },
+          "name": {
+            "maxLength": 100,
+            "title": "Name",
+            "type": "string"
+          },
+          "organizer": {
+            "title": "Attendee is organizer or not",
+            "type": "boolean"
+          },
+          "state": {
+            "enum": [
+              "NEEDS-ACTION",
+              "ACCEPTED",
+              "DECLINED",
+              "TENTATIVE",
+              "DELEGATED"
+            ],
+            "title": "State of the attendee",
+            "type": "string"
+          }
+        },
+        "required": [
+          "address",
+          "state"
+        ],
+        "title": "Event attendee",
+        "type": "object"
+      },
+      "afdc46e4_ConferenceOptions": {
+        "properties": {
+          "e2ee_enabled": {
+            "title": "Enable end to end encryption",
+            "type": "boolean"
+          },
+          "enable_moderator_video": {
+            "title": "Enable video for moderator",
+            "type": "boolean"
+          },
+          "lobby_enabled": {
+            "title": "Enable lobby",
+            "type": "boolean"
+          },
+          "password": {
+            "description": "Required if password_enabled is true (never displayed)",
+            "title": "Password",
+            "type": "string"
+          },
+          "password_enabled": {
+            "title": "Enable password",
+            "type": "boolean"
+          },
+          "start_audio_muted": {
+            "title": "Start with audio muted",
+            "type": "boolean"
+          },
+          "start_audio_only": {
+            "title": "Start with audio only",
+            "type": "boolean"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "start_audio_muted",
+          "enable_recording",
+          "enable_moderator_video",
+          "start_audio_only",
+          "lobby_enabled",
+          "password_enabled",
+          "e2ee_enabled"
+        ],
+        "title": "Room settings",
+        "type": "object"
+      },
+      "afdc46e4_ConferenceOptionsReturn": {
+        "properties": {
+          "drive_id": {
+            "description": "Required if enable_recording is true",
+            "title": "The unique identifier (ID) of the kDrive",
+            "type": "integer"
+          },
+          "e2ee_enabled": {
+            "title": "Enable end to end encryption",
+            "type": "boolean"
+          },
+          "enable_moderator_video": {
+            "title": "Enable video for moderator",
+            "type": "boolean"
+          },
+          "enable_recording": {
+            "title": "Enable auto recording",
+            "type": "boolean"
+          },
+          "lobby_enabled": {
+            "title": "Enable lobby",
+            "type": "boolean"
+          },
+          "password_enabled": {
+            "title": "Enable password",
+            "type": "boolean"
+          },
+          "start_audio_muted": {
+            "title": "Start with audio muted",
+            "type": "boolean"
+          },
+          "start_audio_only": {
+            "title": "Start with audio only",
+            "type": "boolean"
+          },
+          "subject": {
+            "title": "Subject",
+            "type": "string"
+          }
+        },
+        "required": [
+          "subject",
+          "start_audio_muted",
+          "enable_recording",
+          "enable_moderator_video",
+          "start_audio_only",
+          "lobby_enabled",
+          "password_enabled",
+          "e2ee_enabled"
+        ],
+        "title": "Room settings",
+        "type": "object"
+      },
+      "afdc46e4_PlannedConference": {
+        "properties": {
+          "attendees": {
+            "items": {
+              "$ref": "#/components/schemas/afdc46e4_CalendarEventAttendees"
+            },
+            "maxLength": 100,
+            "title": "Event attendees",
+            "type": "array"
+          },
+          "calendar_id": {
+            "description": "The unique identifier (ID) of the Infomaniak Calendar where you want to plan the meeting. Make a GET request on https://calendar.infomaniak.com/api/pim/calendar",
+            "title": "The unique identifier (ID) of the Infomaniak Calendar",
+            "type": "integer"
+          },
+          "description": {
+            "maxLength": 2000,
+            "title": "Event description",
+            "type": "string"
+          },
+          "ending_at": {
+            "description": "Room settings can be deleted if this date expires. This field will be updated if event dates change in Infomaniak Calendar.",
+            "example": "2020-06-01 20:00:00",
+            "title": "Event ending date",
+            "type": "string"
+          },
+          "hostname": {
+            "description": "Needed for rebuilding room url",
+            "example": "kmeet.infomaniak.com",
+            "maxLength": 255,
+            "title": "Hostname",
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/afdc46e4_ConferenceOptions",
+            "title": "Room settings",
+            "type": "object"
+          },
+          "starting_at": {
+            "example": "2020-06-01 20:00:00",
+            "title": "Event starting date",
+            "type": "string"
+          },
+          "timezone": {
+            "example": "Europe/Zurich",
+            "title": "Event timezone",
+            "type": "string"
+          },
+          "title": {
+            "maxLength": 150,
+            "minLength": 1,
+            "title": "Event title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "calendar_id",
+          "starting_at",
+          "ending_at",
+          "timezone",
+          "hostname",
+          "title",
+          "options"
+        ],
+        "title": "Plan a conference",
+        "type": "object"
+      },
+      "afdc46e4_PlannedConferenceReturn": {
+        "properties": {
+          "code": {
+            "title": "The room code",
+            "type": "string"
+          },
+          "created_at": {
+            "example": "2020-06-01 20:00:00",
+            "title": "Event creation date",
+            "type": "string"
+          },
+          "ending_at": {
+            "description": "Room settings can be deleted if this date expires. This field will be updated if event dates change in Infomaniak Calendar.",
+            "example": "2020-06-01 20:00:00",
+            "title": "Event ending date",
+            "type": "string"
+          },
+          "event_id": {
+            "title": "The unique identifier (ID) of the Infomaniak Calendar event",
+            "type": "integer"
+          },
+          "hostname": {
+            "description": "Needed for rebuilding room url",
+            "example": "kmeet.infomaniak.com",
+            "maxLength": 255,
+            "title": "hostname",
+            "type": "string"
+          },
+          "id": {
+            "title": "The unique identifier (ID) of the Infomaniak room settings",
+            "type": "integer"
+          },
+          "name": {
+            "title": "The room ID",
+            "type": "string"
+          },
+          "options": {
+            "$ref": "#/components/schemas/afdc46e4_ConferenceOptionsReturn",
+            "title": "Room settings",
+            "type": "object"
+          },
+          "updated_at": {
+            "example": "2020-06-01 20:00:00",
+            "title": "Event update date",
+            "type": "string"
+          },
+          "user_id": {
+            "title": "The unique identifier (ID) of the Infomaniak user",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "calendar_id",
+          "starting_at",
+          "ending_at",
+          "timezone",
+          "hostname",
+          "title",
+          "options"
+        ],
+        "title": "Planned room return",
+        "type": "object"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/1/kmeet/rooms": {
+      "post": {
+        "deprecated": false,
+        "description": "This endpoint allows you to plan a conference with predefined settings. It will add an event on your Infomaniak Calendar with the meeting url.\n If you just want to create a room you don't need any API calls, you can build a conference URL by adding an unique identifier to your kMeet instance url (eg: kmeet.infomaniak.com/${MY_VERY_SECRET_CONFERENCE_ID})",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/afdc46e4_PlannedConference"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/afdc46e4_PlannedConferenceReturn"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Default Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "example": 422,
+                              "type": "string"
+                            },
+                            "context": {
+                              "type": "object"
+                            },
+                            "description": {
+                              "example": "422 : The given data was invalid.",
+                              "type": "string"
+                            }
+                          },
+                          "type": "object"
+                        },
+                        "result": {
+                          "example": "failure",
+                          "type": "string"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ],
+                  "properties": {
+                    "data": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Plan a conference",
+        "tags": [
+          "Plan a conference"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "kmeet",
+          "workspace:calendar"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/kmeet/rooms/{room_id}/settings": {
+      "get": {
+        "deprecated": false,
+        "description": "This endpoint allows you to fetch room settings.\n",
+        "parameters": [
+          {
+            "description": "Unique identifier of the room settings",
+            "in": "path",
+            "name": "room_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/afdc46e4_PlannedConferenceReturn"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Default response"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "description": "Error object",
+                          "properties": {
+                            "code": {
+                              "description": "Error code",
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "Description of the error",
+                              "example": "Forbidden",
+                              "type": "string"
+                            },
+                            "errors": {
+                              "description": "Error details",
+                              "example": [],
+                              "type": "array"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "description": "Error object",
+                          "properties": {
+                            "code": {
+                              "description": "Error code",
+                              "example": "not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "Description of the error",
+                              "example": "Not Found",
+                              "type": "string"
+                            },
+                            "errors": {
+                              "description": "Error details",
+                              "example": [],
+                              "type": "array"
+                            }
+                          },
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Get room settings",
+        "tags": [
+          "Room settings"
+        ],
+        "x-auth-app": false,
+        "x-auth-user": true,
+        "x-capabilities": [],
+        "x-optionalScopes": [],
+        "x-paginable": false,
+        "x-private": false,
+        "x-scopes": [
+          "kmeet"
+        ],
+        "x-sortable": false,
+        "x-staff": false,
+        "x-trialable": false,
+        "x-version": 1,
+        "x-visible": true
+      }
+    }
+  }
+}

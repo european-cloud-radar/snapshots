@@ -1,0 +1,3442 @@
+{
+  "components": {
+    "schemas": {
+      "2f8071fd_api_dns_api_resource": {
+        "properties": {
+          "id": {
+            "description": "Unique identifier",
+            "oneOf": [
+              {
+                "title": "integer",
+                "type": "integer"
+              },
+              {
+                "title": "string",
+                "type": "string"
+              }
+            ],
+            "title": "id",
+            "type": "object"
+          },
+          "uri": {
+            "description": "API endpoint of this resource",
+            "title": "uri",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "uri"
+        ],
+        "title": "Api Resource",
+        "type": "object",
+        "x-ref": "api_dns_api_resource"
+      },
+      "2f8071fd_api_dns_cluster_zone_listing": {
+        "properties": {
+          "has_more": {
+            "description": "Whether more pages are available after this one",
+            "title": "has_more",
+            "type": "boolean"
+          },
+          "items_per_page": {
+            "description": "Number of items per page",
+            "title": "items_per_page",
+            "type": "integer"
+          },
+          "page": {
+            "description": "Number of the current page",
+            "title": "page",
+            "type": "integer"
+          },
+          "zones": {
+            "description": "The zones of the cluster for the current page",
+            "items": {
+              "$ref": "#/components/schemas/2f8071fd_api_dns_zone_resource"
+            },
+            "title": "zones",
+            "type": "array"
+          }
+        },
+        "required": [
+          "has_more",
+          "items_per_page",
+          "page",
+          "zones"
+        ],
+        "title": "Cluster zone listing",
+        "type": "object",
+        "x-ref": "api_dns_cluster_zone_listing"
+      },
+      "2f8071fd_api_dns_dns_record": {
+        "properties": {
+          "delegated_zone": {
+            "$ref": "#/components/schemas/2f8071fd_api_dns_api_resource",
+            "x-optional": true
+          },
+          "description": {
+            "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_description",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "records_description"
+            ]
+          },
+          "dyndns_id": {
+            "description": "If any, the dyndns user identifier related to the dns record",
+            "title": "dyndns_id",
+            "type": "integer",
+            "x-optional": true
+          },
+          "id": {
+            "description": "The identifier of the dns record",
+            "title": "id",
+            "type": "integer"
+          },
+          "source": {
+            "description": "The source of the dns record",
+            "title": "source",
+            "type": "string"
+          },
+          "source_idn": {
+            "description": "The full idn of the dns record",
+            "example": "record.example.com",
+            "title": "source_idn",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "idn"
+            ]
+          },
+          "target": {
+            "description": "The dns record target",
+            "title": "target",
+            "type": "string"
+          },
+          "ttl": {
+            "description": "The TTL of the dns record",
+            "title": "ttl",
+            "type": "integer"
+          },
+          "type": {
+            "description": "The type of the dns record",
+            "enum": [
+              "A",
+              "AAAA",
+              "CAA",
+              "CNAME",
+              "DNAME",
+              "DNSKEY",
+              "DS",
+              "MX",
+              "NS",
+              "PTR",
+              "SMIMEA",
+              "SOA",
+              "SRV",
+              "SSHFP",
+              "TLSA",
+              "TXT"
+            ],
+            "title": "type",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "The last updated time of the dns record",
+            "format": "timestamp",
+            "title": "updated_at",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "ttl",
+          "type",
+          "updated_at"
+        ],
+        "title": "Dns record",
+        "type": "object",
+        "x-ref": "api_dns_dns_record"
+      },
+      "2f8071fd_api_dns_dns_record_data": {
+        "properties": {
+          "description": {
+            "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_description",
+            "x-conditional": true,
+            "x-optional": true
+          },
+          "source": {
+            "description": "The source of the dns record",
+            "title": "source",
+            "type": "string"
+          },
+          "source_idn": {
+            "description": "The full idn of the dns record",
+            "example": "record.example.com",
+            "title": "source_idn",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "idn"
+            ]
+          },
+          "target": {
+            "description": "The dns record target",
+            "title": "target",
+            "type": "string"
+          },
+          "ttl": {
+            "description": "The TTL of the dns record",
+            "title": "ttl",
+            "type": "integer",
+            "x-conditional": true
+          },
+          "type": {
+            "description": "The type of the dns record",
+            "enum": [
+              "A",
+              "AAAA",
+              "CAA",
+              "CNAME",
+              "DNAME",
+              "DNSKEY",
+              "DS",
+              "MX",
+              "NS",
+              "PTR",
+              "SMIMEA",
+              "SOA",
+              "SRV",
+              "SSHFP",
+              "TLSA",
+              "TXT"
+            ],
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "type"
+        ],
+        "title": "Dns record Data",
+        "type": "object",
+        "x-ref": "api_dns_dns_record_data"
+      },
+      "2f8071fd_api_dns_dns_record_description": {
+        "description": "The description of the dns record",
+        "properties": {
+          "algorithm": {
+            "description": "Only available with SSHFP, DS and DNSKEY dns record, the algorithm attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "algorithm",
+            "type": "object",
+            "x-optional": true
+          },
+          "digest": {
+            "description": "Only available with DS dns record, the digest type attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "digest",
+            "type": "object",
+            "x-optional": true
+          },
+          "digest_type": {
+            "description": "Only available with DS dns record, the digest type attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "digest_type",
+            "type": "object",
+            "x-optional": true
+          },
+          "expire": {
+            "description": "Only available with SOA dns record, the expire attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "expire",
+            "type": "object",
+            "x-optional": true
+          },
+          "flags": {
+            "description": "Only available with CAA and DNSKEY dns record, the flags attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "flags",
+            "type": "object",
+            "x-optional": true
+          },
+          "key_tag": {
+            "description": "Only available with DS dns record, the key tag attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "key_tag",
+            "type": "object",
+            "x-optional": true
+          },
+          "matching_type": {
+            "description": "Only available with TLSA, SSHFP or SMIMEA dns record, the matching type attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "matching_type",
+            "type": "object",
+            "x-optional": true
+          },
+          "minimum_ttl": {
+            "description": "Only available with SOA dns record, the minimum ttl attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "minimum_ttl",
+            "type": "object",
+            "x-optional": true
+          },
+          "mname": {
+            "description": "Only available with SOA dns record, the mname attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "mname",
+            "type": "object",
+            "x-optional": true
+          },
+          "port": {
+            "description": "Only available with SRV dns record, the port attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "port",
+            "type": "object",
+            "x-optional": true
+          },
+          "priority": {
+            "description": "Only available with MX and SRV dns record, the priority attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true,
+                "x-with": [
+                  "label"
+                ]
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "priority",
+            "type": "object",
+            "x-optional": true
+          },
+          "protocol": {
+            "description": "Only available with SRV and DNSKEY dns record, the protocol attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "protocol",
+            "type": "object",
+            "x-optional": true
+          },
+          "refresh": {
+            "description": "Only available with SOA dns record, the refresh attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "refresh",
+            "type": "object",
+            "x-optional": true
+          },
+          "retry": {
+            "description": "Only available with SOA dns record, the retry attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "retry",
+            "type": "object",
+            "x-optional": true
+          },
+          "rname": {
+            "description": "Only available with SOA dns record, the rname attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "rname",
+            "type": "object",
+            "x-optional": true
+          },
+          "selector": {
+            "description": "Only available with TLSA or SMIMEA dns record, the selector attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "selector",
+            "type": "object",
+            "x-optional": true
+          },
+          "serial": {
+            "description": "Only available with SOA dns record, the serial attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "serial",
+            "type": "object",
+            "x-optional": true
+          },
+          "tag": {
+            "description": "Only available with CAA dns record, the tag attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "tag",
+            "type": "object",
+            "x-optional": true
+          },
+          "usage": {
+            "description": "Only available with TLSA or SMIMEA dns record, the usage attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "usage",
+            "type": "object",
+            "x-optional": true
+          },
+          "weight": {
+            "description": "Only available with SRV dns record, the weight attribute of the dns record",
+            "properties": {
+              "label": {
+                "description": "The human readable value of the attribute",
+                "title": "label",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true
+              },
+              "value": {
+                "description": "The value of the attribute",
+                "title": "value",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "weight",
+            "type": "object",
+            "x-optional": true
+          }
+        },
+        "title": "Dns record description",
+        "type": "object",
+        "x-ref": "api_dns_dns_record_description"
+      },
+      "2f8071fd_api_dns_dns_record_dto": {
+        "properties": {
+          "description": {
+            "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_description",
+            "x-conditional": true,
+            "x-optional": true
+          },
+          "dyndns_id": {
+            "description": "If any, the dyndns user identifier related to the dns record",
+            "title": "dyndns_id",
+            "type": "integer",
+            "x-optional": true
+          },
+          "id": {
+            "description": "The identifier of the dns record",
+            "title": "id",
+            "type": "integer"
+          },
+          "source": {
+            "description": "The source of the dns record",
+            "title": "source",
+            "type": "string"
+          },
+          "source_idn": {
+            "description": "The full idn of the dns record",
+            "example": "record.example.com",
+            "title": "source_idn",
+            "type": "string",
+            "x-conditional": true
+          },
+          "target": {
+            "description": "The dns record target",
+            "title": "target",
+            "type": "string"
+          },
+          "ttl": {
+            "description": "The TTL of the dns record",
+            "title": "ttl",
+            "type": "integer"
+          },
+          "type": {
+            "description": "The type of the dns record",
+            "enum": [
+              "A",
+              "AAAA",
+              "CAA",
+              "CNAME",
+              "DNAME",
+              "DNSKEY",
+              "DS",
+              "MX",
+              "NS",
+              "PTR",
+              "SMIMEA",
+              "SOA",
+              "SRV",
+              "SSHFP",
+              "TLSA",
+              "TXT"
+            ],
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "source",
+          "target",
+          "ttl",
+          "type"
+        ],
+        "title": "Dns record",
+        "type": "object",
+        "x-ref": "api_dns_dns_record_dto"
+      },
+      "2f8071fd_api_dns_dnssec_export": {
+        "properties": {
+          "dnssec_data": {
+            "description": "The exported DNSSEC data as a zip file encoded in base64",
+            "title": "dnssec_data",
+            "type": "string",
+            "x-optional": true
+          },
+          "dnssec_type": {
+            "description": "The type of record used for DNSSEC",
+            "enum": [
+              "DS",
+              "FULLKEYS"
+            ],
+            "title": "dnssec_type",
+            "type": "string"
+          },
+          "has_dnssec": {
+            "description": "The DNNSEC status of the zone",
+            "title": "has_dnssec",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "dnssec_type",
+          "has_dnssec"
+        ],
+        "title": "DNSSEC export",
+        "type": "object",
+        "x-ref": "api_dns_dnssec_export"
+      },
+      "2f8071fd_api_dns_dnssec_record": {
+        "properties": {
+          "dnssec_data": {
+            "description": "The records used for DNSSEC",
+            "items": {
+              "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_data"
+            },
+            "title": "dnssec_data",
+            "type": "array",
+            "x-optional": true
+          },
+          "dnssec_type": {
+            "description": "The type of record used for DNSSEC",
+            "enum": [
+              "DSData",
+              "keyData"
+            ],
+            "title": "dnssec_type",
+            "type": "string"
+          },
+          "has_dnssec": {
+            "description": "The DNNSEC status of the zone",
+            "title": "has_dnssec",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "dnssec_type",
+          "has_dnssec"
+        ],
+        "title": "DNSSEC record",
+        "type": "object",
+        "x-ref": "api_dns_dnssec_record"
+      },
+      "2f8071fd_api_dns_zone": {
+        "description": "Zone informations",
+        "properties": {
+          "dnssec": {
+            "description": "DNSSEC informations",
+            "properties": {
+              "is_enabled": {
+                "description": "Is DNSSEC enabled",
+                "title": "is_enabled",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "is_enabled"
+            ],
+            "title": "dnssec",
+            "type": "object"
+          },
+          "fqdn": {
+            "description": "Fully Qualified Domain Name",
+            "example": "example.com",
+            "title": "fqdn",
+            "type": "string"
+          },
+          "id": {
+            "description": "The identifier of the zone",
+            "title": "id",
+            "type": "integer"
+          },
+          "nameservers": {
+            "description": "Nameservers for the zone",
+            "items": {
+              "description": "Nameservers for the zone",
+              "title": "nameservers",
+              "type": "string"
+            },
+            "title": "nameservers",
+            "type": "array"
+          },
+          "records": {
+            "description": "Records in the zone",
+            "items": {
+              "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record"
+            },
+            "title": "records",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "records"
+            ]
+          },
+          "skel": {
+            "description": "Skel file for the zone",
+            "title": "skel",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "skel"
+            ]
+          }
+        },
+        "required": [
+          "dnssec",
+          "fqdn",
+          "id",
+          "nameservers"
+        ],
+        "title": "Zone",
+        "type": "object",
+        "x-ref": "api_dns_zone"
+      },
+      "2f8071fd_api_dns_zone_resource": {
+        "description": "Zone informations",
+        "properties": {
+          "dnssec": {
+            "description": "DNSSEC informations",
+            "properties": {
+              "is_enabled": {
+                "description": "Is DNSSEC enabled",
+                "title": "is_enabled",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "is_enabled"
+            ],
+            "title": "dnssec",
+            "type": "object"
+          },
+          "fqdn": {
+            "description": "Fully Qualified Domain Name",
+            "example": "example.com",
+            "title": "fqdn",
+            "type": "string"
+          },
+          "id": {
+            "description": "The identifier of the zone",
+            "title": "id",
+            "type": "integer"
+          },
+          "records": {
+            "description": "Records in the zone",
+            "items": {
+              "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record_dto"
+            },
+            "title": "records",
+            "type": "array",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "records"
+            ]
+          },
+          "skel": {
+            "description": "Skel file for the zone",
+            "title": "skel",
+            "type": "string",
+            "x-conditional": true
+          }
+        },
+        "required": [
+          "dnssec",
+          "fqdn",
+          "id"
+        ],
+        "title": "Zone",
+        "type": "object",
+        "x-ref": "api_dns_zone_resource"
+      }
+    }
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/2/zones/{zone}": {
+      "delete": {
+        "description": "Delete a given zone",
+        "operationId": "Domain/&/ZoneDeleteZoneV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note><note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "zone_does_not_exists",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_delete_object</strong>: Triggered when the entity cannot be deleted.</note>",
+                              "enum": [
+                                "cannot_delete_object"
+                              ],
+                              "example": "cannot_delete_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete zone",
+        "tags": [
+          "Zone"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Get zone information",
+        "operationId": "Domain/&/ZoneShowZoneV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "skel",
+              "records",
+              "records_description",
+              "idn",
+              "label",
+              "_cluster_records"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2f8071fd_api_dns_zone"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note><note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "zone_does_not_exists",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show zone",
+        "tags": [
+          "Zone"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:read"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Store a zone<br/>\n⚠️ You do not need to add a delegated subzone if it is delegated on the same server. We recommended adding dns records directly to the parent zone.",
+        "operationId": "Domain/&/ZoneStoreZoneV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "skel",
+              "records",
+              "records_description",
+              "idn",
+              "_cluster_records"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "skel": {
+                    "description": "A skel file to use for zone creation. SOA and infomaniak ns records will be ignored.",
+                    "title": "skel",
+                    "type": "string"
+                  }
+                },
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2f8071fd_api_dns_zone"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>zone_already_exists</strong>: Triggered when the server try to create an already existing zone.</note><note><strong>missing_required_record_type</strong>: Triggered when the server try to add or update a zone but there is some required records that are missing.</note>",
+                              "enum": [
+                                "missing_required_record_type",
+                                "zone_already_exists"
+                              ],
+                              "example": "missing_required_record_type",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_create_object</strong>: Triggered when the entity cannot be created.</note>",
+                              "enum": [
+                                "cannot_create_object"
+                              ],
+                              "example": "cannot_create_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Store zone",
+        "tags": [
+          "Zone"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Update a given zone",
+        "operationId": "Domain/&/ZoneUpdateZoneV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "skel",
+              "records",
+              "records_description",
+              "idn",
+              "_cluster_records"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "skel": {
+                    "description": "A skel file to use for zone update. SOA and infomaniak ns records will be ignored.",
+                    "title": "skel",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "skel"
+                ],
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2f8071fd_api_dns_zone"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>missing_required_record_type</strong>: Triggered when the server try to add or update a zone but there is some required records that are missing.</note>",
+                              "enum": [
+                                "missing_required_record_type"
+                              ],
+                              "example": "missing_required_record_type",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note><note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "zone_does_not_exists",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_update_object</strong>: Triggered when the entity cannot be updated.</note>",
+                              "enum": [
+                                "cannot_update_object"
+                              ],
+                              "example": "cannot_update_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update zone",
+        "tags": [
+          "Zone"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/zones/{zone}/exists": {
+      "get": {
+        "description": "Check if zone exists",
+        "operationId": "Domain/&/ZoneZoneExistsV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Zone exists",
+        "tags": [
+          "Zone"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:read"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/zones/{zone}/flatify": {
+      "post": {
+        "description": "Flatify a given zone<br/>\nMove all records of the delegated sub zones to the root of the given zone, then delete the delegated sub zones.\nOnly the sub zones given in the sub_zones payload, with their own sub zones, are flatified when provided",
+        "operationId": "Domain/&/ZoneFlatifyZoneV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "sub_zones": {
+                    "description": "The fqdns of the delegated sub zones to flatify. Only the given sub zones, with their own sub zones, are flatified. The given sub zones must be child sub zones of the zone in the path. All the sub zones are flatified when not provided.",
+                    "example": "[\"_domainkey.example.com\"]",
+                    "items": {
+                      "description": "FQDN of a delegated sub zone to flatify.",
+                      "maxLength": 511,
+                      "title": "item",
+                      "type": "string"
+                    },
+                    "maxLength": 100,
+                    "minLength": 1,
+                    "nullable": true,
+                    "title": "sub_zones",
+                    "type": "array"
+                  }
+                },
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note><note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "zone_does_not_exists",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_update_object</strong>: Triggered when the entity cannot be updated.</note>",
+                              "enum": [
+                                "cannot_update_object"
+                              ],
+                              "example": "cannot_update_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Flatify zone",
+        "tags": [
+          "Zone"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/zones/{zone}/records": {
+      "get": {
+        "description": "Retrieve all dns record for a given zone",
+        "operationId": "Domain/&/ZoneListDnsRecordsV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "idn",
+              "records_description",
+              "label"
+            ]
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "filter",
+            "schema": {
+              "properties": {
+                "source": {
+                  "description": "Filter dns record by source",
+                  "example": "filter[source]=www",
+                  "maxLength": 255,
+                  "title": "source",
+                  "type": "string"
+                },
+                "types": {
+                  "description": "Filter dns record by types",
+                  "example": "filter[types][]=A",
+                  "items": {
+                    "description": "Filter dns record by types",
+                    "enum": [
+                      "A",
+                      "AAAA",
+                      "CAA",
+                      "CNAME",
+                      "DNAME",
+                      "DNSKEY",
+                      "DS",
+                      "MX",
+                      "NS",
+                      "PTR",
+                      "SMIMEA",
+                      "SOA",
+                      "SRV",
+                      "SSHFP",
+                      "TLSA",
+                      "TXT"
+                    ],
+                    "example": "filter[types][]=A",
+                    "title": "item",
+                    "type": "string"
+                  },
+                  "title": "types",
+                  "type": "array"
+                }
+              },
+              "title": "filter",
+              "type": "object"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "search",
+            "schema": {
+              "description": "Search in all dns record",
+              "title": "search",
+              "type": "string"
+            },
+            "style": "form"
+          },
+          {
+            "$ref": "#/components/parameters/Return"
+          },
+          {
+            "$ref": "#/components/parameters/Page",
+            "schema": {
+              "default": 1
+            }
+          },
+          {
+            "$ref": "#/components/parameters/PerPage",
+            "schema": {
+              "minimum": 1
+            }
+          },
+          {
+            "$ref": "#/components/parameters/OrderBy",
+            "schema": {
+              "enum": [
+                "id",
+                "source_idn",
+                "target",
+                "type",
+                "ttl",
+                "updated_at"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Order"
+          },
+          {
+            "$ref": "#/components/parameters/OrderFor",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "example": "order_for[id]=asc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List dns records",
+        "tags": [
+          "Zone > Dns Record"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-capabilities": [
+          {
+            "description": "Give the total number of records\n",
+            "name": "countable",
+            "values": []
+          },
+          {
+            "description": "Group a request's items in pages and define which page you want to display\n",
+            "name": "paginable",
+            "values": []
+          },
+          {
+            "name": "sortable",
+            "values": []
+          }
+        ],
+        "x-paginable": true,
+        "x-scopes": [
+          "dns:read"
+        ],
+        "x-sortable": true,
+        "x-version": 2,
+        "x-visible": true
+      },
+      "post": {
+        "description": "Create a dns record in a given zone",
+        "operationId": "Domain/&/ZoneStoreDnsRecordV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "idn",
+              "alias",
+              "records_description",
+              "label"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "source": {
+                    "description": "Source of the dns record",
+                    "nullable": true,
+                    "pattern": "^((?!(?!xn)..--)[A-Za-z0-9_*][A-Za-z0-9-_*]{0,62}(?<!-)(?:\\.(?!(?!xn)..--)[A-Za-z0-9_*][A-Za-z0-9-_*]{0,62}(?<!-))*|\\.)$",
+                    "title": "source",
+                    "type": "string"
+                  },
+                  "target": {
+                    "description": "Target of the dns record",
+                    "example": "1.2.3.4",
+                    "title": "target",
+                    "type": "string"
+                  },
+                  "ttl": {
+                    "description": "TTL of the dns record",
+                    "example": "3600",
+                    "maximum": 86400,
+                    "minimum": 60,
+                    "title": "ttl",
+                    "type": "integer"
+                  },
+                  "type": {
+                    "description": "Type of the dns record",
+                    "enum": [
+                      "A",
+                      "AAAA",
+                      "CAA",
+                      "CNAME",
+                      "DNAME",
+                      "DS",
+                      "MX",
+                      "NS",
+                      "SMIMEA",
+                      "SRV",
+                      "SSHFP",
+                      "TLSA",
+                      "TXT"
+                    ],
+                    "title": "type",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "target",
+                  "ttl",
+                  "type"
+                ],
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>invalid_dns_record</strong>: Triggered when the server try to parse an invalid dns record type.</note><note><strong>dns_record_mutual_exclusion</strong>: Triggered when the server try to add a dns record but there is a mutual exclusion with another dns record on same sub domain.</note><note><strong>unsupported_dns_record_type</strong>: Triggered when the server try to parse an unsupported dns record type.</note><note><strong>dns_record_already_exists</strong>: Triggered when the server try to create an already existing dns record.</note>",
+                              "enum": [
+                                "dns_record_already_exists",
+                                "dns_record_mutual_exclusion",
+                                "invalid_dns_record",
+                                "unsupported_dns_record_type"
+                              ],
+                              "example": "dns_record_already_exists",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note><note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_create_object</strong>: Triggered when the entity cannot be created.</note>",
+                              "enum": [
+                                "cannot_create_object"
+                              ],
+                              "example": "cannot_create_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Store dns record",
+        "tags": [
+          "Zone > Dns Record"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/zones/{zone}/records/{record}": {
+      "delete": {
+        "description": "Delete a dns record",
+        "operationId": "Domain/&/ZoneDeleteDnsRecordV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Record identifier",
+            "explode": true,
+            "in": "path",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note><note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_delete_object</strong>: Triggered when the entity cannot be deleted.</note>",
+                              "enum": [
+                                "cannot_delete_object"
+                              ],
+                              "example": "cannot_delete_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete dns record",
+        "tags": [
+          "Zone > Dns Record"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Retrieve one dns record for a given zone",
+        "operationId": "Domain/&/ZoneShowDnsRecordV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Record identifier",
+            "explode": true,
+            "in": "path",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "idn",
+              "alias",
+              "records_description",
+              "label"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show dns record",
+        "tags": [
+          "Zone > Dns Record"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:read"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      },
+      "put": {
+        "description": "Update a dns record",
+        "operationId": "Domain/&/ZoneUpdateDnsRecordV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Record identifier",
+            "explode": true,
+            "in": "path",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "idn",
+              "alias",
+              "records_description",
+              "label"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "target": {
+                    "description": "Target of the dns record",
+                    "example": "1.2.3.4",
+                    "title": "target",
+                    "type": "string"
+                  },
+                  "ttl": {
+                    "description": "TTL of the dns record",
+                    "example": "3600",
+                    "maximum": 86400,
+                    "minimum": 60,
+                    "title": "ttl",
+                    "type": "integer"
+                  }
+                },
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2f8071fd_api_dns_dns_record"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>invalid_dns_record</strong>: Triggered when the server try to parse an invalid dns record type.</note><note><strong>dns_record_mutual_exclusion</strong>: Triggered when the server try to add a dns record but there is a mutual exclusion with another dns record on same sub domain.</note>",
+                              "enum": [
+                                "dns_record_mutual_exclusion",
+                                "invalid_dns_record"
+                              ],
+                              "example": "dns_record_mutual_exclusion",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>zone_does_not_exists</strong>: Triggered when the server try to retrieve a zone that does not exist.</note><note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found",
+                                "zone_does_not_exists"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_update_object</strong>: Triggered when the entity cannot be updated.</note>",
+                              "enum": [
+                                "cannot_update_object"
+                              ],
+                              "example": "cannot_update_object",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update dns record",
+        "tags": [
+          "Zone > Dns Record"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:write"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/zones/{zone}/records/{record}/check": {
+      "get": {
+        "description": "Verify that the given dns record exists and resolve on name servers master and it's slave",
+        "operationId": "Domain/&/ZoneCheckDnsRecordsV2",
+        "parameters": [
+          {
+            "description": "A domain name or a sub delegated zone",
+            "explode": true,
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Record identifier",
+            "explode": true,
+            "in": "path",
+            "name": "record",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>zone_not_managed_by_infomaniak_dns</strong>: Triggered when an action cannot be done because the zone is not managed by Infomaniak DNS.</note>",
+                              "enum": [
+                                "zone_not_managed_by_infomaniak_dns"
+                              ],
+                              "example": "zone_not_managed_by_infomaniak_dns",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Check dns records",
+        "tags": [
+          "Zone > Dns Record"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "dns:read"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    }
+  }
+}

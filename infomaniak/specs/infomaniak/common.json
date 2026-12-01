@@ -1,0 +1,1142 @@
+{
+  "components": {
+    "parameters": {
+      "Async": {
+        "description": "*Optional* :  If you pass this parameter then the response will be asynchronous.<br />\nPart of the `asynchronous` capacity\n",
+        "example": true,
+        "explode": true,
+        "in": "query",
+        "name": "async",
+        "schema": {
+          "type": "boolean"
+        },
+        "style": "form"
+      },
+      "Limit": {
+        "description": "*Optional parameter* that define the number of items to return<br />\nPart of the `offset` capacity\n",
+        "example": 10,
+        "in": "query",
+        "name": "limit",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Order": {
+        "description": "*Optional parameter* that define the default sort order<br />\nPart of the `sort` capacity\n",
+        "example": "asc",
+        "in": "query",
+        "name": "order",
+        "schema": {
+          "default": "asc",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "type": "string"
+        }
+      },
+      "OrderBy": {
+        "description": "*Optional parameter* that define the field used for sorting<br />\nPart of the `sort` capacity\n",
+        "example": "id",
+        "explode": false,
+        "in": "query",
+        "name": "order_by",
+        "schema": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          ]
+        },
+        "style": "form"
+      },
+      "OrderFor": {
+        "description": "*Optional parameter* that define the sorting order for a field<br />\nBy default **order** is used<br />\nPart of the `sort` capacity\n",
+        "example": {
+          "id": "asc"
+        },
+        "explode": true,
+        "in": "query",
+        "name": "order_for",
+        "schema": {
+          "type": "object"
+        },
+        "style": "deepObject"
+      },
+      "Page": {
+        "description": "*Optional parameter* that define the page number<br />\nPart of the `pagination` capacity\n",
+        "example": 5,
+        "in": "query",
+        "name": "page",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "PerPage": {
+        "description": "*Optional parameter* that define the number of items per page<br />\nPart of the `pagination` capacity\n",
+        "example": 10,
+        "in": "query",
+        "name": "per_page",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Return": {
+        "description": "*Optional* :  If you pass this parameter with the value `total`, then the response will be the number of items in the collection, instead of the items themselves.<br />\nPart of the `total` capacity\n",
+        "in": "query",
+        "name": "return",
+        "schema": {
+          "enum": [
+            "total"
+          ],
+          "type": "string"
+        }
+      },
+      "Skip": {
+        "description": "*Optional parameter* that define the index of the first item to return (0 = first item)<br />\nPart of the `offset` capacity\n",
+        "example": 2,
+        "in": "query",
+        "name": "skip",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "Total": {
+        "description": "If set to true, return the total number of items. Total pages (<strong>pages</strong>) in response is also returned.\n<note>You can also use ?with=total parameter</note>\n",
+        "explode": true,
+        "in": "query",
+        "name": "total",
+        "schema": {
+          "type": "boolean",
+          "x-with": [
+            "total"
+          ]
+        },
+        "style": "form"
+      }
+    },
+    "responses": {
+      "0": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "The request is malformed."
+      },
+      "1": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "Access to the resource is forbidden for this user."
+      },
+      "2": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "Resource requested not found."
+      },
+      "3": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        },
+        "description": "There was an internal error in the server."
+      },
+      "BadRequest": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Invalid or missing parameters in URL or request body"
+      },
+      "Forbidden": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Do not have appropriate permissions"
+      },
+      "GenericPaginatedOrNotPaginatedSuccessResponse": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/SuccessResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/TotalSuccessResponse"
+                },
+                {
+                  "$ref": "#/components/schemas/PaginatedSuccessResponse"
+                }
+              ]
+            }
+          }
+        },
+        "description": "OK"
+      },
+      "InternalServerError": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Something went wrong with the server"
+      },
+      "NotFound": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Resource not found"
+      },
+      "NotImplemented": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Feature is disabled"
+      },
+      "TooLarge": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Content too large"
+      },
+      "TooManyRequests": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "Too many requests"
+      },
+      "Unauthorized": {
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/AppError"
+            }
+          }
+        },
+        "description": "No access token provided"
+      }
+    },
+    "schemas": {
+      "AsyncResponse": {
+        "properties": {
+          "result": {
+            "description": "Result of the HTTP request",
+            "example": "asynchronous",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "Generic asynchronous response schema",
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "result": {
+            "description": "Result of the HTTP request",
+            "example": "error",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "Generic error response schema to be reused",
+        "type": "object"
+      },
+      "Pagination": {
+        "properties": {
+          "items_per_page": {
+            "description": "Number of items per page\nAdded when using query parameter `page`\n",
+            "example": 15,
+            "type": "integer"
+          },
+          "page": {
+            "description": "Number of the current page\nAdded when using query parameter `page`\n",
+            "example": 2,
+            "type": "integer"
+          },
+          "pages": {
+            "description": "Total number of pages\nAdded when using query parameter `page`\n",
+            "example": 15,
+            "type": "integer"
+          },
+          "total": {
+            "description": "Total number of items\nAdded when using query parameter `page`\n",
+            "example": 221,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "Response": {
+        "properties": {
+          "result": {
+            "description": "Result of the HTTP request",
+            "enum": [
+              "success",
+              "error",
+              "asynchronous"
+            ],
+            "example": "success",
+            "type": "string"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "Generic response schema to be reused",
+        "type": "object"
+      }
+    },
+    "securitySchemes": {
+      "bearerAuth": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      },
+      "oAuth": {
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://login.infomaniak.com/authorize",
+            "tokenUrl": "https://login.infomaniak.com/token"
+          }
+        },
+        "type": "oauth2"
+      }
+    },
+    "x-badges": {
+      "kdrive-file": {
+        "description": "Required file permission to access the route. The owner's file give specific permission to an user or to a team. <li class=\"text-center\"></li> <div class=\"ml-1 text-left\" style=\"font-size: smaller;\"> <ul><b>Manage</b>: User has the write permission and can give access to the file/directory.</ul> <ul><b>Write</b>: User has the read permission and can modify the file/directory.</ul> <ul><b>Read</b>: User can only see the file/directory.</ul> </div> ",
+        "icon": "FolderIcon",
+        "order": 4,
+        "tooltip": "File permission"
+      },
+      "kdrive-user": {
+        "description": " <p>Required drive role of the user, the roles are set when inviting a user to the drive, and managed in the <a href=\"https://manager.infomaniak.com/v3/ng/drive/all\">Infomaniak Manager</a></p> <li class=\"text-center\"></li> <div class=\"ml-1 text-left\" style=\"font-size: smaller;\"> <ul><b>Admin</b>: Administrator of the drive, can manage the drive (files, settings) and invite others users.</ul> <ul><b>User</b>: Internal user can manage the files with the specified access.</ul> <ul><b>External</b>: External user can only access the files given to them by other users.</ul> </div> ",
+        "icon": "UserGroupIcon",
+        "order": 3,
+        "tooltip": "Drive user roles"
+      },
+      "manager-user": {
+        "description": "Specific roles to manage the kDrive product. These roles are used to allow or restrict access to certain routes. These roles are managed via the <a href=\"https://manager.infomaniak.com/\">Infomaniak manager</a>. <li class=\"text-center\"></li> <div class=\"ml-1 text-left\" style=\"font-size: smaller;\"> <ul><b>Admin</b>: Can manage drive and users without restriction.</ul> <ul><b>Technical</b>: Can manage drive without restriction.</ul> <ul><b>Statistic</b>: Can see statistics about the drive.</ul> </div> ",
+        "icon": "CubeIcon",
+        "order": 2,
+        "tooltip": "Manager user right"
+      },
+      "scopes": {
+        "description": " We use OAuth2 to grant you access to our API. You can create an access token in your <a href=\"https://manager.infomaniak.com/v3/ng/accounts/token/list\">Infomaniak manager</a>. <br/> The token must then be provided in your request headers. For more information, see the <a href=\"/getting-started#authentication\">Authentication page</a>. ",
+        "icon": "KeyIcon",
+        "order": 1,
+        "tooltip": "Token scope"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "support@infomaniak.com",
+      "name": "Infomaniak Support",
+      "url": "https://developer.infomaniak.com/"
+    },
+    "license": {
+      "name": "MIT License",
+      "url": "https://developer.infomaniak.com/license"
+    },
+    "termsOfService": "https://www.infomaniak.com/en/legal/general-terms-and-conditions",
+    "title": "API Reference - Developer tools",
+    "version": "1.0.0"
+  },
+  "openapi": "3.1.0",
+  "servers": [
+    {
+      "url": "https://api.infomaniak.com"
+    }
+  ],
+  "x-tagGroups": [
+    {
+      "name": "kMeet",
+      "tags": [
+        "Plan a conference",
+        "Room settings"
+      ]
+    },
+    {
+      "name": "kChat",
+      "tags": [
+        "users",
+        "bots",
+        "teams",
+        "channels",
+        "posts",
+        "threads",
+        "files",
+        "preferences",
+        "status",
+        "emoji",
+        "reactions",
+        "webhooks",
+        "commands",
+        "system",
+        "groups",
+        "roles",
+        "integration_actions",
+        "insights",
+        "usage"
+      ]
+    },
+    {
+      "name": "AI Tools",
+      "tags": [
+        "Usage"
+      ]
+    },
+    {
+      "name": "VOD",
+      "tags": [
+        "V3 > Ad",
+        "V3 > Alert",
+        "V3 > Callback",
+        "V3 > Category",
+        "V3 > Channel",
+        "V3 > Chapter",
+        "V3 > Country",
+        "V3 > Encoding",
+        "V3 > Filesystem",
+        "V3 > Folder",
+        "V3 > Ftp",
+        "V3 > Journal",
+        "V3 > Label",
+        "V3 > Language",
+        "V3 > LinkedSvc",
+        "V3 > Logo",
+        "V3 > Media",
+        "V3 > Metadata",
+        "V3 > Mixtape",
+        "V3 > Player",
+        "V3 > Playlist",
+        "V3 > Plive",
+        "V3 > Resources",
+        "V3 > Sample",
+        "V3 > Share",
+        "V3 > Shop",
+        "V3 > Statistics",
+        "V3 > Subtitle",
+        "V3 > Thumbnail",
+        "V3 > Topics",
+        "V3 > UsageStatement"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Url shortener",
+      "tags": [
+        "Short url"
+      ]
+    },
+    {
+      "name": "VOD",
+      "tags": [
+        "V2 > Ad",
+        "V2 > Browse",
+        "V2 > Callback",
+        "V2 > CallbackLog",
+        "V2 > Channel",
+        "V2 > Chapter",
+        "V2 > Cut",
+        "V2 > Encoding",
+        "V2 > Folder",
+        "V2 > FtpUser",
+        "V2 > Logo",
+        "V2 > Media",
+        "V2 > Others",
+        "V2 > Player",
+        "V2 > Playlist",
+        "V2 > Share",
+        "V2 > Statistics",
+        "V2 > Subtitles",
+        "V2 > Thumbnail",
+        "V2 > Upload",
+        "V2 > UserActivity"
+      ]
+    },
+    {
+      "name": "Swisstransfer",
+      "tags": [
+        "Download",
+        "Email validation",
+        "Feature flag",
+        "Link",
+        "Private > BlockedDomain",
+        "Private > BlockedEmail",
+        "Private > Link",
+        "Private > Transfer",
+        "Theme",
+        "Transfer",
+        "Transfer > On account",
+        "Upload > Batch",
+        "Upload > Large objects",
+        "Upload > Simple objects",
+        "User",
+        "Wallpaper"
+      ]
+    },
+    {
+      "name": "Newsletter",
+      "tags": [
+        "Accounts",
+        "Admin",
+        "Batch",
+        "Campaigns",
+        "Credits",
+        "Dashboard",
+        "Domains",
+        "Fields",
+        "Groups",
+        "Init",
+        "Manager",
+        "Operations",
+        "Profiles",
+        "Providers",
+        "Security",
+        "Segments",
+        "Subscribers",
+        "Templates",
+        "Tenants",
+        "TicketingImport",
+        "Tracking",
+        "Tutorials",
+        "Verifalia",
+        "Webforms"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Streaming video",
+      "tags": [
+        "Channel",
+        "Channel > Config",
+        "Event",
+        "Integrations",
+        "Live",
+        "Misc > Countries",
+        "Misc > stream",
+        "Option",
+        "Option > Record",
+        "Option > Record > Instant",
+        "Option > Record > Storage",
+        "Option > Timeshift",
+        "Option > Watermarking",
+        "Option > simulcast",
+        "Players",
+        "Players > Ads",
+        "Players > Embeds",
+        "Players > Pictures",
+        "Prices",
+        "Privates > Channels",
+        "Privates > Channels > Viewers",
+        "Privates > Channels > config",
+        "Privates > Globals > Channels > Options",
+        "Privates > Globals > Channels > Players",
+        "Privates > Integrations",
+        "Privates > Live",
+        "Privates > Machines",
+        "Privates > Multiples > Channel > Geolocation",
+        "Privates > Multiples > Channel > Histograms",
+        "Privates > Options > Record",
+        "Privates > Order",
+        "Privates > Order > Consumption",
+        "Privates > Players",
+        "Privates > Prices",
+        "Privates > Session",
+        "Privates > Streams",
+        "Privates > Thumbnail",
+        "Restrictions",
+        "Stats > Channel > Connection history",
+        "Stats > Channel > Consumption",
+        "Stats > Channel > Export stats",
+        "Stats > Channel > Geolocation",
+        "Stats > Channel > Technologies",
+        "Stats > Channel > Viewers",
+        "Stats > Channel > Viewing",
+        "Stats > Globals > Consumption",
+        "Stats > Globals > Geolocation",
+        "Stats > Globals > Viewers",
+        "Stats > Globals > Viewing",
+        "Thumbnail",
+        "order",
+        "private > Option > simulcast",
+        "Streaming video/Others"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Core Resources",
+      "tags": [
+        "App Information",
+        "Events",
+        "Events > Comment",
+        "Events > Communication",
+        "Events > Public Cloud Status"
+      ]
+    },
+    {
+      "name": "Tools",
+      "tags": [
+        "D4 Project",
+        "Faqs"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Swiss Backup",
+      "tags": [
+        "Product management",
+        "Slots",
+        "Administrator",
+        "Passwords",
+        "Billing",
+        "Acronis Migration"
+      ]
+    },
+    {
+      "name": "Streaming radio",
+      "tags": [
+        "AutoDJ",
+        "AutoDJ > Events",
+        "AutoDJ > Media",
+        "AutoDJ > Playing playlist",
+        "AutoDJ > Playlist",
+        "Cluster Pools",
+        "Clusters",
+        "ClustersConfig",
+        "Custom Fields",
+        "Deals",
+        "Edges",
+        "Encoder Events",
+        "Hls Stream",
+        "Internal",
+        "Kubernetes Clusters",
+        "Masters",
+        "Mediapulse",
+        "Migration",
+        "Notifications",
+        "Options",
+        "Packs",
+        "Ping",
+        "Players",
+        "Radio Product Options",
+        "Radio Products",
+        "Server Events",
+        "Soundcast",
+        "Stations",
+        "Stations > Migrate",
+        "Stations > Transfer",
+        "Stats > HlsStream",
+        "Stats > Radio Products",
+        "Stats > Stations",
+        "Stats > Streams",
+        "Stream Custom Fields",
+        "Streams",
+        "Transcodings",
+        "Utils"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Public Cloud",
+      "tags": [
+        "Billing",
+        "Calculator",
+        "Config",
+        "Credentials",
+        "Database Service",
+        "Database Service > Actions",
+        "Database Service > Backups",
+        "Database Service > Backups > Scheduled",
+        "Database Service > Configurations",
+        "Database Service > Data",
+        "Database Service > IP Filters",
+        "Database Service > Logs",
+        "Database Service > Restores",
+        "Discounts",
+        "Invitation",
+        "Kubernetes Service",
+        "Kubernetes Service > Actions",
+        "Kubernetes Service > Data",
+        "Kubernetes Service > IP Filtering",
+        "Kubernetes Service > Instance Pools",
+        "Maintenance",
+        "Object Storage",
+        "Product Management",
+        "Projects",
+        "Public Cloud > Alerts",
+        "Users"
+      ]
+    },
+    {
+      "name": "Mail Services",
+      "tags": [
+        "Addresses",
+        "Email Import",
+        "Free Mailboxes",
+        "Mailbox management",
+        "Mailboxes > Accesses > Devices",
+        "Mailboxes > Accesses > Invitations",
+        "Mailboxes > Accesses > SmtpBan",
+        "Mailboxes > Accesses > Webmail",
+        "Mailboxes > Accesses > Webmail > Team",
+        "Mailboxes > Accesses > Webmail > User",
+        "Mailboxes > Actions",
+        "Mailboxes > Aliases",
+        "Mailboxes > Auto reply",
+        "Mailboxes > Backups",
+        "Mailboxes > Folders",
+        "Mailboxes > Forwarding",
+        "Mailboxes > Logs",
+        "Mailboxes > Sieve filters",
+        "Mailboxes > Signatures",
+        "Mailboxes > Tools",
+        "Mailboxes > Users",
+        "Mailing List",
+        "Mailing List > Subscribers",
+        "Service Mail > Auto Reply",
+        "Service Mail > Bimi",
+        "Service Mail > Diagnostic > Dkim",
+        "Service Mail > Filters Models",
+        "Service Mail > Mailboxes > Email Snippets",
+        "Service Mail > Mailboxes > Email Snippets > Usages",
+        "Service Mail > Preferences",
+        "Service Mail > Redirections",
+        "Service Mail > Redirections > Target",
+        "Service Mail > Signatures templates",
+        "Tools"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Hosting",
+      "tags": [
+        "App Hosting > Platform Management > Hosting",
+        "App Hosting > Web App",
+        "Products"
+      ]
+    },
+    {
+      "name": "Etickets",
+      "tags": [
+        "Address",
+        "Customer",
+        "Date",
+        "Reservation",
+        "Scan",
+        "Survey",
+        "Ticket",
+        "Ticket Template"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Equipment v2",
+      "tags": [
+        "General view",
+        "Rack",
+        "Router",
+        "Server (server, nas, chassis)",
+        "VM",
+        "Tools"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "General view",
+        "Rack",
+        "Router",
+        "Server (server, nas, chassis)",
+        "VM",
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Domain & Zone",
+      "tags": [
+        "Domain",
+        "Domain > Blacklisted Domains",
+        "Domain > Contact",
+        "Domain > Contact > Update Validation",
+        "Domain > Contact > Verification",
+        "Domain > DNSSEC",
+        "Domain > Document",
+        "Domain > Import",
+        "Domain > Nameservers",
+        "Domain > Order",
+        "Domain > Registry",
+        "Domain > Registry Console",
+        "Domain > Resale",
+        "Domain > Sync",
+        "Domain > Termination",
+        "Domain > Tld > Maintenance",
+        "Domain > Tld > Prices",
+        "Domain > Tld > Tld Valid",
+        "Domain > Trade",
+        "Domain > Transfer",
+        "Domain > Transfer > IPS tag transfer",
+        "Domain > Transfer > Incoming Transfer",
+        "Domain > Transfer > Outgoing Transfer",
+        "Domain > Whois",
+        "Domain > Zone",
+        "Tld"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Domain & Zone",
+      "tags": [
+        "Zone",
+        "Zone > Cluster",
+        "Zone > Direct Api",
+        "Zone > Direct Api Dns Record",
+        "Zone > Dns Record"
+      ]
+    },
+    {
+      "name": "Core Resources",
+      "tags": [
+        "Actions",
+        "App Information",
+        "App Information > Allowlist",
+        "Blacklists",
+        "Countries",
+        "Events",
+        "Events > Comment",
+        "Events > Communication",
+        "Events > Public Cloud Status",
+        "Languages",
+        "Mobile Attestation",
+        "My kSuite",
+        "My kSuite > Product management",
+        "Partnership > Customer Invitations",
+        "Partnership > Customers",
+        "Partnership > Partner Invitations",
+        "Partnership > Partners",
+        "Products",
+        "Profile",
+        "Profile > Applications Passwords",
+        "Profile > Emails",
+        "Profile > Emails > Validation",
+        "Profile > Newsletter",
+        "Profile > Phones",
+        "Profile > Sessions",
+        "Profile > Support",
+        "Profile > Two Factor > Authenticator > Passkeys",
+        "Scopes",
+        "Tasks",
+        "Timezones",
+        "User Management",
+        "User Management > Accounts",
+        "User Management > Accounts > Invitations",
+        "User Management > Accounts > Invitations > B2B",
+        "User Management > Accounts > Invitations > Drive",
+        "User Management > Accounts > Invitations > KChat",
+        "User Management > Accounts > Invitations > Mailbox",
+        "User Management > Accounts > Invitations > kSuite",
+        "User Management > Accounts > Memos",
+        "User Management > Devices",
+        "User Management > Teams",
+        "User Management > Teams > Assignments",
+        "User Management > Teams > Users",
+        "User Management > Users",
+        "kSuite",
+        "kSuite > Workspace"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "AI Services",
+      "tags": [
+        "Product management",
+        "Product management > Consumptions",
+        "Results",
+        "Staff",
+        "Staff > CRUD AI discounts",
+        "Staff > CRUD AI endpoints",
+        "Staff > CRUD AI models",
+        "Staff > CRUD accounts",
+        "Usage > V1 > Images",
+        "Usage > V1 > Models",
+        "Usage > V1 > OpenAI-compatible",
+        "Usage > V2 > Anthropic-compatible",
+        "Usage > V2 > Cohere-compatible",
+        "Usage > V2 > OpenAI-compatible",
+        "private"
+      ]
+    },
+    {
+      "name": "Streaming radio",
+      "tags": [
+        "AutoDJ",
+        "AutoDJ > Events",
+        "AutoDJ > Media",
+        "AutoDJ > Playing playlist",
+        "AutoDJ > Playlist",
+        "Cluster Pools",
+        "Clusters",
+        "ClustersConfig",
+        "Custom Fields",
+        "Deals",
+        "Edges",
+        "Encoder Events",
+        "Hls Stream",
+        "Internal",
+        "Kubernetes Clusters",
+        "Masters",
+        "Mediapulse",
+        "Migration",
+        "Notifications",
+        "Options",
+        "Packs",
+        "Ping",
+        "Players",
+        "Radio Product Options",
+        "Radio Products",
+        "Server Events",
+        "Soundcast",
+        "Stations",
+        "Stations > Migrate",
+        "Stations > Transfer",
+        "Stats > HlsStream",
+        "Stats > Radio Products",
+        "Stats > Stations",
+        "Stats > Streams",
+        "Stream Custom Fields",
+        "Streams",
+        "Transcodings",
+        "Utils"
+      ]
+    },
+    {
+      "name": "Others",
+      "tags": [
+        "AutoDJ > Playing playlist adv",
+        "Others/Others"
+      ]
+    },
+    {
+      "name": "Media Conversion",
+      "tags": [
+        "Callback",
+        "Converter",
+        "ConverterConsumption",
+        "OutputGroup",
+        "Pack",
+        "Storage",
+        "Workflow"
+      ]
+    },
+    {
+      "name": "Infomaniak Photos",
+      "tags": [
+        "Media",
+        "Media > Upload",
+        "Media > Upload > Session"
+      ]
+    },
+    {
+      "name": "Photo",
+      "tags": [
+        "Photo/Others"
+      ]
+    },
+    {
+      "name": "kDrive",
+      "tags": [
+        "Drive",
+        "Drive > Actions",
+        "Drive > Activity",
+        "Drive > Activity > Report",
+        "Drive > Cross Domain",
+        "Drive > Desktop > Upload Logs",
+        "Drive > Dropbox",
+        "Drive > Dropbox > Upload",
+        "Drive > Dropbox > Upload > Session",
+        "Drive > Events",
+        "Drive > Files",
+        "Drive > Files > Action",
+        "Drive > Files > Archive",
+        "Drive > Files > Category",
+        "Drive > Files > Category > Right",
+        "Drive > Files > Dropbox",
+        "Drive > Files > External import",
+        "Drive > Files > Favorite",
+        "Drive > Files > File/Directory",
+        "Drive > Files > File/Directory > Access",
+        "Drive > Files > File/Directory > Access > Invitation",
+        "Drive > Files > File/Directory > Access > Permission",
+        "Drive > Files > File/Directory > Access > Request",
+        "Drive > Files > File/Directory > Access > Teams",
+        "Drive > Files > File/Directory > Access > Users",
+        "Drive > Files > File/Directory > Comment",
+        "Drive > Files > File/Directory > Upload",
+        "Drive > Files > File/Directory > Upload > Session",
+        "Drive > Files > File/Directory > Version",
+        "Drive > Files > Search",
+        "Drive > Files > Share link",
+        "Drive > Files > Share link > Archive",
+        "Drive > Files > Share link > Manage",
+        "Drive > Files > Team Directory",
+        "Drive > Files > Trash",
+        "Drive > Internal",
+        "Drive > Invitations",
+        "Drive > Only-Office",
+        "Drive > Pricing Plan",
+        "Drive > Rewind",
+        "Drive > Settings",
+        "Drive > Signatures",
+        "Drive > Statistics",
+        "Drive > Users",
+        "Manager > Account",
+        "Manager > Contacts",
+        "Manager > Invoicing",
+        "Others > Technical",
+        "Others > Technical > Cmd",
+        "Others > Technical > Command",
+        "Others > Technical > Job",
+        "Others > Technical > Papertrail",
+        "Root > File/Directory > Listing",
+        "Staff",
+        "Teams",
+        "Users",
+        "Users > Current / Logged"
+      ]
+    },
+    {
+      "name": "Housing",
+      "tags": [
+        "Cable",
+        "DataCenter",
+        "Invitations",
+        "Product Management",
+        "Rack",
+        "Router",
+        "User"
+      ]
+    },
+    {
+      "name": "Equipment Management",
+      "tags": [
+        "Check",
+        "Document",
+        "Equipment",
+        "Hardware",
+        "Hardware Model",
+        "Interface",
+        "Interface Connection",
+        "Inventory Item",
+        "Log",
+        "Manufacturer",
+        "Note",
+        "Order",
+        "Order Line",
+        "Reservation",
+        "Router",
+        "Schema",
+        "Serial",
+        "Server",
+        "Tag"
+      ]
+    }
+  ]
+}
