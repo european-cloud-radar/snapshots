@@ -859,12 +859,14 @@
       "scaleway.cockpit.v1.ListProductsResponse": {
         "properties": {
           "products_list": {
+            "description": "List of Scaleway products that send metrics and/or logs to Cockpit.",
             "items": {
               "$ref": "#/components/schemas/scaleway.cockpit.v1.Product"
             },
             "type": "array"
           },
           "total_count": {
+            "description": "Total count of products matching the request.",
             "format": "uint64",
             "type": "integer"
           }
@@ -941,16 +943,27 @@
       },
       "scaleway.cockpit.v1.Product": {
         "properties": {
+          "available_metrics": {
+            "description": "List of available_metrics for this product.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "display_name": {
+            "description": "Display name of the product.",
             "type": "string"
           },
           "family_name": {
+            "description": "Name of the family the product belongs to.",
             "type": "string"
           },
           "name": {
+            "description": "Name of the product.",
             "type": "string"
           },
           "resource_types": {
+            "description": "List of resource types of the product in Mimir/Loki.",
             "items": {
               "type": "string"
             },
@@ -962,7 +975,8 @@
           "name",
           "display_name",
           "family_name",
-          "resource_types"
+          "resource_types",
+          "available_metrics"
         ]
       },
       "scaleway.cockpit.v1.RulesCount": {
@@ -3023,7 +3037,7 @@
     },
     "/cockpit/v1/regions/{region}/products": {
       "get": {
-        "description": "List all Scaleway products that send metrics and/or logs to Cockpit.\nNote that all of those products send at least metrics, but only a subset send logs to Cockpit.\nFor more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/.",
+        "description": "List all Scaleway products that send metrics and/or logs to Cockpit.\nNote that all of those products send at least metrics, but only a subset send logs to Cockpit.\nThe response also returns the list of metric names available for each product.\nFor more information, see https://www.scaleway.com/en/docs/cockpit/reference-content/cockpit-product-integration/.",
         "operationId": "ListProducts",
         "parameters": [
           {
@@ -3087,7 +3101,7 @@
         ],
         "summary": "List Scaleway products",
         "tags": [
-          "Products"
+          "Metrics"
         ]
       }
     },
@@ -3495,8 +3509,8 @@
       "name": "Data exporter"
     },
     {
-      "description": "The products endpoints provide information about all Scaleway products that send metrics and/or logs to Cockpit.\n",
-      "name": "Products"
+      "description": "The metrics endpoints provide information about the metrics available in Cockpit.\n",
+      "name": "Metrics"
     }
   ]
 }
