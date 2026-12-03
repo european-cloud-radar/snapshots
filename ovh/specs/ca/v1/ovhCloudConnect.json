@@ -751,6 +751,42 @@
         },
         "type": "object"
       },
+      "ovhcloudconnect.Edge": {
+        "description": "OVHcloud Connect Edge",
+        "properties": {
+          "accessAddress": {
+            "description": "Address of the access name associated to the OCC Edge",
+            "readOnly": true,
+            "type": "string"
+          },
+          "accessName": {
+            "description": "Access name associated to the OCC Edge",
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "OCC Edge id",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhcloudconnect.edge.OperatorEnum"
+              }
+            ],
+            "description": "Operator associated to the OCC Edge",
+            "readOnly": true
+          },
+          "ucpe": {
+            "description": "uCPE associated to the OCC Edge",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "ovhcloudconnect.Incident": {
         "description": "OVHcloud Connect Incident",
         "properties": {
@@ -1512,6 +1548,14 @@
           "advertised-routes",
           "default",
           "routes"
+        ],
+        "type": "string"
+      },
+      "ovhcloudconnect.edge.OperatorEnum": {
+        "description": "Possible operators for an Edge",
+        "enum": [
+          "bouygues",
+          "covage"
         ],
         "type": "string"
       },
@@ -3811,6 +3855,193 @@
           }
         ],
         "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/edge": {
+      "get": {
+        "description": "Returns the IDs of the OCC Edge accesses linked to the service.",
+        "operationId": "getAllOvhCloudConnectEdges",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List Edges",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Edge@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edge/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/edge/{id}": {
+      "get": {
+        "description": "Returns the Edge's operator, access name and address, and uCPE.",
+        "operationId": "getOvhCloudConnectEdge",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Edge"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get Edge",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Edge@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edge/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/edge/{id}/resetEdgeConfig": {
+      "post": {
+        "description": "Resets the configuration of the Edge's uCPE (async task).",
+        "operationId": "resetOvhCloudConnectEdgeConfig",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ovhcloudconnect.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reset Edge configuration",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Family : Edge@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:edge/ucpe/resetEdgeConfig",
+            "required": true
+          }
+        ]
       }
     },
     "/ovhCloudConnect/{serviceName}/incident": {
