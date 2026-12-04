@@ -1258,6 +1258,53 @@
         ],
         "type": "object"
       },
+      "publicCloud.blockStorage.BlockPatch": {
+        "description": "Payload to partially update a Public Cloud block storage volume",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the volume, for concurrency control. When set, it must match the current checksum of the volume, or the request is rejected with a 409 checksum-mismatch conflict. When omitted or empty, the check is skipped and the last write wins.",
+            "nullable": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.blockStorage.BlockPatchTargetSpec"
+              }
+            ],
+            "description": "Fields of the volume to change"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "publicCloud.blockStorage.BlockPatchTargetSpec": {
+        "description": "Fields of the volume to change, as a JSON merge patch (RFC 7396). A field left out keeps its current value.",
+        "properties": {
+          "name": {
+            "description": "New name of the volume. When omitted, the current name is kept. When null, the name is set to an empty string.",
+            "nullable": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "New size of the volume in GB. When omitted, the current size is kept. The size can only be increased. Null or 0 is rejected with a 400.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "volumeType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.blockStorage.VolumeTypeEnum"
+              }
+            ],
+            "description": "New volume type. When omitted, the current type is kept. A different type triggers an online retype (migration). Null is rejected with a 400.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
       "publicCloud.blockStorage.BlockTargetSpec": {
         "description": "Target specification for a block storage volume",
         "properties": {
@@ -19878,6 +19925,49 @@
           "name",
           "subnet"
         ],
+        "type": "object"
+      },
+      "publicCloud.storage.file.FileStoragePatch": {
+        "description": "Payload to partially update a Public Cloud file storage",
+        "properties": {
+          "checksum": {
+            "description": "Checksum of the file storage, for concurrency control. When set, it must match the current checksum of the file storage, or the request is rejected with a 409 checksum-mismatch conflict. When omitted or empty, the check is skipped and the last write wins.",
+            "nullable": true,
+            "type": "string"
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.storage.file.FileStoragePatchTargetSpec"
+              }
+            ],
+            "description": "Fields of the file storage to change"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "publicCloud.storage.file.FileStoragePatchTargetSpec": {
+        "description": "Fields of the file storage to change, as a JSON merge patch (RFC 7396). A field left out keeps its current value.",
+        "properties": {
+          "description": {
+            "description": "New description of the file storage. When omitted, the current description is kept. When null, the description is removed.",
+            "nullable": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "New name of the file storage. When omitted, the current name is kept. Null or an empty name is rejected with a 400.",
+            "nullable": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "New size of the file storage in GB. When omitted, the current size is kept. The size can only be increased. Null or 0 is rejected with a 400.",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
         "type": "object"
       },
       "publicCloud.storage.file.FileStorageProtocolEnum": {
@@ -79915,6 +80005,200 @@
         ],
         "x-response-identifier": "id"
       },
+      "patch": {
+        "description": "Changes only the fields `targetSpec` carries, as a JSON merge patch (RFC 7396). A field left out keeps its current value. A field sent as null is removed, when the field can be removed. Use `PUT` to replace the whole target specification.\n\n`name`, `size` and `volumeType` can be sent alone or together. An empty `targetSpec` changes nothing. When omitted, `name`, `size` and `volumeType` keep the live values of the volume. A null `name` sets the name to an empty string. A null `size` or `volumeType` is rejected with a 400.\n\n`size` can only grow: send a larger value to extend the volume. Shrinking a volume is not supported, and a `size` of 0 is rejected with a 400. A different `volumeType` triggers an online retype (migration).\n\nThe create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. Sending one is rejected with a 400.\n\nThe optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).",
+        "operationId": "patchVolume",
+        "parameters": [
+          {
+            "description": "Id",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Extend a volume": {
+                  "summary": "Extend the volume to 40 GB, with a checksum guard. The name and the type are kept.",
+                  "value": {
+                    "checksum": "6af6af88d8df425668fd0c98de1e0795",
+                    "targetSpec": {
+                      "size": 40
+                    }
+                  }
+                },
+                "Rename a volume": {
+                  "summary": "Rename the volume. The size and the type are kept.",
+                  "value": {
+                    "targetSpec": {
+                      "name": "test-from-apiv2-renamed"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.blockStorage.BlockPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.blockStorage.Block"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "Invalid parameter in the request"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::VolumeDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::VolumeDoesNotExist",
+                      "message": "Volume not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::BlockStorageRenameNotAllowed": {
+                    "value": {
+                      "class": "Client::Conflict::BlockStorageRenameNotAllowed",
+                      "message": "RENAME is not allowed on block storage {{.volumeId}} (status {{.status}}, reason INVALID_STATUS)"
+                    }
+                  },
+                  "Client::Conflict::ChecksumMismatch": {
+                    "value": {
+                      "class": "Client::Conflict::ChecksumMismatch",
+                      "message": "Checksum mismatch — a concurrent update was detected. Refresh the resource and retry"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Partially update a volume",
+        "tags": [
+          "Storage",
+          "Block"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "Block Storage@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:volume/edit",
+            "required": true
+          }
+        ]
+      },
       "put": {
         "description": "Replaces the volume's target specification as a whole. The body carries the complete desired state of every field `publicCloud.blockStorage.BlockUpdateTargetSpec` exposes (`name`, `size` and `volumeType`), so read the volume first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification.\n\nThe create-only fields `location`, `encryption` and `createFrom` cannot be changed once the volume exists. They are deliberately absent from the update model, and sending one is rejected with a 400.\n\n`name` and `size` are both required. `size` can only grow: restate the volume's current size to keep it, or send a larger value to extend it, because shrinking a volume is not supported. Leaving `size` out, or sending 0, is rejected with a 400. Restate `volumeType` to keep it. Sending a different type triggers an online retype (migration).\n\nThe optional `checksum` guards against a lost update: when supplied it must match the volume's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).",
         "operationId": "editVolume",
@@ -81312,6 +81596,195 @@
           }
         ],
         "x-response-identifier": "id"
+      },
+      "patch": {
+        "description": "Changes only the fields `targetSpec` carries, as a JSON merge patch (RFC 7396). A field left out keeps its current value. A field sent as null is removed, when the field can be removed. Use `PUT` to replace the whole target specification.\n\n`name`, `description` and `size` can be sent alone or together. An empty `targetSpec` changes nothing. When omitted, `name`, `description` and `size` keep the live values of the file storage. A null `description` removes the description. A null or empty `name`, or a null `size`, is rejected with a 400.\n\n`size` can only grow: send a larger value to extend the file storage. Shrinking a file storage is not supported, and a `size` of 0 is rejected with a 400.\n\nThe create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. Sending one is rejected with a 400.\n\nThe optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).",
+        "operationId": "patchShare",
+        "parameters": [
+          {
+            "description": "File storage ID",
+            "in": "path",
+            "name": "fileStorageId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Extend a file storage": {
+                  "summary": "Extend the file storage to 300 GB. The name and the description are kept.",
+                  "value": {
+                    "targetSpec": {
+                      "size": 300
+                    }
+                  }
+                },
+                "Rename a file storage and remove its description": {
+                  "summary": "Rename the file storage and remove its description, with a checksum guard. The size is kept.",
+                  "value": {
+                    "checksum": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6",
+                    "targetSpec": {
+                      "description": null,
+                      "name": "my-share-renamed"
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.storage.file.FileStoragePatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.storage.file.FileStorage"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "Invalid parameter in the request"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::ShareDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::ShareDoesNotExist",
+                      "message": "File share not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ChecksumMismatch": {
+                    "value": {
+                      "class": "Client::Conflict::ChecksumMismatch",
+                      "message": "Checksum mismatch — a concurrent update was detected. Refresh the resource and retry"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Partially update a file storage",
+        "tags": [
+          "Storage",
+          "File"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Storage",
+            "File Storage@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:share/edit",
+            "required": true
+          }
+        ]
       },
       "put": {
         "description": "Replaces the file storage's target specification as a whole. The body carries the complete desired state of every field `publicCloud.storage.file.FileStorageUpdateTargetSpec` exposes (`description`, `name` and `size`), so read the file storage first and restate every value you want to keep: a field left out of `targetSpec` is cleared, not carried over from the stored specification. Leaving `description` out clears the description.\n\nThe create-only fields `protocol`, `shareType`, `shareNetwork`, `network`, `location`, `encryption` and `createFrom` cannot be changed once the file storage exists. They are deliberately absent from the update model, and sending one is rejected with a 400.\n\n`name` and `size` are both required. `size` can only grow: restate the current size to keep it, or send a larger value to extend the file storage, because shrinking one is not supported.\n\nThe optional `checksum` guards against a lost update: when supplied it must match the file storage's current checksum or the request is rejected with a 409 checksum mismatch. Omitting it skips the check and forces the write (last-write-wins).",
