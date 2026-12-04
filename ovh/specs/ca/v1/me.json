@@ -256,6 +256,26 @@
             "nullable": true,
             "readOnly": true
           },
+          "keystoneTrustCreatedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustCreatedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_TRUST_CREATED events",
+            "nullable": true,
+            "readOnly": true
+          },
+          "keystoneTrustDeletedDetails": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustDeletedDetails"
+              }
+            ],
+            "description": "specific fields for KEYSTONE_TRUST_DELETED events",
+            "nullable": true,
+            "readOnly": true
+          },
           "keystoneUserCreatedDetails": {
             "allOf": [
               {
@@ -540,6 +560,18 @@
             "readOnly": true,
             "type": "string"
           },
+          "trustId": {
+            "description": "Identifier of the trust the token is scoped to. Null when the token is not scoped to a trust.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustorUserId": {
+            "description": "Keystone identifier of the trustor of that trust. Null when the token is not scoped to a trust.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
           "username": {
             "description": "Username of the Keystone user acting",
             "nullable": true,
@@ -744,7 +776,7 @@
             "readOnly": true
           },
           "user": {
-            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
             "readOnly": true,
             "type": "string"
           },
@@ -787,7 +819,7 @@
             "readOnly": true
           },
           "user": {
-            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
             "readOnly": true,
             "type": "string"
           },
@@ -845,6 +877,184 @@
         },
         "type": "object"
       },
+      "audit.LogKeystoneTrustCreatedDetails": {
+        "description": "specific fields for KEYSTONE_TRUST_CREATED events",
+        "properties": {
+          "new": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustDetails"
+              }
+            ],
+            "description": "Trust details after creation",
+            "nullable": true,
+            "readOnly": true
+          },
+          "projectOwner": {
+            "description": "Account owning the trust's project",
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustCreatedAt": {
+            "description": "Trust's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustId": {
+            "description": "Identifier of the trust",
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user the roles are delegated to",
+            "readOnly": true
+          },
+          "trustor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user who delegates their roles",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneTrustDeletedDetails": {
+        "description": "specific fields for KEYSTONE_TRUST_DELETED events",
+        "properties": {
+          "old": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustDetails"
+              }
+            ],
+            "description": "Trust details before deletion",
+            "nullable": true,
+            "readOnly": true
+          },
+          "projectOwner": {
+            "description": "Account owning the trust's project",
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustCreatedAt": {
+            "description": "Trust's creation date",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustId": {
+            "description": "Identifier of the trust",
+            "readOnly": true,
+            "type": "string"
+          },
+          "trustee": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user the roles were delegated to",
+            "readOnly": true
+          },
+          "trustor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/audit.LogKeystoneTrustUser"
+              }
+            ],
+            "description": "Keystone user who delegated their roles",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneTrustDetails": {
+        "description": "specific fields for KEYSTONE_TRUST events",
+        "properties": {
+          "allowRedelegation": {
+            "description": "Whether the trustee may create a trust derived from this one",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "expiresAt": {
+            "description": "Expiration date of the trust. Null when it never expires.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "impersonation": {
+            "description": "Whether the tokens of this trust carry the identity of the trustor",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "projectId": {
+            "description": "Identifier of the Public Cloud project the roles are delegated on",
+            "readOnly": true,
+            "type": "string"
+          },
+          "redelegationCount": {
+            "description": "Depth of the trust in its delegation chain",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "remainingUses": {
+            "description": "Number of tokens the trust may still issue. Null when unlimited.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "roles": {
+            "description": "IAM roles delegated by the trust",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "audit.LogKeystoneTrustUser": {
+        "description": "Keystone user taking part in a trust. A user of another account is only shown by its account and identifier",
+        "properties": {
+          "account": {
+            "description": "Account of the Keystone user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "user": {
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user. Null when the Keystone user belongs to another account.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "userId": {
+            "description": "Keystone identifier of the Keystone user",
+            "readOnly": true,
+            "type": "string"
+          },
+          "username": {
+            "description": "Username of the Keystone user. Null when the Keystone user belongs to another account.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "audit.LogKeystoneUserCreatedDetails": {
         "description": "specific fields for KEYSTONE_USER_CREATED events",
         "properties": {
@@ -866,7 +1076,7 @@
             "readOnly": true
           },
           "user": {
-            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
             "readOnly": true,
             "type": "string"
           },
@@ -899,7 +1109,7 @@
             "readOnly": true
           },
           "user": {
-            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
             "readOnly": true,
             "type": "string"
           },
@@ -960,7 +1170,7 @@
             "readOnly": true
           },
           "user": {
-            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
             "readOnly": true,
             "type": "string"
           },
@@ -983,7 +1193,7 @@
             "type": "string"
           },
           "user": {
-            "description": "Login of the IAM user owning the Keystone user, empty for the account's root user",
+            "description": "Login of the IAM user owning the Keystone user, \"root_user\" for the account's root user",
             "readOnly": true,
             "type": "string"
           },
@@ -1579,6 +1789,8 @@
           "GROUP_MODIFIED",
           "KEYSTONE_CLIENT_CREATED",
           "KEYSTONE_CLIENT_DELETED",
+          "KEYSTONE_TRUST_CREATED",
+          "KEYSTONE_TRUST_DELETED",
           "KEYSTONE_USER_CREATED",
           "KEYSTONE_USER_DELETED",
           "KEYSTONE_USER_MODIFIED",
