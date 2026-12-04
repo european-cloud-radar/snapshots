@@ -5815,6 +5815,55 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.License": {
+        "description": "Windows Server or SQL Server license a dedicated server is sold with",
+        "properties": {
+          "formattedPrice": {
+            "description": "Monthly price formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Monthly price formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the license",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Monthly price in microcents (1/100 000 000 of a currency unit), excl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceVat": {
+            "description": "Monthly price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.MonthlyPromotion"
+              }
+            ],
+            "description": "Running promotion of the monthly price. Null when there is none.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.LicenseCatalogEnum": {
+        "description": "Catalog of the dedicated servers sold with Windows Server and SQL Server licenses",
+        "enum": [
+          "baremetalServers",
+          "eco"
+        ],
+        "type": "string"
+      },
       "order.catalog.formatted.MonthlyPromotion": {
         "description": "Running discount on the monthly price of an offer",
         "properties": {
@@ -6343,6 +6392,33 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.ServerLicenses": {
+        "description": "Licenses of the servers of a catalog",
+        "properties": {
+          "licences": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/order.catalog.formatted.License"
+            },
+            "description": "Licenses, by plan code",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "servers": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "description": "Plan codes of the licenses each server is sold with, by base plan code of the server",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.SetupPromotion": {
         "description": "Promotion on the setup fee of an offer",
         "properties": {
@@ -6643,6 +6719,12 @@
             "nullable": true,
             "readOnly": true,
             "type": "integer"
+          },
+          "physicalInterface": {
+            "description": "Bus of the disk, for example pcie-gen4. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
           },
           "sizeUnit": {
             "description": "Unit of the capacity",
@@ -7181,6 +7263,58 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.baremetalServers.DiskDetails": {
+        "description": "One kind of drive of a storage addon",
+        "properties": {
+          "capacityGB": {
+            "description": "Capacity of one drive, in GB",
+            "readOnly": true,
+            "type": "number"
+          },
+          "interface": {
+            "description": "Interface of the drives, for example NVMe or SATA. Null when unknown.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "number": {
+            "description": "Number of drives",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "technology": {
+            "description": "Technology of the drives, for example SSD or HDD. Null when unknown.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.baremetalServers.DiskKind": {
+        "description": "Kind of drive of the storage options of a server",
+        "properties": {
+          "interface": {
+            "description": "Interface of the drives, for example NVMe, SAS or SATA. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "physicalInterface": {
+            "description": "Bus of an NVMe drive, for example pcie-gen4. Null when the drive is not an NVMe drive or the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "technology": {
+            "description": "Technology of the drives, for example SSD or HDD. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.baremetalServers.GPUDetails": {
         "description": "GPU of a server",
         "properties": {
@@ -7240,6 +7374,12 @@
       "order.catalog.formatted.baremetalServers.RAMDetails": {
         "description": "Structured RAM characteristics of a server",
         "properties": {
+          "frequencyMHz": {
+            "description": "Memory frequency in MHz. Null when the memory addon has no technical data.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
           "sizeGB": {
             "description": "RAM size, in GB",
             "readOnly": true,
@@ -7296,6 +7436,93 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.baremetalServers.ServerOptions": {
+        "description": "Values of every option of a server across its datacenter variants, each once and sorted",
+        "properties": {
+          "diskGB": {
+            "description": "Capacities of one disk of the storage options, in GB",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "gpuBrands": {
+            "description": "Brands of the GPU options (for example NVIDIA)",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "memoryGB": {
+            "description": "Sizes of the memory options, in GB",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "privateBandwidthMbps": {
+            "description": "Private bandwidths of the network options, in Mbps",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "publicBandwidthMbps": {
+            "description": "Public bandwidths of the network options, in Mbps",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "storageDiskCounts": {
+            "description": "Numbers of drives of the storage options. NVMe drives that cache SAS or SATA drives are not counted. Null when no storage option has drives.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "storageDisks": {
+            "description": "Kinds of drives of the storage options. Null when no storage option has drives.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.DiskKind"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "storageInterfaces": {
+            "description": "Disk interfaces of the storage options (for example NVMe, SAS)",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "storageRaids": {
+            "description": "RAID of the storage options (for example Hard RAID, Soft RAID)",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.baremetalServers.ServerPrice": {
         "description": "Price of a bare-metal server",
         "properties": {
@@ -7338,6 +7565,16 @@
             "description": "Plan code the price applies to",
             "readOnly": true,
             "type": "string"
+          },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.MonthlyPromotion"
+              }
+            ],
+            "description": "Running promotion of the monthly price. Null when there is none.",
+            "nullable": true,
+            "readOnly": true
           },
           "setup": {
             "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
@@ -7387,6 +7624,15 @@
             "readOnly": true,
             "type": "string"
           },
+          "commitments": {
+            "description": "Commitments the server renews with in months, shortest first. 0 without commitment. Null when the server has no renewal pricing.",
+            "items": {
+              "type": "integer"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
           "cpu": {
             "description": "CPU description, localized",
             "readOnly": true,
@@ -7420,6 +7666,12 @@
             "description": "Addons of the server's default configuration, by family",
             "nullable": true,
             "readOnly": true
+          },
+          "dualPowerSupply": {
+            "description": "Whether the server frame has a redundant power supply. Null when it does not.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
           },
           "gpu": {
             "allOf": [
@@ -7456,10 +7708,26 @@
             "readOnly": true,
             "type": "string"
           },
+          "minCommitment": {
+            "description": "Shortest commitment the server renews with in months. 0 without commitment. Null when the server has no renewal pricing.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
           "name": {
             "description": "Commercial name of the server",
             "readOnly": true,
             "type": "string"
+          },
+          "options": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.ServerOptions"
+              }
+            ],
+            "description": "Values of every option of the server. Null when the server has no options.",
+            "nullable": true,
+            "readOnly": true
           },
           "osAvailable": {
             "description": "Operating systems available on the server",
@@ -7508,20 +7776,44 @@
             "readOnly": true,
             "type": "string"
           },
+          "privateBandwidthGuaranteed": {
+            "description": "Whether the private bandwidth addon guarantees its level. Null when it does not.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "privateBandwidthMbps": {
             "description": "Private (vRack) bandwidth, in Mbps",
             "readOnly": true,
             "type": "integer"
+          },
+          "privateBandwidthUnlimited": {
+            "description": "Whether the traffic of the private bandwidth addon is unlimited. Null when the information is not available.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
           },
           "publicBandwidth": {
             "description": "Public bandwidth label",
             "readOnly": true,
             "type": "string"
           },
+          "publicBandwidthGuaranteed": {
+            "description": "Whether the public bandwidth addon guarantees its level. Null when it does not.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "publicBandwidthRange": {
             "description": "Public bandwidth options available for the server",
             "readOnly": true,
             "type": "string"
+          },
+          "publicBandwidthUnlimited": {
+            "description": "Whether the traffic of the public bandwidth addon is unlimited. Null when the information is not available.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
           },
           "ramDetails": {
             "allOf": [
@@ -7550,6 +7842,16 @@
             "readOnly": true,
             "type": "string"
           },
+          "services": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalServerServices"
+              }
+            ],
+            "description": "Included services of the server, with its anti-DDoS protection, backup storage and SLA. Null when the catalog gives none.",
+            "nullable": true,
+            "readOnly": true
+          },
           "sockets": {
             "description": "Number of CPU sockets",
             "readOnly": true,
@@ -7570,6 +7872,21 @@
             "nullable": true,
             "readOnly": true
           },
+          "storageDisks": {
+            "description": "Drives of the default storage addon. Null when there is none.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.DiskDetails"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "storageHotSwap": {
+            "description": "Whether the drives of the default storage addon are hot-swappable. Null when they are not.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "storageRaid": {
             "description": "RAID level of the default storage configuration",
             "nullable": true,
@@ -7586,6 +7903,15 @@
             "nullable": true,
             "readOnly": true,
             "type": "string"
+          },
+          "systemStorageDisks": {
+            "description": "Drives of the default system storage addon. Null when there is none.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.DiskDetails"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
           },
           "useCases": {
             "description": "Use cases the server is recommended for",
@@ -7853,6 +8179,117 @@
           },
           "valueVat": {
             "description": "Price in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.domain.Addon": {
+        "description": "Option the domain extensions offer (DNS Anycast, DNSSEC, a hosting), ready to display as a product card",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "family": {
+            "description": "Addon family the domain extensions sell the option in (for example DNS, hosting)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPrice": {
+            "description": "Yearly price per domain formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Yearly price per domain formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "included": {
+            "description": "Whether the option comes with a domain at no cost",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the option",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the option in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "description": "Yearly price per domain in microcents (1/100 000 000 of a currency unit), excl. tax. 0 when free.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/an/Domain)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/an/Domain)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceVat": {
+            "description": "Yearly price per domain in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pricingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.cart.GenericProductPricingTypeEnum"
+              }
+            ],
+            "description": "How the option is billed. A domain option is always a `rental`, billed every year per domain.",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Catalog product the option sells",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.domain.AddonList": {
+        "description": "Paginated options of the public domain extensions",
+        "properties": {
+          "count": {
+            "description": "Number of options in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "Page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Options of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.domain.Addon"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Number of options matching the filters",
             "readOnly": true,
             "type": "integer"
           }
@@ -8667,6 +9104,16 @@
             "readOnly": true,
             "type": "string"
           },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.MonthlyPromotion"
+              }
+            ],
+            "description": "Running promotion of the monthly price. Null when there is none.",
+            "nullable": true,
+            "readOnly": true
+          },
           "setup": {
             "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
             "readOnly": true,
@@ -8836,6 +9283,12 @@
       "order.catalog.formatted.eco.RAMDetails": {
         "description": "Structured RAM characteristics of a server",
         "properties": {
+          "frequencyMHz": {
+            "description": "Memory frequency in MHz. Null when the memory addon has no technical data.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
           "sizeGB": {
             "description": "RAM size, in GB",
             "readOnly": true,
@@ -8955,6 +9408,16 @@
             "readOnly": true,
             "type": "string"
           },
+          "promotion": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.MonthlyPromotion"
+              }
+            ],
+            "description": "Running promotion of the monthly price. Null when there is none.",
+            "nullable": true,
+            "readOnly": true
+          },
           "setup": {
             "description": "Setup fee in microcents (1/100 000 000 of a currency unit), excl. tax",
             "readOnly": true,
@@ -9065,6 +9528,12 @@
           },
           "privateBandwidth": {
             "description": "Private (vRack) bandwidth label",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "product": {
+            "description": "Product of the reference's main plan in the order catalog, the hardware the public API knows (for example 24ska01)",
             "nullable": true,
             "readOnly": true,
             "type": "string"
@@ -9253,6 +9722,12 @@
             "description": "Private (vRack) bandwidth, in Mbps",
             "readOnly": true,
             "type": "integer"
+          },
+          "product": {
+            "description": "Product of the server's main plan in the order catalog, the hardware the public API knows (for example 24ska01)",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
           },
           "ram": {
             "allOf": [
@@ -11102,6 +11577,12 @@
             "nullable": true,
             "readOnly": true,
             "type": "integer"
+          },
+          "physicalInterface": {
+            "description": "Bus of the disk, for example pcie-gen4. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
           },
           "sizeUnit": {
             "description": "Unit of the capacity",
@@ -31722,7 +32203,7 @@
     },
     "/order/catalog/formatted/cloudDB": {
       "get": {
-        "description": "Returns the offers of the public Web Cloud Databases catalog for a subsidiary. Only the Europe subsidiaries are served. The instances come by ascending price, advertised at their monthly price, with their 1 to 12-month terms and the memory and storage of their technical specifications. Supports a plan code filter and pagination.",
+        "description": "Returns the offers of the public Web Cloud Databases catalog for a subsidiary. Only the Europe and Canada subsidiaries are served. The instances come by ascending price, advertised at their monthly price, with their 1 to 12-month terms and the memory and storage of their technical specifications. Supports a plan code filter and pagination.",
         "operationId": "getOrderCatalogFormattedCloudDb",
         "parameters": [
           {
@@ -32080,6 +32561,72 @@
           }
         },
         "summary": "List the domain extensions of the public catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/domain/addons": {
+      "get": {
+        "description": "Returns the options of the public domain extensions for a subsidiary, such as DNS Anycast, DNSSEC, the DNS zone, or the hostings and offers sold with a domain. Each option is priced once, by year and per domain, as the website shows it, with its addon family. The `included` field flags what comes with a domain at no cost. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedDomainAddons",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the options with these plan codes, comma-separated (for example dnsanycast)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.domain.AddonList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the options of the public domain extensions for a subsidiary",
         "x-badges": [
           {
             "color": "green",
@@ -33557,7 +34104,7 @@
     },
     "/order/catalog/formatted/privateSQL": {
       "get": {
-        "description": "Returns the offers of the public Private SQL catalog for a subsidiary. Only the Europe subsidiaries are served. The instances come by ascending price, advertised at their monthly price, with their 1 to 12-month terms and the memory and storage of their technical specifications. Supports a plan code filter and pagination.",
+        "description": "Returns the offers of the public Private SQL catalog for a subsidiary. Only the Europe and Canada subsidiaries are served. The instances come by ascending price, advertised at their monthly price, with their 1 to 12-month terms and the memory and storage of their technical specifications. Supports a plan code filter and pagination.",
         "operationId": "getOrderCatalogFormattedPrivateSql",
         "parameters": [
           {
@@ -34039,6 +34586,57 @@
           }
         },
         "summary": "Get the offers of the public Zimbra catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/licences": {
+      "get": {
+        "description": "Returns the Windows Server and SQL Server licenses the servers of the eco or baremetalServers catalog are sold with, for a subsidiary. Each license comes once, by plan code, with its monthly price as the website shows it and its running promotion. The license plan codes of each server come by base plan code.",
+        "operationId": "getOrderCatalogLicences",
+        "parameters": [
+          {
+            "description": "Catalog of the servers",
+            "in": "query",
+            "name": "catalog",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/order.catalog.formatted.LicenseCatalogEnum"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.ServerLicenses"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the Windows Server and SQL Server licenses of the servers of a catalog for a subsidiary",
         "x-badges": [
           {
             "color": "green",
