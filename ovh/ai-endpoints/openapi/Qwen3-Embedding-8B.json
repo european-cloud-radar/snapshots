@@ -667,6 +667,13 @@
                   }
                 ]
               },
+              "domain": {
+                "description": "Translation models only: domain of the text (for example \"medical\"), to choose the right vocabulary.",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "frequency_penalty": {
                 "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far,\ndecreasing the model's likelihood to repeat the same line verbatim.",
                 "format": "float",
@@ -845,6 +852,13 @@
                   "null"
                 ]
               },
+              "source_language": {
+                "description": "Translation models only: name of the language of the text to translate, in English (for example \"English\").",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "stop": {
                 "oneOf": [
                   {
@@ -881,6 +895,13 @@
                   }
                 ]
               },
+              "target_language": {
+                "description": "Translation models only: name of the language to translate to, in English (for example \"French\").",
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "temperature": {
                 "default": 1.0,
                 "description": "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random,\nwhile lower values like 0.2 will make it more focused and deterministic.\nWe generally recommend altering this or `top_p` but not both.",
@@ -890,6 +911,16 @@
                 "minimum": 0,
                 "type": [
                   "number",
+                  "null"
+                ]
+              },
+              "terminology_mapping": {
+                "description": "Translation models only: terms that must be translated in a given way.",
+                "items": {
+                  "$ref": "#/components/schemas/TerminologyMapping"
+                },
+                "type": [
+                  "array",
                   "null"
                 ]
               },
@@ -7448,6 +7479,24 @@
           "developer"
         ],
         "type": "string"
+      },
+      "TerminologyMapping": {
+        "description": "A term of a translation request and the way it must be translated.",
+        "properties": {
+          "source_term": {
+            "description": "The term as it is written in the source text.",
+            "type": "string"
+          },
+          "target_term": {
+            "description": "The term as it must be written in the translation.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_term",
+          "target_term"
+        ],
+        "type": "object"
       },
       "TimestampGranularity": {
         "enum": [
