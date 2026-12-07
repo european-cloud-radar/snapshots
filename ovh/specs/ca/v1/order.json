@@ -10871,6 +10871,141 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.webHosting.Addon": {
+        "description": "Option of the web hosting offers (CDN, SSL certificate, database, email pack, 1-click module), with its price as the website shows it",
+        "properties": {
+          "currency": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.CurrencyCodeEnum"
+              }
+            ],
+            "description": "Currency code of the prices (for example EUR)",
+            "readOnly": true
+          },
+          "family": {
+            "description": "Addon family the offers sell the option in, as named in the web hosting catalog (for example cdn)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPrice": {
+            "description": "Price of the option formatted with the subsidiary currency, excl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "formattedPriceVat": {
+            "description": "Price of the option formatted with the subsidiary currency, incl. tax",
+            "readOnly": true,
+            "type": "string"
+          },
+          "included": {
+            "description": "Whether the offers include the option at no cost. An included option is not sold on its own.",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "invoiceName": {
+            "description": "Invoice name of the option",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Commercial name of the option. Null when the catalog gives the option no commercial name.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Plan code of the option in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCodes": {
+            "description": "Plan codes of the web hosting offers the option can be added to",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "price": {
+            "description": "Price of the option in microcents (1/100 000 000 of a currency unit), excl. tax. It is per month or per year as `priceUnit` says, or once for a purchase. 0 when free.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "priceUnit": {
+            "description": "Label of the price unit, excl. tax (for example HT/mois, HT/an)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceUnitVat": {
+            "description": "Label of the price unit, incl. tax (for example TTC/mois, TTC/an)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "priceVat": {
+            "description": "Price of the option in microcents (1/100 000 000 of a currency unit), incl. tax",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "prices": {
+            "description": "Volume tiers of an option priced by quantity. Null when the option has a single price.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.webHosting.PriceTier"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "pricingType": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.cart.GenericProductPricingTypeEnum"
+              }
+            ],
+            "description": "How the option is billed. `rental`: billed by term. `consumption`: billed by use. `purchase`: billed once.",
+            "readOnly": true
+          },
+          "product": {
+            "description": "Catalog product the option sells",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.webHosting.AddonList": {
+        "description": "Page of the options of the public web hosting offers",
+        "properties": {
+          "count": {
+            "description": "Number of options in this page",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "pagination": {
+            "description": "List of the available page numbers",
+            "items": {
+              "type": "integer"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "plans": {
+            "description": "Options of this page",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.webHosting.Addon"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "total": {
+            "description": "Total number of options matching the filters",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.webHosting.Duration": {
         "description": "Prices of a web hosting offer for one commitment",
         "properties": {
@@ -34520,6 +34655,72 @@
           }
         },
         "summary": "List the web hosting offers of the public catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Offers & Services",
+            "Orders"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/webHosting/addons": {
+      "get": {
+        "description": "Returns the options of the public web hosting offers for a subsidiary (CDN, SSL certificates, databases, email packs, 1-click modules). Each option comes with its price as the website shows it, its addon family and the offers it can be added to. The `included` field flags what the offers include at no cost. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedWebHostingAddons",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the options with these plan codes, comma-separated (for example cdn-basic,hostedssl-dv-single)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.webHosting.AddonList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the options of the public web hosting offers for a subsidiary",
         "x-badges": [
           {
             "color": "green",

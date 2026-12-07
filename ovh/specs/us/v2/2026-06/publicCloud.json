@@ -847,19 +847,19 @@
         "description": "Optional source to create a block storage volume from (backup, snapshot, or image). Only one source may be specified.",
         "properties": {
           "backupId": {
-            "description": "UUID of a backup to restore from. `volumeType` and `encryption` may be specified explicitly. When omitted, they are inferred from the source volume when known.",
+            "description": "Identifier of the backup to restore from. A backup that cannot be read is rejected. `size` and `volumeType` default to the values recorded on the backup. `encryption` always follows the backup, including its customer-managed key.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
           },
           "imageId": {
-            "description": "UUID of a Glance image to create the volume from. The resulting volume will be bootable. `volumeType` is required when using this field.",
+            "description": "UUID of a Glance image to create the volume from. The resulting volume is bootable unless `bootable` is false. `volumeType` and `size` are required when using this field.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
           },
           "snapshotId": {
-            "description": "UUID of a snapshot to create from. `volumeType` and `encryption` may be specified explicitly. When omitted, they are inferred from the source volume when known.",
+            "description": "Identifier of the snapshot to create from. A snapshot that cannot be read is rejected. `size` defaults to the size of the snapshot. `volumeType` defaults to the type of its volume. `encryption` always follows that volume, including its customer-managed key.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -1080,6 +1080,11 @@
       "publicCloud.blockStorage.BlockTargetSpec": {
         "description": "Target specification for a block storage volume",
         "properties": {
+          "bootable": {
+            "description": "Whether the volume is bootable. When omitted, a volume from an image is bootable, a volume from a backup or snapshot keeps the source flag, and an empty volume is not bootable. Immutable after creation.",
+            "nullable": true,
+            "type": "boolean"
+          },
           "createFrom": {
             "allOf": [
               {
@@ -1095,7 +1100,7 @@
                 "$ref": "#/components/schemas/publicCloud.blockStorage.BlockEncryption"
               }
             ],
-            "description": "Encryption configuration for the volume. When omitted on a create from a backup or snapshot, the source volume's encryption is used when known.",
+            "description": "Encryption configuration for the volume. When creating from a backup or snapshot, the encryption of the source applies, including its customer-managed key. A value that differs from the source is replaced by the source value.",
             "nullable": true
           },
           "location": {
@@ -1111,7 +1116,7 @@
             "type": "string"
           },
           "size": {
-            "description": "Size of the volume in GB",
+            "description": "Size of the volume in GB. Required when creating an empty volume or from an image. When omitted on a create from a backup or snapshot, the volume gets the size of the source. The size must not be smaller than the source.",
             "type": "integer"
           },
           "volumeType": {
@@ -1120,14 +1125,13 @@
                 "$ref": "#/components/schemas/publicCloud.blockStorage.VolumeTypeEnum"
               }
             ],
-            "description": "Type of the volume. Required when creating a blank volume or from an image. Optional when creating from a backup or snapshot: an explicit value is honored, and when omitted the type is inferred from the source volume when known.",
+            "description": "Type of the volume. Required when creating an empty volume or from an image. When omitted on a create from a backup or snapshot, the type of the source is used.",
             "nullable": true
           }
         },
         "required": [
           "location",
-          "name",
-          "size"
+          "name"
         ],
         "type": "object"
       },
@@ -11133,7 +11137,8 @@
         "description": "Type of resource associated with a public IP",
         "enum": [
           "GATEWAY",
-          "INSTANCE"
+          "INSTANCE",
+          "NAT_GATEWAY"
         ],
         "type": "string"
       },
@@ -38957,7 +38962,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Creates a volume, blank or from a backup, a snapshot or an image. `volumeType` is required for a blank volume or one created from an image. The source and the encryption can only be set at creation.",
+        "description": "Creates a volume, blank or from a backup, a snapshot or an image. `volumeType` and `size` are required for a blank volume or one created from an image. The source, the encryption and `bootable` can only be set at creation.",
         "operationId": "createVolume",
         "parameters": [
           {
