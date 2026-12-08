@@ -28,10 +28,13 @@ shows up here before any announcement.
 - `/v2`: locations, including those **planned but not open yet**, OKMS regions and their
   secret and service key configurations, vRack Services regions and features, VMware
   Cloud Director regions, Anti-DDoS profiles, notification categories, managed backup
-  vault regions, Managed CMS CMSes with their languages and PHP versions.
-- `/v1`: dedicated server OS templates (with their end of install), vRack public routing
-  regions, IP campuses, CDN points of presence, SSL Gateway zones, VMware commercial
-  ranges, NetApp capabilities.
+  vault regions, Cloud HSM regions, Managed CMS CMSes with their languages and PHP
+  versions.
+- `/v1`: dedicated server OS templates (with their end of install, and the names of those
+  the details leave out), vRack public routing
+  regions, IP campuses, CDN points of presence, SSL Gateway zones, NetApp capabilities,
+  the order catalogs shown on the website (a new one is a new product range on sale), the
+  Git platforms web hosting deploys from.
 
 ## Layout
 
