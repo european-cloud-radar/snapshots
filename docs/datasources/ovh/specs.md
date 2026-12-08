@@ -30,6 +30,11 @@ new version changes.
 The AI Solutions API (AI Training, Notebooks, Deploy) is served apart by each AI region
 (`gra`, `bhs`) and saved under `ai-solutions/`.
 
+The KMS REST API is served apart by each KMS region too, at
+`https://<KMS region>.okms.ovh.net/swagger/swagger.yaml` (JSON despite its name).
+The regions serve the same spec but for its server URL: only `eu-west-par` is saved,
+under `kms/`.
+
 Watch the schemas that no route uses yet: OVHcloud publishes the models of a feature
 before its routes.
 
@@ -39,6 +44,7 @@ before its routes.
 ovh/specs/<region>/v1/<api>.json
 ovh/specs/<region>/v2/<schema version>/<api>.json
 ovh/specs/ai-solutions/<AI region>.json
+ovh/specs/kms/eu-west-par.json
 ```
 
 ## Excluded
