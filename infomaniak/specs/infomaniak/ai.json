@@ -90,6 +90,54 @@
         "type": "object",
         "x-ref": "AIPriceunit"
       },
+      "4cee7ea0_AIServicesproduct": {
+        "properties": {
+          "account_name": {
+            "description": "Name of the organisation that owns the product",
+            "example": "My organization",
+            "title": "account_name",
+            "type": "string"
+          },
+          "product_id": {
+            "description": "ID of the product to be used as the route parameter `{product_id}`, for instance in [POST `/2/ai/{product_id}/openai/v1/chat/completions`](/docs/api/post/2/ai/{product_id}/openai/v1/chat/completions).",
+            "example": 42,
+            "title": "product_id",
+            "type": "integer"
+          },
+          "product_name": {
+            "description": "Name of the product, always *Ai-Tools* (the old name for *AI Services*)",
+            "enum": [
+              "Ai-Tools"
+            ],
+            "example": "Ai-Tools",
+            "title": "product_name",
+            "type": "string"
+          },
+          "rate_limit": {
+            "$ref": "#/components/schemas/4cee7ea0_Rate-Limit-Values"
+          },
+          "status": {
+            "description": "Status of the resource `AI Services product`",
+            "enum": [
+              "locked",
+              "ok"
+            ],
+            "example": "ok",
+            "title": "status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "account_name",
+          "product_id",
+          "product_name",
+          "rate_limit",
+          "status"
+        ],
+        "title": "AI Services product",
+        "type": "object",
+        "x-ref": "AIServicesproduct"
+      },
       "4cee7ea0_AIconfigusage": {
         "description": "Consumption",
         "properties": {
@@ -736,41 +784,6 @@
         "type": "object",
         "x-ref": "BatchResponse"
       },
-      "4cee7ea0_Choice": {
-        "description": "A completion choices.",
-        "properties": {
-          "delta": {
-            "$ref": "#/components/schemas/4cee7ea0_Token",
-            "x-conditional": true
-          },
-          "finish_reason": {
-            "description": "The reason the model stopped generating tokens",
-            "example": "eos_token",
-            "nullable": true,
-            "title": "finish_reason",
-            "type": "string"
-          },
-          "index": {
-            "title": "index",
-            "type": "integer"
-          },
-          "logprobs": {
-            "$ref": "#/components/schemas/4cee7ea0_Logprobability_d8263ce6"
-          },
-          "message": {
-            "$ref": "#/components/schemas/4cee7ea0_Message",
-            "x-conditional": true
-          }
-        },
-        "required": [
-          "finish_reason",
-          "index",
-          "logprobs"
-        ],
-        "title": "Choice",
-        "type": "object",
-        "x-ref": "Choice"
-      },
       "4cee7ea0_Cohere-V1-Models": {
         "description": "Cohere model collection format of /v1/models",
         "properties": {
@@ -1003,167 +1016,6 @@
         "type": "object",
         "x-ref": "Cohere-V2-Rerank-Usage"
       },
-      "4cee7ea0_EmbeddingResponse": {
-        "description": "Usage statistics for embedding request",
-        "properties": {
-          "prompt_tokens": {
-            "description": "Number of tokens in the prompt",
-            "title": "prompt_tokens",
-            "type": "integer"
-          },
-          "total_tokens": {
-            "description": "Number of tokens in total",
-            "title": "total_tokens",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "prompt_tokens",
-          "total_tokens"
-        ],
-        "title": "Embedding Response",
-        "type": "object",
-        "x-ref": "EmbeddingResponse"
-      },
-      "4cee7ea0_EmbeddingResponseBase64": {
-        "description": "An Embedding response in base64",
-        "properties": {
-          "data": {
-            "description": "A list of embedding objects.",
-            "items": {
-              "$ref": "#/components/schemas/4cee7ea0_Embeddingobjectbase64"
-            },
-            "title": "data",
-            "type": "array"
-          },
-          "model": {
-            "description": "ID of the model used for the request",
-            "example": "bge_multilingual_gemma2",
-            "title": "model",
-            "type": "string"
-          },
-          "object": {
-            "description": "The object type, which is always \"list\".",
-            "example": "list",
-            "title": "object",
-            "type": "string"
-          },
-          "usage": {
-            "$ref": "#/components/schemas/4cee7ea0_EmbeddingResponse"
-          }
-        },
-        "required": [
-          "data",
-          "model",
-          "object",
-          "usage"
-        ],
-        "title": "Embedding Response Base64",
-        "type": "object",
-        "x-ref": "EmbeddingResponseBase64"
-      },
-      "4cee7ea0_EmbeddingResponse_213f68bb": {
-        "description": "An Embedding response",
-        "properties": {
-          "data": {
-            "description": "A list of embedding objects.",
-            "items": {
-              "$ref": "#/components/schemas/4cee7ea0_Embeddingobject"
-            },
-            "title": "data",
-            "type": "array"
-          },
-          "model": {
-            "description": "ID of the model used for the request",
-            "example": "bge_multilingual_gemma2",
-            "title": "model",
-            "type": "string"
-          },
-          "object": {
-            "description": "The object type, which is always \"list\".",
-            "example": "list",
-            "title": "object",
-            "type": "string"
-          },
-          "usage": {
-            "$ref": "#/components/schemas/4cee7ea0_EmbeddingResponse"
-          }
-        },
-        "required": [
-          "data",
-          "model",
-          "object",
-          "usage"
-        ],
-        "title": "Embedding Response",
-        "type": "object",
-        "x-ref": "EmbeddingResponse_213f68bb"
-      },
-      "4cee7ea0_Embeddingobject": {
-        "description": "An embedding object",
-        "properties": {
-          "embedding": {
-            "description": "The embedding vector, which is a list of floats.",
-            "items": {
-              "description": "The embedding vector, which is a list of floats.",
-              "title": "embedding",
-              "type": "number"
-            },
-            "title": "embedding",
-            "type": "array"
-          },
-          "index": {
-            "description": "The index of the embedding in the list of embeddings.",
-            "example": 0,
-            "title": "index",
-            "type": "integer"
-          },
-          "object": {
-            "description": "The object type, which is always \"embedding\".",
-            "example": "embedding",
-            "title": "object",
-            "type": "string"
-          }
-        },
-        "required": [
-          "embedding",
-          "index",
-          "object"
-        ],
-        "title": "Embedding object",
-        "type": "object",
-        "x-ref": "Embeddingobject"
-      },
-      "4cee7ea0_Embeddingobjectbase64": {
-        "description": "An embedding object formated in base64",
-        "properties": {
-          "embedding": {
-            "description": "The embedding vector, which is a list of floats.",
-            "title": "embedding",
-            "type": "string"
-          },
-          "index": {
-            "description": "The index of the embedding in the list of embeddings.",
-            "example": 0,
-            "title": "index",
-            "type": "integer"
-          },
-          "object": {
-            "description": "The object type, which is always \"embedding\".",
-            "example": "embedding",
-            "title": "object",
-            "type": "string"
-          }
-        },
-        "required": [
-          "embedding",
-          "index",
-          "object"
-        ],
-        "title": "Embedding object base64",
-        "type": "object",
-        "x-ref": "Embeddingobjectbase64"
-      },
       "4cee7ea0_LlmConfig": {
         "properties": {
           "account_id": {
@@ -1385,61 +1237,6 @@
         "type": "object",
         "x-ref": "LlmConfig"
       },
-      "4cee7ea0_LlmResponseOpenAI": {
-        "description": "Represents a completion response returned by model, based on the provided input.",
-        "properties": {
-          "choices": {
-            "description": "A list of completion choices. Can be more than one if n is greater than 1.",
-            "items": {
-              "$ref": "#/components/schemas/4cee7ea0_Choice"
-            },
-            "title": "choices",
-            "type": "array"
-          },
-          "created": {
-            "description": "The Unix timestamp (in seconds) of when the response was created.",
-            "format": "timestamp",
-            "title": "created",
-            "type": "integer"
-          },
-          "id": {
-            "description": "This attribute is always empty",
-            "title": "Unique identifier",
-            "type": "string"
-          },
-          "model": {
-            "description": "The model used.",
-            "example": "mixtral",
-            "title": "model",
-            "type": "string"
-          },
-          "object": {
-            "description": "The object `chat.completion` if not stream mode else `chat.completion.chunk`",
-            "title": "object",
-            "type": "string"
-          },
-          "system_fingerprint": {
-            "description": "This fingerprint represents the backend configuration that the model runs with.",
-            "title": "system_fingerprint",
-            "type": "string"
-          },
-          "usage": {
-            "$ref": "#/components/schemas/4cee7ea0_Usage",
-            "x-conditional": true
-          }
-        },
-        "required": [
-          "choices",
-          "created",
-          "id",
-          "model",
-          "object",
-          "system_fingerprint"
-        ],
-        "title": "Llm Response OpenAI",
-        "type": "object",
-        "x-ref": "LlmResponseOpenAI"
-      },
       "4cee7ea0_LlmSpeech-To-TextasyncmodeResponse": {
         "description": "Represents a response returned by a model in async mode.",
         "properties": {
@@ -1529,166 +1326,6 @@
         "title": "Llm Speech-To-Text sync mode verbose JSON Response",
         "type": "object",
         "x-ref": "LlmSpeech-To-TextsyncmodeverboseJSONResponse"
-      },
-      "4cee7ea0_Llmproduct": {
-        "properties": {
-          "account_name": {
-            "example": "My organization",
-            "title": "account_name",
-            "type": "string"
-          },
-          "product_id": {
-            "description": "Unique identifier of the `product` that is related to the resource `Llm product`",
-            "title": "product_id",
-            "type": "integer"
-          },
-          "product_name": {
-            "example": "LLM API",
-            "title": "product_name",
-            "type": "string"
-          },
-          "status": {
-            "description": "Status of the resource `Llm product`",
-            "example": "ok",
-            "title": "status",
-            "type": "string"
-          }
-        },
-        "required": [
-          "account_name",
-          "product_id",
-          "product_name",
-          "status"
-        ],
-        "title": "Llm product",
-        "type": "object",
-        "x-ref": "Llmproduct"
-      },
-      "4cee7ea0_Logprobability": {
-        "description": "Log probability information for the choice.",
-        "properties": {
-          "bytes": {
-            "description": "A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be null if there is no bytes representation for the token.",
-            "items": {
-              "description": "A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be null if there is no bytes representation for the token.",
-              "title": "bytes",
-              "type": "integer"
-            },
-            "nullable": true,
-            "title": "bytes",
-            "type": "array"
-          },
-          "logprob": {
-            "description": "The log probability of this token",
-            "title": "logprob",
-            "type": "number"
-          },
-          "token": {
-            "description": "The token.",
-            "title": "token",
-            "type": "string"
-          },
-          "top_logprobs": {
-            "description": "List of the most likely tokens and their log probability, at this token position. In rare cases, there may be fewer than the number of requested top_logprobs returned.",
-            "items": {
-              "$ref": "#/components/schemas/4cee7ea0_Mostlikelytoken"
-            },
-            "title": "top_logprobs",
-            "type": "array"
-          }
-        },
-        "required": [
-          "bytes",
-          "logprob",
-          "token",
-          "top_logprobs"
-        ],
-        "title": "Log probability",
-        "type": "object",
-        "x-ref": "Logprobability"
-      },
-      "4cee7ea0_Logprobability_d8263ce6": {
-        "description": "Log probability information for the choice.",
-        "properties": {
-          "content": {
-            "description": "A list of message content tokens with log probability information.",
-            "items": {
-              "$ref": "#/components/schemas/4cee7ea0_Logprobability"
-            },
-            "nullable": true,
-            "title": "content",
-            "type": "array"
-          }
-        },
-        "required": [
-          "content"
-        ],
-        "title": "Log probability",
-        "type": "object",
-        "x-ref": "Logprobability_d8263ce6"
-      },
-      "4cee7ea0_Message": {
-        "properties": {
-          "content": {
-            "description": "The contents of the message.",
-            "title": "content",
-            "type": "string"
-          },
-          "role": {
-            "description": "The role of the author of this message.",
-            "enum": [
-              "assistant",
-              "developer",
-              "system",
-              "tool",
-              "user"
-            ],
-            "example": "assistant",
-            "title": "role",
-            "type": "string"
-          }
-        },
-        "required": [
-          "content",
-          "role"
-        ],
-        "title": "Message",
-        "type": "object",
-        "x-ref": "Message"
-      },
-      "4cee7ea0_Mostlikelytoken": {
-        "description": "most likely token and their log probability",
-        "properties": {
-          "bytes": {
-            "description": "A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be null if there is no bytes representation for the token.",
-            "items": {
-              "description": "A list of integers representing the UTF-8 bytes representation of the token. Useful in instances where characters are represented by multiple tokens and their byte representations must be combined to generate the correct text representation. Can be null if there is no bytes representation for the token.",
-              "title": "bytes",
-              "type": "integer"
-            },
-            "nullable": true,
-            "title": "bytes",
-            "type": "array"
-          },
-          "logprob": {
-            "description": "The log probability of this token",
-            "title": "logprob",
-            "type": "number"
-          },
-          "token": {
-            "description": "The token.",
-            "title": "token",
-            "type": "string"
-          }
-        },
-        "required": [
-          "bytes",
-          "logprob",
-          "token"
-        ],
-        "title": "Most likely token",
-        "type": "object",
-        "x-ref": "Mostlikelytoken"
       },
       "4cee7ea0_OpenAi-CompletionUsage": {
         "description": "Usage statistics for the completion request.",
@@ -2475,6 +2112,50 @@
         "type": "object",
         "x-ref": "Productstatus"
       },
+      "4cee7ea0_Rate-Limit-Values": {
+        "properties": {
+          "embedding": {
+            "description": "RPM (requests per minute) rate-limit value for endpoints which expose **embedding models**, eg [`openai/v1/embeddings`](/docs/api/post/2/ai/{product_id}/openai/v1/embeddings).<br>The default value is **300 req/min**.",
+            "example": 300,
+            "title": "embedding",
+            "type": "integer"
+          },
+          "image": {
+            "description": "RPM (requests per minute) rate-limit value for endpoints which expose **image models**, eg [`openai/images/generations`](/docs/api/post/1/ai/{product_id}/openai/images/generations).<br>The default value is **50 req/min**.",
+            "example": 50,
+            "title": "image",
+            "type": "integer"
+          },
+          "llm": {
+            "description": "RPM (requests per minute) rate-limit value for endpoints which expose **LLM models**, eg [`openai/v1/chat/completions`](/docs/api/post/2/ai/{product_id}/openai/v1/chat/completions) or [`anthropic/v1/messages`](/docs/api/post/2/ai/{product_id}/anthropic/v1/messages).<br>The default value is **50 req/min**.",
+            "example": 50,
+            "title": "llm",
+            "type": "integer"
+          },
+          "reranker": {
+            "description": "RPM (requests per minute) rate-limit value for endpoints which expose **reranker models**, eg [`cohere/v2/rerank`](/docs/api/post/2/ai/{product_id}/cohere/v2/rerank).<br>The default value is **50 req/min**.",
+            "example": 50,
+            "title": "reranker",
+            "type": "integer"
+          },
+          "stt": {
+            "description": "RPM (requests per minute) rate-limit value for endpoints which expose **speech-to-text models**, eg [`openai/audio/transcriptions`](/docs/api/post/1/ai/{product_id}/openai/audio/transcriptions).<br>The default value is **50 req/min**.",
+            "example": 50,
+            "title": "stt",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "embedding",
+          "image",
+          "llm",
+          "reranker",
+          "stt"
+        ],
+        "title": "Rate-Limit-Values",
+        "type": "object",
+        "x-ref": "Rate-Limit-Values"
+      },
       "4cee7ea0_Right": {
         "properties": {
           "check": {
@@ -2655,78 +2336,6 @@
         "type": "object",
         "x-ref": "Tag"
       },
-      "4cee7ea0_Token": {
-        "properties": {
-          "content": {
-            "title": "content",
-            "type": "string"
-          },
-          "role": {
-            "title": "role",
-            "type": "string"
-          }
-        },
-        "required": [
-          "content",
-          "role"
-        ],
-        "title": "Token",
-        "type": "object",
-        "x-ref": "Token"
-      },
-      "4cee7ea0_Usage": {
-        "properties": {
-          "completion_tokens": {
-            "description": "Number of tokens in the generated completion.",
-            "nullable": true,
-            "title": "completion_tokens",
-            "type": "integer"
-          },
-          "completion_tokens_details": {
-            "description": "Detailed breakdown of completion tokens.",
-            "title": "completion_tokens_details",
-            "type": "string"
-          },
-          "input_tokens": {
-            "description": "Number of tokens in the prompt.",
-            "title": "input_tokens",
-            "type": "integer"
-          },
-          "output_tokens": {
-            "description": "Number of tokens in the generated completion.",
-            "nullable": true,
-            "title": "output_tokens",
-            "type": "integer"
-          },
-          "prompt_tokens": {
-            "description": "Number of tokens in the prompt.",
-            "title": "prompt_tokens",
-            "type": "integer"
-          },
-          "prompt_tokens_details": {
-            "description": "Detailed breakdown of prompt tokens.",
-            "title": "prompt_tokens_details",
-            "type": "string"
-          },
-          "total_tokens": {
-            "description": "Total number of tokens used in the request (input+output).",
-            "title": "total_tokens",
-            "type": "integer"
-          }
-        },
-        "required": [
-          "completion_tokens",
-          "completion_tokens_details",
-          "input_tokens",
-          "output_tokens",
-          "prompt_tokens",
-          "prompt_tokens_details",
-          "total_tokens"
-        ],
-        "title": "Usage",
-        "type": "object",
-        "x-ref": "Usage"
-      },
       "4cee7ea0_V1-Staff-VirtualWait": {
         "description": "Format for /wait staff endpoint",
         "properties": {
@@ -2750,8 +2359,8 @@
   "paths": {
     "/1/ai": {
       "get": {
-        "description": "List all AI products where you have a technical right",
-        "operationId": "AI/ServicesListAllYourLLMAPI",
+        "description": "List all the *AI Services* products to which you have access.",
+        "operationId": "AI/ServicesListAllProducts",
         "responses": {
           "200": {
             "content": {
@@ -2765,7 +2374,7 @@
                       "properties": {
                         "data": {
                           "items": {
-                            "$ref": "#/components/schemas/4cee7ea0_Llmproduct"
+                            "$ref": "#/components/schemas/4cee7ea0_AIServicesproduct"
                           },
                           "type": "array"
                         }
@@ -2779,7 +2388,7 @@
             "description": "OK"
           }
         },
-        "summary": "List all your LLM API",
+        "summary": "List all products",
         "tags": [
           "Product management"
         ],
@@ -3067,7 +2676,7 @@
     },
     "/1/ai/{product_id}/images/generations/photo_maker": {
       "post": {
-        "description": "To stylize the image, make sure to use the **class word** corresponding to the image you want to customize,\nfollowed by the **trigger word** `img`, for instance:<br>\n• man img<br>\n• woman img<br>\n• girl img<br>\n<br>\nExample prompt:<br>\n&gt; *Instagram photo, portrait photo of a woman img, colorful, perfect face, natural skin, hard shadows, film grain*\n<br><br>\nUpload the images of the individual you wish to customize.<br>\nWhile a single image is sufficient, providing additional images can yield better results.<br>\nMake sure that the face occupies the majority of the uploaded image.<br>",
+        "description": "To stylize the image, make sure to use the **class word** corresponding to the image you want to customize,\nfollowed by the **trigger word** `img`, for instance:<br>\n• man img<br>\n• woman img<br>\n• girl img<br>\n<br>\nExample prompt:<br>\n&gt; *Instagram photo, portrait photo of a woman img, colorful, perfect face, natural skin, hard shadows, film grain*\n<br><br>\nUpload the images of the individual you wish to customize.<br>\nWhile a single image is sufficient, providing additional images can yield better results.<br>\nMake sure that the face occupies the majority of the uploaded image.<br>\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.image` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCustomizingRealisticHumanPhotos",
         "parameters": [
           {
@@ -3102,7 +2711,7 @@
                       "title": "item",
                       "type": "string"
                     },
-                    "maxItems": 6,
+                    "maxLength": 6,
                     "title": "images",
                     "type": "array"
                   },
@@ -3224,7 +2833,7 @@
     },
     "/1/ai/{product_id}/openai/audio/transcriptions": {
       "post": {
-        "description": "Transcribes audio into the input language.\n<br>\nThe input format is the same as OpenAI,\nsee the [OpenAI documentation](https://platform.openai.com/docs/api-reference/audio/createTranscription).\n<br>\nThis route is asynchronous, use<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}`](/docs/api/get/1/ai/{product_id}/results/{batch_id}) to get the result<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}/download`](/docs/api/get/1/ai/{product_id}/results/{batch_id}/download) to download the output once done<br>",
+        "description": "Transcribes audio into the input language.\n<br>\nThe input format is the same as OpenAI,\nsee the [OpenAI documentation](https://platform.openai.com/docs/api-reference/audio/createTranscription).\n<br>\nThis route is asynchronous, use<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}`](/docs/api/get/1/ai/{product_id}/results/{batch_id}) to get the result<br>\n• [GET `/1/ai/{product_id}/results/{batch_id}/download`](/docs/api/get/1/ai/{product_id}/results/{batch_id}/download) to download the output once done<br>\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.stt` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateTranscription",
         "parameters": [
           {
@@ -3489,228 +3098,9 @@
         "x-visible": true
       }
     },
-    "/1/ai/{product_id}/openai/chat/completions": {
-      "post": {
-        "deprecated": true,
-        "description": "**Deprecated route:** please use the new full OpenAI-compliant route\n[POST `/2/ai/{product_id}/openai/v1/chat/completions`](/docs/api/post/2/ai/%7Bproduct_id%7D/openai/v1/chat/completions)\n<br><br>\nCreates a model response for the given chat conversation.<br>\nThe input and output format are the same as OpenAI API.\n<br><br>\nSupported language are: English, German, Spanish, French, Italian. And limited capabilities in Portuguese, Polish, Dutch, Romanian, Czech, Swedish.\n<br><br>\nBy default, the number of requests per minute is rate limited.\nIf you wish to know the rate limite or increase this limit, please contact our support team for assistance.\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
-        "operationId": "AI/ServicesCreateChatCompletiondeprecated",
-        "parameters": [
-          {
-            "description": "*AI Services* product identifier: use [GET `/1/ai`](/docs/api/get/1/ai) to retrieve your product identifier.",
-            "explode": true,
-            "in": "path",
-            "name": "product_id",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "style": "simple"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "frequency_penalty": {
-                    "description": "Number between -2.0 and 2.0. Positive values penalize new tokens based on their existing frequency in the text so far, decreasing the model's likelihood to repeat the same line verbatim.",
-                    "example": "0.1",
-                    "format": "double",
-                    "title": "frequency_penalty",
-                    "type": "number"
-                  },
-                  "logit_bias": {
-                    "description": "UNUSED Modify the likelihood of specified tokens appearing in the completion. Accepts a JSON object that maps tokens (specified by their token ID in the tokenizer) to an associated bias value from -100 to 100. Mathematically, the bias is added to the logits generated by the model prior to sampling. The exact effect will vary per model, but values between -1 and 1 should decrease or increase likelihood of selection; values like -100 or 100 should result in a ban or exclusive selection of the relevant token.",
-                    "items": {
-                      "title": "item",
-                      "type": "integer"
-                    },
-                    "title": "logit_bias",
-                    "type": "array"
-                  },
-                  "logprobs": {
-                    "description": "Whether to return log probabilities of the output tokens or not. If true, returns the log probabilities of each output token returned in the content of message.",
-                    "title": "logprobs",
-                    "type": "boolean"
-                  },
-                  "max_tokens": {
-                    "description": "Maximum number of generated tokens.",
-                    "example": "1024",
-                    "maximum": 5000,
-                    "minimum": 1,
-                    "title": "max_tokens",
-                    "type": "integer"
-                  },
-                  "messages": {
-                    "items": {
-                      "description": "A list of messages comprising the conversation so far.",
-                      "properties": {
-                        "content": {
-                          "description": "Message content",
-                          "example": "Write a letter to your future self",
-                          "title": "content",
-                          "type": "string"
-                        },
-                        "role": {
-                          "description": "Message role in conversation: user,assistant",
-                          "enum": [
-                            "assistant",
-                            "system",
-                            "user"
-                          ],
-                          "example": "user",
-                          "title": "role",
-                          "type": "string"
-                        }
-                      },
-                      "required": [
-                        "role"
-                      ],
-                      "title": "item",
-                      "type": "object"
-                    },
-                    "title": "messages",
-                    "type": "array"
-                  },
-                  "model": {
-                    "description": "Model name to use",
-                    "example": "qwen3",
-                    "title": "model",
-                    "type": "string"
-                  },
-                  "n": {
-                    "description": "UNUSED How many chat completion choices to generate for each input message. Note that you will be charged based on the number of generated tokens across all of the choices. Keep n as 1 to minimize costs.",
-                    "maximum": 4,
-                    "minimum": 1,
-                    "title": "n",
-                    "type": "integer"
-                  },
-                  "presence_penalty": {
-                    "description": "The number should be above -2.0 but below 2.0. A positive value for the number will result in a penalty for any new tokens that are similar to those already present in the text, encouraging the model to discuss different topics. It is recommended to set the value between -1.5 and -0.5. Using higher values along with a larger temperature setting may cause a hallucination loop.",
-                    "example": "-1.0",
-                    "format": "double",
-                    "title": "presence_penalty",
-                    "type": "number"
-                  },
-                  "profile_type": {
-                    "description": "Define parameter profiles according to your usage preferences. Creativity encourages greater diversity in text generation. Standard settings offer a well-balanced chatbot output. Strict settings result in highly predictable generation, suitable for tasks like translation or text classification labeling.",
-                    "enum": [
-                      "creative",
-                      "standard",
-                      "strict"
-                    ],
-                    "example": "standard",
-                    "title": "profile_type",
-                    "type": "string"
-                  },
-                  "response_format": {
-                    "properties": {
-                      "json_schema": {
-                        "properties": {
-                          "schema": {
-                            "properties": {
-                              "items": {
-                                "title": "items",
-                                "type": "string"
-                              }
-                            },
-                            "title": "schema",
-                            "type": "object"
-                          }
-                        },
-                        "title": "json_schema",
-                        "type": "object"
-                      },
-                      "type": {
-                        "description": "The type of response format being defined.<br>**NOTE:** only `json_schema` is currently supported, `text` is the default behavior and should not be given, `json_object` is obsolete and is no longer supported.",
-                        "enum": [
-                          "\"json_object\"",
-                          "\"json_schema\"",
-                          "\"text\""
-                        ],
-                        "example": "json_schema",
-                        "title": "type",
-                        "type": "string"
-                      }
-                    },
-                    "title": "response_format",
-                    "type": "object"
-                  },
-                  "seed": {
-                    "description": "Random sampling seed.",
-                    "minimum": 0,
-                    "title": "seed",
-                    "type": "integer"
-                  },
-                  "stop": {
-                    "description": "Up to 4 sequences where the API will stop generating further tokens.",
-                    "nullable": true,
-                    "title": "stop",
-                    "type": "string"
-                  },
-                  "stream": {
-                    "description": " Enable streaming SSE",
-                    "title": "stream",
-                    "type": "boolean"
-                  },
-                  "temperature": {
-                    "description": "What sampling temperature to use, between 0 and 2. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. We generally recommend altering this or `top_p` but not both.",
-                    "example": "0.5",
-                    "format": "double",
-                    "title": "temperature",
-                    "type": "number"
-                  },
-                  "top_logprobs": {
-                    "description": "An integer between 0 and 5 specifying the number of most likely tokens to return at each token position, each with an associated log probability. logprobs must be set to true if this parameter is used.",
-                    "example": "2",
-                    "maximum": 5,
-                    "minimum": 0,
-                    "title": "top_logprobs",
-                    "type": "integer"
-                  },
-                  "top_p": {
-                    "description": "An alternative to sampling with temperature, called nucleus sampling, where the model considers the results of the tokens with top_p probability mass. So 0.1 means only the tokens comprising the top 10% probability mass are considered.",
-                    "example": "0.95",
-                    "format": "double",
-                    "title": "top_p",
-                    "type": "number"
-                  }
-                },
-                "required": [
-                  "messages",
-                  "model"
-                ],
-                "title": "Request body",
-                "type": "object"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/4cee7ea0_LlmResponseOpenAI"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "summary": "Create chat completion (deprecated)",
-        "tags": [
-          "Usage > V1 > OpenAI-compatible"
-        ],
-        "x-auth-user": true,
-        "x-badges": [],
-        "x-version": 1,
-        "x-visible": true
-      }
-    },
     "/1/ai/{product_id}/openai/images/generations": {
       "post": {
-        "description": "Creates an image given a prompt.<br>\nThis route is mostly OpenAI-compliant, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/images/create).<br>\nSupports English primarily, with limited understanding of French (FR), German (DE), Spanish (ES), and Italian (IT).",
+        "description": "Creates an image given a prompt.<br>\nThis route is mostly OpenAI-compliant, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/images/create).<br>\nSupports English primarily, with limited understanding of French (FR), German (DE), Spanish (ES), and Italian (IT).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.image` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateImage",
         "parameters": [
           {
@@ -3879,108 +3269,6 @@
           }
         },
         "summary": "List models (deprecated)",
-        "tags": [
-          "Usage > V1 > OpenAI-compatible"
-        ],
-        "x-auth-user": true,
-        "x-badges": [],
-        "x-version": 1,
-        "x-visible": true
-      }
-    },
-    "/1/ai/{product_id}/openai/v1/embeddings": {
-      "post": {
-        "deprecated": true,
-        "description": "**Deprecated route:** please use the new full OpenAI-compliant route\n[POST `/2/ai/{product_id}/openai/v1/embeddings`](/docs/api/post/2/ai/{product_id}/openai/v1/embeddings)\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
-        "operationId": "AI/ServicesCreateEmbeddingsdeprecated",
-        "parameters": [
-          {
-            "description": "*AI Services* product identifier: use [GET `/1/ai`](/docs/api/get/1/ai) to retrieve your product identifier.",
-            "explode": true,
-            "in": "path",
-            "name": "product_id",
-            "required": true,
-            "schema": {
-              "type": "integer"
-            },
-            "style": "simple"
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "encoding_format": {
-                    "description": "The encoding format of the returned embeddings. Defaults to float.",
-                    "enum": [
-                      "base64",
-                      "float"
-                    ],
-                    "nullable": true,
-                    "title": "encoding_format",
-                    "type": "string"
-                  },
-                  "input": {
-                    "description": "Input text to embed. Is can be string, array of string, array of int (for tokenize sentence), array of array of int (batch of tokenize sentence)",
-                    "title": "input",
-                    "type": "string"
-                  },
-                  "mode": {
-                    "description": "Specify the mode of the embedding request.",
-                    "enum": [
-                      "index",
-                      "query"
-                    ],
-                    "nullable": true,
-                    "title": "mode",
-                    "type": "string"
-                  },
-                  "model": {
-                    "description": "Model name to use",
-                    "example": "bge_multilingual_gemma2",
-                    "title": "model",
-                    "type": "string"
-                  },
-                  "task_description": {
-                    "description": "Optional set your custom task information in query mode",
-                    "nullable": true,
-                    "title": "task_description",
-                    "type": "string"
-                  }
-                },
-                "required": [
-                  "input",
-                  "model"
-                ],
-                "title": "Request body",
-                "type": "object"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "format": "binary",
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/4cee7ea0_EmbeddingResponse_213f68bb"
-                    },
-                    {
-                      "$ref": "#/components/schemas/4cee7ea0_EmbeddingResponseBase64"
-                    }
-                  ],
-                  "type": "string"
-                }
-              }
-            },
-            "description": "OK"
-          }
-        },
-        "summary": "Create embeddings (deprecated)",
         "tags": [
           "Usage > V1 > OpenAI-compatible"
         ],
@@ -4168,7 +3456,7 @@
     },
     "/2/ai/{product_id}/anthropic/v1/messages": {
       "post": {
-        "description": "Anthropic (Claude) compatible endpoint to create a message, see the [Claude documentation](https://platform.claude.com/docs/en/api/messages/create).\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/anthropic/v1/models`](/docs/api/get/2/ai/{product_id}/anthropic/v1/models) (Anthropic-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/anthropic/v1/messages`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+        "description": "Anthropic (Claude) compatible endpoint to create a message, see the [Claude documentation](https://platform.claude.com/docs/en/api/messages/create).\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/anthropic/v1/models`](/docs/api/get/2/ai/{product_id}/anthropic/v1/models) (Anthropic-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/anthropic/v1/messages`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.llm` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateMessageV2",
         "parameters": [
           {
@@ -4457,7 +3745,7 @@
     },
     "/2/ai/{product_id}/cohere/v2/rerank": {
       "post": {
-        "description": "This endpoint takes in a query and a list of texts and produces an ordered array with each text assigned a relevance score.<br>\nIt is intended to be *Cohere*-compliant, see their documentation: [Cohere: Rerank API (v2)](https://docs.Cohere.com/reference/rerank).<br>\n<br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/cohere/v1/models`](/docs/api/get/2/ai/{product_id}/cohere/v1/models) (Cohere-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/cohere/v2/rerank`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br>\nThe main discrepancy with the *Cohere* standard is on consumptions data:\nwhile the *Cohere* standard is to return the object `meta`,\nthis endpoint returns an object `usage` that is closer to *OpenAI* endpoints,\nespecially the embedding one.",
+        "description": "This endpoint takes in a query and a list of texts and produces an ordered array with each text assigned a relevance score.<br>\nIt is intended to be *Cohere*-compliant, see their documentation: [Cohere: Rerank API (v2)](https://docs.Cohere.com/reference/rerank).<br>\n<br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/cohere/v1/models`](/docs/api/get/2/ai/{product_id}/cohere/v1/models) (Cohere-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/cohere/v2/rerank`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br>\nThe main discrepancy with the *Cohere* standard is on consumptions data:\nwhile the *Cohere* standard is to return the object `meta`,\nthis endpoint returns an object `usage` that is closer to *OpenAI* endpoints,\nespecially the embedding one.\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.reranker` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateRerankingsV2",
         "parameters": [
           {
@@ -4558,7 +3846,7 @@
     },
     "/2/ai/{product_id}/openai/v1/chat/completions": {
       "post": {
-        "description": "OpenAI compatible chat completion, see the <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI documentation</a>.\n<br><br>\nMultimodal (eg text and image) and function calling are available depending on the model.\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/chat/completions`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+        "description": "OpenAI compatible chat completion, see the <a href=\"https://platform.openai.com/docs/api-reference/chat/create\">OpenAI documentation</a>.\n<br><br>\nMultimodal (eg text and image) and function calling are available depending on the model.\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/chat/completions`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.llm` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateChatCompletionV2",
         "parameters": [
           {
@@ -4831,7 +4119,7 @@
     },
     "/2/ai/{product_id}/openai/v1/completions": {
       "post": {
-        "description": "OpenAI compatible completion, see the [OpenAI documentation](https://developers.openai.com/api/reference/resources/completions/methods/create).\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/completions`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+        "description": "OpenAI compatible completion, see the [OpenAI documentation](https://developers.openai.com/api/reference/resources/completions/methods/create).\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/completions`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.llm` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateCompletionV2",
         "parameters": [
           {
@@ -5014,7 +4302,7 @@
     },
     "/2/ai/{product_id}/openai/v1/embeddings": {
       "post": {
-        "description": "OpenAI compatible embeddings, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/embeddings/create).\n<br><br>\nCreates an embedding vector representing the input text.\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/embeddings`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).",
+        "description": "OpenAI compatible embeddings, see the [OpenAI documentation](https://platform.openai.com/docs/api-reference/embeddings/create).\n<br><br>\nCreates an embedding vector representing the input text.\n<br><br>\nList of models available on this endpoint could be retrieved with<br>\n• [GET `/2/ai/{product_id}/openai/v1/models`](/docs/api/get/2/ai/{product_id}/openai/v1/models) (OpenAI-compatible endpoint)<br>\n• [GET `/1/ai/models?with=endpoints&has_endpoint=post/2/ai/{product_id}/openai/v1/embeddings`](/docs/api/get/1/ai/models) (Infomaniak-specific endpoint with more information: pricing, endpoints, etc.)<br>\n<br><br>\nSome models are in **beta** and may be subject to changes,\nuse [GET `/1/ai/models`](/docs/api/get/1/ai/models) to check which models are in **beta**\nand see our [General Terms and Conditions](https://www.infomaniak.com/gtl/rgpd.documents).\n<br><br>\nYou can get the rate-limit level of each of your products with the `rate_limit.embedding` field of [GET `/1/ai`](/docs/api/get/1/ai).<br>\nThe effective limit and the remaining requests are also returned in the `X-RateLimit-Limit` and `X-RateLimit-Remaining` response headers of each call.<br>\nOnce the rate-limit has been reached, a **429 Too Many Requests** is returned and the header `Retry-After` gives the number of seconds to wait before being allowed to make requests again.",
         "operationId": "AI/ServicesCreateEmbeddingsV2",
         "parameters": [
           {
