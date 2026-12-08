@@ -23915,7 +23915,7 @@
             "type": "array"
           },
           "id": {
-            "description": "Bucket name (used as unique identifier)",
+            "description": "Unique identifier of the bucket, built as `<REGION>_<name>`, for example `GRA_my-data-bucket`",
             "readOnly": true,
             "type": "string"
           },
@@ -24290,7 +24290,7 @@
                 "$ref": "#/components/schemas/publicCloud.storage.object.LifecycleRuleAbortIncompleteMultipartUpload"
               }
             ],
-            "description": "Settings for aborting incomplete multipart uploads",
+            "description": "Settings for aborting incomplete multipart uploads. Allowed only with a `prefix` filter. A rule that sets it with `tags`, `objectSizeGreaterThan` or `objectSizeLessThan` in `filter` is rejected.",
             "nullable": true
           },
           "expiration": {
@@ -104790,7 +104790,7 @@
                         "virtualHost": "my-data-bucket.s3.gra.io.cloud.ovh.net"
                       },
                       "currentTasks": [],
-                      "id": "my-data-bucket",
+                      "id": "GRA_my-data-bucket",
                       "resourceStatus": "READY",
                       "targetSpec": {
                         "encryption": {
@@ -105684,7 +105684,7 @@
     },
     "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}/object": {
       "get": {
-        "description": "Returns the objects of the bucket. Filter by key prefix, and group keys with a delimiter.",
+        "description": "Returns the objects of the bucket. Filter by key prefix, and group keys into common prefixes with a delimiter. Without a delimiter, keys are not grouped: every key is returned as is.",
         "operationId": "getBucketObjects",
         "parameters": [
           {
@@ -105713,7 +105713,7 @@
             }
           },
           {
-            "description": "Delimiter for grouping keys into common prefixes. Defaults to /.",
+            "description": "String that groups keys into common prefixes, for example `/`. Keys that contain it after `prefix` are grouped into one entry per common prefix, whose `key` ends with the delimiter and whose `isCommonPrefix` is true. No default: when omitted, every key is returned as is.",
             "in": "query",
             "name": "delimiter",
             "schema": {

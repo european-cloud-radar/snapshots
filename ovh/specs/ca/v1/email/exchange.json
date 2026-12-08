@@ -308,12 +308,12 @@
             "nullable": true
           },
           "sbrDestination": {
-            "description": "Relay domain address that will be used to all e-mails send from this account",
+            "description": "Deprecated, replaced by sendConnectorId. Legacy relay domain of this account: it can only be removed (null), a new value is refused",
             "nullable": true,
             "type": "string"
           },
           "sendConnectorId": {
-            "description": "Custom sendConnectorId used to send mails when SBR is configured",
+            "description": "Send connector id used to send mails from this account. Setting it removes a legacy sbrDestination",
             "nullable": true,
             "type": "integer"
           },
@@ -794,7 +794,7 @@
             "type": "string"
           },
           "sbrDefault": {
-            "description": "Relay domain address that will be used to all newly created accounts",
+            "description": "Deprecated, replaced by sendConnectorIdDefault. Legacy relay domain inherited by newly created accounts",
             "nullable": true,
             "readOnly": true,
             "type": "string"
@@ -4476,11 +4476,11 @@
                     "type": "string"
                   },
                   "sbrDestination": {
-                    "description": "Sender base routing destination domain",
+                    "description": "Deprecated, refused: use sendConnectorId",
                     "type": "string"
                   },
                   "sendConnectorId": {
-                    "description": "Send connector id used to send mails when SBR is defined",
+                    "description": "Send connector id used to send mails from this account",
                     "type": "integer"
                   },
                   "spamAndVirusConfiguration": {
@@ -9930,7 +9930,7 @@
                     "type": "string"
                   },
                   "sbrDefault": {
-                    "description": "Default Sender base routing destination domain applied on all new created accounts",
+                    "description": "Deprecated, refused: use sendConnectorIdDefault",
                     "type": "string"
                   },
                   "sendConnectorIdDefault": {
@@ -10269,7 +10269,7 @@
     },
     "/email/exchange/{organizationName}/service/{exchangeService}/domain/{domainName}/changeDefaultSBR": {
       "put": {
-        "description": "Change the default sender-based routing. Sets the destination domain (`sbrDefault`) and the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain.",
+        "description": "Change the default sender-based routing. Sets the send connector (`sendConnectorIdDefault`) applied to all new accounts of the domain; without it the default is removed. `sbrDefault` is deprecated: a new value is refused.",
         "parameters": [
           {
             "description": "Domain name",
@@ -10305,7 +10305,7 @@
               "schema": {
                 "properties": {
                   "sbrDefault": {
-                    "description": "Default Sender base routing destination domain applied on all new created accounts",
+                    "description": "Deprecated, refused: use sendConnectorIdDefault. An empty value removes a legacy default",
                     "type": "string"
                   },
                   "sendConnectorIdDefault": {

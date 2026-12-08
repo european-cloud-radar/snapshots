@@ -251,6 +251,14 @@
         ],
         "type": "string"
       },
+      "cdnanycast.FlushModeEnum": {
+        "description": "Mode to use for flush",
+        "enum": [
+          "regex",
+          "xkey"
+        ],
+        "type": "string"
+      },
       "cdnanycast.LogsURL": {
         "description": "URL to real time logs",
         "properties": {
@@ -433,6 +441,7 @@
         "enum": [
           "flush",
           "flushAll",
+          "flushXKey",
           "generateSsl",
           "installSsl",
           "reinstallSsl",
@@ -2507,6 +2516,25 @@
             }
           }
         ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "mode": {
+                    "$ref": "#/components/schemas/cdnanycast.FlushModeEnum"
+                  },
+                  "pattern": {
+                    "description": "cache xkey for mode=xkey, regex for mode=regex",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
