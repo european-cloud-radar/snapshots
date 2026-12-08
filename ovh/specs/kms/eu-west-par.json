@@ -1,0 +1,5513 @@
+{
+  "components": {
+    "parameters": {
+      "okmsId": {
+        "description": "Id of OKMS",
+        "in": "path",
+        "name": "okmsId",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "type": "string"
+        }
+      },
+      "paginationCursor": {
+        "description": "Page cursor to use as offset.",
+        "in": "header",
+        "name": "X-Pagination-Cursor",
+        "required": false,
+        "schema": {
+          "format": "base64url",
+          "type": "string"
+        }
+      },
+      "paginationSize": {
+        "description": "Maximum number of results returned in one call.",
+        "in": "header",
+        "name": "X-Pagination-Size",
+        "required": false,
+        "schema": {
+          "default": 100,
+          "format": "uint32",
+          "maximum": 100,
+          "minimum": 10,
+          "type": "integer"
+        }
+      },
+      "secretPath": {
+        "description": "Location of the secret.",
+        "example": "foo/bar",
+        "in": "path",
+        "name": "path",
+        "required": true,
+        "schema": {
+          "pattern": "^[a-zA-Z0-9_.:/=@%-]+$",
+          "type": "string"
+        }
+      },
+      "servicekeyPath": {
+        "description": "Id of service key.",
+        "in": "path",
+        "name": "keyId",
+        "required": true,
+        "schema": {
+          "format": "uuid",
+          "type": "string"
+        }
+      }
+    },
+    "schemas": {
+      "CreateImportServiceKeyRequest": {
+        "additionalProperties": false,
+        "description": "Create domain key model",
+        "properties": {
+          "context": {
+            "description": "Optional key context, utf8 text string",
+            "maxLength": 64,
+            "type": "string"
+          },
+          "curve": {
+            "$ref": "#/components/schemas/Curves"
+          },
+          "extractable": {
+            "description": "Whether the key material can be exported (plain or wrapped). Default: false for generated keys, true for imported keys (`keys` or `wrappedKeys`). Set it explicitly to false to import a non-extractable key. The flag is one-way: once false it cannot be turned back on.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "id": {
+            "description": "Optional user-defined key id (UUID)",
+            "nullable": true,
+            "type": "string"
+          },
+          "keys": {
+            "description": "Json Web Key Set representing keys in request",
+            "items": {
+              "$ref": "#/components/schemas/JsonWebKeyRequest"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "name": {
+            "description": "Key friendly name",
+            "maxLength": 32,
+            "minLength": 1,
+            "type": "string"
+          },
+          "operations": {
+            "description": "Operations array specifies key usage",
+            "items": {
+              "$ref": "#/components/schemas/CryptographicUsages"
+            },
+            "maxItems": 32,
+            "nullable": true,
+            "type": "array"
+          },
+          "protectionLevel": {
+            "$ref": "#/components/schemas/ProtectionLevelEnum",
+            "default": "SOFTWARE",
+            "nullable": true
+          },
+          "size": {
+            "$ref": "#/components/schemas/KeySizes"
+          },
+          "type": {
+            "$ref": "#/components/schemas/KeyTypes"
+          },
+          "wrappedKeys": {
+            "description": "Wrapped key material to unwrap and import. When present, triggers wrapped-import mode: type, size, and curve are inferred from the decrypted material.",
+            "items": {
+              "$ref": "#/components/schemas/WrappedKeyEntry"
+            },
+            "nullable": true,
+            "type": "array"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "type": "object"
+      },
+      "CryptographicUsages": {
+        "enum": [
+          "sign",
+          "verify",
+          "encrypt",
+          "decrypt",
+          "wrapKey",
+          "unwrapKey"
+        ],
+        "type": "string"
+      },
+      "Curves": {
+        "enum": [
+          "P-256",
+          "P-384",
+          "P-521"
+        ],
+        "type": "string"
+      },
+      "DeactivateServicekeyRequest": {
+        "additionalProperties": false,
+        "description": "Request to deactivate a service key",
+        "properties": {
+          "reason": {
+            "$ref": "#/components/schemas/RevocationReasons"
+          }
+        },
+        "required": [
+          "reason"
+        ],
+        "type": "object"
+      },
+      "DecryptDataKeyRequest": {
+        "additionalProperties": false,
+        "description": "Request to extract and decrypt data key from protobuffer key metadata message",
+        "properties": {
+          "key": {
+            "description": "Encrypted data key blob, output of generate data key operations",
+            "format": "jwe-token",
+            "maxLength": 5000,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "type": "object"
+      },
+      "DecryptDataKeyResponse": {
+        "additionalProperties": false,
+        "description": "Response for data key decrypt operation",
+        "properties": {
+          "plaintext": {
+            "description": "Plaintext data key (base64 encoded bytes)",
+            "format": "byte",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "plaintext"
+        ],
+        "type": "object"
+      },
+      "DecryptRequest": {
+        "additionalProperties": false,
+        "description": "Decrypt request model",
+        "properties": {
+          "ciphertext": {
+            "description": "Ciphertext for Decrypt operation",
+            "format": "jwe-token",
+            "maxLength": 5464,
+            "minLength": 1,
+            "type": "string"
+          },
+          "context": {
+            "description": "Optional additional context to be used for decryption if provided on encryption",
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ciphertext"
+        ],
+        "type": "object"
+      },
+      "DecryptResponse": {
+        "additionalProperties": false,
+        "description": "Decrypt operation response model",
+        "properties": {
+          "plaintext": {
+            "description": "Decrypted ciphertext",
+            "format": "byte",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "plaintext"
+        ],
+        "type": "object"
+      },
+      "DigitalSignatureAlgorithms": {
+        "enum": [
+          "ES256",
+          "ES384",
+          "ES512",
+          "RS256",
+          "RS384",
+          "RS512",
+          "PS256",
+          "PS384",
+          "PS512"
+        ],
+        "type": "string"
+      },
+      "EncryptRequest": {
+        "additionalProperties": false,
+        "description": "Encrypt request model",
+        "properties": {
+          "context": {
+            "description": "Optional additional authenticated data",
+            "maxLength": 64,
+            "nullable": true,
+            "type": "string"
+          },
+          "plaintext": {
+            "description": "Plaintext for encryption",
+            "format": "byte",
+            "maxLength": 5464,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "plaintext"
+        ],
+        "type": "object"
+      },
+      "EncryptResponse": {
+        "additionalProperties": false,
+        "description": "Encrypt operation response model",
+        "properties": {
+          "ciphertext": {
+            "description": "Result of encrypt operation, ciphertext",
+            "format": "jwe-token",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "ciphertext"
+        ],
+        "type": "object"
+      },
+      "ErrorResponse": {
+        "additionalProperties": false,
+        "description": "API error response",
+        "properties": {
+          "error_code": {
+            "description": "Error code",
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "error_id": {
+            "description": "Error id",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "List with text error messages associated with ErrorId",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "request_id": {
+            "description": "Request id",
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GenerateDataKeyRequest": {
+        "additionalProperties": false,
+        "description": "Generate data key shortcut helper",
+        "properties": {
+          "name": {
+            "description": "Key name",
+            "maxLength": 32,
+            "nullable": true,
+            "type": "string"
+          },
+          "size": {
+            "description": "Size of the key to be generated in bits",
+            "format": "int32",
+            "maximum": 4096,
+            "minimum": 64,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "size"
+        ],
+        "type": "object"
+      },
+      "GenerateDataKeyResponse": {
+        "additionalProperties": false,
+        "description": "Data key creation model",
+        "properties": {
+          "key": {
+            "description": "Data key blob (JWE token)",
+            "format": "jwe-token",
+            "minLength": 1,
+            "type": "string"
+          },
+          "plaintext": {
+            "description": "Plaintext key material (based64 encoded bytes)",
+            "format": "byte",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key"
+        ],
+        "type": "object"
+      },
+      "GetConfigResponse": {
+        "additionalProperties": false,
+        "description": "Get engine configuration",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PostConfigRequest"
+          },
+          "request_id": {
+            "example": "a1a5477a-a4a2-42bb-bcc7-cf8428878d0b",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetErrorResponseWithMetadata": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretData"
+          },
+          "error_code": {
+            "description": "Error code",
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "error_id": {
+            "description": "Error id",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "List with text error messages associated with ErrorId",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "request_id": {
+            "description": "Request id",
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetMetadataResponse": {
+        "additionalProperties": false,
+        "description": "Get secret metadata values or list of keys",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretMetadata"
+          },
+          "request_id": {
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetRandomResponse": {
+        "additionalProperties": false,
+        "description": "Random bytes response model",
+        "properties": {
+          "bytes": {
+            "description": "Random bytes string (base64 encoded)",
+            "format": "byte",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "bytes"
+        ],
+        "type": "object"
+      },
+      "GetSecretConfigV2Response": {
+        "properties": {
+          "casRequired": {
+            "description": "The “Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": false,
+            "type": "boolean"
+          },
+          "deactivateVersionAfter": {
+            "description": "The length of time before a version is deleted",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "maxVersions": {
+            "description": "The number of versions to keep (10 default)",
+            "example": 25,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "GetSecretResponse": {
+        "additionalProperties": false,
+        "description": "Response to get secret operation",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretData"
+          },
+          "request_id": {
+            "example": "7298c8ee-46ad-44a9-ae4b-6266d55132a3",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetSecretSubkeysResponse": {
+        "additionalProperties": false,
+        "description": "Get subkeys of the secret",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretDataSubkeys"
+          },
+          "request_id": {
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "GetSecretV2Response": {
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/SecretV2Metadata"
+          },
+          "path": {
+            "description": "Secret identifier",
+            "example": "foo/bar",
+            "nullable": false,
+            "type": "string"
+          },
+          "version": {
+            "$ref": "#/components/schemas/SecretV2Version"
+          }
+        },
+        "type": "object"
+      },
+      "GetServiceKeyResponse": {
+        "additionalProperties": false,
+        "description": "Get service key response",
+        "properties": {
+          "attributes": {
+            "additionalProperties": {},
+            "description": "Additional key metadata",
+            "nullable": true,
+            "type": "object"
+          },
+          "class": {
+            "$ref": "#/components/schemas/ServiceKeyClassEnum"
+          },
+          "curve": {
+            "$ref": "#/components/schemas/Curves"
+          },
+          "id": {
+            "description": "Id of the key, UUID",
+            "format": "uuid",
+            "minLength": 1,
+            "type": "string"
+          },
+          "keys": {
+            "description": "Json Web Key Set representing keys in request (plain export)",
+            "items": {
+              "$ref": "#/components/schemas/JsonWebKeyResponse"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "Key friendly name",
+            "minLength": 1,
+            "type": "string"
+          },
+          "operations": {
+            "description": "Key usage array specifies key usage",
+            "items": {
+              "$ref": "#/components/schemas/CryptographicUsages"
+            },
+            "type": "array"
+          },
+          "protectionLevel": {
+            "$ref": "#/components/schemas/ProtectionLevelEnum"
+          },
+          "size": {
+            "$ref": "#/components/schemas/KeySizes"
+          },
+          "type": {
+            "$ref": "#/components/schemas/KeyTypes"
+          },
+          "wrappedKeys": {
+            "description": "Wrapped key material (wrapped-export mode only). Present instead of `keys` on wrap mode.",
+            "items": {
+              "$ref": "#/components/schemas/WrappedKeyEntry"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "type",
+          "protectionLevel"
+        ],
+        "type": "object"
+      },
+      "JsonWebKeyRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "alg": {
+            "$ref": "#/components/schemas/DigitalSignatureAlgorithms"
+          },
+          "crv": {
+            "$ref": "#/components/schemas/Curves"
+          },
+          "d": {
+            "description": "The \"d\" parameter of EC key or RSA private exponent",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "dp": {
+            "description": "\"dp\" RSA private key parameter (first factor CRT exponent)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "dq": {
+            "description": "\"dq\" RSA private key parameter (second factor CRT exponent)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "e": {
+            "description": "The \"e\" (exponent) parameter contains the exponent value for the RSA public key. It is represented as a Base64urlUInt-encoded value.\r\nRequired for RSA public key",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "k": {
+            "description": "The \"k\" (key value) parameter contains the value of the symmetric (or other single-valued) key.\r\nIt is represented as the base64url encoding of the octet sequence containing the key value.",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "key_ops": {
+            "description": "The \"key_ops\" (key operations) parameter identifies the operation(s) for which the key is intended to be used.",
+            "items": {
+              "$ref": "#/components/schemas/CryptographicUsages"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "kid": {
+            "description": "The \"kid\" (key ID) parameter is used to match a specific key.",
+            "nullable": true,
+            "type": "string"
+          },
+          "kty": {
+            "$ref": "#/components/schemas/KeyTypes"
+          },
+          "n": {
+            "description": "The \"n\" (modulus) parameter contains the modulus value for the RSA public key. It is represented as a Base64urlUInt-encoded value.\r\nRequired for RSA public key",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "p": {
+            "description": "\"p\" RSA private key parameter (first prime factor)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "q": {
+            "description": "\"q\" RSA private key parameter (second prime factor)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "qi": {
+            "description": "\"qi\" RSA private key parameter (first CRT coefficient)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "use": {
+            "$ref": "#/components/schemas/JwkUses"
+          },
+          "x": {
+            "description": "The \"x\" (x coordinate) parameter contains the x coordinate for the Elliptic Curve point.\r\nIt is represented as the base64url encoding of the octet string representation of the coordinate",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "y": {
+            "description": "The \"y\" (y coordinate) parameter contains the y coordinate for the Elliptic Curve point.\r\nIt is represented as the base64url encoding of the octet string representation of the coordinate",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kty"
+        ],
+        "type": "object"
+      },
+      "JsonWebKeyResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "alg": {
+            "$ref": "#/components/schemas/DigitalSignatureAlgorithms"
+          },
+          "crv": {
+            "$ref": "#/components/schemas/Curves"
+          },
+          "d": {
+            "description": "The \"d\" parameter of EC key or RSA private exponent",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "dp": {
+            "description": "\"dp\" RSA private key parameter (first factor CRT exponent)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "dq": {
+            "description": "\"dq\" RSA private key parameter (second factor CRT exponent)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "e": {
+            "description": "The \"e\" (exponent) parameter contains the exponent value for the RSA public key. It is represented as a Base64urlUInt-encoded value.\r\nRequired for RSA public key",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "k": {
+            "description": "The \"k\" (key value) parameter contains the value of the symmetric (or other single-valued) key.\r\nIt is represented as the base64url encoding of the octet sequence containing the key value.",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "key_ops": {
+            "description": "The \"key_ops\" (key operations) parameter identifies the operation(s) for which the key is intended to be used.",
+            "items": {
+              "$ref": "#/components/schemas/CryptographicUsages"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "kid": {
+            "description": "The \"kid\" (key ID) parameter is used to match a specific key.",
+            "minLength": 1,
+            "type": "string"
+          },
+          "kty": {
+            "$ref": "#/components/schemas/KeyTypes"
+          },
+          "n": {
+            "description": "The \"n\" (modulus) parameter contains the modulus value for the RSA public key. It is represented as a Base64urlUInt-encoded value.\r\nRequired for RSA public key",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "p": {
+            "description": "\"p\" RSA private key parameter (first prime factor)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "q": {
+            "description": "\"q\" RSA private key parameter (second prime factor)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "qi": {
+            "description": "\"qi\" RSA private key parameter (first CRT coefficient)",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "use": {
+            "$ref": "#/components/schemas/JwkUses"
+          },
+          "x": {
+            "description": "The \"x\" (x coordinate) parameter contains the x coordinate for the Elliptic Curve point.\r\nIt is represented as the base64url encoding of the octet string representation of the coordinate",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          },
+          "y": {
+            "description": "The \"y\" (y coordinate) parameter contains the y coordinate for the Elliptic Curve point.\r\nIt is represented as the base64url encoding of the octet string representation of the coordinate",
+            "format": "base64url",
+            "nullable": true,
+            "type": "string"
+          }
+        },
+        "required": [
+          "kid",
+          "kty"
+        ],
+        "type": "object"
+      },
+      "JwkUses": {
+        "enum": [
+          "sig",
+          "enc"
+        ],
+        "type": "string"
+      },
+      "KeyFormatTypes": {
+        "description": "Format of the plaintext key material used for wrap/unwrap.",
+        "enum": [
+          "RAW",
+          "JWK",
+          "PKCS1",
+          "PKCS8"
+        ],
+        "type": "string"
+      },
+      "KeyFormats": {
+        "enum": [
+          "jwk"
+        ],
+        "type": "string"
+      },
+      "KeySizes": {
+        "enum": [
+          128,
+          192,
+          256,
+          2048,
+          3072,
+          4096
+        ],
+        "type": "integer"
+      },
+      "KeyStates": {
+        "enum": [
+          "pre_active",
+          "active",
+          "deactivated",
+          "compromised",
+          "destroyed",
+          "destroyed_compromised",
+          "all"
+        ],
+        "type": "string"
+      },
+      "KeyTypes": {
+        "enum": [
+          "oct",
+          "RSA",
+          "EC"
+        ],
+        "type": "string"
+      },
+      "ListSecretV2Response": {
+        "description": "List of secrets",
+        "items": {
+          "$ref": "#/components/schemas/GetSecretV2Response"
+        },
+        "type": "array"
+      },
+      "ListSecretVersionV2Response": {
+        "items": {
+          "$ref": "#/components/schemas/SecretV2Version"
+        },
+        "type": "array"
+      },
+      "ListServiceKeysResponse": {
+        "additionalProperties": false,
+        "description": "List domain keys response",
+        "properties": {
+          "continuation_token": {
+            "description": "continuation token if list is not complete",
+            "minLength": 1,
+            "type": "string"
+          },
+          "is_truncated": {
+            "description": "Is the list complete",
+            "type": "boolean"
+          },
+          "objects_list": {
+            "description": "List of keys returned",
+            "items": {
+              "$ref": "#/components/schemas/GetServiceKeyResponse"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "continuation_token",
+          "is_truncated",
+          "objects_list"
+        ],
+        "type": "object"
+      },
+      "PatchErrorResponseWithMetadata": {
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretVersionMetadata"
+          },
+          "error_code": {
+            "description": "Error code",
+            "format": "int32",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "error_id": {
+            "description": "Error id",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "List with text error messages associated with ErrorId",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "request_id": {
+            "description": "Request id",
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PatchSecretResponse": {
+        "additionalProperties": false,
+        "description": "Patch secret operation response",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretVersionMetadata"
+          },
+          "request_id": {
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "nullable": true,
+            "type": "string"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "type": "object"
+      },
+      "PatchServiceKeyRequest": {
+        "additionalProperties": false,
+        "description": "Patch domain key model",
+        "properties": {
+          "extractable": {
+            "description": "Whether the key material can be exported (plain or wrapped). This flag is one-way: it can be turned off, but once false it cannot be set back to true.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "name": {
+            "description": "Key friendly name",
+            "maxLength": 32,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "PostConfigRequest": {
+        "additionalProperties": false,
+        "description": "Default settings for Secret API backend service",
+        "properties": {
+          "cas_required": {
+            "description": "The “Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "delete_version_after": {
+            "description": "The length of time before a version is deleted",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "max_versions": {
+            "description": "The number of versions to keep (10 default)",
+            "example": 15,
+            "format": "uint32",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PostSecretOptions": {
+        "additionalProperties": false,
+        "description": "Secret request options",
+        "properties": {
+          "cas": {
+            "description": "Version of the current secret",
+            "example": 0,
+            "format": "uint32",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PostSecretRequest": {
+        "additionalProperties": false,
+        "description": "Secret request model",
+        "properties": {
+          "data": {
+            "description": "The secret data map to store",
+            "example": {
+              "baz": [
+                "abc",
+                "123"
+              ],
+              "foo": "bar",
+              "zip": {
+                "zap": "456"
+              }
+            },
+            "nullable": true,
+            "type": "object"
+          },
+          "options": {
+            "$ref": "#/components/schemas/PostSecretOptions"
+          }
+        },
+        "type": "object"
+      },
+      "PostSecretResponse": {
+        "additionalProperties": false,
+        "description": "Post secret operation response",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SecretVersionMetadata"
+          },
+          "request_id": {
+            "example": "79b66eba-273e-4f7a-b954-78ed7e70b85d",
+            "nullable": true,
+            "type": "string"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "type": "object"
+      },
+      "PostSecretV2Request": {
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/SecretV2MetadataShort"
+          },
+          "path": {
+            "description": "Secret identifier",
+            "example": "foo/bar",
+            "maxLength": 255,
+            "nullable": false,
+            "pattern": "^[a-zA-Z0-9_.:/=@-]+$",
+            "type": "string"
+          },
+          "version": {
+            "$ref": "#/components/schemas/SecretV2VersionShort"
+          }
+        },
+        "required": [
+          "path",
+          "version"
+        ],
+        "type": "object"
+      },
+      "PostSecretV2Response": {
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/SecretV2Metadata"
+          },
+          "path": {
+            "description": "Secret identifier",
+            "example": "foo/bar",
+            "nullable": false,
+            "type": "string"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "type": "object"
+      },
+      "PostSecretVersionV2Request": {
+        "properties": {
+          "data": {
+            "description": "The secret data map to store",
+            "example": {
+              "baz": [
+                "abc",
+                "123"
+              ],
+              "foo": "bar",
+              "zip": {
+                "zap": "456"
+              }
+            },
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "ProtectionLevelEnum": {
+        "description": "Should the key be created in HSM",
+        "enum": [
+          "SOFTWARE",
+          "HSM"
+        ],
+        "type": "string"
+      },
+      "PutSecretConfigV2Request": {
+        "properties": {
+          "casRequired": {
+            "description": "“Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "deactivateVersionAfter": {
+            "description": "The length of time before a version is deleted",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "maxVersions": {
+            "description": "The number of versions to keep (10 default)",
+            "example": 25,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "PutSecretConfigV2Response": {
+        "properties": {
+          "casRequired": {
+            "description": "“Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": false,
+            "type": "boolean"
+          },
+          "deactivateVersionAfter": {
+            "description": "The length of time before a version is deleted",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "maxVersions": {
+            "description": "The number of versions to keep (10 default)",
+            "example": 25,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "type": "object"
+      },
+      "PutSecretV2Request": {
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/SecretV2MetadataShort"
+          },
+          "version": {
+            "$ref": "#/components/schemas/SecretV2VersionShort"
+          }
+        },
+        "type": "object"
+      },
+      "PutSecretV2Response": {
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/SecretV2Metadata"
+          },
+          "path": {
+            "description": "Secret identifier",
+            "example": "foo/bar",
+            "nullable": false,
+            "type": "string"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "type": "object"
+      },
+      "PutSecretVersionV2Request": {
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/SecretV2State"
+          }
+        },
+        "required": [
+          "state"
+        ],
+        "type": "object"
+      },
+      "RevocationReasons": {
+        "enum": [
+          "unspecified",
+          "key_compromise",
+          "ca_compromise",
+          "affiliation_changed",
+          "superseded",
+          "cessation_of_operation",
+          "privilege_withdrawn"
+        ],
+        "type": "string"
+      },
+      "SecretData": {
+        "additionalProperties": false,
+        "description": "Secret content model",
+        "properties": {
+          "data": {
+            "description": "Data field",
+            "example": {
+              "baz": [
+                "abc",
+                "123"
+              ],
+              "foo": "bar",
+              "zip": {
+                "zap": "456"
+              }
+            },
+            "nullable": true
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/SecretVersionMetadata"
+          }
+        },
+        "type": "object"
+      },
+      "SecretDataSubkeys": {
+        "additionalProperties": false,
+        "description": "Subkey model",
+        "properties": {
+          "metadata": {
+            "$ref": "#/components/schemas/SecretVersionMetadata"
+          },
+          "subkeys": {
+            "description": "Subkey element",
+            "example": {
+              "bar": {
+                "baz": null
+              },
+              "foo": null,
+              "quux": null
+            },
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "SecretMetadata": {
+        "additionalProperties": false,
+        "description": "Secret metadata or list of keys",
+        "properties": {
+          "cas_required": {
+            "description": "The “Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "created_time": {
+            "description": "Time of creation of the secret version",
+            "example": "2025-07-22T02:24:06.945319214Z",
+            "nullable": true,
+            "type": "string"
+          },
+          "current_version": {
+            "description": "Current version number of the secret",
+            "example": 3,
+            "format": "uint32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "custom_metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Custom metadata attached to the secret",
+            "example": {
+              "bar": "123",
+              "foo": "abc"
+            },
+            "nullable": true,
+            "type": "object"
+          },
+          "delete_version_after": {
+            "description": "The length of time before a version is deleted",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "keys": {
+            "description": "Keys of the element stored in the secret",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "max_versions": {
+            "description": "The number of versions to keep",
+            "example": 15,
+            "format": "uint32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "oldest_version": {
+            "description": "Oldest version kept of the secret",
+            "format": "uint32",
+            "nullable": true,
+            "type": "integer"
+          },
+          "updated_time": {
+            "description": "Time fof the last update of the secret",
+            "example": "2025-07-29T05:24:06.945319214Z",
+            "nullable": true,
+            "type": "string"
+          },
+          "urn": {
+            "description": "IAM URN of the secret",
+            "nullable": true,
+            "type": "string"
+          },
+          "versions": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SecretVersionMetadataShort"
+            },
+            "description": "List of versions of the secret",
+            "example": {
+              "1": {
+                "created_time": "2025-08-22T02:24:06.945319214Z",
+                "deletion_time": "",
+                "destroyed": false
+              },
+              "2": {
+                "created_time": "2025-08-04T06:24:06.945319214Z",
+                "deletion_time": "",
+                "destroyed": false
+              },
+              "3": {
+                "created_time": "2025-09-22T09:36:43.986212308Z",
+                "deletion_time": "",
+                "destroyed": false
+              }
+            },
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "type": "object"
+      },
+      "SecretUpdatableMetadata": {
+        "additionalProperties": false,
+        "description": "Model of payload to update metadata ",
+        "properties": {
+          "cas_required": {
+            "description": "The “Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "custom_metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Custom metadata attached to the secret",
+            "example": {
+              "bar": "123",
+              "foo": "abc"
+            },
+            "nullable": true,
+            "type": "object"
+          },
+          "delete_version_after": {
+            "description": "The length of time before a version is deleted",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "max_versions": {
+            "description": "description: The number of versions to keep",
+            "example": 15,
+            "format": "uint32",
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "SecretV2CustomMetadata": {
+        "additionalProperties": {
+          "maxLength": 512,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_.:/=@%-]+$",
+          "type": "string"
+        },
+        "example": {
+          "bar": "123",
+          "foo": "abc"
+        },
+        "maxProperties": 64,
+        "type": "object"
+      },
+      "SecretV2Metadata": {
+        "properties": {
+          "casRequired": {
+            "description": "The cas parameter will be required for all write requests if set to true",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "createdAt": {
+            "description": "Time of creation of the secret version",
+            "example": "2025-07-02T15:04:05+02:00",
+            "nullable": true,
+            "type": "string"
+          },
+          "currentVersion": {
+            "description": "The secret version.",
+            "example": 4,
+            "format": "uint32",
+            "nullable": false,
+            "type": "integer"
+          },
+          "customMetadata": {
+            "$ref": "#/components/schemas/SecretV2CustomMetadata"
+          },
+          "deactivateVersionAfter": {
+            "description": "Time duration before a version is deactivated",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "maxVersions": {
+            "description": "The number of versions to keep (10 default)",
+            "example": 15,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          },
+          "oldestVersion": {
+            "description": "The secret oldest version",
+            "example": 2,
+            "format": "uint32",
+            "nullable": false,
+            "type": "integer"
+          },
+          "updatedAt": {
+            "description": "Time of the last update of the secret",
+            "example": "2025-07-02T17:08:09+02:00",
+            "nullable": true,
+            "type": "string"
+          },
+          "urn": {
+            "description": "IAM URN of the secret",
+            "nullable": false,
+            "type": "string"
+          }
+        }
+      },
+      "SecretV2MetadataShort": {
+        "properties": {
+          "casRequired": {
+            "description": "The “Cas” parameter will be required for each write call if set to true. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "customMetadata": {
+            "$ref": "#/components/schemas/SecretV2CustomMetadata"
+          },
+          "deactivateVersionAfter": {
+            "description": "Time duration before a version is deactivated",
+            "example": "10h30m10s",
+            "nullable": true,
+            "type": "string"
+          },
+          "maxVersions": {
+            "description": "The number of versions to keep (10 default)",
+            "example": 5,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 0,
+            "nullable": true,
+            "type": "integer"
+          }
+        }
+      },
+      "SecretV2State": {
+        "description": "State of the secret version. Lower and upper case accepted.",
+        "enum": [
+          "active",
+          "deactivated",
+          "deleted",
+          "ACTIVE",
+          "DEACTIVATED",
+          "DELETED"
+        ],
+        "type": "string"
+      },
+      "SecretV2Version": {
+        "properties": {
+          "createdAt": {
+            "description": "Time of creation of the secret version",
+            "example": "2025-07-02T15:04:05+02:00",
+            "type": "string"
+          },
+          "data": {
+            "description": "The secret data map to store",
+            "example": {
+              "foo": "bar"
+            },
+            "nullable": true,
+            "type": "object"
+          },
+          "deactivatedAt": {
+            "description": "Time of deactivation of the secret version",
+            "example": "",
+            "nullable": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Secret version",
+            "example": 3,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "state": {
+            "$ref": "#/components/schemas/SecretV2State"
+          },
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "required": [
+          "id",
+          "state",
+          "createdAt"
+        ]
+      },
+      "SecretV2VersionShort": {
+        "description": "Data of the secret version",
+        "properties": {
+          "data": {
+            "description": "The secret data map to store",
+            "example": {
+              "baz": [
+                "abc",
+                "123"
+              ],
+              "foo": "bar",
+              "zip": {
+                "zap": "456"
+              }
+            },
+            "nullable": true,
+            "type": "object"
+          }
+        },
+        "required": [
+          "data"
+        ],
+        "type": "object"
+      },
+      "SecretVersionMetadata": {
+        "additionalProperties": false,
+        "description": "Secret version specific metadata fields",
+        "properties": {
+          "created_time": {
+            "description": "Time of creation of the secret version",
+            "example": "2025-07-22T02:24:06.945319214Z",
+            "nullable": true,
+            "type": "string"
+          },
+          "custom_metadata": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Custom metadata attached to the secret",
+            "example": {
+              "owner": "jdoe",
+              "ref": "7cedc814-645b-4803-8e03-2d6f7c41a3df"
+            },
+            "nullable": true,
+            "type": "object"
+          },
+          "deletion_time": {
+            "description": "Time of deletion of the secret version",
+            "example": "",
+            "nullable": true,
+            "type": "string"
+          },
+          "destroyed": {
+            "description": "Is the secret destroyed",
+            "example": false,
+            "nullable": true,
+            "type": "boolean"
+          },
+          "version": {
+            "description": "Version number of the secret",
+            "example": 2,
+            "format": "uint32",
+            "maximum": 24000,
+            "minimum": 1,
+            "nullable": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "SecretVersionMetadataShort": {
+        "additionalProperties": false,
+        "description": "Secret version specific metadata fields short model",
+        "properties": {
+          "created_time": {
+            "description": "Time of creation of the secret version",
+            "example": "2025-07-22T02:24:06.945319214Z",
+            "nullable": true,
+            "type": "string"
+          },
+          "deletion_time": {
+            "description": "Time of deletion of the secret version",
+            "example": "",
+            "nullable": true,
+            "type": "string"
+          },
+          "destroyed": {
+            "description": "Is the secret version destroyed",
+            "example": false,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "SecretVersionsRequest": {
+        "additionalProperties": false,
+        "description": "List of secrets in scope of operation",
+        "properties": {
+          "versions": {
+            "description": "The versions to be soft deleted",
+            "example": [
+              2,
+              4,
+              5
+            ],
+            "items": {
+              "format": "uint32",
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "versions"
+        ],
+        "type": "object"
+      },
+      "ServiceKeyClassEnum": {
+        "description": "Kind of service key material: SECRET_KEY (symmetric), KEY_PAIR (asymmetric with private and public parts), or PUBLIC_KEY (asymmetric, public part only).",
+        "enum": [
+          "SECRET_KEY",
+          "PUBLIC_KEY",
+          "KEY_PAIR"
+        ],
+        "type": "string"
+      },
+      "SignRequest": {
+        "additionalProperties": false,
+        "description": "Sign request model",
+        "properties": {
+          "alg": {
+            "$ref": "#/components/schemas/DigitalSignatureAlgorithms"
+          },
+          "isdigest": {
+            "description": "Is the message already hashed",
+            "type": "boolean"
+          },
+          "message": {
+            "description": "Message to be signed",
+            "format": "byte",
+            "maxLength": 5464,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "alg",
+          "message"
+        ],
+        "type": "object"
+      },
+      "SignResponse": {
+        "additionalProperties": false,
+        "description": "Sign response model",
+        "properties": {
+          "signature": {
+            "description": "Signature data",
+            "format": "string",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "signature"
+        ],
+        "type": "object"
+      },
+      "SignatureFormats": {
+        "description": "Formats for digital signature result.",
+        "enum": [
+          "raw",
+          "jws",
+          "jwt"
+        ],
+        "type": "string"
+      },
+      "VerifyRequest": {
+        "additionalProperties": false,
+        "description": "Verify signature request model",
+        "properties": {
+          "alg": {
+            "$ref": "#/components/schemas/DigitalSignatureAlgorithms"
+          },
+          "isdigest": {
+            "description": "Is the message already hashed",
+            "type": "boolean"
+          },
+          "message": {
+            "description": "Signed message to be verified",
+            "format": "byte",
+            "maxLength": 5464,
+            "nullable": true,
+            "type": "string"
+          },
+          "signature": {
+            "description": "String token containing signature for verification",
+            "format": "string",
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "signature"
+        ],
+        "type": "object"
+      },
+      "VerifyResponse": {
+        "additionalProperties": false,
+        "description": "Verify response model",
+        "properties": {
+          "result": {
+            "description": "Result of verify operation",
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "type": "object"
+      },
+      "Warnings": {
+        "properties": {
+          "warnings": {
+            "$ref": "#/components/schemas/WarningsList"
+          }
+        },
+        "type": "object"
+      },
+      "WarningsList": {
+        "description": "List of warnings",
+        "items": {
+          "type": "string"
+        },
+        "nullable": true,
+        "type": "array"
+      },
+      "WrappedKeyEntry": {
+        "additionalProperties": false,
+        "description": "Single wrapped key material entry used in wrapped export and import",
+        "properties": {
+          "ciphertext": {
+            "description": "Encrypted key material in format JWE Compact Serialization.",
+            "format": "string",
+            "maxLength": 5000,
+            "minLength": 1,
+            "type": "string"
+          },
+          "keyFormatType": {
+            "description": "Encoding of the wrapped key material. Required for a software import (so the decrypted material can be interpreted) and for wrapped export. For an HSM import, which unwraps into the HSM's native encoding, it may be omitted or RAW.",
+            "enum": [
+              "",
+              "RAW",
+              "JWK",
+              "PKCS1",
+              "PKCS8"
+            ],
+            "type": "string",
+            "x-go-type": "KeyFormatTypes"
+          },
+          "wrappingKeyId": {
+            "description": "ID (UUID) of the transport key used to wrap/unwrap. Validated as a UUID by the server.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "wrappingKeyId",
+          "ciphertext"
+        ],
+        "type": "object"
+      },
+      "WrappingAlgorithms": {
+        "description": "Key wrapping algorithm. All GA algorithms require an RSA transport key. RSA-OAEP is RSAES-OAEP with SHA-1; RSA-OAEP-256 is RSAES-OAEP with SHA-256 (recommended).",
+        "enum": [
+          "RSA-OAEP",
+          "RSA-OAEP-256"
+        ],
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2ClientCredentials": {
+        "description": "This API uses OAuth 2 with the client credential grant flow. [More info on service accounts](https://help.ovhcloud.com/csm/en-manage-service-account?id=kb_article_view&sysparm_article=KB0059343)",
+        "flows": {
+          "clientCredentials": {
+            "scopes": {
+              "all": "Allow all operations"
+            },
+            "tokenUrl": "<token-url>"
+          }
+        },
+        "type": "oauth2"
+      },
+      "personalAccessToken": {
+        "bearerFormat": "JWT",
+        "scheme": "bearer",
+        "type": "http"
+      }
+    }
+  },
+  "info": {
+    "description": "To use this swagger you must either load a certificate in your browser or Authenticate using the authorize button.\nYou can refer to the [authentification guide](https://docs.ovhcloud.com/en/guides/manage-and-operate/kms/okms-authentication-methods) for precision on managing authentification on the OKMS.",
+    "title": "OVHCloud KMS RESTAPI",
+    "version": "2.22.0"
+  },
+  "openapi": "3.0.1",
+  "paths": {
+    "/api/{okmsId}/v1/random": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:random/get | Required to use this operation |\n",
+        "operationId": "GenerateRandomBytes",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "description": "Number of bytes to generate.",
+            "in": "query",
+            "name": "length",
+            "schema": {
+              "default": 1,
+              "format": "uint32",
+              "maximum": 4096,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetRandomResponse"
+                }
+              }
+            },
+            "description": "Random bytes sequence."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Generate random bytes sequence",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/config": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secretConfig/get | Required to use this operation |\n",
+        "operationId": "GetSecretConfig",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetConfigResponse"
+                }
+              }
+            },
+            "description": "Settings"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Operation error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Read KV engine configuration",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secretConfig/update | Required to use this operation |\n",
+        "operationId": "PostSecretConfig",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostConfigRequest"
+              }
+            }
+          },
+          "description": "Parameters to change",
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Engine is configured"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Configure the KV engine",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/data/{path}": {
+      "delete": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/deactivate | Required to use this operation |\n",
+        "operationId": "DeleteSecretRequest",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Secret version is deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Delete latest secret version",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/getData |Required to use this operation |\n",
+        "operationId": "GetSecretRequest",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Version of the secret requested",
+            "example": 1,
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSecretResponse"
+                }
+              }
+            },
+            "description": "Secret data"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetErrorResponseWithMetadata"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Read secret version",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "patch": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/create | Required to use this operation |\n",
+        "operationId": "PatchSecretRequest",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "example": {
+                "data": {
+                  "baz": [
+                    "abc",
+                    "123"
+                  ],
+                  "foo": "bar",
+                  "zip": {
+                    "zap": "456"
+                  }
+                },
+                "options": {
+                  "cas": 1
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/PostSecretRequest"
+              }
+            },
+            "application/merge-patch+json": {
+              "example": {
+                "data": {
+                  "baz": [
+                    "abc",
+                    "123"
+                  ],
+                  "foo": "bar",
+                  "zip": {
+                    "zap": "456"
+                  }
+                },
+                "options": {
+                  "cas": 1
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/PostSecretRequest"
+              }
+            }
+          },
+          "description": "Patch data for the secret",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchSecretResponse"
+                }
+              }
+            },
+            "description": "Secret metadata"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatchErrorResponseWithMetadata"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Patch secret",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/create | Required when creating a new secret |\n| okms:apikms:secret/version/create | Required when creating a new secret version |\n",
+        "operationId": "PostSecretRequest",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostSecretRequest"
+              }
+            }
+          },
+          "description": "Secret json data to be created",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSecretResponse"
+                }
+              }
+            },
+            "description": "Created secret metadata"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Create/update secret",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/delete/{path}": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/deactivate | Required to use this operation |\n",
+        "operationId": "DeleteSecretVersions",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretVersionsRequest"
+              }
+            }
+          },
+          "description": "Request payload"
+        },
+        "responses": {
+          "204": {
+            "description": "Secret versions are deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Delete secret versions",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/destroy/{path}": {
+      "put": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/delete | Required to use this operation |\n",
+        "operationId": "PutSecretDestroy",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretVersionsRequest"
+              }
+            }
+          },
+          "description": "Request payload"
+        },
+        "responses": {
+          "204": {
+            "description": "Secret is destroyed"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Destroy secret versions",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/metadata": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/get | Required on each secret to list |\n",
+        "operationId": "ListSecretsMetadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/paginationSize"
+          },
+          {
+            "$ref": "#/components/parameters/paginationCursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMetadataResponse"
+                }
+              }
+            },
+            "description": "List of secret",
+            "headers": {
+              "X-Pagination-Cursor-Next": {
+                "description": "continuation token if list is not complete.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "List secrets",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/metadata/{path}": {
+      "delete": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/delete | Required to use this operation |\n",
+        "operationId": "DeleteSecretMetadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Secret and all versions are deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Delete metadata and all versions",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/get | Required on each secret to list |\n",
+        "operationId": "GetSecretsMetadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Return a list of secrets instead of metadata if set to true",
+            "in": "query",
+            "name": "list",
+            "schema": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/paginationSize"
+          },
+          {
+            "$ref": "#/components/parameters/paginationCursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetMetadataResponse"
+                }
+              }
+            },
+            "description": "List of secret at requested level",
+            "headers": {
+              "X-Pagination-Cursor-Next": {
+                "description": "continuation token if list is not complete.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Read secret metadata or list secrets",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "patch": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/updateMetadata | Required to use this operation |\n",
+        "operationId": "PatchSecretMetadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretUpdatableMetadata"
+              }
+            },
+            "application/merge-patch+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretUpdatableMetadata"
+              }
+            }
+          },
+          "description": "Request payload"
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Warnings"
+                }
+              }
+            },
+            "description": "Metadata is created/updated"
+          },
+          "204": {
+            "description": "Metadata is updated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Update secret metadata",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      },
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/updateMetadata | Required to use this operation |\n",
+        "operationId": "PostSecretMetadata",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretUpdatableMetadata"
+              }
+            }
+          },
+          "description": "Request payload",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Warnings"
+                }
+              }
+            },
+            "description": "Metadata is created/updated"
+          },
+          "204": {
+            "description": "Metadata is created/updated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Update secret metadata",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/subkeys/{path}": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/subKeys/get | Required to use this operation |\n",
+        "operationId": "GetSecretSubkeys",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Location of the secret",
+            "example": 3,
+            "in": "query",
+            "name": "depth",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Version of the secret requested",
+            "example": 1,
+            "in": "query",
+            "name": "version",
+            "schema": {
+              "format": "uint32",
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSecretSubkeysResponse"
+                }
+              }
+            },
+            "description": "Secret data keys"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Read secret subkeys",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/secret/undelete/{path}": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/activate | Required to use this operation |\n",
+        "operationId": "PostSecretUndelete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SecretVersionsRequest"
+              }
+            }
+          },
+          "description": "Request payload"
+        },
+        "responses": {
+          "204": {
+            "description": "Secret is undeleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Undelete secret versions",
+        "tags": [
+          "Secret API (Hashicorp Vault KV2 compliant)"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/get | Required on each service key to list |\n",
+        "operationId": "ListServiceKeys",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "description": "Returns objects with specified state.",
+            "in": "query",
+            "name": "state",
+            "schema": {
+              "$ref": "#/components/schemas/KeyStates"
+            }
+          },
+          {
+            "description": "Continuation token from previous incomplete call.",
+            "in": "query",
+            "name": "continuation-token",
+            "schema": {
+              "maxLength": 500,
+              "type": "string"
+            }
+          },
+          {
+            "description": "Maximum number of keys returned in one call.",
+            "in": "query",
+            "name": "max",
+            "schema": {
+              "default": 100,
+              "format": "uint32",
+              "maximum": 100,
+              "minimum": 10,
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListServiceKeysResponse"
+                }
+              }
+            },
+            "description": "List of service keys."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "List service keys, returns continuation token if result is not complete, returns max 100 values by default",
+        "tags": [
+          "Service Key API"
+        ]
+      },
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/create | Required when creating a service key |\n| okms:apikms:serviceKey/import | Required when importing a service key |\n| okms:apikms:serviceKey/unwrapKey | Required on the transport key when `wrappedKeys` is provided |\n",
+        "operationId": "CreateImportServiceKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "description": "Formatting options for key representation.",
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "$ref": "#/components/schemas/KeyFormats"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateImportServiceKeyRequest"
+              }
+            }
+          },
+          "description": "Request payload.",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetServiceKeyResponse"
+                }
+              }
+            },
+            "description": "Returns information of a key created or imported."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Operation is not authorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict — a key with the supplied `id` already exists."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Create, import, or wrapped-import a customer service key",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}": {
+      "delete": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/delete | Required to use this operation |\n",
+        "operationId": "DeleteServiceKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Service key is deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Delete service key",
+        "tags": [
+          "Service Key API"
+        ]
+      },
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/get | Required on the key being exported |\n| okms:apikms:serviceKey/wrapKey | Required on the transport key when `wrapKey` is provided |\n",
+        "operationId": "GetServiceKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          },
+          {
+            "description": "Formatting options for key representation. Ignored in wrapped-export mode.",
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "$ref": "#/components/schemas/KeyFormats"
+            }
+          },
+          {
+            "description": "ID of the transport (wrapping) key. When present, triggers wrapped-export mode: key material is encrypted with this key and returned in `wrappedKeys`. Must reference a SOFTWARE or HSM key in the same domain that has the `wrapKey` usage. When the key to export is an HSM key, the transport key must also be an HSM key.",
+            "in": "query",
+            "name": "wrappingKeyId",
+            "required": false,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Format of the plaintext key material before wrapping. Required when `wrappingKeyId` is present.",
+            "in": "query",
+            "name": "wrappedKeyFormat",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/KeyFormatTypes"
+            }
+          },
+          {
+            "description": "Wrapping algorithm to use. Must be compatible with the `wrappingKeyId`. Required when `wrappingKeyId` is present.",
+            "in": "query",
+            "name": "wrappingAlgorithm",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/WrappingAlgorithms"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetServiceKeyResponse"
+                }
+              }
+            },
+            "description": "Service key metadata, or wrapped key material when `wrappingKeyId` is provided."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Operation is not authorized."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Get service key metadata, or export key material in wrapped form",
+        "tags": [
+          "Service Key API"
+        ]
+      },
+      "patch": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/update | Required to update name and/or extractable attribute |\n",
+        "operationId": "PatchServiceKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchServiceKeyRequest"
+              }
+            },
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchServiceKeyRequest"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PatchServiceKeyRequest"
+              }
+            }
+          },
+          "description": "Request payload.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetServiceKeyResponse"
+                }
+              }
+            },
+            "description": "Service key metadata."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Patch service key metadata",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/activate": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/activate | Required to use this operation |\n\nMoves the key back to the `active` state from `deactivated` or `compromised`. The\ndeactivation date, the compromise dates and the revocation reason are cleared, and a new\nactivation date is set.\n\nOnly an active key can be used for cryptographic operations, so activation restores them\nall: `encrypt`, `decrypt`, `sign`, `verify`, `datakey`, `datakey/decrypt`, and using the key\nto wrap or unwrap another key. A key is already active when it is created, so this operation\nis normally only needed to undo a deactivation.\n",
+        "operationId": "ActivateServiceKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Service key is activated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Activate service key",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/datakey": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/dataKey/create | Required to use this operation |\n",
+        "operationId": "GenerateDataKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateDataKeyRequest"
+              }
+            }
+          },
+          "description": "Data key generation request.",
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateDataKeyResponse"
+                }
+              }
+            },
+            "description": "New data key encrypted blob and plaintext copy."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Generate data key enveloped by servicekey",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/datakey/decrypt": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/dataKey/decrypt | Required to use this operation |\n",
+        "operationId": "DecryptDataKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecryptDataKeyRequest"
+              }
+            }
+          },
+          "description": "Body payload containing data key blob.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecryptDataKeyResponse"
+                }
+              }
+            },
+            "description": "Plaintext data key, base64 encoded."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Decrypt data key encrypted by service key",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/deactivate": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/deactivate | Required to use this operation |\n\nMoves the key to the `deactivated` state, or to `compromised` when the revocation reason is\n`key_compromise` or `ca_compromise`.\n\nIn both states no cryptographic operation is possible any more: `encrypt`, `decrypt`,\n`sign`, `verify`, `datakey`, `datakey/decrypt`, and using the key to wrap or unwrap another\nkey are all rejected with `400`. Data encrypted under this key can only be decrypted again\nafter the key is activated.\n\nThe key itself stays available: its metadata can be read and patched, and it can be\nactivated again. Deletion requires a deactivated or compromised key, so this is also the\nstep that makes `DELETE /servicekey/{keyId}` possible.\n",
+        "operationId": "DeactivateServiceKey",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DeactivateServicekeyRequest"
+              }
+            }
+          },
+          "description": "Request body.",
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Service key is deactivated"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Deactivate service key",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/decrypt": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/decrypt | Required to use this operation |\n",
+        "operationId": "Decrypt",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DecryptRequest"
+              }
+            }
+          },
+          "description": "Body payload.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DecryptResponse"
+                }
+              }
+            },
+            "description": "Plaintext produced by decryption."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Decrypt data previously encrypted by Encrypt operation",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/encrypt": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/encrypt | Required to use this operation |\n",
+        "operationId": "Encrypt",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EncryptRequest"
+              }
+            }
+          },
+          "description": "Body of a request.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EncryptResponse"
+                }
+              }
+            },
+            "description": "Ciphertext produced by encryption."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Encrypts data, up to 4KB in size, using service key provided",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/sign": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/sign | Required to use this operation |\n",
+        "operationId": "Sign",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          },
+          {
+            "description": "Signature format.",
+            "in": "query",
+            "name": "format",
+            "schema": {
+              "$ref": "#/components/schemas/SignatureFormats"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SignRequest"
+              }
+            }
+          },
+          "description": "Body payload containing digest and algorithm spec.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SignResponse"
+                }
+              }
+            },
+            "description": "Signature of the content with the requested key"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Sign digest with service key",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v1/servicekey/{keyId}/verify": {
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:serviceKey/verify | Required to use this operation |\n",
+        "operationId": "Verify",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/servicekeyPath"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VerifyResponse"
+                }
+              }
+            },
+            "description": "Result of the verification of the signature"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error."
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error."
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error."
+          }
+        },
+        "summary": "Verify signature",
+        "tags": [
+          "Service Key API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v2/secret": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/get | Required on each secret to list |\n",
+        "operationId": "ListSecretV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/paginationSize"
+          },
+          {
+            "$ref": "#/components/parameters/paginationCursor"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSecretV2Response"
+                }
+              }
+            },
+            "description": "List of all secrets",
+            "headers": {
+              "X-Pagination-Cursor-Next": {
+                "description": "continuation token if list is not complete.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "List all secrets",
+        "tags": [
+          "Secret API"
+        ]
+      },
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/create | Required to use this operation |\n",
+        "operationId": "PostSecretV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostSecretV2Request"
+              }
+            }
+          },
+          "description": "Request body.",
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PostSecretV2Response"
+                }
+              }
+            },
+            "description": "Created secret metadata"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Create a secret",
+        "tags": [
+          "Secret API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v2/secret/{path}": {
+      "delete": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/delete | Required to use this operation |\n",
+        "operationId": "DeleteSecretV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Secret is deleted"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Delete a secret and all its versions",
+        "tags": [
+          "Secret API"
+        ]
+      },
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/get | Required to use this operation |\n| okms:apikms:secret/version/getData | Required to get version data |\n",
+        "operationId": "GetSecretV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Secret version. If not set, the latest version will be returned.",
+            "example": 3,
+            "in": "query",
+            "name": "version",
+            "required": false,
+            "schema": {
+              "format": "uint32",
+              "maximum": 24000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Secret data.",
+            "example": false,
+            "in": "query",
+            "name": "includeData",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSecretV2Response"
+                }
+              }
+            },
+            "description": "Version of the Secret"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Retrieve a secret",
+        "tags": [
+          "Secret API"
+        ]
+      },
+      "put": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/create | Required to update secret data |\n| okms:apikms:secret/updateMetadata | Required to update secret metadata |\n",
+        "operationId": "PutSecretV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Current secret version number. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it. In order for a write to be successful,“cas” must be set to the current version of the secret.",
+            "example": 3,
+            "in": "query",
+            "name": "cas",
+            "required": false,
+            "schema": {
+              "format": "uint32",
+              "maximum": 24000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutSecretV2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PutSecretV2Response"
+                }
+              }
+            },
+            "description": "Secret metadata"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Update a secret",
+        "tags": [
+          "Secret API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v2/secret/{path}/version": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/get | Only the secret you have the right on will be displayed |\n",
+        "operationId": "ListSecretVersionV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/paginationSize"
+          },
+          {
+            "$ref": "#/components/parameters/paginationCursor"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ListSecretVersionV2Response"
+                }
+              }
+            },
+            "description": "Secret versions",
+            "headers": {
+              "X-Pagination-Cursor-Next": {
+                "description": "continuation token if list is not complete.",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Retrieve all secret versions",
+        "tags": [
+          "Secret API"
+        ]
+      },
+      "post": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/create | Required to use this operation |\n",
+        "operationId": "PostSecretVersionV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Current secret version number. When the “cas” (Check and set) is specified, the current version of the secret is verified before updating it. In order for a write to be successful,“cas” must be set to the current version of the secret.",
+            "example": 3,
+            "in": "query",
+            "name": "cas",
+            "required": false,
+            "schema": {
+              "format": "uint32",
+              "maximum": 24000,
+              "minimum": 0,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PostSecretVersionV2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretV2Version"
+                }
+              }
+            },
+            "description": "Version of the Secret"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Create a secret version",
+        "tags": [
+          "Secret API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v2/secret/{path}/version/{version}": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/get | Required to use this operation |\n| okms:apikms:secret/version/getData | Required to get version data |\n",
+        "operationId": "GetSecretVersionV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Secret version.",
+            "example": 3,
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "format": "uint32",
+              "maximum": 24000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Secret data.",
+            "example": false,
+            "in": "query",
+            "name": "includeData",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretV2Version"
+                }
+              }
+            },
+            "description": "Version of the Secret"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Retrieve a secret version",
+        "tags": [
+          "Secret API"
+        ]
+      },
+      "put": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secret/version/delete | Required to delete a secret version |\n| okms:apikms:secret/version/activate | Required to activate a secret version |\n| okms:apikms:secret/version/deactivate | Required to deactivate a secret version |\n",
+        "operationId": "PutSecretVersionV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          },
+          {
+            "$ref": "#/components/parameters/secretPath"
+          },
+          {
+            "description": "Secret version.",
+            "example": 3,
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "format": "uint32",
+              "maximum": 24000,
+              "minimum": 1,
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutSecretVersionV2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecretV2Version"
+                }
+              }
+            },
+            "description": "Version of the Secret"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Update a secret version",
+        "tags": [
+          "Secret API"
+        ]
+      }
+    },
+    "/api/{okmsId}/v2/secretConfig": {
+      "get": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secretConfig/get | Required to use this operation |\n",
+        "operationId": "GetSecretConfigV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GetSecretConfigV2Response"
+                }
+              }
+            },
+            "description": "Settings"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Retrieve secrets configuration",
+        "tags": [
+          "Secret API"
+        ]
+      },
+      "put": {
+        "description": "|  Action IAM      | Description |\n| ---------------- | ------------|\n| okms:apikms:secretConfig/update |  Required to use this operation |\n",
+        "operationId": "PutSecretConfigV2",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/okmsId"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PutSecretConfigV2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PutSecretConfigV2Response"
+                }
+              }
+            },
+            "description": "Settings"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad request error"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not found error"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Rate limit error"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal server error"
+          }
+        },
+        "summary": "Update secrets configuration",
+        "tags": [
+          "Secret API"
+        ]
+      }
+    }
+  },
+  "security": [
+    {
+      "personalAccessToken": []
+    },
+    {
+      "oAuth2ClientCredentials": [
+        "all"
+      ]
+    }
+  ],
+  "servers": [
+    {
+      "description": "KMS",
+      "url": "https://eu-west-par.okms.ovh.net"
+    }
+  ]
+}
