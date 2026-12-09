@@ -14324,6 +14324,53 @@
         },
         "type": "object"
       },
+      "publicCloud.storage.file.FileStorageSnapshotCapability": {
+        "description": "Availability of a single file storage snapshot action for the current snapshot state",
+        "properties": {
+          "enabled": {
+            "description": "Whether the action can currently be performed",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.storage.file.FileStorageSnapshotCapabilityNameEnum"
+              }
+            ],
+            "description": "Action the capability refers to",
+            "readOnly": true
+          },
+          "reason": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.storage.file.FileStorageSnapshotCapabilityReasonEnum"
+              }
+            ],
+            "description": "Why the action is disabled. Null when `enabled` is true.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.storage.file.FileStorageSnapshotCapabilityNameEnum": {
+        "description": "File storage snapshot actions exposed through capabilities",
+        "enum": [
+          "CREATE_FILE_STORAGE",
+          "DELETE",
+          "EDIT"
+        ],
+        "type": "string"
+      },
+      "publicCloud.storage.file.FileStorageSnapshotCapabilityReasonEnum": {
+        "description": "Reason a file storage snapshot action is currently disabled",
+        "enum": [
+          "HAS_DEPENDENT_SHARES",
+          "INVALID_STATUS"
+        ],
+        "type": "string"
+      },
       "publicCloud.storage.file.FileStorageSnapshotCreation": {
         "description": "Payload to create a Public Cloud file storage snapshot",
         "properties": {
@@ -14344,6 +14391,14 @@
       "publicCloud.storage.file.FileStorageSnapshotCurrentState": {
         "description": "Current state of a file storage snapshot as observed from the infrastructure",
         "properties": {
+          "capabilities": {
+            "description": "Per-action availability for the current snapshot state",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.storage.file.FileStorageSnapshotCapability"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
           "description": {
             "description": "Snapshot description",
             "nullable": true,
@@ -14378,6 +14433,15 @@
             "description": "Size of the snapshot in GB",
             "readOnly": true,
             "type": "integer"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.storage.file.FileStorageSnapshotStatusEnum"
+              }
+            ],
+            "description": "Snapshot status on the infrastructure",
+            "readOnly": true
           }
         },
         "type": "object"
@@ -14395,6 +14459,19 @@
           "id"
         ],
         "type": "object"
+      },
+      "publicCloud.storage.file.FileStorageSnapshotStatusEnum": {
+        "description": "Possible statuses for a file storage snapshot, as reported by the infrastructure",
+        "enum": [
+          "AVAILABLE",
+          "CREATING",
+          "DELETED",
+          "DELETING",
+          "ERROR",
+          "ERROR_DELETING",
+          "RESTORING"
+        ],
+        "type": "string"
       },
       "publicCloud.storage.file.FileStorageSnapshotTargetSpec": {
         "description": "Target specification for a file storage snapshot",
@@ -42161,6 +42238,18 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::FileStorageSnapshotDeleteNotAllowed": {
+                    "value": {
+                      "class": "Client::Conflict::FileStorageSnapshotDeleteNotAllowed",
+                      "message": "DELETE is not allowed on file storage snapshot {{.snapshotId}} (status {{.status}}, reason INVALID_STATUS)"
+                    }
+                  },
+                  "Client::Conflict::FileStorageSnapshotHasDependentShares": {
+                    "value": {
+                      "class": "Client::Conflict::FileStorageSnapshotHasDependentShares",
+                      "message": "DELETE is not allowed on file storage snapshot {{.snapshotId}} (reason HAS_DEPENDENT_SHARES). Delete the file storages created from it first"
+                    }
+                  },
                   "Client::Conflict::ResourceAlreadyBeingDeleted": {
                     "value": {
                       "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
@@ -42259,6 +42348,21 @@
                       "checksum": "b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6a7",
                       "createdAt": "2026-02-10T15:00:00Z",
                       "currentState": {
+                        "capabilities": [
+                          {
+                            "enabled": true,
+                            "name": "EDIT"
+                          },
+                          {
+                            "enabled": true,
+                            "name": "CREATE_FILE_STORAGE"
+                          },
+                          {
+                            "enabled": false,
+                            "name": "DELETE",
+                            "reason": "HAS_DEPENDENT_SHARES"
+                          }
+                        ],
                         "description": "Daily backup snapshot",
                         "location": {
                           "region": "GRA1"
@@ -42267,7 +42371,8 @@
                         "share": {
                           "id": "d4e5f6a7-b890-1234-cdef-567890abcdef"
                         },
-                        "size": 1
+                        "size": 1,
+                        "status": "AVAILABLE"
                       },
                       "currentTasks": null,
                       "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
@@ -42458,6 +42563,12 @@
                     "value": {
                       "class": "Client::Conflict::ChecksumMismatch",
                       "message": "Checksum mismatch — a concurrent update was detected. Refresh the resource and retry"
+                    }
+                  },
+                  "Client::Conflict::FileStorageSnapshotEditNotAllowed": {
+                    "value": {
+                      "class": "Client::Conflict::FileStorageSnapshotEditNotAllowed",
+                      "message": "EDIT is not allowed on file storage snapshot {{.snapshotId}} (status {{.status}}, reason INVALID_STATUS)"
                     }
                   },
                   "Client::Conflict::ResourceInInvalidState": {
