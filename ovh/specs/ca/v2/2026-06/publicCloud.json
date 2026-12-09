@@ -1910,6 +1910,16 @@
             "readOnly": true,
             "type": "string"
           },
+          "planCodes": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.database.availability.PlanCodes"
+              }
+            ],
+            "description": "Billing plan codes of the offer, one per billed item. Null when the offer is billed through `planCode` and `planCodeStorage`.",
+            "nullable": true,
+            "readOnly": true
+          },
           "region": {
             "allOf": [
               {
@@ -2435,19 +2445,27 @@
         "type": "object"
       },
       "publicCloud.database.EndpointComponentEnum": {
-        "description": "Component exposed by a connection endpoint of a managed database service",
+        "description": "Component exposed by a connection endpoint of a managed database service. `CLICKHOUSE_HTTPS` and `CLICKHOUSE_MYSQL`: access through the HTTPS and MySQL protocols. `KAFKA_SASL`: broker access with SASL authentication. `MONGODB_ANALYTICS` and `MONGODB_SRV_ANALYTICS`: access to the analytics nodes. `MONGODB_SRV`: access through a DNS seed list. `MYSQL_READ` and `POSTGRESQL_READ`: read-only access through the replicas.",
         "enum": [
           "CLICKHOUSE",
+          "CLICKHOUSE_HTTPS",
+          "CLICKHOUSE_MYSQL",
           "GRAFANA",
           "KAFKA",
           "KAFKA_CONNECT",
           "KAFKA_REST",
+          "KAFKA_SASL",
           "KAFKA_SCHEMA_REGISTRY",
           "MONGODB",
+          "MONGODB_ANALYTICS",
+          "MONGODB_SRV",
+          "MONGODB_SRV_ANALYTICS",
           "MYSQL",
+          "MYSQL_READ",
           "OPENSEARCH",
           "OPENSEARCH_DASHBOARDS",
           "POSTGRESQL",
+          "POSTGRESQL_READ",
           "VALKEY"
         ],
         "type": "string"
@@ -2484,9 +2502,13 @@
             "readOnly": true
           },
           "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.database.EngineEnum"
+              }
+            ],
             "description": "Engine name",
-            "readOnly": true,
-            "type": "string"
+            "readOnly": true
           },
           "order": {
             "description": "Display order",
@@ -3506,6 +3528,15 @@
             "readOnly": true,
             "type": "array"
           },
+          "engine": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.database.EngineEnum"
+              }
+            ],
+            "description": "Engine of the service",
+            "readOnly": true
+          },
           "engineCapabilities": {
             "allOf": [
               {
@@ -4359,6 +4390,29 @@
         },
         "type": "object"
       },
+      "publicCloud.database.availability.PlanCodes": {
+        "description": "Billing plan codes of an offer, one per billed item",
+        "properties": {
+          "backup": {
+            "description": "Billing plan code for backups. Null when backups of the offer are not billed separately.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "compute": {
+            "description": "Billing plan code for compute",
+            "readOnly": true,
+            "type": "string"
+          },
+          "storage": {
+            "description": "Billing plan code for storage. Null when the storage size of the offer is fixed.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "publicCloud.database.availability.Specifications": {
         "description": "Technical specifications of an availability",
         "properties": {
@@ -4510,9 +4564,81 @@
             "description": "Storage increment step between minimum and maximum",
             "nullable": true,
             "readOnly": true
+          },
+          "typeSelection": {
+            "description": "Rules that choose the disk type from the requested storage size. The first rule whose conditions all match applies. Null when the disk type does not depend on the size.",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.availability.specifications.storage.TypeSelection"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
           }
         },
         "type": "object"
+      },
+      "publicCloud.database.availability.specifications.storage.TypeSelection": {
+        "description": "Rule that chooses a disk type when all its conditions match",
+        "properties": {
+          "if": {
+            "description": "Conditions that must all match for the rule to apply",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.database.availability.specifications.storage.typeSelection.Condition"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "then": {
+            "description": "Disk type the rule chooses, as the `name` of a disk type in the capabilities",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.database.availability.specifications.storage.typeSelection.Condition": {
+        "description": "Comparison of a storage attribute with a value",
+        "properties": {
+          "key": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.database.availability.specifications.storage.typeSelection.condition.KeyEnum"
+              }
+            ],
+            "description": "Storage attribute the condition compares",
+            "readOnly": true
+          },
+          "operation": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.database.availability.specifications.storage.typeSelection.condition.OperationEnum"
+              }
+            ],
+            "description": "Comparison of the attribute with `value`",
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value the attribute is compared with. For `SIZE`, in GB.",
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.database.availability.specifications.storage.typeSelection.condition.KeyEnum": {
+        "description": "Storage attribute a disk type condition compares. `SIZE`: requested storage size.",
+        "enum": [
+          "SIZE"
+        ],
+        "type": "string"
+      },
+      "publicCloud.database.availability.specifications.storage.typeSelection.condition.OperationEnum": {
+        "description": "Comparison of a disk type condition. `GT`: greater than `value`. `GTE`: greater than or equal to `value`.",
+        "enum": [
+          "GT",
+          "GTE"
+        ],
+        "type": "string"
       },
       "publicCloud.database.capabilities.AdvancedConfigurationProperty": {
         "description": "Description of an advanced configuration property that can be set on a service",
@@ -4838,9 +4964,13 @@
             "readOnly": true
           },
           "name": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
             "description": "Name of the region",
-            "readOnly": true,
-            "type": "string"
+            "readOnly": true
           },
           "order": {
             "description": "Display order",
@@ -40684,6 +40814,7 @@
                             "uri": "https://kafka-5b63f7ac.database.cloud.ovh.net:10081"
                           }
                         ],
+                        "engine": "KAFKA",
                         "flavor": "db1-15",
                         "maintenanceWindow": {
                           "startTimeUtc": "04:00"
@@ -50144,6 +50275,7 @@
                             "uri": "https://opensearch-3a52e69b.database.cloud.ovh.net:5601"
                           }
                         ],
+                        "engine": "OPENSEARCH",
                         "flavor": "db1-15",
                         "maintenanceWindow": {
                           "startTimeUtc": "02:00"
@@ -56916,6 +57048,7 @@
                             "uri": "mysql://mysql-3a52e69b.database.cloud.ovh.net:3306/defaultdb?ssl-mode=require"
                           }
                         ],
+                        "engine": "MYSQL",
                         "flavor": "db1-7",
                         "maintenanceWindow": {
                           "startTimeUtc": "02:00"
@@ -60384,6 +60517,7 @@
                             "uri": "postgresql://postgresql-3a52e69b.database.cloud.ovh.net:5432/defaultdb?sslmode=require"
                           }
                         ],
+                        "engine": "POSTGRESQL",
                         "flavor": "db1-15",
                         "maintenanceWindow": {
                           "startTimeUtc": "02:00"
