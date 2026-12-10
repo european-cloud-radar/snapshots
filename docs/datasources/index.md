@@ -29,6 +29,7 @@ run.
 | [`ovh/commercial-catalog`](ovh/commercial-catalog.md) | [OVHcloud](../providers/ovh.md)            | 2026-12-01 |
 | [`ovh/iam`](ovh/iam.md)                               | [OVHcloud](../providers/ovh.md)            | 2026-11-17 |
 | [`ovh/labs`](ovh/labs.md)                             | [OVHcloud](../providers/ovh.md)            | 2026-11-16 |
+| [`ovh/openstack`](ovh/openstack.md)                   | [OVHcloud](../providers/ovh.md)            | 2026-12-08 |
 | [`ovh/public-cloud`](ovh/public-cloud.md)             | [OVHcloud](../providers/ovh.md)            | 2026-11-17 |
 | [`ovh/references`](ovh/references.md)                 | [OVHcloud](../providers/ovh.md)            | 2026-11-17 |
 | [`ovh/specs`](ovh/specs.md)                           | [OVHcloud](../providers/ovh.md)            | 2026-11-16 |
