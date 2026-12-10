@@ -34,6 +34,7 @@ run.
 | [`ovh/references`](ovh/references.md)                 | [OVHcloud](../providers/ovh.md)            | 2026-11-17 |
 | [`ovh/specs`](ovh/specs.md)                           | [OVHcloud](../providers/ovh.md)            | 2026-11-16 |
 | [`scaleway`](scaleway.md)                             | [Scaleway](../providers/scaleway.md)       | 2026-11-19 |
+| [`scaleway/references`](scaleway/references.md)       | [Scaleway](../providers/scaleway.md)       | 2026-12-10 |
 
 ## Page layout
 

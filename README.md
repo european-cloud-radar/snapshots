@@ -35,7 +35,7 @@ changelog or the blog post. Every change lands here as a small, timestamped git 
 | Directory      | Provider                                     | Datasources                                                         |
 | -------------- | -------------------------------------------- | ------------------------------------------------------------------- |
 | `ovh/`         | [OVHcloud](docs/providers/ovh.md)            | specs, labs, ai-endpoints, iam, references, public-cloud, openstack, catalogs |
-| `scaleway/`    | [Scaleway](docs/providers/scaleway.md)       | API specs                                                           |
+| `scaleway/`    | [Scaleway](docs/providers/scaleway.md)       | API specs, references                                               |
 | `hetzner/`     | [Hetzner](docs/providers/hetzner.md)         | API specs                                                           |
 | `infomaniak/`  | [Infomaniak](docs/providers/infomaniak.md)   | API spec                                                            |
 
