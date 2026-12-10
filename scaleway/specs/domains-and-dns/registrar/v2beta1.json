@@ -77,19 +77,69 @@
           "technical_check_result"
         ]
       },
+      "scaleway.domain.v2beta1.CheckContactsCompatibilityResponse.ContactCheckFinding": {
+        "properties": {
+          "help_message": {
+            "description": "Message helping the user fix the incompatibility or provide the missing information.",
+            "type": "string"
+          },
+          "missing_field": {
+            "description": "Name of the missing contact field (e.g. extension_it.pin).",
+            "type": "string"
+          },
+          "rule": {
+            "description": "Name of the evaluated rule.",
+            "type": "string"
+          },
+          "state": {
+            "$ref": "#/components/schemas/scaleway.domain.v2beta1.ContactCheckState",
+            "description": "State of the finding."
+          },
+          "tld": {
+            "description": "TLD the rule applies to.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "rule",
+          "tld",
+          "state",
+          "missing_field",
+          "help_message"
+        ]
+      },
       "scaleway.domain.v2beta1.CheckContactsCompatibilityResponse.ContactCheckResult": {
         "properties": {
           "compatible": {
+            "description": "Indicates whether the contact is compatible with the domains or TLDs.",
             "type": "boolean"
           },
           "error_message": {
-            "$ref": "#/components/schemas/google.protobuf.StringValue"
+            "description": "Error message when the contact is not compatible. Superseded by state and findings.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "findings": {
+            "description": "Detailed findings of the check, one per evaluated rule.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.domain.v2beta1.CheckContactsCompatibilityResponse.ContactCheckFinding"
+            },
+            "type": "array"
+          },
+          "state": {
+            "$ref": "#/components/schemas/scaleway.domain.v2beta1.ContactCheckState",
+            "description": "State of the contact check (compatible, missing_parameters or incompatible)."
           }
         },
         "type": "object",
         "x-properties-order": [
           "compatible",
-          "error_message"
+          "error_message",
+          "state",
+          "findings"
         ]
       },
       "scaleway.domain.v2beta1.Contact": {
@@ -599,11 +649,45 @@
           }
         }
       },
+      "scaleway.domain.v2beta1.ContactCheckState": {
+        "default": "unknown_contact_check_state",
+        "enum": [
+          "unknown_contact_check_state",
+          "compatible",
+          "missing_parameters",
+          "incompatible"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "compatible": "The contact is compatible.",
+            "incompatible": "The contact does not meet the eligibility rules.",
+            "missing_parameters": "The contact is missing TLD-specific parameters.",
+            "unknown_contact_check_state": "The compatibility is unknown."
+          }
+        }
+      },
       "scaleway.domain.v2beta1.ContactRoles": {
         "properties": {
+          "compatibility_states": {
+            "additionalProperties": true,
+            "description": "Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role.",
+            "properties": {
+              "<compatibility_stateKey>": {
+                "$ref": "#/components/schemas/scaleway.domain.v2beta1.ContactCheckState",
+                "description": "Map of the request compatibility_domains to the contact's compatibility state for each domain, evaluated as the compatibility_role."
+              }
+            },
+            "type": "object"
+          },
           "contact": {
             "$ref": "#/components/schemas/scaleway.domain.v2beta1.Contact",
             "description": "The contact information."
+          },
+          "domains_count": {
+            "description": "Number of domains the contact is linked to.",
+            "format": "uint64",
+            "type": "integer"
           },
           "roles": {
             "additionalProperties": true,
@@ -620,7 +704,9 @@
         "type": "object",
         "x-properties-order": [
           "contact",
-          "roles"
+          "roles",
+          "domains_count",
+          "compatibility_states"
         ]
       },
       "scaleway.domain.v2beta1.ContactRoles.Roles": {
@@ -1450,13 +1536,17 @@
           "created_at_asc",
           "created_at_desc",
           "email_asc",
-          "email_desc"
+          "email_desc",
+          "domains_count_asc",
+          "domains_count_desc"
         ],
         "type": "string",
         "x-enum-descriptions": {
           "values": {
             "created_at_asc": "Order by creation date (ascending)",
             "created_at_desc": "Order by creation date (descending)",
+            "domains_count_asc": "Order by number of linked domains (ascending)",
+            "domains_count_desc": "Order by number of linked domains (descending)",
             "email_asc": "Order by email (ascending)",
             "email_desc": "Order by email (descending)"
           }
@@ -2712,6 +2802,25 @@
             "name": "search",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Reference domains to evaluate each listed contact against. Does not filter the list.",
+            "in": "query",
+            "name": "compatibility_domains",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Role the listed contacts are evaluated as, only meaningful with compatibility_domains. Defaults to owner.",
+            "in": "query",
+            "name": "compatibility_role",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.domain.v2beta1.ListContactsRequest.Role"
             }
           }
         ],

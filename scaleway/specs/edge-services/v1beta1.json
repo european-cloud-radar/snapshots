@@ -1435,6 +1435,10 @@
       },
       "scaleway.edge_services.v1beta1.ScalewayLbBackendConfig": {
         "properties": {
+          "health_check_mode": {
+            "$ref": "#/components/schemas/scaleway.edge_services.v1beta1.ScalewayLbBackendConfig.HealthCheckMode",
+            "description": "Health check mode used to probe the Load Balancer to determine whether it is reachable (`tcp` or `http`). By default (`tcp`), health checks establish a TCP connection to the Load Balancer. In `http` mode, health checks send an HTTP request to the Load Balancer."
+          },
           "lbs": {
             "description": "Load Balancer information.",
             "items": {
@@ -1445,8 +1449,24 @@
         },
         "type": "object",
         "x-properties-order": [
-          "lbs"
+          "lbs",
+          "health_check_mode"
         ]
+      },
+      "scaleway.edge_services.v1beta1.ScalewayLbBackendConfig.HealthCheckMode": {
+        "default": "unknown_healthcheck",
+        "enum": [
+          "unknown_healthcheck",
+          "tcp",
+          "http"
+        ],
+        "type": "string",
+        "x-enum-descriptions": {
+          "values": {
+            "http": "HTTP health check mode. Health checks send an HTTP request to the Load Balancer to determine whether it is reachable",
+            "tcp": "TCP health check mode (default). Health checks establish a TCP connection to the Load Balancer to determine whether it is reachable"
+          }
+        }
       },
       "scaleway.edge_services.v1beta1.ScalewayS3BackendConfig": {
         "properties": {
