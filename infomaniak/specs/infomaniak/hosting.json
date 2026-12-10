@@ -1,6 +1,29 @@
 {
   "components": {
     "schemas": {
+      "2fa5ecbb_DatabaseFeatureSummary": {
+        "properties": {
+          "id": {
+            "description": "The hosting feature identifier, to be used as {database_id} in the related endpoints",
+            "example": 12345,
+            "title": "id",
+            "type": "integer"
+          },
+          "name": {
+            "description": "The feature name",
+            "example": "MariaDB",
+            "title": "name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "DatabaseFeatureSummary",
+        "type": "object",
+        "x-ref": "DatabaseFeatureSummary"
+      },
       "2fa5ecbb_File": {
         "description": "Use this information to download a given file with the URL: https://infomaniak.com/en/storage/{container_uuid}/download/{file_uuid}",
         "properties": {
@@ -44,6 +67,13 @@
             "x-conditional": true,
             "x-with": [
               "disk"
+            ]
+          },
+          "features": {
+            "$ref": "#/components/schemas/2fa5ecbb_HostingFeatures",
+            "x-conditional": true,
+            "x-with": [
+              "features"
             ]
           },
           "id": {
@@ -96,6 +126,24 @@
         "title": "Hosting",
         "type": "object",
         "x-ref": "Hosting"
+      },
+      "2fa5ecbb_HostingFeatures": {
+        "properties": {
+          "databases": {
+            "description": "The Database hosting features",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_DatabaseFeatureSummary"
+            },
+            "title": "databases",
+            "type": "array"
+          }
+        },
+        "required": [
+          "databases"
+        ],
+        "title": "HostingFeatures",
+        "type": "object",
+        "x-ref": "HostingFeatures"
       },
       "2fa5ecbb_Offer": {
         "properties": {
