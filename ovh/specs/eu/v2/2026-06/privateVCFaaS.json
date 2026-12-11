@@ -1,0 +1,2706 @@
+{
+  "components": {
+    "schemas": {
+      "any": {
+        "description": "Can be anything (text, int, bool, json, html, etc.)",
+        "example": "This is a content of any type !"
+      },
+      "common.CurrentTask": {
+        "description": "Asynchronous operation currently running",
+        "properties": {
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Identifier of the current task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the task details",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.CurrentTaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the current task",
+            "nullable": true,
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the current task",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.CurrentTaskStatusEnum": {
+        "description": "Current status of a task. A task in ERROR cannot be retried without your inputs. PENDING tasks will be executed as soon as possible. A RUNNING task is currently executing your original request. SCHEDULED is used for tasks that will be executed in the future.",
+        "enum": [
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "common.RegionEnum": {
+        "description": "OVHcloud region identifier",
+        "enum": [
+          "af-north-lz-rba",
+          "ap-south-mum",
+          "ap-southeast-sgp",
+          "ap-southeast-syd",
+          "ca-east-bhs",
+          "ca-east-tor",
+          "eu-central-lz-buh",
+          "eu-central-lz-prg",
+          "eu-central-lz-sof",
+          "eu-central-waw",
+          "eu-north-lz-cph",
+          "eu-north-lz-hel",
+          "eu-north-lz-osl",
+          "eu-north-lz-sto",
+          "eu-south-lz-lis",
+          "eu-south-lz-mad",
+          "eu-south-lz-mil",
+          "eu-south-mil",
+          "eu-west-eri",
+          "eu-west-gra",
+          "eu-west-gra-snc",
+          "eu-west-lim",
+          "eu-west-lz-ams",
+          "eu-west-lz-bru",
+          "eu-west-lz-dln",
+          "eu-west-lz-lux",
+          "eu-west-lz-mnc",
+          "eu-west-lz-mrs",
+          "eu-west-lz-vie",
+          "eu-west-lz-zrh",
+          "eu-west-par",
+          "eu-west-rbx",
+          "eu-west-rbx-snc",
+          "eu-west-sbg",
+          "eu-west-sbg-snc",
+          "us-central-lz-slc",
+          "us-central-lz-stl",
+          "us-east-lz-atl",
+          "us-east-lz-bos",
+          "us-east-lz-chi",
+          "us-east-lz-dal",
+          "us-east-lz-mia",
+          "us-east-lz-nyc",
+          "us-east-vin",
+          "us-west-hil",
+          "us-west-lz-den",
+          "us-west-lz-lax",
+          "us-west-lz-pao",
+          "us-west-lz-phx",
+          "us-west-lz-sea"
+        ],
+        "type": "string"
+      },
+      "common.ResourceStatusEnum": {
+        "description": "Current status of a resource",
+        "enum": [
+          "CREATING",
+          "CREATION_PLANNED",
+          "DELETING",
+          "ERROR",
+          "OUT_OF_SYNC",
+          "READY",
+          "SUSPENDED",
+          "UNKNOWN",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "common.Task": {
+        "description": "Asynchronous operation",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "errors": {
+            "description": "Errors that occurred on the task",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskError"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "finishedAt": {
+            "description": "Ending date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the task",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "link": {
+            "description": "Link to the related resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "message": {
+            "description": "Description of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "progress": {
+            "description": "Progress steps of the asynchronous operation",
+            "items": {
+              "$ref": "#/components/schemas/common.TaskProgress"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "startedAt": {
+            "description": "Starting date of the task",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current global status of the task",
+            "readOnly": true
+          },
+          "type": {
+            "description": "Type of the task",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update of the task",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskError": {
+        "description": "Errors that occurred on the task",
+        "properties": {
+          "message": {
+            "description": "Error description",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskProgress": {
+        "description": "Detailed information about an asynchronous operation progress steps",
+        "properties": {
+          "name": {
+            "description": "Progress step name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.TaskStatusEnum"
+              }
+            ],
+            "description": "Current status of the progress step",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "common.TaskStatusEnum": {
+        "description": "Current status of a task",
+        "enum": [
+          "DONE",
+          "ERROR",
+          "PENDING",
+          "RUNNING",
+          "SCHEDULED",
+          "WAITING_USER_INPUT"
+        ],
+        "type": "string"
+      },
+      "dbaas.logs.LogKind": {
+        "description": "A kind of log a service can emit, which you can subscribe to and forward into a stream",
+        "properties": {
+          "additionalReturnedFields": {
+            "description": "List of additional log fields managed in this log kind",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "createdAt": {
+            "description": "Creation date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "displayName": {
+            "description": "Log kind display name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kindId": {
+            "description": "Identifier of the log kind",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Log kind name",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the log kind",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscription": {
+        "description": "A live forwarding of one kind of log from a service into a Logs Data Platform stream",
+        "properties": {
+          "createdAt": {
+            "description": "Creation date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "kind": {
+            "description": "Log kind name of this subscription",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resource": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResource"
+              }
+            ],
+            "description": "Subscribed resource, where the logs come from",
+            "readOnly": true
+          },
+          "serviceName": {
+            "description": "Name of the destination log service",
+            "readOnly": true,
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Identifier of the destination log stream",
+            "readOnly": true,
+            "type": "string"
+          },
+          "subscriptionId": {
+            "description": "Unique identifier of the subscription, used to change or stop the forwarding",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "updatedAt": {
+            "description": "Last update date of the subscription",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionCreation": {
+        "description": "Log subscription creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name to subscribe to",
+            "type": "string"
+          },
+          "streamId": {
+            "description": "Identifier of the customer log stream",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "streamId"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResource": {
+        "description": "The service a log subscription collects its logs from",
+        "properties": {
+          "name": {
+            "description": "Name of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          },
+          "type": {
+            "description": "Type of subscribed resource",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogSubscriptionResponse": {
+        "description": "Asynchronous operation after subscribing or unsubscribing to a resource logs",
+        "properties": {
+          "operationId": {
+            "description": "Identifier of the operation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "serviceName": {
+            "description": "Operation owner's service name",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dbaas.logs.LogUrlCreation": {
+        "description": "Log temporary URL creation payload",
+        "properties": {
+          "kind": {
+            "description": "Log kind name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind"
+        ],
+        "type": "object"
+      },
+      "dbaas.logs.TemporaryLogsLink": {
+        "description": "Temporary url information",
+        "properties": {
+          "expirationDate": {
+            "description": "Temporary url expiration date",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "url": {
+            "description": "Temporary url",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "duration": {
+        "description": "Duration (e.g., P1Y2M3DT4H6M9S)",
+        "example": "P1Y2M3DT4H6M9S",
+        "type": "string"
+      },
+      "email": {
+        "description": "Email address (e.g., api@ml.ovh.net)",
+        "example": "api@ml.ovh.net",
+        "format": "email",
+        "type": "string"
+      },
+      "iam.ResourceMetadata": {
+        "description": "IAM resource metadata embedded in services models",
+        "properties": {
+          "displayName": {
+            "description": "Resource display name",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "id": {
+            "description": "Unique identifier of the resource",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "state": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata.StateEnum"
+              }
+            ],
+            "description": "Resource state",
+            "nullable": true,
+            "readOnly": true
+          },
+          "tags": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Resource tags. Tags that were internally computed are prefixed with ovh:",
+            "nullable": true,
+            "readOnly": true,
+            "type": "object"
+          },
+          "urn": {
+            "description": "Unique resource name used in policies",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.ResourceMetadata.StateEnum": {
+        "description": "Resource state",
+        "enum": [
+          "EXPIRED",
+          "IN_CREATION",
+          "OK",
+          "SUSPENDED"
+        ],
+        "type": "string"
+      },
+      "iam.resource.TagFilter": {
+        "description": "Resource tag filter",
+        "properties": {
+          "operator": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.resource.TagFilter.OperatorEnum"
+              }
+            ],
+            "description": "Operator to use in order to filter on the value. Defaults to `EQ`.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "value": {
+            "description": "Value to use in order to filter tags",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "iam.resource.TagFilter.OperatorEnum": {
+        "description": "Operator that can be used in order to filter resources tags",
+        "enum": [
+          "EQ",
+          "EXISTS",
+          "ILIKE",
+          "LIKE",
+          "NEQ",
+          "NEXISTS"
+        ],
+        "type": "string"
+      },
+      "internationalPhoneNumber": {
+        "description": "International phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "ip": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipBlock": {
+        "description": "IP (v4 or v6) CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ip-block",
+        "type": "string"
+      },
+      "ipInterface": {
+        "description": "IP address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4": {
+        "description": "IPv4 address (e.g., 192.0.2.0)",
+        "example": "192.0.2.0",
+        "format": "ipv4",
+        "type": "string"
+      },
+      "ipv4Block": {
+        "description": "IPv4 CIDR notation (e.g., 192.0.2.0/24)",
+        "example": "192.0.2.0/24",
+        "format": "ipv4-block",
+        "type": "string"
+      },
+      "ipv6": {
+        "description": "IPv6 address (e.g., 2001:41d0:1:1994::1)",
+        "example": "2001:41d0:1:1994::1",
+        "format": "ipv6",
+        "type": "string"
+      },
+      "ipv6Block": {
+        "description": "IPv6 CIDR notation (e.g., 2001:41d0::/128)",
+        "example": "2001:41d0::/128",
+        "format": "ipv6-block",
+        "type": "string"
+      },
+      "macAddress": {
+        "description": "MAC address (e.g., 00:00:5e:00:53:01)",
+        "example": "00:00:5e:00:53:01",
+        "format": "mac-address",
+        "type": "string"
+      },
+      "phoneNumber": {
+        "description": "Phone number",
+        "format": "phone-number",
+        "type": "string"
+      },
+      "privateVCFaaS.AvailabilityZoneEnum": {
+        "description": "Availability zone of a Private VCF region, for example eu-west-rbx-a",
+        "enum": [
+          "ca-east-bhs-a",
+          "eu-west-gra-a",
+          "eu-west-gra-b",
+          "eu-west-gra-c",
+          "eu-west-par-a",
+          "eu-west-par-b",
+          "eu-west-par-c",
+          "eu-west-rbx-a",
+          "eu-west-rbx-b",
+          "eu-west-rbx-c"
+        ],
+        "type": "string"
+      },
+      "privateVCFaaS.Cluster": {
+        "description": "Private VCF cluster, a vSphere cluster of a workload domain",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the cluster was recorded on the platform",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.CurrentState"
+              }
+            ],
+            "description": "What is currently true of the cluster on the platform",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous tasks running on this cluster, including operations OVHcloud runs on it. A `READY` cluster with a running task is shown `UPDATING`. Follow a task through its link until its status is `DONE` or `ERROR`.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the cluster, a URN, for example urn:core:eu-west-rbx:cluster:0198f0a1-9c40-7a3e-8b21-3f6c9d4e5a90",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the cluster",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.TargetSpec"
+              }
+            ],
+            "description": "What the customer asked for the cluster. `currentState` catches up with it once the running task is `DONE`.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.ClusterWithIAM": {
+        "description": "Private VCF cluster, a vSphere cluster of a workload domain",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the cluster was recorded on the platform",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.CurrentState"
+              }
+            ],
+            "description": "What is currently true of the cluster on the platform",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous tasks running on this cluster, including operations OVHcloud runs on it. A `READY` cluster with a running task is shown `UPDATING`. Follow a task through its link until its status is `DONE` or `ERROR`.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the cluster, a URN, for example urn:core:eu-west-rbx:cluster:0198f0a1-9c40-7a3e-8b21-3f6c9d4e5a90",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the cluster",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.TargetSpec"
+              }
+            ],
+            "description": "What the customer asked for the cluster. `currentState` catches up with it once the running task is `DONE`.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.Domain": {
+        "description": "Private VCF workload domain",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the workload domain was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.domain.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous tasks running on this workload domain, including operations OVHcloud runs on it. A `READY` domain with a running task is shown `UPDATING`. Follow a task through its link until its status is `DONE` or `ERROR`.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the workload domain, a URN, for example urn:core:eu-west-rbx:domain:0198f0a1-9c40-7a3e-8b21-3f6c9d4e5a70",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the workload domain",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.DomainWithIAM": {
+        "description": "Private VCF workload domain",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the workload domain was created",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.domain.CurrentState"
+              }
+            ],
+            "description": "Configuration currently in force on the platform",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous tasks running on this workload domain, including operations OVHcloud runs on it. A `READY` domain with a running task is shown `UPDATING`. Follow a task through its link until its status is `DONE` or `ERROR`.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the workload domain, a URN, for example urn:core:eu-west-rbx:domain:0198f0a1-9c40-7a3e-8b21-3f6c9d4e5a70",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the workload domain",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.Host": {
+        "description": "Private VCF host, an ESXi server of a workload domain",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the host was recorded on the platform",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.host.CurrentState"
+              }
+            ],
+            "description": "What is currently true of the host on the platform",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous tasks running on this host, including operations OVHcloud runs on it. The host may stay `READY` while a task runs. Follow a task through its link until its status is `DONE` or `ERROR`.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the host, a URN, for example urn:core:eu-west-rbx:host:0198f0a1-9c40-7a3e-8b21-3f6c9d4e5a80",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the host",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.HostWithIAM": {
+        "description": "Private VCF host, an ESXi server of a workload domain",
+        "properties": {
+          "createdAt": {
+            "description": "Date and time the host was recorded on the platform",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.host.CurrentState"
+              }
+            ],
+            "description": "What is currently true of the host on the platform",
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Asynchronous tasks running on this host, including operations OVHcloud runs on it. The host may stay `READY` while a task runs. Follow a task through its link until its status is `DONE` or `ERROR`.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "iam": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/iam.ResourceMetadata"
+              }
+            ],
+            "description": "IAM resource metadata",
+            "nullable": true,
+            "readOnly": true
+          },
+          "id": {
+            "description": "Unique identifier of the host, a URN, for example urn:core:eu-west-rbx:host:0198f0a1-9c40-7a3e-8b21-3f6c9d4e5a80",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Reflects the readiness of the host",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Date and time this resource was last modified",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.cluster.Connectivity": {
+        "description": "Connectivity of a Private VCF cluster to a customer vRack, as recorded on the platform",
+        "properties": {
+          "gateway": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Gateway of the subnet, its first address",
+            "readOnly": true
+          },
+          "ipRanges": {
+            "description": "Addresses reserved for the hosts of the cluster on the subnet, as first-last ranges or single addresses",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.ConnectivityStatusEnum"
+              }
+            ],
+            "description": "Where the attachment of the cluster to the vRack stands",
+            "readOnly": true
+          },
+          "subnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Subnet the hosts use on the vRack",
+            "readOnly": true
+          },
+          "vlan": {
+            "description": "VLAN of the subnet on the vRack",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vrackName": {
+            "description": "Name of the customer vRack, for example pn-424242",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.cluster.ConnectivitySpec": {
+        "description": "Connectivity of a Private VCF cluster to a customer vRack, as the customer asks for it",
+        "properties": {
+          "ipResources": {
+            "description": "Addresses reserved for the hosts of the cluster inside the subnet: single addresses, first-last ranges or CIDR blocks. At least the number of hosts plus two spares. When null, the platform reserves slices of the subnet. The list replaces the one currently set.",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true,
+            "type": "array"
+          },
+          "subnet": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ipBlock"
+              }
+            ],
+            "description": "Subnet the hosts use on the vRack. When null, the platform default is used.",
+            "nullable": true
+          },
+          "vlan": {
+            "description": "VLAN of the subnet on the vRack. From 1 to 4094. When null, the platform default is used.",
+            "nullable": true,
+            "type": "integer"
+          },
+          "vrackName": {
+            "description": "Name of the customer vRack the cluster connects to, for example pn-424242",
+            "type": "string"
+          }
+        },
+        "required": [
+          "vrackName"
+        ],
+        "type": "object"
+      },
+      "privateVCFaaS.cluster.ConnectivityStatusEnum": {
+        "description": "Status of the attachment of a Private VCF cluster to its customer vRack. `ATTACHED`: the vRack serves the hosts. `ATTACHING`: the attachment is in progress. `CONFIGURED`: recorded and not yet attached. `DETACHING`: the detachment is in progress. `ERROR`: an operator must act. `UPDATING`: the network changes in place.",
+        "enum": [
+          "ATTACHED",
+          "ATTACHING",
+          "CONFIGURED",
+          "DETACHING",
+          "ERROR",
+          "UPDATING"
+        ],
+        "type": "string"
+      },
+      "privateVCFaaS.cluster.CurrentState": {
+        "description": "Current state of the Private VCF cluster",
+        "properties": {
+          "availabilityZones": {
+            "description": "Availability zones the cluster is stretched over. Null when the region has one zone, and until the zones are recorded.",
+            "items": {
+              "$ref": "#/components/schemas/privateVCFaaS.AvailabilityZoneEnum"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "connectivity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.Connectivity"
+              }
+            ],
+            "description": "Connectivity of the cluster to a customer vRack. Null when the cluster is configured for no vRack.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "datastoreName": {
+            "description": "Name of the vSAN datastore the hosts of the cluster share",
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the cluster in vSphere",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.StatusEnum"
+              }
+            ],
+            "description": "Lifecycle status of the cluster",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.cluster.StatusEnum": {
+        "description": "Lifecycle status of a Private VCF cluster. `ACTIVATING`: the cluster is being built. `ACTIVE`: the cluster serves workloads. `DEACTIVATING`: the cluster is being removed. `ERROR`: an operator must act.",
+        "enum": [
+          "ACTIVATING",
+          "ACTIVE",
+          "DEACTIVATING",
+          "ERROR"
+        ],
+        "type": "string"
+      },
+      "privateVCFaaS.cluster.TargetSpec": {
+        "description": "Target specification of a Private VCF cluster",
+        "properties": {
+          "connectivity": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.ConnectivitySpec"
+              }
+            ],
+            "description": "Connectivity of the cluster to a customer vRack: the vRack, the VLAN, the subnet and the addresses reserved for the hosts. Null when the cluster is configured for no vRack. A PUT request with a null value is refused for now.",
+            "nullable": true
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.cluster.Update": {
+        "description": "Update of a Private VCF cluster",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.TargetSpec"
+              }
+            ],
+            "description": "New target specification of the cluster, replacing the previous one as a whole"
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "privateVCFaaS.domain.CurrentState": {
+        "description": "Current state of the Private VCF workload domain",
+        "properties": {
+          "name": {
+            "description": "Name of the workload domain",
+            "readOnly": true,
+            "type": "string"
+          },
+          "region": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.RegionEnum"
+              }
+            ],
+            "description": "OVHcloud region the workload domain is deployed in",
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.host.CurrentState": {
+        "description": "Current state of the Private VCF host",
+        "properties": {
+          "availabilityZone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.AvailabilityZoneEnum"
+              }
+            ],
+            "description": "Availability zone the host sits in. Null when the region has one zone, and until the zone is recorded.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "clusterId": {
+            "description": "Identifier of the cluster the host belongs to. Null when the host is assigned to the workload domain but placed in no cluster yet.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "fqdn": {
+            "description": "Fully qualified domain name of the hypervisor. Null until the host is named in DNS.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "hardwareProfile": {
+            "description": "Hardware profile of the host, its server model. Null until the host is delivered.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "hypervisorVersion": {
+            "description": "Version of the hypervisor the host runs, for example 9.0.0.0. Null until the host is installed.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Short name of the host, the first label of its FQDN",
+            "readOnly": true,
+            "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/privateVCFaaS.host.StatusEnum"
+              }
+            ],
+            "description": "Operational status of the host",
+            "readOnly": true
+          },
+          "vrackIpAddress": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ip"
+              }
+            ],
+            "description": "Address of the host on the customer vRack subnet of its cluster. Null when the cluster is attached to no vRack.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "privateVCFaaS.host.StatusEnum": {
+        "description": "Operational status of a Private VCF host. `ACTIVE`: the host serves workloads. `ERROR`: an operator must act. `MAINTENANCE`: the host is in maintenance mode.",
+        "enum": [
+          "ACTIVE",
+          "ERROR",
+          "MAINTENANCE"
+        ],
+        "type": "string"
+      },
+      "time": {
+        "description": "Time (e.g., 15:04:05)",
+        "example": "15:04:05",
+        "format": "time",
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "oAuth2AuthCode": {
+        "description": "Oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.eu.ovhcloud.com/oauth2/authorize",
+            "scopes": {
+              "account/all": "Manage your account",
+              "all": "Manage your whole account and all your services",
+              "services/all": "Manage your services lifecycle and billing"
+            },
+            "tokenUrl": "https://auth.eu.ovhcloud.com/oauth2/token"
+          }
+        },
+        "type": "oauth2",
+        "x-client-id": "1bb9c7df371741c0",
+        "x-client-secret": "a5b4de870aca620d10fbf63cd18d205b"
+      }
+    }
+  },
+  "info": {
+    "contact": {
+      "email": "api@ml.ovh.net",
+      "name": "OVH"
+    },
+    "description": "Specification for OVHcloud API",
+    "title": "OVHcloud API specification",
+    "version": "1.0"
+  },
+  "openapi": "3.0.0",
+  "paths": {
+    "/privateVCFaaS/domain": {
+      "get": {
+        "description": "Workload domains are the dedicated VMware Cloud Foundation environments of the account, one per vCenter.",
+        "operationId": "getAllPrivateVCFaaSDomains",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/privateVCFaaS.DomainWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List workload domains",
+        "tags": [
+          "Domain"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Workload Domain@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}": {
+      "get": {
+        "description": "A workload domain is a dedicated VMware Cloud Foundation environment, with its own vCenter and hosts, delivered in one region.",
+        "operationId": "getPrivateVCFaaSDomain",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/privateVCFaaS.DomainWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a workload domain",
+        "tags": [
+          "Domain"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Workload Domain@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/cluster": {
+      "get": {
+        "description": "Clusters are the vSphere clusters of the workload domain, each a group of hosts sharing a vSAN datastore, optionally connected to a customer vRack.",
+        "operationId": "getAllPrivateVCFaaSDomainClusters",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/privateVCFaaS.ClusterWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the clusters of a workload domain",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/cluster/{clusterId}": {
+      "get": {
+        "description": "A cluster is a vSphere cluster of the workload domain, a group of hosts sharing a vSAN datastore, optionally connected to a customer vRack.",
+        "operationId": "getPrivateVCFaaSDomainCluster",
+        "parameters": [
+          {
+            "description": "Cluster ID",
+            "in": "path",
+            "name": "clusterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/privateVCFaaS.ClusterWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a cluster of a workload domain",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Replaces the target specification of the cluster: its connectivity to a customer vRack, with the VLAN, the subnet and the addresses reserved for its hosts. The list of reserved addresses replaces the one currently set. The cluster must be `READY`. One task listed in `currentTasks` applies the change asynchronously, and `currentState` then catches up with `targetSpec`.",
+        "operationId": "editPrivateVCFaaSDomainCluster",
+        "parameters": [
+          {
+            "description": "Cluster ID",
+            "in": "path",
+            "name": "clusterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/privateVCFaaS.cluster.Update"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/privateVCFaaS.Cluster"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update a cluster of a workload domain",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/cluster/{clusterId}/host": {
+      "get": {
+        "description": "Hosts are the bare-metal ESXi servers of the cluster, each in one availability zone of the workload domain.",
+        "operationId": "getAllPrivateVCFaaSDomainClusterHosts",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Cluster ID",
+            "in": "path",
+            "name": "clusterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/privateVCFaaS.HostWithIAM"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the hosts of a cluster",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/host/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/cluster/{clusterId}/host/{hostId}": {
+      "get": {
+        "description": "A host is a bare-metal ESXi server of the cluster, in one availability zone of the workload domain.",
+        "operationId": "getPrivateVCFaaSDomainClusterHost",
+        "parameters": [
+          {
+            "description": "Cluster ID",
+            "in": "path",
+            "name": "clusterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Host ID",
+            "in": "path",
+            "name": "hostId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/privateVCFaaS.HostWithIAM"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a host of a cluster",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/host/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/cluster/{clusterId}/task": {
+      "get": {
+        "description": "Tasks are the asynchronous operations run on the cluster, its vRack connectivity changes included, the finished ones too, most recent first.",
+        "operationId": "getAllPrivateVCFaaSDomainClusterTasks",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Cluster ID",
+            "in": "path",
+            "name": "clusterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the tasks of a cluster",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/cluster/{clusterId}/task/{taskId}": {
+      "get": {
+        "description": "A task is an asynchronous operation run on the cluster, by the customer or by OVHcloud, followed until its status is `DONE` or `ERROR`.",
+        "operationId": "getPrivateVCFaaSDomainClusterTask",
+        "parameters": [
+          {
+            "description": "Cluster ID",
+            "in": "path",
+            "name": "clusterId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task of a cluster",
+        "tags": [
+          "Cluster"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Cluster@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/cluster/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/host": {
+      "get": {
+        "description": "Hosts are the bare-metal ESXi servers of the workload domain, each assigned to a cluster in one availability zone. GET /domain/{domainId}/cluster/{clusterId}/host/{hostId} reads one host.",
+        "operationId": "getAllPrivateVCFaaSDomainHosts",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/privateVCFaaS.Host"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the hosts of a workload domain",
+        "tags": [
+          "Domain"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Workload Domain@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/host/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/log/kind": {
+      "get": {
+        "description": "Log kinds are the categories of logs the workload domain emits, each of which can be forwarded to a Logs Data Platform stream.",
+        "operationId": "getAllPrivateVCFaaSDomainLogKinds",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dbaas.logs.LogKind"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the log kinds of a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/kind/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/log/kind/{name}": {
+      "get": {
+        "description": "A log kind is a category of logs the workload domain emits, which can be forwarded to a Logs Data Platform stream, with the additional fields its entries carry.",
+        "operationId": "getPrivateVCFaaSDomainLogKind",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Name",
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogKind"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log kind of a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/kind/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "name"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/log/subscription": {
+      "get": {
+        "description": "Log subscriptions are the forwardings of the logs of the workload domain to Logs Data Platform streams, one per log kind and stream.",
+        "operationId": "getAllPrivateVCFaaSDomainLogSubscriptions",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Log kind of the subscriptions to return. When omitted, every subscription is returned.",
+            "in": "query",
+            "name": "kind",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/dbaas.logs.LogSubscription"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the log subscriptions of a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/subscription/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "subscriptionId"
+      },
+      "post": {
+        "description": "Forwards the logs of one kind of the workload domain to a Logs Data Platform stream. The subscription is created asynchronously and the response returns the task, whose error carries the refusal of Logs Data Platform if any.",
+        "operationId": "createPrivateVCFaaSDomainLogSubscription",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Create a log subscription on a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@50"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/subscription/create",
+            "required": true
+          },
+          {
+            "description": "Required on the targeted LDP service",
+            "name": "ldp:apiovh:output/graylog/stream/forwardTo",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/log/subscription/{subscriptionId}": {
+      "delete": {
+        "description": "Stops forwarding the logs of the workload domain to the stream. The deletion runs asynchronously and the response returns the operation identifier.",
+        "operationId": "deletePrivateVCFaaSDomainLogSubscription",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscriptionResponse"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a log subscription of a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@70"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/subscription/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "A log subscription forwards one kind of logs of the workload domain to a Logs Data Platform stream.",
+        "operationId": "getPrivateVCFaaSDomainLogSubscription",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Subscription ID",
+            "in": "path",
+            "name": "subscriptionId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.LogSubscription"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a log subscription of a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/subscription/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "subscriptionId"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/log/url": {
+      "post": {
+        "description": "Returns a temporary signed URL for read-only access to the logs of one kind of the workload domain. The URL expires at `expirationDate`.",
+        "operationId": "createPrivateVCFaaSDomainLogUrl",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/dbaas.logs.LogUrlCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dbaas.logs.TemporaryLogsLink"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Generate a temporary URL to the logs of a workload domain",
+        "tags": [
+          "Log"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Log@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/log/url/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/task": {
+      "get": {
+        "description": "Tasks are the asynchronous operations run on the workload domain, the finished ones included, most recent first.",
+        "operationId": "getAllPrivateVCFaaSDomainTasks",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/common.Task"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List the tasks of a workload domain",
+        "tags": [
+          "Task"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Task@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
+    "/privateVCFaaS/domain/{domainId}/task/{taskId}": {
+      "get": {
+        "description": "A task is an asynchronous operation run on the workload domain, by the customer or by OVHcloud, followed until its status is `DONE` or `ERROR`.",
+        "operationId": "getPrivateVCFaaSDomainTask",
+        "parameters": [
+          {
+            "description": "Domain ID",
+            "in": "path",
+            "name": "domainId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Task ID",
+            "in": "path",
+            "name": "taskId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/common.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a task of a workload domain",
+        "tags": [
+          "Task"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Private Cloud",
+            "Private VCF as-a-Service",
+            "Task@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "privateVCFaaS:apiovh:domain/task/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.eu.ovhcloud.com/v2"
+    }
+  ],
+  "tags": [
+    {
+      "description": "Missing description",
+      "name": "Cluster",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Domain",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Log",
+      "x-tag-expanded": false
+    },
+    {
+      "description": "Missing description",
+      "name": "Task",
+      "x-tag-expanded": false
+    }
+  ]
+}
