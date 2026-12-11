@@ -7293,7 +7293,7 @@
                 "$ref": "#/components/schemas/common.ResourceStatusEnum"
               }
             ],
-            "description": "Resource lifecycle status. High-level readiness of the instance in the system, for example CREATING, READY, UPDATING, DELETING, ERROR. This is distinct from currentState.powerState, which carries the lower-level OpenStack administrative power state of the virtual machine.",
+            "description": "Resource lifecycle status. High-level readiness of the instance in the system, for example CREATING, READY, UPDATING, DELETING, ERROR. `UPDATING` or `DELETING` also shows while OpenStack runs an operation on the instance that was started outside API v2, for example by API v1 or a scheduled backup. Then `currentState.status` names the operation. This is distinct from currentState.powerState, which carries the lower-level OpenStack administrative power state of the virtual machine.",
             "readOnly": true
           },
           "targetSpec": {
@@ -7504,7 +7504,7 @@
             "readOnly": true
           },
           "capabilities": {
-            "description": "Actions the OVHcloud Manager can offer on the instance, one entry per `InstanceManagerActionNameEnum` value, in a fixed display order. Omitted when the response answers a create, an update, a delete or an action, or when the data needed to compute it cannot be read.",
+            "description": "Actions the OVHcloud Manager can offer on the instance, at most one entry per `InstanceManagerActionNameEnum` value, in a fixed display order. `ASSIGN_FLOATING_IP` and `CREATE_BACKUP` are left out when the plans of the project cannot be read, and `ACTIVATE_MONTHLY_BILLING` when the monthly billing of the instance cannot be read. Only `DELETE` is listed when the reinstalls in progress cannot be read. Omitted when the response answers a create, an update, a delete or an action.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceManagerAction"
             },
@@ -7612,6 +7612,16 @@
             "nullable": true,
             "readOnly": true,
             "type": "string"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.InstanceStatusEnum"
+              }
+            ],
+            "description": "Operation in progress on the instance, whether it was started through API v2 or another way. Null when no operation is in progress. Then `powerState` gives the state of the instance.",
+            "nullable": true,
+            "readOnly": true
           },
           "userId": {
             "description": "Identifier of the OpenStack user that owns the instance",
@@ -8134,6 +8144,33 @@
           "id"
         ],
         "type": "object"
+      },
+      "publicCloud.instance.InstanceStatusEnum": {
+        "description": "Operation in progress on an instance, as reported by OpenStack Nova, whether the operation was started through API v2 or another way. `BACKING_UP`: An image backup of the instance is being made. `BUILDING`: The instance is being built. `CHANGING_PASSWORD`: The administrator password of the instance is being changed. `DELETING`: The instance is being deleted. `MIGRATING`: The instance is being moved to another host. `PAUSING`: The instance is being paused. `REBOOTING`: The instance is being rebooted, soft or hard. `REBUILDING`: The instance is being reinstalled from an image. `RESCUING`: The instance is being booted in rescue mode. `RESIZING`: The flavor of the instance is being changed. `RESTORING`: A soft-deleted instance is being restored. `RESUMING`: The instance is being resumed from suspension. `SHELVING`: The instance is being shelved. `SNAPSHOTTING`: A snapshot of the instance is being made. `SOFT_DELETING`: The instance is being soft-deleted. `STARTING`: The instance is being powered on. `STOPPING`: The instance is being powered off. `SUSPENDING`: The instance is being suspended. `UNPAUSING`: The instance is being unpaused. `UNRESCUING`: The instance is leaving rescue mode. `UNSHELVING`: The instance is being unshelved.",
+        "enum": [
+          "BACKING_UP",
+          "BUILDING",
+          "CHANGING_PASSWORD",
+          "DELETING",
+          "MIGRATING",
+          "PAUSING",
+          "REBOOTING",
+          "REBUILDING",
+          "RESCUING",
+          "RESIZING",
+          "RESTORING",
+          "RESUMING",
+          "SHELVING",
+          "SNAPSHOTTING",
+          "SOFT_DELETING",
+          "STARTING",
+          "STOPPING",
+          "SUSPENDING",
+          "UNPAUSING",
+          "UNRESCUING",
+          "UNSHELVING"
+        ],
+        "type": "string"
       },
       "publicCloud.instance.InstanceTargetSpec": {
         "description": "Desired instance specification (creation). User-controlled specification of a compute instance, as supplied on creation (POST). It carries every settable field, including fields that become immutable once the instance exists (location, sshKeyName, group). Networks, volumes and shares are declarative lists: on update, the requested topology is reconciled by diffing these lists against the current attachments. The PUT route uses a reduced InstanceUpdateTargetSpec that only exposes the mutable fields.",
