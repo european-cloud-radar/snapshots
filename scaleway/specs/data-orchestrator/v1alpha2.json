@@ -423,6 +423,13 @@
             "example": "6170692e-7363-616c-6577-61792e636f6d",
             "type": "string"
           },
+          "input": {
+            "description": "JSON representation of the resolved input of the task, only set when the workflow run was started in debug mode.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "object_storage_task_run_details": {
             "description": "Task run details for a Object Storage task.\nPrecisely one of serverless_job_task_run_details, raise_task_run_details, set_task_run_details, call_http_task_run_details, wait_task_run_details, serverless_function_task_run_details, run_serverless_container_task_run_details, call_serverless_container_task_run_details, object_storage_task_run_details, generative_api_task_run_details can be set.",
             "oneOf": [
@@ -569,7 +576,8 @@
           "call_serverless_container_task_run_details",
           "object_storage_task_run_details",
           "generative_api_task_run_details",
-          "run_iteration"
+          "run_iteration",
+          "input"
         ]
       },
       "scaleway.data_orchestrator.v1alpha2.TriggerType": {
@@ -716,6 +724,10 @@
               "null"
             ]
           },
+          "debug": {
+            "description": "Defines whether the workflow run was started in debug mode.",
+            "type": "boolean"
+          },
           "duration": {
             "description": "Run duration of the workflow run. (in seconds)",
             "example": "2.5s",
@@ -829,6 +841,7 @@
           "id",
           "workflow_definition_id",
           "workflow_definition_name",
+          "debug",
           "workflow_version_id",
           "project_id",
           "trigger_type",
@@ -1421,6 +1434,10 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "debug": {
+                    "description": "Defines whether to start the workflow run in debug mode, exposing the input of every task run.",
+                    "type": "boolean"
+                  },
                   "environment_variables": {
                     "description": "Contextual environment variables for this specific workflow run.",
                     "properties": {
@@ -1436,7 +1453,8 @@
                 },
                 "type": "object",
                 "x-properties-order": [
-                  "environment_variables"
+                  "environment_variables",
+                  "debug"
                 ]
               }
             }
