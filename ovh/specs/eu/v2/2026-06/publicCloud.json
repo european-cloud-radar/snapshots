@@ -2797,17 +2797,18 @@
         "type": "object"
       },
       "publicCloud.database.MaintenanceStatusEnum": {
-        "description": "Status of a scheduled maintenance window",
+        "description": "Status of a maintenance window. `PENDING`: not scheduled yet, but you can apply it now. `SCHEDULED`: scheduled to start at `scheduledAt`. `APPLYING`: being applied. `APPLIED`: completed. `ERROR`: failed to apply.",
         "enum": [
           "APPLIED",
           "APPLYING",
           "ERROR",
+          "PENDING",
           "SCHEDULED"
         ],
         "type": "string"
       },
       "publicCloud.database.MaintenanceWindow": {
-        "description": "A scheduled maintenance window for a managed database service",
+        "description": "A maintenance window for a managed database service",
         "properties": {
           "appliedAt": {
             "description": "Date and time at which the maintenance was applied. Null when not yet applied.",
@@ -2833,8 +2834,9 @@
             "type": "string"
           },
           "scheduledAt": {
-            "description": "Date and time at which the maintenance window is scheduled to start",
+            "description": "Date and time at which the maintenance window is scheduled to start. Null when `status` is `PENDING`.",
             "format": "date-time",
+            "nullable": true,
             "readOnly": true,
             "type": "string"
           },
@@ -7567,7 +7569,7 @@
             "type": "string"
           },
           "networks": {
-            "description": "Observed network interfaces of the instance, with full details (network, subnet, gateway and per-interface addresses). One entry per network, plus at most one entry without an id for the public (Ext-Net) interface. Every address of the instance is reported through the entry's addresses list, each address typed FIXED, FLOATING or ADDITIONAL. There is no separate scalar address field. See InstanceNetwork.",
+            "description": "Observed network interfaces of the instance, with full details (network, subnet, gateway and per-interface addresses). One entry per network, plus at most one entry without an id for the public (Ext-Net) interface. Every address of the instance is reported through the entry's addresses list, each address typed FIXED, FLOATING or ADDITIONAL. There is no separate scalar address field. Every entry gives the interfaceId of its interface. See InstanceNetwork.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceNetwork"
             },
@@ -7590,7 +7592,7 @@
             "type": "string"
           },
           "securityGroups": {
-            "description": "References to the security groups currently attached to the instance's ports",
+            "description": "References to the security groups currently attached to the interfaces whose security groups the instance sets. An interface attached with `interfaceId`, or one whose security groups were set with PUT on the interface, is left out: `networks[].securityGroups` gives its groups.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.securityGroup.SecurityGroupRef"
             },
@@ -7885,6 +7887,21 @@
             "readOnly": true,
             "type": "string"
           },
+          "interfaceId": {
+            "description": "Identifier of the interface of this entry, whether the interface was created from a `networks` entry or attached with `interfaceId`",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "securityGroups": {
+            "description": "Security groups applied to this interface, whether the instance created it or it was attached with `interfaceId`. Null when no security group is applied.",
+            "items": {
+              "$ref": "#/components/schemas/publicCloud.securityGroup.SecurityGroupRef"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
           "subnetId": {
             "description": "Identifier of the subnet this interface draws its fixed address from, or null for an entry without a network id",
             "format": "uuid",
@@ -7944,7 +7961,7 @@
         "type": "string"
       },
       "publicCloud.instance.InstanceNetworkRef": {
-        "description": "Instance network reference (desired). User-controlled entry declaring one network interface to attach to the instance in targetSpec. Which fields are set determines the meaning of the entry: * autoAssignPublicIp alone. A public (Ext-Net) interface with a platform-assigned public IP. At most one entry of the list may set it. * ip alone, without an id and without a subnetId. A public IP the project already owns: either an additional IP, or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several of them are allowed, and they may coexist with an autoAssignPublicIp entry. * subnetId, with an optional id. A private interface whose fixed address is assigned by IPAM. * subnetId and ip, with an optional id. A private interface where ip pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an EXISTING floating IP to associate with that interface. When id is omitted on a private interface, the network of subnetId is used. When id is given, subnetId must belong to it. The enclosing networks list is declarative: adding or removing an entry attaches or detaches the corresponding interface on update.",
+        "description": "Instance network reference (desired). User-controlled entry declaring one network interface to attach to the instance in targetSpec. Which fields are set determines the meaning of the entry: * autoAssignPublicIp alone. A public (Ext-Net) interface with a platform-assigned public IP. At most one entry of the list may set it. * ip alone, without an id and without a subnetId. A public IP the project already owns: either an additional IP, or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several of them are allowed, and they may coexist with an autoAssignPublicIp entry. * interfaceId alone. Attaches an existing interface (POST /interface), which keeps its subnet, IP, MAC address and security groups. Such an entry accepts no other field. * subnetId, with an optional id. A private interface whose fixed address is assigned by IPAM. * subnetId and ip, with an optional id. A private interface where ip pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an EXISTING floating IP to associate with that interface. When id is omitted on a private interface, the network of subnetId is used. When id is given, subnetId must belong to it. The enclosing networks list is declarative: adding or removing an entry attaches or detaches the corresponding interface on update.",
         "properties": {
           "autoAssignPublicIp": {
             "description": "Auto-assign public IP. Whether to attach a public (Ext-Net) interface with a public IP assigned by the platform. Only allowed on an entry that has no id, no subnetId and no ip, and at most one entry of the networks list may set it. Requires the optional instance/usePublicIP IAM action.",
@@ -7953,6 +7970,12 @@
           },
           "id": {
             "description": "Identifier of the private network to attach to. Optional on a private interface: when omitted, the network of subnetId is used. Omit it on an entry declaring public connectivity through autoAssignPublicIp or ip.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "interfaceId": {
+            "description": "Identifier of an existing interface to attach to the instance. An entry with `interfaceId` accepts no other field. The interface keeps its own security groups: change them with PUT on the interface. The interface must not be attached to another resource. Removing the entry on PUT detaches the interface without deleting it.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -8032,7 +8055,7 @@
             "type": "string"
           },
           "networks": {
-            "description": "Declarative list of network interfaces the instance is attached to. An entry with a subnetId, and an optional id, is a private interface, optionally carrying an ip to pin its fixed address or to associate an existing floating IP. An entry with autoAssignPublicIp alone requests a public (Ext-Net) interface with a platform-assigned public IP. An entry with ip alone attaches a public IP the project already owns, either an additional IP or an Ext-Net IP of the project in the instance's region. See InstanceNetworkRef. The list drives the desired network topology: adding or removing an entry attaches or detaches the corresponding interface on update.",
+            "description": "Declarative list of network interfaces the instance is attached to. An entry with a subnetId, and an optional id, is a private interface, optionally carrying an ip to pin its fixed address or to associate an existing floating IP. An entry with autoAssignPublicIp alone requests a public (Ext-Net) interface with a platform-assigned public IP. An entry with ip alone attaches a public IP the project already owns, either an additional IP or an Ext-Net IP of the project in the instance's region. An entry with interfaceId attaches an existing interface. See InstanceNetworkRef. The list drives the desired network topology: adding or removing an entry attaches or detaches the corresponding interface on update.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceNetworkRef"
             },
@@ -8051,7 +8074,7 @@
             "readOnly": true
           },
           "securityGroups": {
-            "description": "Optional list of references to the security groups applied to all of the instance's ports. Each entry carries the security group id. Changing this list on PUT re-applies the resulting set of security groups to every instance port.",
+            "description": "List of references to the security groups applied to every interface the instance creates from its `networks` entries. Each entry carries the security group id. An interface attached with `interfaceId`, or one whose security groups were set with PUT on the interface, keeps its own security groups. Changing this list on PUT re-applies it to the other interfaces the instance created.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.securityGroup.SecurityGroupRef"
             },
@@ -8223,7 +8246,7 @@
             "type": "string"
           },
           "networks": {
-            "description": "Declarative list of network interfaces the instance is attached to. An entry with a subnetId, and an optional id, is a private interface, optionally carrying an ip to pin its fixed address or to associate an existing floating IP. An entry with autoAssignPublicIp alone requests a public (Ext-Net) interface with a platform-assigned public IP. An entry with ip alone attaches a public IP the project already owns, either an additional IP or an Ext-Net IP of the project in the instance's region. See InstanceNetworkRef. The list drives the desired network topology: adding or removing an entry attaches or detaches the corresponding interface on update.",
+            "description": "Declarative list of network interfaces the instance is attached to. An entry with a subnetId, and an optional id, is a private interface, optionally carrying an ip to pin its fixed address or to associate an existing floating IP. An entry with autoAssignPublicIp alone requests a public (Ext-Net) interface with a platform-assigned public IP. An entry with ip alone attaches a public IP the project already owns, either an additional IP or an Ext-Net IP of the project in the instance's region. An entry with interfaceId attaches an existing interface. See InstanceNetworkRef. The list drives the desired network topology: adding or removing an entry attaches or detaches the corresponding interface on update.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.instance.InstanceNetworkRef"
             },
@@ -8240,7 +8263,7 @@
             "nullable": true
           },
           "securityGroups": {
-            "description": "Optional list of references to the security groups applied to all of the instance's ports. Each entry carries the security group id. Changing this list on PUT re-applies the resulting set of security groups to every instance port.",
+            "description": "List of references to the security groups applied to every interface the instance creates from its `networks` entries. Each entry carries the security group id. An interface attached with `interfaceId`, or one whose security groups were set with PUT on the interface, keeps its own security groups. Changing this list on PUT re-applies it to the other interfaces the instance created.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.securityGroup.SecurityGroupRef"
             },
@@ -8354,7 +8377,7 @@
             "nullable": true
           },
           "securityGroups": {
-            "description": "Optional list of references to the security groups applied to all of the instance's ports. Changing this list re-applies the resulting set of security groups to every instance port.",
+            "description": "List of references to the security groups applied to every interface the instance creates from its `networks` entries. An interface attached with `interfaceId`, or one whose security groups were set with PUT on the interface, keeps its own security groups. Changing this list re-applies it to the other interfaces the instance created.",
             "items": {
               "$ref": "#/components/schemas/publicCloud.securityGroup.SecurityGroupRef"
             },
@@ -14507,6 +14530,12 @@
             "readOnly": true,
             "type": "string"
           },
+          "interfaceId": {
+            "description": "Identifier of the interface of the VIP port",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
           "subnetId": {
             "description": "Identifier of the subnet the VIP port draws its fixed address from",
             "format": "uuid",
@@ -14549,10 +14578,16 @@
         "type": "string"
       },
       "publicCloud.loadbalancer.LoadbalancerNetworkRef": {
-        "description": "Load balancer VIP network reference (desired). User-controlled declaration of the load balancer frontend network: the private network and subnet the virtual IP (VIP) port is created in, and therefore the network the listeners are reachable from. subnetId is mandatory. id is optional: when omitted, the network of the subnet is used, and when given, the subnet must belong to it. The optional IP refines how the VIP is addressed: * omitted. The fixed VIP address is assigned by IPAM inside the subnet. * an address inside the subnet CIDR. Pins the fixed VIP address to that value. * an address outside the subnet CIDR. Designates an EXISTING floating IP to associate with the VIP port. No address is ever allocated on your behalf. The VIP network is set at creation and is IMMUTABLE afterward: it is not part of the update target spec, and neither the network, the subnet, nor the IP can be changed on a load balancer that already exists.",
+        "description": "Load balancer VIP network reference (desired). User-controlled declaration of the load balancer frontend network: the private network and subnet the virtual IP (VIP) port is created in, and therefore the network the listeners are reachable from. With `interfaceId`, an existing interface (POST /interface) becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed. When `id` is omitted, the network of the subnet is used. When `id` is given, the subnet must belong to it. When `ip` is omitted at creation, the fixed VIP address is assigned by IPAM inside the subnet. An address inside the subnet CIDR pins the fixed VIP address to that value. An address outside the subnet CIDR designates an existing floating IP to associate with the VIP port. No address is ever allocated on your behalf. The network, the subnet, the fixed VIP address and the VIP interface are immutable after creation. On update, `ip` only associates, replaces or dissociates the floating IP of the VIP port.",
         "properties": {
           "id": {
             "description": "Identifier of the private network the VIP port is created in. This is the load balancer frontend network, from which its listeners are reachable. When omitted, the network of subnetId is used. Immutable after creation.",
+            "format": "uuid",
+            "nullable": true,
+            "type": "string"
+          },
+          "interfaceId": {
+            "description": "Identifier of an existing interface that becomes the VIP port. `subnetId` must be the subnet of that interface, and `ip` is not allowed. The interface must not be attached to another resource. Immutable after creation.",
             "format": "uuid",
             "nullable": true,
             "type": "string"
@@ -14563,11 +14598,11 @@
                 "$ref": "#/components/schemas/ip"
               }
             ],
-            "description": "Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an EXISTING floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted, the fixed VIP address is assigned by IPAM. Immutable after creation.",
+            "description": "Address of the virtual IP, whose meaning depends on where it falls relative to the subnet CIDR. Inside the subnet CIDR: pins the fixed VIP address instead of letting IPAM assign it. The address must lie in the subnet allocation pool, must not be the subnet gateway address, and must not already be held by another port. Outside the subnet CIDR: designates an existing floating IP of the project to associate with the VIP port. The floating IP is never created for you, must not already be associated with another port, and the subnet must be attached to a router with an external gateway. A public address requires the optional loadbalancer/usePublicIP IAM action. When omitted at creation, the fixed VIP address is assigned by IPAM. On update, the fixed VIP address cannot change. An existing floating IP is associated with the VIP port and replaces the current one, if any. When omitted on update, or equal to the fixed VIP address, the floating IP is dissociated.",
             "nullable": true
           },
           "subnetId": {
-            "description": "Identifier of the subnet the VIP port draws its fixed address from. When id is given, the subnet must belong to that network. Immutable after creation.",
+            "description": "Identifier of the subnet the VIP port draws its fixed address from. When `interfaceId` is given, it must be the subnet of that interface. When `id` is given, the subnet must belong to that network. Immutable after creation.",
             "format": "uuid",
             "type": "string"
           }
@@ -14621,6 +14656,15 @@
           "name": {
             "description": "Load balancer name",
             "type": "string"
+          },
+          "network": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.loadbalancer.LoadbalancerNetworkRef"
+              }
+            ],
+            "description": "Frontend network of the load balancer. When omitted, the network and its floating IP are kept. `subnetId` must equal the current subnet. `id`, when given, must equal the current network. The fixed VIP address never changes, and `ip` only controls the floating IP of the VIP port. An existing floating IP of the project, outside the subnet CIDR, is associated with the VIP port and replaces the floating IP already associated, if any. A public address requires the optional loadbalancer/usePublicIP IAM action. When `ip` is omitted or equals the fixed VIP address, the floating IP is dissociated from the VIP port. Any other address inside the subnet CIDR is rejected.",
+            "nullable": true
           }
         },
         "required": [
@@ -14676,7 +14720,7 @@
                 "$ref": "#/components/schemas/publicCloud.loadbalancer.LoadbalancerNetworkRef"
               }
             ],
-            "description": "Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an EXISTING floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. Immutable after creation."
+            "description": "Frontend network of the load balancer: the private network and subnet the virtual IP port is created in, and therefore the network its listeners are reachable from. With `interfaceId`, an existing interface of that subnet becomes the virtual IP port. The optional IP either pins the fixed VIP address (address inside the subnet CIDR) or designates an existing floating IP to associate with the VIP port (address outside it). A public address requires the optional loadbalancer/usePublicIP IAM action. The network, the subnet, the fixed VIP address and the VIP interface are immutable after creation. The floating IP can be associated, replaced or dissociated on update."
           }
         },
         "required": [
@@ -19853,10 +19897,11 @@
         "type": "object"
       },
       "publicCloud.publicIp.PublicIPAssociatedResourceTypeEnum": {
-        "description": "Type of resource associated with a public IP",
+        "description": "Type of resource associated with a public IP or a network interface. `GATEWAY`: a gateway. `INSTANCE`: an instance. `LOADBALANCER`: a load balancer. `NAT_GATEWAY`: a NAT gateway.",
         "enum": [
           "GATEWAY",
           "INSTANCE",
+          "LOADBALANCER",
           "NAT_GATEWAY"
         ],
         "type": "string"
@@ -28548,7 +28593,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "### Create an instance\n\nProvisions a new instance from the supplied `targetSpec`. Creation is asynchronous: the resource starts in `CREATING` and becomes `READY` once the backend has booted it. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty.\n\n### Create-time-only fields (immutable afterward)\nSeveral fields can be set only at creation and can never be changed later:\n* `location` — the region (and optional availability zone) the instance is deployed in.\n* `sshKeyName` — the SSH key injected into the instance at boot.\n* `group` — placement / instance-group membership. It binds the instance to an existing instance group (Nova server group) for `AFFINITY` / `ANTI_AFFINITY` scheduling. Server-group membership is fixed by OpenStack at boot and cannot be added, removed, or changed afterward — there is no group `PUT`.\n\n### User data (cloud-init)\n`targetSpec.userData` is a base64-encoded (strict standard encoding) cloud-init payload handed to the instance at boot through the OpenStack metadata service / config drive, and interpreted by cloud-init inside the guest image. The encoded string must be at most 65535 bytes. It is write-only: the value is never returned by `GET`/`LIST`. It is also not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service. Only a non-reversible fingerprint of the value is retained, for change detection. Unlike the create-time-only fields above, `userData` can be changed later via `PUT`. See the `PUT` route for the destructive semantics of doing so.\n\n### Declarative `volumes`\n`targetSpec.volumes` is a declarative list of block-volume references attached to the instance. Supply the volumes to attach at boot. On a subsequent `PUT` the list is diffed to attach or detach volumes (see the `PUT` route). There is no imperative attach/detach endpoint.\n\n### Boot source: image or volume\nAn instance needs exactly one boot source:\n* `targetSpec.image` — the instance boots from that image on the local disk of its flavor.\n* one entry of `targetSpec.volumes` with `role: BOOT`, with `image` omitted — the instance boots from that existing block storage volume. The volume must be bootable, `available`, not multi-attach, and in the instance's region. A bootable volume can be created from an image with `createFrom.imageId` on the block storage volume route. At most one entry may be `BOOT`, and the other volumes of the list are attached once the instance is running.\n\nSetting both an image and a boot volume, or neither, is rejected. The boot volume is chosen at creation only: it cannot be detached or replaced afterward, and it is kept when the instance is deleted. An instance booted from a volume has `image` set to null and cannot be rebuilt: `PUT` rejects a new `image` or a change of `userData` for it.\n\n### Declarative `shares`\n`targetSpec.shares` is a declarative list of filesystem (Manila share) attachments. Each entry references a share plus an optional per-entry `accessLevel` (defaults to `READ_WRITE`). At creation, each attach creates a Manila IP access rule for the instance's interface on the share's network. The instance must have an interface on that network. As with volumes, the list is reconciled by diffing on `PUT`.\n\n### Declarative `networks` and public IPs\n`targetSpec.networks` is a declarative list of network interfaces. Each entry is `{id?, subnetId?, ip?, autoAssignPublicIp?}`, and the fields you set decide what it means:\n* `{\"autoAssignPublicIp\": true}` — a public (Ext-Net) interface with a platform-assigned public IP. At most one entry may set it.\n* `{\"ip\": \"...\"}` without a network `id` — a public IP the project already owns: either an existing additional IP (also known as a failover IP), or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several are allowed, and they may coexist with an `autoAssignPublicIp` entry.\n* `{\"id\": \"...\", \"subnetId\": \"...\"}` — a private interface whose fixed address is assigned by IPAM.\n* `{\"id\": \"...\", \"subnetId\": \"...\", \"ip\": \"...\"}` — a private interface where `ip` pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an existing floating IP to associate with that interface (the floating IP must already exist).\n\nAny entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action, including floating IP associations.\n\nIn `currentState.networks` the shape is different: there is one entry per network plus at most one id-less entry for the public (Ext-Net) interface, and every address is reported through that entry's `addresses` list. There is no scalar `ip`. Each address carries a `type`: `FIXED` for an address configured on the interface itself (a private fixed address, whether IPAM-assigned or pinned, and the Ext-Net address), `FLOATING` for a floating IP associated with the interface, and `ADDITIONAL` for an additional IP routed to the public interface (additional IPs no longer form their own entry). `autoAssignPublicIp` is never echoed back, because the backend cannot distinguish a platform-assigned address from a pinned one.\n\n### Monthly billing (`billing`)\nWhen omitted, `billing` defaults to hourly billing. `billing: {\"period\": \"MONTHLY\"}` subscribes the instance to monthly billing once the instance is created. A flavor that cannot be billed monthly is rejected with a `400 InvalidParameter` before anything is created. `currentState.billing` shows the observed period, the subscription status and its start date.",
+        "description": "### Create an instance\n\nProvisions a new instance from the supplied `targetSpec`. Creation is asynchronous: the resource starts in `CREATING` and becomes `READY` once the backend has booted it. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty.\n\n### Create-time-only fields (immutable afterward)\nSeveral fields can be set only at creation and can never be changed later:\n* `location` — the region (and optional availability zone) the instance is deployed in.\n* `sshKeyName` — the SSH key injected into the instance at boot.\n* `group` — placement / instance-group membership. It binds the instance to an existing instance group (Nova server group) for `AFFINITY` / `ANTI_AFFINITY` scheduling. Server-group membership is fixed by OpenStack at boot and cannot be added, removed, or changed afterward — there is no group `PUT`.\n\n### User data (cloud-init)\n`targetSpec.userData` is a base64-encoded (strict standard encoding) cloud-init payload handed to the instance at boot through the OpenStack metadata service / config drive, and interpreted by cloud-init inside the guest image. The encoded string must be at most 65535 bytes. It is write-only: the value is never returned by `GET`/`LIST`. It is also not persisted or stored by the Public Cloud API: the payload is handed to the compute service, which makes it available to the instance via the metadata service. Only a non-reversible fingerprint of the value is retained, for change detection. Unlike the create-time-only fields above, `userData` can be changed later via `PUT`. See the `PUT` route for the destructive semantics of doing so.\n\n### Declarative `volumes`\n`targetSpec.volumes` is a declarative list of block-volume references attached to the instance. Supply the volumes to attach at boot. On a subsequent `PUT` the list is diffed to attach or detach volumes (see the `PUT` route). There is no imperative attach/detach endpoint.\n\n### Boot source: image or volume\nAn instance needs exactly one boot source:\n* `targetSpec.image` — the instance boots from that image on the local disk of its flavor.\n* one entry of `targetSpec.volumes` with `role: BOOT`, with `image` omitted — the instance boots from that existing block storage volume. The volume must be bootable, `available`, not multi-attach, and in the instance's region. A bootable volume can be created from an image with `createFrom.imageId` on the block storage volume route. At most one entry may be `BOOT`, and the other volumes of the list are attached once the instance is running.\n\nSetting both an image and a boot volume, or neither, is rejected. The boot volume is chosen at creation only: it cannot be detached or replaced afterward, and it is kept when the instance is deleted. An instance booted from a volume has `image` set to null and cannot be rebuilt: `PUT` rejects a new `image` or a change of `userData` for it.\n\n### Declarative `shares`\n`targetSpec.shares` is a declarative list of filesystem (Manila share) attachments. Each entry references a share plus an optional per-entry `accessLevel` (defaults to `READ_WRITE`). At creation, each attach creates a Manila IP access rule for the instance's interface on the share's network. The instance must have an interface on that network. As with volumes, the list is reconciled by diffing on `PUT`.\n\n### Declarative `networks` and public IPs\n`targetSpec.networks` is a declarative list of network interfaces. Each entry is `{id?, subnetId?, ip?, autoAssignPublicIp?, interfaceId?}`, and the fields you set decide what it means:\n* `{\"autoAssignPublicIp\": true}` — a public (Ext-Net) interface with a platform-assigned public IP. At most one entry may set it.\n* `{\"ip\": \"...\"}` without a network `id` — a public IP the project already owns: either an existing additional IP (also known as a failover IP), or an Ext-Net IP of the project in the instance's region. Any other address is rejected. Such an entry implicitly attaches the public (Ext-Net) interface. Several are allowed, and they may coexist with an `autoAssignPublicIp` entry.\n* `{\"id\": \"...\", \"subnetId\": \"...\"}` — a private interface whose fixed address is assigned by IPAM.\n* `{\"id\": \"...\", \"subnetId\": \"...\", \"ip\": \"...\"}` — a private interface where `ip` pins the fixed address when it falls inside the subnet CIDR, and otherwise designates an existing floating IP to associate with that interface (the floating IP must already exist).\n* `{\"interfaceId\": \"...\"}` — an existing interface (created with `POST .../interface`) attached to the instance. It keeps its subnet, IP, MAC address and security groups. Such an entry accepts no other field.\n\nAny entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action, including floating IP associations.\n\nIn `currentState.networks` the shape is different: there is one entry per network plus at most one id-less entry for the public (Ext-Net) interface, and every address is reported through that entry's `addresses` list. There is no scalar `ip`. Each address carries a `type`: `FIXED` for an address configured on the interface itself (a private fixed address, whether IPAM-assigned or pinned, and the Ext-Net address), `FLOATING` for a floating IP associated with the interface, and `ADDITIONAL` for an additional IP routed to the public interface (additional IPs no longer form their own entry). `autoAssignPublicIp` is never echoed back, because the backend cannot distinguish a platform-assigned address from a pinned one. Every entry gives the `interfaceId` of its interface, whether the interface was created from a `networks` entry or attached with `interfaceId`.\n\n### Existing interfaces (`interfaceId`)\nA `networks` entry with `interfaceId` attaches an existing interface (created with `POST .../interface`). An interface that does not exist, belongs to another project or region, or is already attached to another resource is refused. Each interface can be listed only once. Entries with `interfaceId` and the other entries can be used together.\n\n### Security groups\nEach security group setting has one owner:\n* `targetSpec.securityGroups` applies to every interface the instance creates from its `networks` entries, the default security group of the project included.\n* `PUT .../interface/{interfaceId}` on an interface the instance created hands its security groups to that interface: from then on the instance no longer applies `targetSpec.securityGroups` to it.\n* An interface attached with `interfaceId` keeps its own security groups. The instance never changes them. To change them, use `PUT .../interface/{interfaceId}`.\n* To give one interface its own security groups, create it with `POST .../interface`, then attach it with `interfaceId`.\n\n`currentState.securityGroups` is the union of the security groups of the interfaces whose security groups the instance sets. `currentState.networks[].securityGroups` gives the security groups of each interface, the attached ones included.\n\n### Monthly billing (`billing`)\nWhen omitted, `billing` defaults to hourly billing. `billing: {\"period\": \"MONTHLY\"}` subscribes the instance to monthly billing once the instance is created. A flavor that cannot be billed monthly is rejected with a `400 InvalidParameter` before anything is created. `currentState.billing` shows the observed period, the subscription status and its start date.",
         "operationId": "createInstance",
         "parameters": [
           {
@@ -28627,6 +28672,35 @@
                       ]
                     }
                   }
+                },
+                "Create instance on existing interfaces": {
+                  "summary": "Attach three existing interfaces. Each keeps its own security groups.",
+                  "value": {
+                    "targetSpec": {
+                      "flavor": {
+                        "id": "068a57cf-b1b4-428f-9b17-4f32a526390c"
+                      },
+                      "image": {
+                        "id": "8d75e170-1ef9-4e25-8fc8-d231929e56e8"
+                      },
+                      "location": {
+                        "region": "GRA1"
+                      },
+                      "name": "b2-7-gra1",
+                      "networks": [
+                        {
+                          "interfaceId": "7e3a1c9b-2d4f-4b8e-a6c1-0f9d3e5b7a24"
+                        },
+                        {
+                          "interfaceId": "4c1d8e2f-9a3b-4f6e-b7c8-5d6e7f8a9b0c"
+                        },
+                        {
+                          "interfaceId": "2f6a9d3c-1b4e-4a7f-9c8d-0e1f2a3b4c5d"
+                        }
+                      ],
+                      "sshKeyName": "example-key"
+                    }
+                  }
                 }
               },
               "schema": {
@@ -28676,6 +28750,35 @@
             },
             "description": "Error 400 response"
           },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::InterfaceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::InterfaceDoesNotExist",
+                      "message": "Network interface not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
           "409": {
             "content": {
               "application/json": {
@@ -28690,6 +28793,12 @@
                     "value": {
                       "class": "Client::Conflict::RegionInMaintenance",
                       "message": "This region is currently in maintenance"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
                     }
                   }
                 },
@@ -28749,7 +28858,7 @@
     },
     "/publicCloud/project/{projectId}/compute/instance/{instanceId}": {
       "delete": {
-        "description": "### Delete an instance\n\nPermanently deletes a Public Cloud instance. Deletion is asynchronous: the resource transitions to `DELETING`, the response echoes the instance, and the backend then removes it. Poll `GET .../instance/{instanceId}` until it returns `InstanceDoesNotExist` (`404`) to confirm removal.\n\nBehavior\n* Independent block volumes attached to the instance are detached, not deleted — they are separate resources and survive.\n* Filesystem (share) attachments are released as part of the teardown.\n\nA delete already in progress is reported as `ResourceAlreadyBeingDeleted`. An instance in a transient or otherwise invalid state may be rejected with `ResourceInInvalidState`.",
+        "description": "### Delete an instance\n\nPermanently deletes a Public Cloud instance. Deletion is asynchronous: the resource transitions to `DELETING`, the response echoes the instance, and the backend then removes it. Poll `GET .../instance/{instanceId}` until it returns `InstanceDoesNotExist` (`404`) to confirm removal.\n\nBehavior\n* Independent block volumes attached to the instance are detached, not deleted — they are separate resources and survive.\n* Every interface the instance created from its `networks` entries is deleted with it, the public one included.\n* An existing interface attached with `interfaceId` is detached, not deleted. It is a separate resource and survives.\n* Filesystem (share) attachments are released as part of the teardown.\n\nA delete already in progress is reported as `ResourceAlreadyBeingDeleted`. An instance in a transient or otherwise invalid state may be rejected with `ResourceInInvalidState`.",
         "operationId": "deleteInstance",
         "parameters": [
           {
@@ -28998,6 +29107,12 @@
                                 "type": "ADDITIONAL",
                                 "version": 4
                               }
+                            ],
+                            "interfaceId": "9b2f4c1e-6a7d-4e3b-8c5f-1d2e3f4a5b6c",
+                            "securityGroups": [
+                              {
+                                "id": "03d7387e-247a-11f1-a352-0050568ce122"
+                              }
                             ]
                           },
                           {
@@ -29017,6 +29132,12 @@
                             ],
                             "gatewayId": "5b6f6d9a-0d34-4db0-bf4d-1c5c1234abcd",
                             "id": "07e9dc62-8879-4a84-afc9-aae07640f4d9",
+                            "interfaceId": "7e3a1c9b-2d4f-4b8e-a6c1-0f9d3e5b7a24",
+                            "securityGroups": [
+                              {
+                                "id": "03d7387e-247a-11f1-a352-0050568ce122"
+                              }
+                            ],
                             "subnetId": "de04e8aa-f187-11f0-8eac-0050568ce122"
                           }
                         ],
@@ -29145,7 +29266,7 @@
         "x-response-identifier": "id"
       },
       "put": {
-        "description": "### Update an instance\n\nThis is the single, declarative route for changing an instance. You do not call verb-specific endpoints. Instead you submit a new desired `targetSpec` and the API derives the operations to perform from the diff against the current specification. (Imperative power/lifecycle operations such as reboot, start, stop, and rescue live on the separate `.../instance/{instanceId}/action` route.)\n\n### Asynchronous, desired-state model\n1. You send the new `targetSpec`, optionally together with the `checksum` from your last `GET`.\n2. If accepted, you immediately get back the instance with the updated `targetSpec` and a new `checksum`. `resourceStatus` becomes `UPDATING`.\n3. One or more asynchronous tasks reconcile `currentState` toward `targetSpec`. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty to know the change has been applied.\n\n### Operations derived from the diff\n* Rename — changing `name` renames the instance.\n* Resize (flavor) — changing `flavor` migrates the instance to the new flavor.\n* Volume attach / detach — done declaratively by diffing the `volumes` list: adding a volume reference attaches that volume, removing one detaches it. There is no imperative attach/detach endpoint — the diff is the only mechanism. The boot volume of an instance booted from a volume (`role: BOOT`) must stay in the list: it cannot be detached, and no other volume can become `BOOT`.\n* Network attach / detach — done declaratively by diffing the `networks` list, whose entries are `{id?, subnetId?, ip?, autoAssignPublicIp?}`: a platform-assigned Ext-Net IP (`{\"autoAssignPublicIp\": true}`, at most one entry), a public IP the project already owns — additional IP or project Ext-Net IP in the instance's region — (`{\"ip\"}`, no network `id`), a private interface with an IPAM address (`{\"id\", \"subnetId\"}`), or a private interface with `ip` either pinning its fixed address (address inside the subnet CIDR) or associating an existing floating IP (address outside it). Any entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action.\n* Filesystem (share) attach / detach — done declaratively by diffing the `shares` list. Adding an entry attaches the share: it creates a Manila IP access rule for the instance's interface on the share's network, so the instance must already have an interface on that network or the attach errors. Removing an entry detaches the share: the matching access rule is removed, and the detach is idempotent. Each entry's `accessLevel` defaults to `READ_WRITE`. Caveat: managing per-share access rules directly on the share resource *and* attaching the same share instance-side here is unsupported — the share will report `OUT_OF_SYNC`.\n\n### Immutable fields (excluded from update)\n`location`, `sshKeyName`, and `group` are set only at creation and are not part of the update. In particular, placement-group (`group`) membership cannot change post-create. OpenStack/Nova server groups are immutable and there is deliberately no group `PUT`. The boot source is fixed at creation too: an instance booted from a volume keeps `image` null, so a `PUT` carrying an `image` or changing `userData` is rejected for it, since both require a rebuild from an image.\n\n### Destructive update (`userData`)\nChanging `targetSpec.userData` reinstalls the instance — a Nova rebuild on its current image — which wipes the root disk and all data on it. Semantics are tri-state: omitting the field (or sending `null`) keeps the current value unchanged, an empty string `\"\"` clears it, and any other value replaces it. Both the clear and the replace trigger the reinstall. An instance with no `image` (boot-from-volume) has nothing to rebuild onto, so a `userData` change on it is rejected with a `400 InvalidParameter`.\n\n### Optimistic concurrency (`checksum`)\nThe `checksum` guards against lost updates and is optional. When you send it, it must match the server-side value: if another request modified the instance since your last `GET`, the checksum no longer matches and the request is rejected with a checksum-mismatch error (`ChecksumMismatch`). Re-`GET` the instance and retry against the fresh state. When you omit it (or send an empty string), the check is skipped and the update is forced (last-write-wins).\n\n### Monthly billing (`billing`)\nSetting `billing.period` to `MONTHLY` on an hourly instance subscribes it to monthly billing. A flavor that cannot be billed monthly is rejected with a `400 InvalidParameter`. While `currentState.billing.period` is still `HOURLY`, a `READY` instance is reported `OUT_OF_SYNC` and `billing.period` can be set back to `HOURLY`. Once `currentState.billing.period` is `MONTHLY`, monthly billing cannot be undone, and `HOURLY` is rejected with a `400 InvalidParameter`. When omitted, `billing` keeps the current billing.",
+        "description": "### Update an instance\n\nThis is the single, declarative route for changing an instance. You do not call verb-specific endpoints. Instead you submit a new desired `targetSpec` and the API derives the operations to perform from the diff against the current specification. (Imperative power/lifecycle operations such as reboot, start, stop, and rescue live on the separate `.../instance/{instanceId}/action` route.)\n\n### Asynchronous, desired-state model\n1. You send the new `targetSpec`, optionally together with the `checksum` from your last `GET`.\n2. If accepted, you immediately get back the instance with the updated `targetSpec` and a new `checksum`. `resourceStatus` becomes `UPDATING`.\n3. One or more asynchronous tasks reconcile `currentState` toward `targetSpec`. Poll `GET .../instance/{instanceId}` until `resourceStatus` is `READY` and `currentTasks` is empty to know the change has been applied.\n\n### Operations derived from the diff\n* Rename — changing `name` renames the instance.\n* Resize (flavor) — changing `flavor` migrates the instance to the new flavor.\n* Volume attach / detach — done declaratively by diffing the `volumes` list: adding a volume reference attaches that volume, removing one detaches it. There is no imperative attach/detach endpoint — the diff is the only mechanism. The boot volume of an instance booted from a volume (`role: BOOT`) must stay in the list: it cannot be detached, and no other volume can become `BOOT`.\n* Network attach / detach — done declaratively by diffing the `networks` list, whose entries are `{id?, subnetId?, ip?, autoAssignPublicIp?, interfaceId?}`: a platform-assigned Ext-Net IP (`{\"autoAssignPublicIp\": true}`, at most one entry), a public IP the project already owns — additional IP or project Ext-Net IP in the instance's region — (`{\"ip\"}`, no network `id`), a private interface with an IPAM address (`{\"id\", \"subnetId\"}`), or a private interface with `ip` either pinning its fixed address (address inside the subnet CIDR) or associating an existing floating IP (address outside it), or an existing interface (`{\"interfaceId\"}` alone). Any entry that sets `autoAssignPublicIp` or carries a public `ip` requires the optional `instance/usePublicIP` IAM action.\n* Interface attach / detach — adding a `networks` entry with `interfaceId` attaches that existing interface, removing it detaches it. A detached interface is kept, not deleted. An interface that does not exist, belongs to another project or region, or is already attached to another resource is refused.\n* Security groups — `securityGroups` is re-applied to every interface the instance created from its `networks` entries, except one whose security groups were set with `PUT .../interface/{interfaceId}`. Such an interface, and an interface attached with `interfaceId`, keeps its own security groups: the instance never changes them.\n* Filesystem (share) attach / detach — done declaratively by diffing the `shares` list. Adding an entry attaches the share: it creates a Manila IP access rule for the instance's interface on the share's network, so the instance must already have an interface on that network or the attach errors. Removing an entry detaches the share: the matching access rule is removed, and the detach is idempotent. Each entry's `accessLevel` defaults to `READ_WRITE`. Caveat: managing per-share access rules directly on the share resource *and* attaching the same share instance-side here is unsupported — the share will report `OUT_OF_SYNC`.\n\n### Immutable fields (excluded from update)\n`location`, `sshKeyName`, and `group` are set only at creation and are not part of the update. In particular, placement-group (`group`) membership cannot change post-create. OpenStack/Nova server groups are immutable and there is deliberately no group `PUT`. The boot source is fixed at creation too: an instance booted from a volume keeps `image` null, so a `PUT` carrying an `image` or changing `userData` is rejected for it, since both require a rebuild from an image.\n\n### Destructive update (`userData`)\nChanging `targetSpec.userData` reinstalls the instance — a Nova rebuild on its current image — which wipes the root disk and all data on it. Semantics are tri-state: omitting the field (or sending `null`) keeps the current value unchanged, an empty string `\"\"` clears it, and any other value replaces it. Both the clear and the replace trigger the reinstall. An instance with no `image` (boot-from-volume) has nothing to rebuild onto, so a `userData` change on it is rejected with a `400 InvalidParameter`.\n\n### Optimistic concurrency (`checksum`)\nThe `checksum` guards against lost updates and is optional. When you send it, it must match the server-side value: if another request modified the instance since your last `GET`, the checksum no longer matches and the request is rejected with a checksum-mismatch error (`ChecksumMismatch`). Re-`GET` the instance and retry against the fresh state. When you omit it (or send an empty string), the check is skipped and the update is forced (last-write-wins).\n\n### Monthly billing (`billing`)\nSetting `billing.period` to `MONTHLY` on an hourly instance subscribes it to monthly billing. A flavor that cannot be billed monthly is rejected with a `400 InvalidParameter`. While `currentState.billing.period` is still `HOURLY`, a `READY` instance is reported `OUT_OF_SYNC` and `billing.period` can be set back to `HOURLY`. Once `currentState.billing.period` is `MONTHLY`, monthly billing cannot be undone, and `HOURLY` is rejected with a `400 InvalidParameter`. When omitted, `billing` keeps the current billing.",
         "operationId": "editInstance",
         "parameters": [
           {
@@ -29258,6 +29379,12 @@
                     "value": {
                       "class": "Client::NotFound::InstanceDoesNotExist",
                       "message": "Instance not found"
+                    }
+                  },
+                  "Client::NotFound::InterfaceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::InterfaceDoesNotExist",
+                      "message": "Network interface not found"
                     }
                   }
                 },
@@ -33842,7 +33969,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet.",
+        "description": "Creates a load balancer with the given Octavia flavor, attaching its virtual IP to a private network and subnet (`targetSpec.network` with `subnetId`). With `interfaceId`, an existing interface becomes the VIP port: `subnetId` must be the subnet of that interface, and `ip` is not allowed.",
         "operationId": "createLoadBalancer",
         "parameters": [
           {
@@ -33920,6 +34047,12 @@
                       "class": "Client::NotFound::FlavorDoesNotExist",
                       "message": "Flavor not found"
                     }
+                  },
+                  "Client::NotFound::InterfaceDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::InterfaceDoesNotExist",
+                      "message": "Network interface not found"
+                    }
                   }
                 },
                 "schema": {
@@ -33944,10 +34077,22 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::IPAddressAlreadyInUse": {
+                    "value": {
+                      "class": "Client::Conflict::IPAddressAlreadyInUse",
+                      "message": "This IP address is already in use"
+                    }
+                  },
                   "Client::Conflict::RegionInMaintenance": {
                     "value": {
                       "class": "Client::Conflict::RegionInMaintenance",
                       "message": "This region is currently in maintenance"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
                     }
                   }
                 },
@@ -34136,7 +34281,7 @@
         ]
       },
       "get": {
-        "description": "Returns the load balancer, including its VIP network and operating status.",
+        "description": "Returns the load balancer, including its VIP network, the interface of its VIP port and its operating status.",
         "operationId": "getLoadBalancer",
         "parameters": [
           {
@@ -34231,7 +34376,7 @@
         "x-response-identifier": "id"
       },
       "put": {
-        "description": "Updates the load balancer's name, description or flavor. A flavor other than the current one resizes the load balancer in place: it is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic. The VIP network is immutable after creation.",
+        "description": "Updates the load balancer's name, description, flavor or floating IP. A flavor other than the current one resizes the load balancer in place. The load balancer is failed over onto amphorae of the new flavor, which takes several minutes and can briefly interrupt traffic.\n\nWhen `targetSpec.network` is omitted, the network and its floating IP are kept. Its `subnetId` must equal the current subnet. Its `id`, when given, must equal the current network. The fixed VIP address and the VIP interface never change. `network.ip` only controls the floating IP of the VIP port.\n\nAn existing floating IP of the project is associated with the VIP port and replaces the floating IP already associated, if any. A floating IP associated with another port is rejected with a `409 IPAddressAlreadyInUse`.\n\nWhen `ip` is omitted or equals the fixed VIP address, the floating IP of the VIP port is dissociated. Any other address inside the subnet CIDR is rejected with a `400 InvalidParameter`.",
         "operationId": "editLoadBalancer",
         "parameters": [
           {
@@ -34283,6 +34428,12 @@
                     "value": {
                       "class": "Client::BadRequest::InvalidParameter",
                       "message": "Invalid parameter in the request"
+                    }
+                  },
+                  "Client::BadRequest::RegionDoesNotSupportFeature": {
+                    "value": {
+                      "class": "Client::BadRequest::RegionDoesNotSupportFeature",
+                      "message": "This feature is not available in the selected region"
                     }
                   }
                 },
@@ -34343,6 +34494,12 @@
                       "message": "Checksum mismatch — a concurrent update was detected. Refresh the resource and retry"
                     }
                   },
+                  "Client::Conflict::IPAddressAlreadyInUse": {
+                    "value": {
+                      "class": "Client::Conflict::IPAddressAlreadyInUse",
+                      "message": "This IP address is already in use"
+                    }
+                  },
                   "Client::Conflict::ResourceInInvalidState": {
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
@@ -34395,6 +34552,11 @@
           {
             "name": "publicCloudProject:apiovh:loadbalancer/edit",
             "required": true
+          },
+          {
+            "description": "Required when network carries an IP outside the subnet CIDR, which designates an existing floating IP to associate with the VIP port",
+            "name": "publicCloudProject:apiovh:loadbalancer/usePublicIP",
+            "required": false
           }
         ]
       }
@@ -40539,7 +40701,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyClickhouseMaintenance",
         "parameters": [
           {
@@ -43256,7 +43418,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyGrafanaMaintenance",
         "parameters": [
           {
@@ -45894,7 +46056,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyKafkaMaintenance",
         "parameters": [
           {
@@ -50026,7 +50188,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyKafkaConnectMaintenance",
         "parameters": [
           {
@@ -52404,7 +52566,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyKafkaMirrorMakerMaintenance",
         "parameters": [
           {
@@ -72797,7 +72959,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyOpensearchMaintenance",
         "parameters": [
           {
@@ -76479,7 +76641,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyMongodbMaintenance",
         "parameters": [
           {
@@ -80109,7 +80271,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyMysqlMaintenance",
         "parameters": [
           {
@@ -84097,7 +84259,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyPostgresqlMaintenance",
         "parameters": [
           {
@@ -87048,7 +87210,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
         "operationId": "applyValkeyMaintenance",
         "parameters": [
           {
@@ -93230,6 +93392,12 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::IPAddressAlreadyInUse": {
+                    "value": {
+                      "class": "Client::Conflict::IPAddressAlreadyInUse",
+                      "message": "This IP address is already in use"
+                    }
+                  },
                   "Client::Conflict::RegionInMaintenance": {
                     "value": {
                       "class": "Client::Conflict::RegionInMaintenance",
