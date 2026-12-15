@@ -4227,6 +4227,15 @@
             "type": "array",
             "x-conditional": true
           },
+          "total_files": {
+            "description": "Total number of files",
+            "title": "total_files",
+            "type": "integer",
+            "x-conditional": true,
+            "x-with": [
+              "total_files"
+            ]
+          },
           "type": {
             "deprecated": true,
             "description": "Type of the access; this field is no longer used and has been replaced by an additional role property `external`.<note><strong>main</strong>: User has access to the drive.</note><note><strong>shared</strong>: User has access to a shared file / directory only.</note>",
@@ -6645,6 +6654,36 @@
         "title": "File content hash",
         "type": "object",
         "x-ref": "Filecontenthash_73eee26a"
+      },
+      "91ac10ff_Filecount": {
+        "properties": {
+          "count": {
+            "description": "Last known count for the metric",
+            "nullable": true,
+            "title": "count",
+            "type": "integer"
+          },
+          "counted_at": {
+            "description": "Date of the last count computation",
+            "format": "timestamp",
+            "nullable": true,
+            "title": "counted_at",
+            "type": "integer"
+          },
+          "metric": {
+            "description": "Counted metric (files, trash or versions)",
+            "title": "metric",
+            "type": "string"
+          }
+        },
+        "required": [
+          "count",
+          "counted_at",
+          "metric"
+        ],
+        "title": "File count",
+        "type": "object",
+        "x-ref": "Filecount"
       },
       "91ac10ff_GenericFile": {
         "properties": {
@@ -13090,13 +13129,13 @@
       "91ac10ff_UserUuid": {
         "properties": {
           "uuid": {
-            "description": "Uuid v4",
+            "description": "Canonical hyphenated representation of the UUID",
             "example": "96df2a1c-e449-441c-ae3a-2191f91fdc7d",
             "title": "uuid",
             "type": "string"
           },
           "valid_until": {
-            "description": "Validity of the Uuid",
+            "description": "Unix timestamp until which the UUID is valid",
             "format": "timestamp",
             "title": "valid_until",
             "type": "integer"
@@ -14680,6 +14719,7 @@
               "capabilities",
               "categories_permissions",
               "private_storage",
+              "total_files",
               "teams",
               "security",
               "drive",
@@ -38521,6 +38561,758 @@
         "x-visible": true
       }
     },
+    "/2/drive/{drive_id}/statistics/counts": {
+      "get": {
+        "description": "Chart data, list files count value over time",
+        "operationId": "kDriveChartFilesCountV2",
+        "parameters": [
+          {
+            "description": "Drive identifier",
+            "explode": true,
+            "in": "path",
+            "name": "drive_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "description": "Date from which to get statistics in unix-timestamp format",
+              "maximum": 253402300799,
+              "title": "from",
+              "type": "integer"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "interval",
+            "required": true,
+            "schema": {
+              "description": "Statistics hours interval between from and until",
+              "maximum": 720,
+              "minimum": 1,
+              "title": "interval",
+              "type": "integer"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "metrics",
+            "required": true,
+            "schema": {
+              "items": {
+                "enum": [
+                  "files",
+                  "trash",
+                  "versions"
+                ],
+                "title": "item",
+                "type": "string"
+              },
+              "maxItems": 3,
+              "title": "metrics",
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "until",
+            "required": true,
+            "schema": {
+              "description": "Date until when to get statistics in unix-timestamp format",
+              "maximum": 253402300799,
+              "title": "until",
+              "type": "integer"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/91ac10ff_Chart"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>no_metrics_requested_error</strong>: No metrics were requested.</note><note><strong>limit_exceeded_error</strong>: Limit reached.</note>",
+                              "enum": [
+                                "limit_exceeded_error",
+                                "no_metrics_requested_error"
+                              ],
+                              "example": "limit_exceeded_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>unexpected_error</strong>: Triggered when something unknown happens.</note>",
+                              "enum": [
+                                "unexpected_error"
+                              ],
+                              "example": "unexpected_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>drive_is_in_maintenance_error</strong>: Drive is in maintenance.</note>",
+                              "enum": [
+                                "drive_is_in_maintenance_error"
+                              ],
+                              "example": "drive_is_in_maintenance_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 503",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Chart : files count",
+        "tags": [
+          "Drive > Statistics"
+        ],
+        "x-auth-user": true,
+        "x-badges": {
+          "manager-user": [
+            "statistic"
+          ],
+          "scopes": [
+            "drive"
+          ]
+        },
+        "x-scopes": [
+          "drive"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/drive/{drive_id}/statistics/counts/current": {
+      "get": {
+        "description": "Current files counts, based on the last statistics computation",
+        "operationId": "kDriveCurrentFilesCountsV2",
+        "parameters": [
+          {
+            "description": "Drive identifier",
+            "explode": true,
+            "in": "path",
+            "name": "drive_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "metrics",
+            "required": true,
+            "schema": {
+              "items": {
+                "enum": [
+                  "files",
+                  "trash",
+                  "versions"
+                ],
+                "title": "item",
+                "type": "string"
+              },
+              "maxItems": 3,
+              "title": "metrics",
+              "type": "array"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/91ac10ff_Filecount"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>unexpected_error</strong>: Triggered when something unknown happens.</note>",
+                              "enum": [
+                                "unexpected_error"
+                              ],
+                              "example": "unexpected_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>drive_is_in_maintenance_error</strong>: Drive is in maintenance.</note>",
+                              "enum": [
+                                "drive_is_in_maintenance_error"
+                              ],
+                              "example": "drive_is_in_maintenance_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 503",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Current files counts",
+        "tags": [
+          "Drive > Statistics"
+        ],
+        "x-auth-user": true,
+        "x-badges": {
+          "manager-user": [
+            "statistic"
+          ],
+          "scopes": [
+            "drive"
+          ]
+        },
+        "x-scopes": [
+          "drive"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/drive/{drive_id}/statistics/counts/export": {
+      "get": {
+        "description": "Exports counts statistics as csv file",
+        "operationId": "kDriveExportFilesCountV2",
+        "parameters": [
+          {
+            "description": "Drive identifier",
+            "explode": true,
+            "in": "path",
+            "name": "drive_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "from",
+            "required": true,
+            "schema": {
+              "description": "Date from which to get statistics in unix-timestamp format",
+              "maximum": 253402300799,
+              "title": "from",
+              "type": "integer"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "interval",
+            "required": true,
+            "schema": {
+              "description": "Statistics hours interval between from and until",
+              "maximum": 720,
+              "minimum": 1,
+              "title": "interval",
+              "type": "integer"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "metrics",
+            "required": true,
+            "schema": {
+              "items": {
+                "enum": [
+                  "files",
+                  "trash",
+                  "versions"
+                ],
+                "title": "item",
+                "type": "string"
+              },
+              "maxItems": 3,
+              "title": "metrics",
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "until",
+            "required": true,
+            "schema": {
+              "description": "Date until when to get statistics in unix-timestamp format",
+              "maximum": 253402300799,
+              "title": "until",
+              "type": "integer"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {
+                "schema": {
+                  "$ref": "#/components/schemas/91ac10ff_Stream"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>no_metrics_requested_error</strong>: No metrics were requested.</note><note><strong>limit_exceeded_error</strong>: Limit reached.</note>",
+                              "enum": [
+                                "limit_exceeded_error",
+                                "no_metrics_requested_error"
+                              ],
+                              "example": "limit_exceeded_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 400",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>unexpected_error</strong>: Triggered when something unknown happens.</note>",
+                              "enum": [
+                                "unexpected_error"
+                              ],
+                              "example": "unexpected_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 500",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>drive_is_in_maintenance_error</strong>: Drive is in maintenance.</note>",
+                              "enum": [
+                                "drive_is_in_maintenance_error"
+                              ],
+                              "example": "drive_is_in_maintenance_error",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 503",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Export : files count",
+        "tags": [
+          "Drive > Statistics"
+        ],
+        "x-auth-user": true,
+        "x-badges": {
+          "manager-user": [
+            "statistic"
+          ],
+          "scopes": [
+            "drive"
+          ]
+        },
+        "x-scopes": [
+          "drive"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
     "/2/drive/{drive_id}/statistics/sizes": {
       "get": {
         "description": "Chart data, list files size value over time",
@@ -38579,6 +39371,7 @@
                 "title": "item",
                 "type": "string"
               },
+              "maxItems": 3,
               "title": "metrics",
               "type": "array"
             },
@@ -38858,6 +39651,7 @@
                 "title": "item",
                 "type": "string"
               },
+              "maxItems": 3,
               "title": "metrics",
               "type": "array"
             },
@@ -40686,6 +41480,7 @@
               "capabilities",
               "categories_permissions",
               "private_storage",
+              "total_files",
               "teams",
               "security",
               "drive",
@@ -59878,7 +60673,8 @@
               "teams",
               "security",
               "drive_user",
-              "drive_user.private_storage"
+              "drive_user.private_storage",
+              "drive_user.total_files"
             ]
           },
           {
