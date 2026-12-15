@@ -15,8 +15,8 @@ link: https://www.ovhcloud.com/en/public-cloud/
 | Identifier       | `ovh/openstack`                                |                                               |
 | Provider         | [OVHcloud](../../providers/ovh.md) | |
 | Path             | `ovh/openstack/`                               |                                               |
-| Endpoint         | Root of each public endpoint of the Keystone catalog | e.g. `https://compute.gra7.cloud.ovh.net/` |
-| Authentication   | Catalog only                                   | Version documents read without a token        |
+| Endpoint         | `https://auth.cloud.ovh.net/v3/auth/catalog`, then the root of each public endpoint of the catalog | e.g. `https://compute.gra7.cloud.ovh.net/` |
+| Authentication   | Catalog and reference lists                    | Version documents read without a token        |
 | Change detection | Full download                                  |                                               |
 
 ## Description
@@ -27,6 +27,10 @@ region activated on the Public Cloud project of the radar. The regions and their
 endpoints are discovered in the Keystone catalog of that project, read with an OpenStack
 token of an OVHcloud OAuth2 service account; the version documents themselves are
 public.
+
+The catalog itself (`GET /v3/auth/catalog`) is kept too: the public endpoint of each
+service type in each region, with the service name (`nova`, `ovpi3n`...). It also lists
+the service types without version document (the S3 endpoints, AI Training).
 
 Most services give the range of microversions they support. The highest one only grows
 with a new OpenStack release: it tells which release each region runs, and shows an
@@ -54,9 +58,14 @@ With the same token, the reference lists of the services of each region:
 ## Layout
 
 ```
+ovh/openstack/catalog.json                          # {service type: {name, endpoints: {region: URL}}}
 ovh/openstack/<region>/<service type>.json          # e.g. EU-WEST-PAR/compute.json
 ovh/openstack/<region>/<service type>/<list>.json   # e.g. EU-WEST-PAR/network/external-networks.json
 ```
+
+Keystone writes the project of the token in the URLs of Nova, Cinder and Swift
+(`/v2.1/<ID>`, `/v1/AUTH_<ID>`): it is replaced by `{project_id}` in `catalog.json`, and
+the catalog is not saved if any ID is left in it.
 
 Each version file is the version document of the service as it answers it, without its
 links; `object-store.json` is Swift's `/info`. Each list is `{key: item}`, without links,
@@ -66,8 +75,12 @@ revision number and update date.
 ## Excluded
 
 - The regions not activated on the project: they are not in its catalog.
-- AI Training and the S3 endpoints of the catalog: not OpenStack services, no version
-  document.
+- In the catalog, the internal and admin endpoints (the same URLs as the public ones)
+  and the IDs of the services and endpoints. The full catalog of the cloud
+  (`/v3/endpoints`, `/v3/services`, with the URL templates) is not allowed to the token's
+  role.
+- The version documents of AI Training and of the S3 endpoints of the catalog: not
+  OpenStack services, they have none.
 - The Neutron lists in the regions whose Neutron lacks their extension (`qos`,
   `security-groups-default-rules`).
 - Neutron's QoS rule types and service providers: these routes fail (HTTP 500) in most
