@@ -763,7 +763,7 @@
         "description": "Error that ended a cost explorer computation",
         "properties": {
           "class": {
-            "description": "Class of the error: - Client::BadRequest::CurrencyRequired: the cost spans several currencies. Start the breakdown again with one of those the message lists. - Server::ServiceUnavailable::Timeout: start again over a shorter range. - Server::ServiceUnavailable::Interrupted: start again. - Server::InternalServerError: unexpected failure.",
+            "description": "Class of the error. `Client::BadRequest::CurrencyRequired`: the cost spans several currencies. Start the breakdown again with one of those the message lists. `Server::ServiceUnavailable::Timeout`: start again over a shorter range. `Server::ServiceUnavailable::Interrupted`: start again. `Server::ServiceUnavailable::Busy`: the server was busy and did not start the computation. Start again later. `Server::InternalServerError`: unexpected failure.",
             "readOnly": true,
             "type": "string"
           },
@@ -1700,7 +1700,7 @@
     },
     "/finops/costExplorer/breakdown": {
       "post": {
-        "description": "Starts the asynchronous computation of the cost of the account over a range, split into periods of the granularity and into series of the groupBy dimension.\n\nThe amount of a period is the cost recognized during that period: the cost that first appears in the billing data during the period, not the cost of the usage of the period.\n\nThe granularity is the finest one used: when the range holds more than 744 periods of this width, the computation uses a coarser one, and the result gives the one used.\n\nRead the progress and the result with GET /v2/finops/costExplorer/breakdown/{breakdownId}.\n\nReturns 400 when:\n\n- from is not before to;\n- two filters name the same dimension;\n- groupBy or a filter names a dimension that GET /v2/finops/costExplorer/dimension does not list.\n\nReturns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.\n\nReturns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.",
+        "description": "Starts the asynchronous computation of the cost of the account over a range, split into periods of the granularity and into series of the groupBy dimension.\n\nThe amount of a period is the cost recognized during that period: the cost that first appears in the billing data during the period, not the cost of the usage of the period.\n\nThe granularity is the finest one used: when the range holds more than 744 periods of this width, the computation uses a coarser one, and the result gives the one used.\n\nRead the progress and the result with GET /v2/finops/costExplorer/breakdown/{breakdownId}.\n\nReturns 400 when:\n\n- from is not before to;\n- two filters name the same dimension;\n- groupBy or a filter names a dimension that GET /v2/finops/costExplorer/dimension does not list.\n\nReturns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.\n\nReturns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.\n\nReturns 429 when the account already has too many breakdowns and dimension value listings in progress. Start again when one of them ends.",
         "operationId": "createCostBreakdown",
         "requestBody": {
           "content": {
@@ -2039,7 +2039,7 @@
     },
     "/finops/costExplorer/dimensionValue": {
       "post": {
-        "description": "Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.\n\nRead the progress and the result with GET /v2/finops/costExplorer/dimensionValue/{dimensionValueId}.\n\nReturns 400 when from is not before to.\n\nReturns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.\n\nReturns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.",
+        "description": "Starts the asynchronous listing of the distinct values of every dimension that appear in the cost lines of the range. Each value can feed the matching filter of POST /v2/finops/costExplorer/breakdown.\n\nRead the progress and the result with GET /v2/finops/costExplorer/dimensionValue/{dimensionValueId}.\n\nReturns 400 when from is not before to.\n\nReturns 400 with the class `Client::BadRequest::FeatureUnavailable` when the account is not enrolled in the Cost Explorer.\n\nReturns 400 with the class `Client::BadRequest::DataUnavailable` when the Cost Explorer has no data of the account before the end of the range.\n\nReturns 429 when the account already has too many breakdowns and dimension value listings in progress. Start again when one of them ends.",
         "operationId": "createCostDimensionValues",
         "requestBody": {
           "content": {
