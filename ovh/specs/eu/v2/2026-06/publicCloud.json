@@ -101410,7 +101410,7 @@
     },
     "/publicCloud/project/{projectId}/storage/block/volume/{id}": {
       "delete": {
-        "description": "Deletes the volume. An attached volume cannot be deleted: detach it first.",
+        "description": "Deletes the volume. An attached volume cannot be deleted. Detach it first. A volume can be deleted only in the `AVAILABLE` status or an error status. Wait for any operation in progress on the volume to finish.",
         "operationId": "deleteVolume",
         "parameters": [
           {
@@ -101477,6 +101477,12 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::BlockStorageDeleteNotAllowed": {
+                    "value": {
+                      "class": "Client::Conflict::BlockStorageDeleteNotAllowed",
+                      "message": "DELETE is not allowed on block storage {{.volumeId}} (status {{.status}}, reason {{.reason}})"
+                    }
+                  },
                   "Client::Conflict::BlockStorageHasDependentSnapshots": {
                     "value": {
                       "class": "Client::Conflict::BlockStorageHasDependentSnapshots",
