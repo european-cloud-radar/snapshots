@@ -381,6 +381,82 @@
         "format": "mac-address",
         "type": "string"
       },
+      "ovhCloudConnect.AvailablePlan": {
+        "description": "OVHcloud Connect plan, compared with the current plan of the service",
+        "properties": {
+          "available": {
+            "description": "Whether the plan can be ordered now",
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "bandwidth": {
+            "description": "Bandwidth of the plan, as in the plan code (for example `500m` or `10g`)",
+            "readOnly": true,
+            "type": "string"
+          },
+          "capacity": {
+            "description": "Bandwidth of the plan in Mbps",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "change": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhCloudConnect.availablePlan.ChangeEnum"
+              }
+            ],
+            "description": "Position of the plan against the current plan. `current`: the plan in use. `downgrade`: a lower bandwidth. `upgrade`: a higher bandwidth.",
+            "readOnly": true
+          },
+          "planCode": {
+            "description": "Plan code to order",
+            "readOnly": true,
+            "type": "string"
+          },
+          "productName": {
+            "description": "Name of the OVHcloud Connect product delivered with the plan",
+            "readOnly": true,
+            "type": "string"
+          },
+          "reason": {
+            "description": "Human-readable reason why the plan is not available. The wording may change. Null when the plan is available.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "reasonCode": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ovhCloudConnect.availablePlan.ReasonCodeEnum"
+              }
+            ],
+            "description": "Code of the reason why the plan is not available. `bandwidthChangeDelay`: the last bandwidth change is less than 12 hours old. `commitment`: the service is under commitment and cannot lower its bandwidth before the end of the commitment. `nniCapacity`: the provider interconnection does not have enough free capacity for the increase. `sameBandwidth`: the plan has the current bandwidth. `vxcRateLimit`: the rate limit of the customer Megaport VXC is above the bandwidth of the plan. Lower it first. Null when the plan is available.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "ovhCloudConnect.availablePlan.ChangeEnum": {
+        "description": "Change of an available plan against the current plan",
+        "enum": [
+          "current",
+          "downgrade",
+          "upgrade"
+        ],
+        "type": "string"
+      },
+      "ovhCloudConnect.availablePlan.ReasonCodeEnum": {
+        "description": "Code of the reason why a plan is not available",
+        "enum": [
+          "bandwidthChangeDelay",
+          "commitment",
+          "nniCapacity",
+          "sameBandwidth",
+          "vxcRateLimit"
+        ],
+        "type": "string"
+      },
       "ovhcloudconnect.Circuit": {
         "description": "OVHcloud Connect Circuit",
         "properties": {
@@ -2209,6 +2285,65 @@
             "required": true
           }
         ]
+      }
+    },
+    "/ovhCloudConnect/{serviceName}/availablePlans": {
+      "get": {
+        "description": "Returns the current plan of the service and the plans it can move to. Each plan gives its bandwidth, its change against the current plan and whether it can be ordered now. When it cannot, it gives the reason. Only Megaport services and OVHcloud Connect Direct services at 1 Gbps or 10 Gbps can change plan. Any other service, or a service that is not active, gets an HTTP 400 error.",
+        "operationId": "getOvhCloudConnectAvailablePlans",
+        "parameters": [
+          {
+            "description": "Service name",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ovhCloudConnect.AvailablePlan"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available plans",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Network",
+            "OVHcloud Connect",
+            "Services@@@60"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "ovhCloudConnect:apiovh:availablePlans/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "planCode"
       }
     },
     "/ovhCloudConnect/{serviceName}/circuit": {
