@@ -100256,7 +100256,7 @@
     },
     "/publicCloud/project/{projectId}/storage/block/backup/{id}": {
       "delete": {
-        "description": "Deletes the backup.",
+        "description": "Deletes the backup. A backup can be deleted only in the `AVAILABLE` or `ERROR` status. Wait for any operation in progress on the backup to finish. A backup with dependent incremental backups cannot be deleted. Delete them first.",
         "operationId": "deleteVolumeBackup",
         "parameters": [
           {
@@ -100323,6 +100323,12 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::BlockStorageBackupDeleteNotAllowed": {
+                    "value": {
+                      "class": "Client::Conflict::BlockStorageBackupDeleteNotAllowed",
+                      "message": "DELETE is not allowed on block storage backup {{.backupId}} (status {{.status}}, reason {{.reason}})"
+                    }
+                  },
                   "Client::Conflict::ResourceAlreadyBeingDeleted": {
                     "value": {
                       "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
