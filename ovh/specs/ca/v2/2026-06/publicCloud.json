@@ -2797,18 +2797,17 @@
         "type": "object"
       },
       "publicCloud.database.MaintenanceStatusEnum": {
-        "description": "Status of a maintenance window. `PENDING`: not scheduled yet, but you can apply it now. `SCHEDULED`: scheduled to start at `scheduledAt`. `APPLYING`: being applied. `APPLIED`: completed. `ERROR`: failed to apply.",
+        "description": "Status of a scheduled maintenance window",
         "enum": [
           "APPLIED",
           "APPLYING",
           "ERROR",
-          "PENDING",
           "SCHEDULED"
         ],
         "type": "string"
       },
       "publicCloud.database.MaintenanceWindow": {
-        "description": "A maintenance window for a managed database service",
+        "description": "A scheduled maintenance window for a managed database service",
         "properties": {
           "appliedAt": {
             "description": "Date and time at which the maintenance was applied. Null when not yet applied.",
@@ -2834,9 +2833,8 @@
             "type": "string"
           },
           "scheduledAt": {
-            "description": "Date and time at which the maintenance window is scheduled to start. Null when `status` is `PENDING`.",
+            "description": "Date and time at which the maintenance window is scheduled to start",
             "format": "date-time",
-            "nullable": true,
             "readOnly": true,
             "type": "string"
           },
@@ -19553,11 +19551,11 @@
         "description": "Payload to create a Public Cloud SSH key",
         "properties": {
           "name": {
-            "description": "Unique name for the SSH key",
+            "description": "Name of the SSH key, unique in the project. From 1 to 255 letters, digits, spaces, `_` or `-`, with no space at the start or the end.",
             "type": "string"
           },
           "publicKey": {
-            "description": "SSH public key content",
+            "description": "SSH public key, as one line of a `.pub` file in the format `<type> <base64 key data> [comment]`",
             "type": "string"
           }
         },
@@ -25396,6 +25394,18 @@
                       "class": "Client::BadRequest::InvalidParameter",
                       "message": "Invalid parameter in the request"
                     }
+                  },
+                  "Client::BadRequest::InvalidSSHKeyName": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidSSHKeyName",
+                      "message": "The SSH key name is invalid: use 1 to 255 letters, digits, spaces, _ or -, with no space at the start or the end"
+                    }
+                  },
+                  "Client::BadRequest::InvalidSSHPublicKey": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidSSHPublicKey",
+                      "message": "The SSH public key is invalid: give one line of a .pub file, \"<type> <base64 key data> [comment]\""
+                    }
                   }
                 },
                 "schema": {
@@ -25461,6 +25471,12 @@
                       "message": "This region is currently in maintenance"
                     }
                   },
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
                   "Client::Conflict::ResourceInInvalidState": {
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
@@ -25524,9 +25540,17 @@
     },
     "/publicCloud/project/{projectId}/compute/instance/{instanceId}": {
       "delete": {
-        "description": "### Delete an instance\n\nPermanently deletes a Public Cloud instance. Deletion is asynchronous: the resource transitions to `DELETING`, the response echoes the instance, and the backend then removes it. Poll `GET .../instance/{instanceId}` until it returns `InstanceDoesNotExist` (`404`) to confirm removal.\n\nBehavior\n* Independent block volumes attached to the instance are detached, not deleted — they are separate resources and survive.\n* Every interface the instance created from its `networks` entries is deleted with it, the public one included.\n* An existing interface attached with `interfaceId` is detached, not deleted. It is a separate resource and survives.\n* Filesystem (share) attachments are released as part of the teardown.\n\nA delete already in progress is reported as `ResourceAlreadyBeingDeleted`. An instance in a transient or otherwise invalid state may be rejected with `ResourceInInvalidState`.",
+        "description": "Deletes the instance asynchronously. The instance moves to `DELETING`, then `GET` on it answers 404 once it is gone.\n\nThe interfaces it created from `networks` are always deleted with it. An interface attached with `interfaceId` is detached and kept, with or without `force`. The instance loses its access to file storages, and the file storages are kept.\n\nThe deletion is refused with a 409, with or without `force`, while the instance has autobackups. The error lists these autobackups and nothing is deleted. Delete them first.\n\nIts data volumes and its additional IPs are detached and kept. Its boot volume, its floating IPs, the Ext-Net IPs you own, its security groups, its instance group, its snapshots and its SSH key are kept.\n\nWhile a deletion is already in progress, a new one is refused with a 409.",
         "operationId": "deleteInstance",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. Its autobackups block the deletion in both modes.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Instance ID",
             "in": "path",
@@ -25601,6 +25625,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -26984,9 +27014,17 @@
     },
     "/publicCloud/project/{projectId}/compute/instanceGroup/{instanceGroupId}": {
       "delete": {
-        "description": "### Delete an instance group\n\nDeletes an instance group (placement group). Deletion is asynchronous: the resource transitions to `DELETING` and the backend then removes it.\n\nA group is normally removed once it is empty (has no member instances). Because membership is fixed at *instance* creation time and cannot be edited on an existing group, freeing a group means deleting or recreating its member instances first. Deleting the group tears down only the placement grouping. It does not delete the instances themselves. A delete already in progress is reported as `ResourceAlreadyBeingDeleted`.",
+        "description": "Deletes the instance group asynchronously. It is always deleted. It is removed from its instances, and the instances are kept. While a deletion is already in progress, a new one is refused with a 409.",
         "operationId": "deleteInstanceGroup",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Instance group ID",
             "in": "path",
@@ -27408,9 +27446,17 @@
     },
     "/publicCloud/project/{projectId}/compute/snapshot/{snapshotId}": {
       "delete": {
-        "description": "Deletes the snapshot image.",
+        "description": "Deletes the instance snapshot and its image.\n\nWithout `force`, the deletion is refused with a 409 while volume snapshots were made for it. The error lists these volume snapshots and nothing is deleted. With `force` set to true, these volume snapshots are deleted with the instance snapshot.\n\nThe deletion is refused with a 409, with or without `force`, while a volume created from one of these volume snapshots is still linked to it.",
         "operationId": "deleteInstanceSnapshot",
         "parameters": [
+          {
+            "description": "Whether to delete the volume snapshots made for the instance snapshot with it. When omitted or false, the deletion is refused while such volume snapshots exist. A volume created from one of these volume snapshots blocks the deletion in both modes.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Project ID",
             "in": "path",
@@ -27479,6 +27525,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
                       "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -27874,9 +27926,17 @@
     },
     "/publicCloud/project/{projectId}/gateway/{gatewayId}": {
       "delete": {
-        "description": "Deletes the gateway.",
+        "description": "Deletes the gateway. Its subnet attachments, its static routes and its public IP addresses are always deleted with it. The subnets are kept.\n\nWithout `force`, the deletion is refused with a 409 while a floating IP needs the gateway. The error lists these floating IPs and nothing is deleted. With `force` set to true, these floating IPs are detached and kept.",
         "operationId": "deleteGateway",
         "parameters": [
+          {
+            "description": "Whether to detach the resources that use the gateway and keep them. When omitted or false, the deletion is refused while another resource uses the gateway.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Gateway ID",
             "in": "path",
@@ -27951,6 +28011,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -28468,7 +28534,7 @@
     },
     "/publicCloud/project/{projectId}/keyManager/container/{containerId}": {
       "delete": {
-        "description": "Deletes the container. Relies on the OpenStack Barbican component.",
+        "description": "Deletes the secret container. Its consumers are always deleted with it. The secrets it references are kept.\n\nWhen `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate. The error lists these listeners and nothing is deleted. With `force` set to true, these listeners are changed to stop using it and are kept.\n\nThe deletion is refused with a 409, with or without `force`, when the secret container is the last certificate of a listener. The error lists that listener. Change or delete the listener first.\n\nThe deletion is asynchronous. The secret container stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteKeyManagerContainer",
         "parameters": [
           {
@@ -28479,6 +28545,14 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to change the load balancer listeners that use the secret container to stop using it, and keep them. When omitted or false, the deletion is refused while a listener uses it.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -28545,6 +28619,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -29082,7 +29162,7 @@
     },
     "/publicCloud/project/{projectId}/keyManager/container/{containerId}/consumer/{consumerId}": {
       "delete": {
-        "description": "Removes the consumer registration. The resource itself is not deleted. Relies on the OpenStack Barbican component.",
+        "description": "Removes the consumer registration. The resource itself is not deleted.",
         "operationId": "deleteKeyManagerContainerConsumer",
         "parameters": [
           {
@@ -29102,6 +29182,14 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -29509,9 +29597,17 @@
     },
     "/publicCloud/project/{projectId}/keyManager/secret/{secretId}": {
       "delete": {
-        "description": "Deletes the secret and its payload. Relies on the OpenStack Barbican component.",
+        "description": "Deletes the secret and its payload. Its consumers are always deleted with it.\n\nWhen `force` is omitted or false, the deletion is refused with a 409 while a load balancer listener uses it as a TLS certificate, or while a key manager container holds it. The error lists these listeners and containers, and nothing is deleted. With `force` set to true, these listeners are changed to stop using it, the secret is removed from these containers, and the listeners and containers are kept.\n\nThe deletion is refused with a 409, with or without `force`, when the secret is the last certificate of a listener, or when a container that holds it is used by a listener. The error lists that listener and container. Change or delete them first.\n\nThe deletion is asynchronous. The secret stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteKeyManagerSecret",
         "parameters": [
+          {
+            "description": "Whether to change the load balancer listeners that use the secret to stop using it, remove it from the key manager containers that hold it, and keep them. When omitted or false, the deletion is refused while a listener uses it or a container holds it.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Project ID",
             "in": "path",
@@ -29586,6 +29682,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -30152,7 +30254,7 @@
     },
     "/publicCloud/project/{projectId}/keyManager/secret/{secretId}/consumer/{consumerId}": {
       "delete": {
-        "description": "Removes the consumer registration. The resource itself is not deleted. Relies on the OpenStack Barbican component.",
+        "description": "Removes the consumer registration. The resource itself is not deleted.",
         "operationId": "deleteKeyManagerSecretConsumer",
         "parameters": [
           {
@@ -30162,6 +30264,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -30818,9 +30928,17 @@
     },
     "/publicCloud/project/{projectId}/loadbalancer/{loadbalancerId}": {
       "delete": {
-        "description": "Deletes the load balancer.",
+        "description": "Deletes the load balancer. Its listeners, pools, members, L7 policies, L7 rules and health monitors are always deleted with it. A floating IP on its virtual IP is detached and kept.",
         "operationId": "deleteLoadBalancer",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Loadbalancer ID",
             "in": "path",
@@ -31531,9 +31649,17 @@
     },
     "/publicCloud/project/{projectId}/loadbalancer/{loadbalancerId}/listener/{listenerId}": {
       "delete": {
-        "description": "Deletes the listener.",
+        "description": "Deletes the listener. Its L7 policies are always deleted with it. Its default pool is kept.",
         "operationId": "deleteLoadBalancerListener",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Listener ID",
             "in": "path",
@@ -32288,9 +32414,17 @@
     },
     "/publicCloud/project/{projectId}/loadbalancer/{loadbalancerId}/listener/{listenerId}/l7policy/{l7PolicyId}": {
       "delete": {
-        "description": "Deletes the L7 policy.",
+        "description": "Deletes the L7 policy. Its L7 rules are always deleted with it.",
         "operationId": "deleteLoadBalancerL7Policy",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "L7 policy ID",
             "in": "path",
@@ -33000,9 +33134,17 @@
     },
     "/publicCloud/project/{projectId}/loadbalancer/{loadbalancerId}/pool/{poolId}": {
       "delete": {
-        "description": "Deletes the pool.",
+        "description": "Deletes the pool. Its members and its health monitor are always deleted with it.\n\nWithout `force`, the deletion is refused with a 409 `ResourceInUse` while an L7 policy of any listener redirects to the pool. The error lists those L7 policies, and nothing is deleted. With `force` set to true, those L7 policies are deleted, then the pool.\n\nA listener that uses it as default pool is kept and runs without it.",
         "operationId": "deleteLoadBalancerPool",
         "parameters": [
+          {
+            "description": "Whether to delete the L7 policies that redirect to the pool, then the pool. When omitted or false, the deletion is refused while an L7 policy redirects to the pool.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Loadbalancer ID",
             "in": "path",
@@ -33087,6 +33229,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -33777,6 +33925,14 @@
         "description": "Deletes the pool member.",
         "operationId": "deleteLoadBalancerPoolMember",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Loadbalancer ID",
             "in": "path",
@@ -37378,7 +37534,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyClickhouseMaintenance",
         "parameters": [
           {
@@ -40106,7 +40262,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyGrafanaMaintenance",
         "parameters": [
           {
@@ -42755,7 +42911,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyKafkaMaintenance",
         "parameters": [
           {
@@ -46898,7 +47054,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyKafkaConnectMaintenance",
         "parameters": [
           {
@@ -49287,7 +49443,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyKafkaMirrorMakerMaintenance",
         "parameters": [
           {
@@ -52072,7 +52228,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyOpensearchMaintenance",
         "parameters": [
           {
@@ -55776,7 +55932,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyMongodbMaintenance",
         "parameters": [
           {
@@ -59417,7 +59573,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyMysqlMaintenance",
         "parameters": [
           {
@@ -63416,7 +63572,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyPostgresqlMaintenance",
         "parameters": [
           {
@@ -66389,7 +66545,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time. A `PENDING` maintenance, which has no scheduled time yet, can be applied too.",
+        "description": "Applies a scheduled maintenance immediately, instead of waiting for its scheduled time.",
         "operationId": "applyValkeyMaintenance",
         "parameters": [
           {
@@ -71424,9 +71580,17 @@
     },
     "/publicCloud/project/{projectId}/network/{networkId}": {
       "delete": {
-        "description": "Deletes the network.",
+        "description": "Deletes the network. Its subnets are always deleted with it.\n\nWithout `force`, the deletion is refused with a 409 while one of its subnets is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnets and kept, and the instance interfaces on the network are deleted. The load balancer members, the other interfaces and the unused interfaces on the subnets are deleted.\n\nA load balancer whose virtual IP is on one of its subnets, or a share network or a private endpoint on one of its subnets, blocks the deletion with a 409 in both modes. Delete them first.",
         "operationId": "deleteNetwork",
         "parameters": [
+          {
+            "description": "Whether to detach or delete the resources that use the subnets of the network, and delete their unused interfaces. When omitted or false, the deletion is refused while another resource uses them or while they hold an unused interface.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Network ID",
             "in": "path",
@@ -71501,6 +71665,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -72005,9 +72175,17 @@
     },
     "/publicCloud/project/{projectId}/network/{networkId}/subnet/{subnetId}": {
       "delete": {
-        "description": "Deletes the subnet.",
+        "description": "Deletes the subnet.\n\nWithout `force`, the deletion is refused with a 409 while the subnet is used by an instance, a load balancer member, a gateway, a VPN gateway or another interface, or holds an unused interface. The error lists these resources and nothing is deleted. With `force` set to true, the instances, gateways and VPN gateways are detached from the subnet and kept. An instance interface that also has an address on another subnet only loses its address on this one, and the other instance interfaces on the subnet are deleted. The load balancer members and the other interfaces on the subnet are deleted. An unused interface is deleted when all its addresses are on the subnet. An unused interface that also has an address on another subnet only loses its address on this one, and is kept.\n\nA load balancer whose virtual IP is on the subnet, or a share network or a private endpoint on the subnet, blocks the deletion with a 409 in both modes. Delete them first.",
         "operationId": "deleteSubnet",
         "parameters": [
+          {
+            "description": "Whether to detach or delete the resources that use the subnet, and delete its unused interfaces. When omitted or false, the deletion is refused while another resource uses the subnet or while it holds an unused interface.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Network ID",
             "in": "path",
@@ -72092,6 +72270,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -72641,9 +72825,17 @@
     },
     "/publicCloud/project/{projectId}/privateEndpoint/{privateEndpointId}": {
       "delete": {
-        "description": "Deletes the private endpoint.",
+        "description": "Deletes the private endpoint. The network objects it created are always deleted with it.",
         "operationId": "deletePrivateEndpoint",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Private endpoint ID",
             "in": "path",
@@ -73331,9 +73523,17 @@
     },
     "/publicCloud/project/{projectId}/publicIp/extNet/{id}": {
       "delete": {
-        "description": "Deletes the Ext-Net IP. If it's associated with a resource, it is disassociated automatically.",
+        "description": "Deletes the Ext-Net IP. It is always deleted. It is first detached from the instance that uses it, and the instance is kept. The Ext-Net IP of a gateway cannot be deleted here. The request is refused with a 400.",
         "operationId": "deleteExtNetIp",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. The Ext-Net IP of a gateway is refused in both modes.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Id",
             "in": "path",
@@ -73608,9 +73808,17 @@
     },
     "/publicCloud/project/{projectId}/publicIp/floating/{id}": {
       "delete": {
-        "description": "Deletes the floating IP. If it's associated with a resource, it is disassociated automatically.",
+        "description": "Deletes the floating IP. It is always deleted, even while an instance or a load balancer uses it. That resource is kept and no longer uses it.",
         "operationId": "deleteFloatingIp",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Id",
             "in": "path",
@@ -78101,9 +78309,17 @@
     },
     "/publicCloud/project/{projectId}/securityGroup/{securityGroupId}": {
       "delete": {
-        "description": "Deletes the security group. Deletion is not blocked for a group still attached to interfaces or the project's default group.",
+        "description": "Deletes the security group. Its rules are always deleted with it. It is removed from the instances and the interfaces that use it, even when it is their only security group, and they are kept. The rules of other security groups that refer to it are deleted. The project's default security group cannot be deleted.",
         "operationId": "deleteSecurityGroup",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Project ID",
             "in": "path",
@@ -78541,7 +78757,7 @@
         "x-response-identifier": "name"
       },
       "post": {
-        "description": "Stores an SSH public key under a name that is unique in the project. Use this name to install the key on an instance at creation.",
+        "description": "Stores an SSH public key under a name that is unique in the project. Use this name to install the key on an instance at creation. The name uses 1 to 255 letters, digits, spaces, `_` or `-`, with no space at the start or the end. The public key is one line of a .pub file. At the first instance created with the key in a region, the key is copied to that region. A key of the same name that holds another public key there is replaced.",
         "operationId": "createSshKey",
         "parameters": [
           {
@@ -78575,6 +78791,41 @@
             },
             "description": "successful operation"
           },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidSSHKeyName": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidSSHKeyName",
+                      "message": "The SSH key name is invalid: use 1 to 255 letters, digits, spaces, _ or -, with no space at the start or the end"
+                    }
+                  },
+                  "Client::BadRequest::InvalidSSHPublicKey": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidSSHPublicKey",
+                      "message": "The SSH public key is invalid: give one line of a .pub file, \"<type> <base64 key data> [comment]\""
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
           "409": {
             "content": {
               "application/json": {
@@ -78583,6 +78834,12 @@
                     "value": {
                       "class": "Client::Conflict::NameAlreadyInUse",
                       "message": "This name is already in use"
+                    }
+                  },
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
                     }
                   }
                 },
@@ -78637,9 +78894,17 @@
     },
     "/publicCloud/project/{projectId}/sshKey/{name}": {
       "delete": {
-        "description": "Deletes the SSH key from the project. Instances created with this key keep it.",
+        "description": "Deletes the SSH key in the background. Every SSH key of this name in the project is deleted in every region, whatever public key it holds and even when it was not created through this API. Then the key itself is deleted. For example, a key named `default` created in GRA11 with another tool and a key named `default` in BHS5 with another public key are both deleted. Until the key answers 404, its name cannot be used again, and a create with that name returns 409. Instances created with these keys keep them.",
         "operationId": "deleteSshKey",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. No other resource blocks its deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Name",
             "in": "path",
@@ -78698,6 +78963,35 @@
               }
             },
             "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
           }
         },
         "security": [
@@ -79023,9 +79317,17 @@
     },
     "/publicCloud/project/{projectId}/storage/block/backup/{id}": {
       "delete": {
-        "description": "Deletes the backup. A backup can be deleted only in the `AVAILABLE` or `ERROR` status. Wait for any operation in progress on the backup to finish. A backup with dependent incremental backups cannot be deleted. Delete them first.",
+        "description": "Deletes the volume backup.\n\nWhen `force` is omitted or false, the deletion is refused with a 409 while incremental backups are made on top of it. The error lists these backups and nothing is deleted. With `force` set to true, these incremental backups are deleted, then the backup.\n\nThe backup can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.",
         "operationId": "deleteVolumeBackup",
         "parameters": [
+          {
+            "description": "Whether to delete the incremental backups made on top of the backup, then the backup. When omitted or false, the deletion is refused while an incremental backup is made on top of the backup.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Id",
             "in": "path",
@@ -79659,9 +79961,17 @@
     },
     "/publicCloud/project/{projectId}/storage/block/snapshot/{id}": {
       "delete": {
-        "description": "Deletes the snapshot.",
+        "description": "Deletes the volume snapshot.\n\nThe deletion is refused with a 409 while a volume created from this snapshot is still linked to it, with or without `force`.",
         "operationId": "deleteVolumeSnapshot",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. A volume that uses the snapshot always blocks the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Id",
             "in": "path",
@@ -80331,9 +80641,17 @@
     },
     "/publicCloud/project/{projectId}/storage/block/volume/{id}": {
       "delete": {
-        "description": "Deletes the volume. An attached volume cannot be deleted. Detach it first. A volume can be deleted only in the `AVAILABLE` status or an error status. Wait for any operation in progress on the volume to finish.",
+        "description": "Deletes the volume. A data volume attached to an instance is always detached first, and the instance is kept. Its backups are kept.\n\nWhen `force` is omitted or false, the deletion is refused with a 409 while the volume has snapshots. The error lists these snapshots and nothing is deleted. With `force` set to true, these snapshots are deleted, then the volume.\n\nThe deletion is refused with a 409, with or without `force`, when the volume is the boot disk of an instance, or when a volume created from one of its snapshots is still linked to it.\n\nThe volume can be deleted only while its status is `AVAILABLE`, `IN_USE`, `ERROR`, `ERROR_RESTORING` or `ERROR_EXTENDING`. In any other status, the deletion is refused with a 409.",
         "operationId": "deleteVolume",
         "parameters": [
+          {
+            "description": "Whether to delete the snapshots of the volume, then the volume. When omitted or false, the deletion is refused while the volume has snapshots.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Id",
             "in": "path",
@@ -80420,6 +80738,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -81395,9 +81719,17 @@
     },
     "/publicCloud/project/{projectId}/storage/file/network/{networkId}": {
       "delete": {
-        "description": "Deletes the share network. A share network still used by a file storage cannot be deleted: the request is rejected with a 409.",
+        "description": "Deletes the share network.\n\nThe deletion is refused with a 409 while file storages use it, with or without `force`. The error lists these file storages and nothing is deleted. Delete them first, then retry.",
         "operationId": "deleteShareNetwork",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. A file storage that uses the share network always blocks the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Network ID",
             "in": "path",
@@ -81911,7 +82243,7 @@
     },
     "/publicCloud/project/{projectId}/storage/file/share/{fileStorageId}": {
       "delete": {
-        "description": "Deletes the file storage. A file storage that still has snapshots cannot be deleted: delete them first. When it is the last file storage using a share network the API created from `network`, that share network is deleted too.",
+        "description": "Deletes the file storage. Its ACLs are always deleted with it. The instances that mount it lose their access and are kept. When it is the last file storage using a share network the API created from `network`, that share network is deleted too.\n\nWhen `force` is omitted or false, the deletion is refused with a 409 while the file storage has snapshots. The error lists these snapshots and nothing is deleted. With `force` set to true, these snapshots are deleted, then the file storage.",
         "operationId": "deleteShare",
         "parameters": [
           {
@@ -81922,6 +82254,14 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to delete the snapshots of the file storage, then the file storage. When omitted or false, the deletion is refused while the file storage has snapshots.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -81988,6 +82328,12 @@
                     "value": {
                       "class": "Client::Conflict::ResourceInInvalidState",
                       "message": "Resource cannot be modified in its current state"
+                    }
+                  },
+                  "Client::Conflict::ResourceInUse": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInUse",
+                      "message": "This resource is used by {{.blockers}}. {{.action}}"
                     }
                   }
                 },
@@ -82817,6 +83163,14 @@
             }
           },
           {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the ACL.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Project ID",
             "in": "path",
             "name": "projectId",
@@ -83299,9 +83653,17 @@
     },
     "/publicCloud/project/{projectId}/storage/file/snapshot/{snapshotId}": {
       "delete": {
-        "description": "Deletes the snapshot.",
+        "description": "Deletes the snapshot.\n\nThe deletion is refused with a 409 while a file storage created from this snapshot is still linked to it, with or without `force`.\n\nThe snapshot can be deleted only while its status is `AVAILABLE` or `ERROR`. In any other status, the deletion is refused with a 409.",
         "operationId": "deleteShareSnapshot",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. A file storage that uses the snapshot always blocks the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Project ID",
             "in": "path",
@@ -83992,7 +84354,7 @@
     },
     "/publicCloud/project/{projectId}/storage/object/bucket/{bucketName}": {
       "delete": {
-        "description": "Deletes the bucket.",
+        "description": "Deletes the bucket. Its objects, object versions, delete markers, unfinished multipart uploads, lifecycle rules and replication rules are always deleted with it.\n\nWhile an Object Lock retention or legal hold is active on one of its object versions, the deletion stops before anything is deleted, with or without `force`. The bucket goes to `ERROR`, keeps all its objects, and its task error names the locked object.",
         "operationId": "deleteBucket",
         "parameters": [
           {
@@ -84002,6 +84364,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. An active Object Lock retention or legal hold always stops the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -85220,6 +85590,14 @@
             }
           },
           {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the object.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
             "description": "Key",
             "in": "path",
             "name": "key",
@@ -85784,6 +86162,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the abort. It has no effect on this resource. The abort never waits for the resources that use the multipart upload.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -86375,6 +86761,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the object version.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -87736,7 +88130,7 @@
     },
     "/publicCloud/project/{projectId}/storage/swift/container/{containerId}": {
       "delete": {
-        "description": "Deletes the container and every object it holds. The deletion is asynchronous: the container stays in DELETING status until it is emptied and removed.",
+        "description": "Deletes the container and every object it holds. The deletion is asynchronous. The container stays listed with `resourceStatus` `DELETING` until it is emptied and removed.",
         "operationId": "deleteSwiftContainer",
         "parameters": [
           {
@@ -87746,6 +88140,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the container.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -88360,7 +88762,7 @@
     },
     "/publicCloud/project/{projectId}/storage/swift/container/{containerId}/object/{key}": {
       "delete": {
-        "description": "Deletes the object from the container.",
+        "description": "Deletes the object from the container.\n\nWhen `force` is omitted or false, only the object is deleted. The segments of a large object are objects of their own and are kept. With `force` set to true, a static large object is deleted with the segments its manifest lists, in any container. A dynamic large object always keeps its segments, because its name prefix can match objects that are not its own.",
         "operationId": "deleteSwiftObject",
         "parameters": [
           {
@@ -88370,6 +88772,14 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to delete the segments that the manifest of a static large object lists, then the object. When omitted or false, only the object is deleted and its segments are kept.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -88923,7 +89333,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/endpointGroup/{endpointGroupId}": {
       "delete": {
-        "description": "Deletes the endpoint group. It is refused while an IPsec connection uses it. Deletion applies immediately: the response already holds the result.",
+        "description": "Deletes the endpoint group. The deletion is refused with a 409 while an IPsec connection uses the endpoint group, with or without `force`. Deletion is asynchronous. The endpoint group stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteVpnEndpointGroup",
         "parameters": [
           {
@@ -88934,6 +89344,14 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. An IPsec connection that uses the endpoint group always blocks the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -88990,6 +89408,18 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  },
                   "Client::Conflict::VpnEndpointGroupInUse": {
                     "value": {
                       "class": "Client::Conflict::VpnEndpointGroupInUse",
@@ -89586,9 +90016,17 @@
     },
     "/publicCloud/project/{projectId}/vpn/gateway/{gatewayId}": {
       "delete": {
-        "description": "Deletes the VPN gateway, with its IPsec connections and their tunnels, and releases its public addresses. Refused while the VPN gateway is being created, updated or deleted: follow its resourceStatus and retry once it is READY or ERROR. Deletion is asynchronous: the VPN gateway stays listed with resourceStatus DELETING until it is gone.",
+        "description": "Deletes the VPN gateway, with its IPsec connections and their IPsec tunnels, and releases its public addresses. The IKE policies, IPsec policies and endpoint groups that it uses are kept. The deletion is refused while the VPN gateway is being created, updated or deleted. Follow its `resourceStatus` and retry once it is `READY` or `ERROR`. Deletion is asynchronous. The VPN gateway stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteVpnGateway",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the VPN gateway.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Gateway ID",
             "in": "path",
@@ -90293,7 +90731,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/gateway/{gatewayId}/connection/{connectionId}": {
       "delete": {
-        "description": "Deletes the IPsec connection. It is refused while it has IPsec tunnels. Deletion applies immediately: the response already holds the result.",
+        "description": "Deletes the IPsec connection. Its IPsec tunnels are always deleted first. The deletion is refused while the VPN gateway of the IPsec connection is being created, updated or deleted. Retry once the VPN gateway is `READY` or `ERROR`. Deletion is asynchronous. The IPsec connection stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteVpnConnection",
         "parameters": [
           {
@@ -90304,6 +90742,14 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the IPsec connection.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -90376,6 +90822,18 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  },
                   "Client::Conflict::VpnConnectionInUse": {
                     "value": {
                       "class": "Client::Conflict::VpnConnectionInUse",
@@ -91074,7 +91532,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/gateway/{gatewayId}/connection/{connectionId}/tunnel/{tunnelId}": {
       "delete": {
-        "description": "Deletes the IPsec tunnel and tears it down. Refused while the VPN gateway of the connection is being created, updated or deleted: retry once it is READY or ERROR. Deletion is asynchronous: the tunnel stays listed with resourceStatus DELETING until it is gone.",
+        "description": "Deletes the IPsec tunnel and tears it down. The deletion is refused while the VPN gateway of the IPsec connection is being created, updated or deleted. Retry once the VPN gateway is `READY` or `ERROR`. Deletion is asynchronous. The IPsec tunnel stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteVpnTunnel",
         "parameters": [
           {
@@ -91085,6 +91543,14 @@
             "schema": {
               "format": "uuid",
               "type": "string"
+            }
+          },
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. The deletion never waits for the resources that use the IPsec tunnel.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
             }
           },
           {
@@ -92051,9 +92517,17 @@
     },
     "/publicCloud/project/{projectId}/vpn/ikePolicy/{ikePolicyId}": {
       "delete": {
-        "description": "Deletes the IKE policy. It is refused while an IPsec tunnel uses it. Deletion applies immediately: the response already holds the result.",
+        "description": "Deletes the IKE policy. The deletion is refused with a 409 while an IPsec tunnel uses the IKE policy, with or without `force`. Deletion is asynchronous. The IKE policy stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteVpnIkePolicy",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. An IPsec tunnel that uses the IKE policy always blocks the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Ike policy ID",
             "in": "path",
@@ -92118,6 +92592,18 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  },
                   "Client::Conflict::VpnIkePolicyInUse": {
                     "value": {
                       "class": "Client::Conflict::VpnIkePolicyInUse",
@@ -92673,9 +93159,17 @@
     },
     "/publicCloud/project/{projectId}/vpn/ipsecPolicy/{ipsecPolicyId}": {
       "delete": {
-        "description": "Deletes the IPsec policy. It is refused while an IPsec tunnel uses it. Deletion applies immediately: the response already holds the result.",
+        "description": "Deletes the IPsec policy. The deletion is refused with a 409 while an IPsec tunnel uses the IPsec policy, with or without `force`. Deletion is asynchronous. The IPsec policy stays listed with `resourceStatus` `DELETING` until it is gone.",
         "operationId": "deleteVpnIpsecPolicy",
         "parameters": [
+          {
+            "description": "Whether to force the deletion. It has no effect on this resource. An IPsec tunnel that uses the IPsec policy always blocks the deletion.",
+            "in": "query",
+            "name": "force",
+            "schema": {
+              "type": "boolean"
+            }
+          },
           {
             "description": "Ipsec policy ID",
             "in": "path",
@@ -92740,6 +93234,18 @@
             "content": {
               "application/json": {
                 "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  },
                   "Client::Conflict::VpnIpsecPolicyInUse": {
                     "value": {
                       "class": "Client::Conflict::VpnIpsecPolicyInUse",
