@@ -29,10 +29,15 @@ life**.
 Each model also publishes an OpenAPI spec (`/doc/<model>/openapi.json`), saved under
 `openapi/`, with the model name replaced by `<model>` so that specs compare.
 
+The root spec of the gateway in front of the models
+(`https://oai.endpoints.kepler.ai.cloud.ovh.net/openapi.json`) is saved as
+`openapi.json`: it holds every route, also those that no model's spec has.
+
 ## Layout
 
 ```
 ovh/ai-endpoints/models.json
+ovh/ai-endpoints/openapi.json
 ovh/ai-endpoints/openapi/<model>.json
 ```
 
