@@ -8959,6 +8959,291 @@
         ],
         "type": "string"
       },
+      "publicCloud.instanceReservation.InstanceReservation": {
+        "description": "A Public Cloud instance reservation: a commitment to a given quantity of instances of a flavor, in a region, for a fixed duration. Once ready, the reservation exposes a dedicated reserved flavor (see currentState.flavor) that instances can be created with to consume the reserved capacity. The object follows the standard envelope: targetSpec is the desired specification supplied by the user, while currentState reflects what the backend actually provisioned.",
+        "properties": {
+          "checksum": {
+            "description": "Checksum. Computed hash of the current target specification, used for optimistic concurrency control.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "createdAt": {
+            "description": "Creation date. Timestamp at which the instance reservation was created, in RFC 3339 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          },
+          "currentState": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationCurrentState"
+              }
+            ],
+            "description": "Current state. Actual state of the instance reservation as reported by the backend, including the reserved flavor to use when creating instances. May be null while the reservation is still being provisioned.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "currentTasks": {
+            "description": "Current tasks. Asynchronous operations currently running against this instance reservation. Empty or null when no operation is in progress.",
+            "items": {
+              "$ref": "#/components/schemas/common.CurrentTask"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "id": {
+            "description": "Unique identifier of the instance reservation",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "resourceStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/common.ResourceStatusEnum"
+              }
+            ],
+            "description": "Resource status. Lifecycle status of the instance reservation in the system, for example whether it is being created, ready, or being deleted.",
+            "readOnly": true
+          },
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationTargetSpec"
+              }
+            ],
+            "description": "Target specification. Desired specification of the instance reservation as supplied by the user (name, location, flavor, quantity and duration). Compare it against currentState to see what the backend actually provisioned.",
+            "readOnly": true
+          },
+          "updatedAt": {
+            "description": "Last update date. Timestamp of the last update of the instance reservation, in RFC 3339 format.",
+            "format": "date-time",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationCreation": {
+        "description": "Instance reservation creation payload. Request body for creating a Public Cloud instance reservation (POST).",
+        "properties": {
+          "targetSpec": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationTargetSpec"
+              }
+            ],
+            "description": "Target specification. Desired specification of the instance reservation to create."
+          }
+        },
+        "required": [
+          "targetSpec"
+        ],
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationCurrentState": {
+        "description": "Instance reservation current state. Actual state of an instance reservation as observed from the backend.",
+        "properties": {
+          "duration": {
+            "description": "Commitment period of the reservation, as an ISO 8601 duration, for example P1Y for one year",
+            "format": "duration",
+            "readOnly": true,
+            "type": "string"
+          },
+          "endTime": {
+            "description": "End time. Date at which the reservation commitment ends (startTime plus duration). Null until the reservation is active.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "flavor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationFlavor"
+              }
+            ],
+            "description": "Reserved flavor of the instance reservation and its original flavor. Create instances with the `id` of the reserved flavor to use the reserved capacity.",
+            "readOnly": true
+          },
+          "location": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.common.Location"
+              }
+            ],
+            "description": "Current location. Region, and availability zone in a 3-AZ region, where the capacity is reserved.",
+            "readOnly": true
+          },
+          "name": {
+            "description": "Current display name of the instance reservation",
+            "readOnly": true,
+            "type": "string"
+          },
+          "orderId": {
+            "description": "Identifier of the order of the instance reservation. Null until the order is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "quantity": {
+            "description": "Quantity. Number of instances of the flavor reserved.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "startTime": {
+            "description": "Start time. Date at which the reservation commitment starts. Null until the reservation is active.",
+            "format": "date-time",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationFlavor": {
+        "description": "Reserved flavor of an instance reservation and the original flavor it copies",
+        "properties": {
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instance.FlavorBandwidth"
+              }
+            ],
+            "description": "Network bandwidth of the reserved flavor in Mbit/s. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "disk": {
+            "description": "Size of the local root disk of the reserved flavor in GB. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "gpus": {
+            "description": "Number of physical GPUs of the reserved flavor. 0 for a flavor without GPU. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "id": {
+            "description": "Identifier of the reserved flavor. Create instances with it to use the reserved capacity. Null until the reserved flavor is created.",
+            "format": "uuid",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "name": {
+            "description": "Name of the reserved flavor. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "originalFlavorId": {
+            "description": "Identifier of the original flavor. Instances created with it do not use the reserved capacity.",
+            "format": "uuid",
+            "readOnly": true,
+            "type": "string"
+          },
+          "originalFlavorName": {
+            "description": "Name of the original flavor",
+            "readOnly": true,
+            "type": "string"
+          },
+          "ram": {
+            "description": "Amount of RAM of the reserved flavor in MB. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "vcpus": {
+            "description": "Number of virtual CPUs of the reserved flavor. Null until the reserved flavor is created.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationOriginalFlavorRef": {
+        "description": "Reference to the original flavor to reserve capacity for",
+        "properties": {
+          "originalFlavorId": {
+            "description": "Identifier of the original flavor to reserve capacity for. The reservation creates a reserved flavor that copies it. The flavor must have `isReservable` equal to true in the flavor reference.",
+            "format": "uuid",
+            "type": "string"
+          }
+        },
+        "required": [
+          "originalFlavorId"
+        ],
+        "type": "object"
+      },
+      "publicCloud.instanceReservation.InstanceReservationSortEnum": {
+        "description": "Field to sort capacity reservations by. `NAME`: `targetSpec.name`. `ID`: `id`. `REGION`: `targetSpec.location.region`. `ORIGINAL_FLAVOR_NAME`: name of the reserved public flavor. `DURATION`: `targetSpec.duration`. `STATUS`: `resourceStatus`, in alphabetical order. `START_TIME`: `currentState.startTime`. `END_TIME`: `currentState.endTime`.",
+        "enum": [
+          "DURATION",
+          "END_TIME",
+          "ID",
+          "NAME",
+          "ORIGINAL_FLAVOR_NAME",
+          "REGION",
+          "START_TIME",
+          "STATUS"
+        ],
+        "type": "string"
+      },
+      "publicCloud.instanceReservation.InstanceReservationSortOrderEnum": {
+        "description": "Order of a sort. `ASC`: ascending. `DESC`: descending.",
+        "enum": [
+          "ASC",
+          "DESC"
+        ],
+        "type": "string"
+      },
+      "publicCloud.instanceReservation.InstanceReservationTargetSpec": {
+        "description": "Desired instance reservation specification. User-controlled specification of an instance reservation: what flavor to reserve, how many instances, where and for how long.",
+        "properties": {
+          "duration": {
+            "description": "Commitment period of the reservation, as an ISO 8601 duration, for example P1Y for one year",
+            "format": "duration",
+            "type": "string"
+          },
+          "flavor": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationOriginalFlavorRef"
+              }
+            ],
+            "description": "Reference to the flavor to reserve capacity for"
+          },
+          "location": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/publicCloud.common.Location"
+              }
+            ],
+            "description": "Target location. Region and, in a 3-AZ region, availability zone where the capacity is reserved. In a 3-AZ region the availability zone is optional: when omitted, the zone with the most stock for the flavor is chosen and returned here. In a region that is not 3-AZ the availability zone is ignored and the reservation is regional. Instances consuming the reservation must be created in this same location."
+          },
+          "name": {
+            "description": "Desired display name of the instance reservation",
+            "type": "string"
+          },
+          "quantity": {
+            "description": "Quantity. Number of instances of the flavor to reserve.",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "duration",
+          "flavor",
+          "location",
+          "name",
+          "quantity"
+        ],
+        "type": "object"
+      },
       "publicCloud.keyManager.AlgorithmEnum": {
         "description": "Algorithm associated with a Key Manager secret",
         "enum": [
@@ -28522,7 +28807,7 @@
             }
           },
           {
-            "description": "Filter by instance region. An unavailable region is rejected. Repeatable.",
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
             "in": "query",
             "name": "region",
             "schema": {
@@ -30216,6 +30501,17 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
           }
         ],
         "responses": {
@@ -30604,6 +30900,541 @@
         "x-response-identifier": "id"
       }
     },
+    "/publicCloud/project/{projectId}/compute/reservation": {
+      "get": {
+        "description": "Returns the capacity reservations of the project. When `sort` is omitted, the newest reservations come first. Reservations with no start or end time come last when sorted by `START_TIME` or `END_TIME`, in both orders.",
+        "operationId": "getInstanceReservations",
+        "parameters": [
+          {
+            "description": "Pagination cursor",
+            "in": "header",
+            "name": "X-Pagination-Cursor",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Pagination size",
+            "in": "header",
+            "name": "X-Pagination-Size",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Identifiers of the reservations to return. When omitted, reservations are not filtered by identifier.",
+            "in": "query",
+            "name": "id",
+            "schema": {
+              "items": {
+                "format": "uuid",
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Parts of the name to match, case-insensitive. A reservation is returned when its name contains one of them. When omitted, reservations are not filtered by name.",
+            "in": "query",
+            "name": "name",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return, case-insensitive. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Field to sort the reservations by. When omitted, the newest reservations come first.",
+            "in": "query",
+            "name": "sort",
+            "schema": {
+              "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationSortEnum"
+            }
+          },
+          {
+            "description": "Order of the sort. Rejected when `sort` is omitted. Defaults to `ASC`.",
+            "in": "query",
+            "name": "sortOrder",
+            "schema": {
+              "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationSortOrderEnum"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservation"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List capacity reservations",
+        "tags": [
+          "Compute"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Compute",
+            "Reserved Capacity@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:reservedCapacityInstance/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      },
+      "post": {
+        "description": "Reserves a quantity of instances of a flavor in a region, for a duration such as `P1Y`. Creation is asynchronous.",
+        "operationId": "createInstanceReservation",
+        "parameters": [
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "examples": {
+                "Create instance reservation": {
+                  "summary": "Reserve two instances of a flavor for one year",
+                  "value": {
+                    "targetSpec": {
+                      "duration": "P1Y",
+                      "flavor": {
+                        "originalFlavorId": "db6cbcc7-5d4d-407b-a322-0034f600c1df"
+                      },
+                      "location": {
+                        "region": "EU-WEST-PAR"
+                      },
+                      "name": "My super reservation",
+                      "quantity": 2
+                    }
+                  }
+                }
+              },
+              "schema": {
+                "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservationCreation"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservation"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "Invalid parameter in the request"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::InsufficientFlavorStock": {
+                    "value": {
+                      "class": "Client::Conflict::InsufficientFlavorStock",
+                      "message": "Not enough stock for this flavor in this region"
+                    }
+                  },
+                  "Client::Conflict::QuotaExceeded": {
+                    "value": {
+                      "class": "Client::Conflict::QuotaExceeded",
+                      "message": "This request exceeds the project's quota in this region"
+                    }
+                  },
+                  "Client::Conflict::RegionInMaintenance": {
+                    "value": {
+                      "class": "Client::Conflict::RegionInMaintenance",
+                      "message": "This region is currently in maintenance"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reserve capacity",
+        "tags": [
+          "Compute"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Compute",
+            "Reserved Capacity@@@30"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:reservedCapacityInstance/create",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/publicCloud/project/{projectId}/compute/reservation/{reservationId}": {
+      "delete": {
+        "description": "Deletes a reservation.",
+        "operationId": "deleteInstanceReservation",
+        "parameters": [
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Reservation ID",
+            "in": "path",
+            "name": "reservationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservation"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::BadRequest::InvalidParameter": {
+                    "value": {
+                      "class": "Client::BadRequest::InvalidParameter",
+                      "message": "Invalid parameter in the request"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 400 response"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::InstanceReservationDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::InstanceReservationDoesNotExist",
+                      "message": "Instance reservation not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::Conflict::ResourceAlreadyBeingDeleted": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceAlreadyBeingDeleted",
+                      "message": "Resource is already being deleted"
+                    }
+                  },
+                  "Client::Conflict::ResourceInInvalidState": {
+                    "value": {
+                      "class": "Client::Conflict::ResourceInInvalidState",
+                      "message": "Resource cannot be modified in its current state"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 409 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete a capacity reservation",
+        "tags": [
+          "Compute"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Compute",
+            "Reserved Capacity@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:reservedCapacityInstance/delete",
+            "required": true
+          }
+        ]
+      },
+      "get": {
+        "description": "Returns the reservation and its reserved flavor. Once the reservation is `READY`, create instances with the `id` of `currentState.flavor` to use the reserved capacity.",
+        "operationId": "getInstanceReservation",
+        "parameters": [
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Reservation ID",
+            "in": "path",
+            "name": "reservationId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.instanceReservation.InstanceReservation"
+                }
+              }
+            },
+            "description": "successful operation"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "examples": {
+                  "Client::NotFound::InstanceReservationDoesNotExist": {
+                    "value": {
+                      "class": "Client::NotFound::InstanceReservationDoesNotExist",
+                      "message": "Instance reservation not found"
+                    }
+                  }
+                },
+                "schema": {
+                  "description": "Common error model",
+                  "properties": {
+                    "class": {
+                      "description": "Class of the error",
+                      "type": "string"
+                    },
+                    "message": {
+                      "description": "Error message",
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Error 404 response"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get a capacity reservation",
+        "tags": [
+          "Compute"
+        ],
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Compute",
+            "Reserved Capacity@@@10"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:reservedCapacityInstance/get",
+            "required": true
+          }
+        ],
+        "x-response-identifier": "id"
+      }
+    },
     "/publicCloud/project/{projectId}/compute/snapshot": {
       "get": {
         "description": "Returns the snapshots of the project.",
@@ -30641,6 +31472,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -31080,7 +31922,7 @@
     },
     "/publicCloud/project/{projectId}/gateway": {
       "get": {
-        "description": "Returns the gateways of the project. Filter by region with the `region` query parameter.",
+        "description": "Returns the gateways of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.",
         "operationId": "getGateways",
         "parameters": [
           {
@@ -31109,11 +31951,14 @@
             }
           },
           {
-            "description": "Optional region filter",
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -31722,6 +32567,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -32779,6 +33635,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -34021,7 +34888,7 @@
             }
           },
           {
-            "description": "Filter by load balancer region. An unavailable region is rejected. Repeatable.",
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
             "in": "query",
             "name": "region",
             "schema": {
@@ -92390,7 +93257,7 @@
     },
     "/publicCloud/project/{projectId}/network": {
       "get": {
-        "description": "Returns the networks of the project. Filter by region with the `region` query parameter.",
+        "description": "Returns the networks of the project. Filter them by region with `region`, which can be repeated. A region that does not exist or is not activated on the project is rejected with a 400.",
         "operationId": "getNetworks",
         "parameters": [
           {
@@ -92419,11 +93286,14 @@
             }
           },
           {
-            "description": "Optional region filter",
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -93623,6 +94493,17 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
           }
         ],
         "responses": {
@@ -94461,6 +95342,17 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
           }
         ],
         "responses": {
@@ -94679,6 +95571,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -96951,11 +97854,14 @@
             }
           },
           {
-            "description": "Optional region filter, case-insensitive. Keeps the entries of this region only. A region that does not exist is rejected. One the project can neither use nor activate returns an empty list.",
+            "description": "Regions to return, case-insensitive. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -97013,7 +97919,7 @@
     },
     "/publicCloud/project/{projectId}/reference/instance/flavor": {
       "get": {
-        "description": "Returns the instance flavors available to the project, in the regions activated on the project and in those the project can activate. `location.regionActivated` on each flavor tells which regions must be activated on the project before use. `location.availabilityZones` lists the availability zones of the region, for example eu-west-par-a, eu-west-par-b and eu-west-par-c, and is empty for a single-AZ region. A region filter on a region that does not exist is rejected. On a region the project can neither use nor activate, it returns an empty list. A flavor is a read-only sizing template (vCPUs, RAM, disk) used to create or resize an instance. A new or disabled flavor, or a private flavor newly granted to the project, can take up to one minute to show in this list.",
+        "description": "Returns the instance flavors available to the project, in the regions activated on the project and in those the project can activate. `location.regionActivated` on each flavor tells which regions must be activated on the project before use. `location.availabilityZones` lists the availability zones of the region, for example eu-west-par-a, eu-west-par-b and eu-west-par-c, and is empty for a single-AZ region. A `region` filter on a region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no flavor. A flavor is a read-only sizing template (vCPUs, RAM, disk) used to create or resize an instance. A new or disabled flavor, or a private flavor newly granted to the project, can take up to one minute to show in this list.",
         "operationId": "getFlavors",
         "parameters": [
           {
@@ -97050,11 +97956,14 @@
             }
           },
           {
-            "description": "Optional region filter",
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -97217,11 +98126,14 @@
             }
           },
           {
-            "description": "Optional region filter",
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -97384,11 +98296,14 @@
             }
           },
           {
-            "description": "Optional region filter, case-insensitive. Keeps the entries of this region only. A region that does not exist is rejected. One the project can neither use nor activate returns an empty list.",
+            "description": "Regions to return, case-insensitive. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -98392,7 +99307,7 @@
     },
     "/publicCloud/project/{projectId}/reference/privateEndpoint/serviceAvailability": {
       "get": {
-        "description": "Returns the services that can be reached through a private endpoint, with their tiers. Filter by region to restrict services and their tiers to it.",
+        "description": "Returns the services that can be reached through a private endpoint, with their tiers. Filter by one or more regions to restrict services and their tiers to them.",
         "operationId": "getPrivateEndpointServiceAvailabilities",
         "parameters": [
           {
@@ -98421,11 +99336,14 @@
             }
           },
           {
-            "description": "Optional region filter. When set, only services offering a tier in this region are returned and each service's tiers are restricted to that region. When omitted, services are listed with their tiers across all regions. An unknown region is rejected.",
+            "description": "Regions to return. When omitted, every region is returned. Only the services offering a tier in these regions are kept, each with its tiers in these regions. A region that does not exist is rejected with a 400.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -98587,7 +99505,7 @@
     },
     "/publicCloud/project/{projectId}/reference/productAvailability": {
       "get": {
-        "description": "### Product availability\n\nReturns the products available to this Public Cloud project, grouped by product type.\n\nThis is read-only reference data: the response is computed from the OVHcloud commercial catalog combined with the project's entitlements and its quota usage. It does not reflect existing resources and triggers no OpenStack call.\n\nThe response is an array with one entry per product type, in this order: `INSTANCE`, `VOLUME`, `LOADBALANCER`, `GATEWAY`, `FLOATING_IP`, `PUBLIC_IP`, `VOLUME_SNAPSHOT`, `VOLUME_BACKUP`, `INSTANCE_SNAPSHOT`, `SHARE`, `SHARE_SNAPSHOT`, `OBJECT_STORAGE`, `SWIFT`. Each type group carries its `models`. Each model carries the `locations` where it is sold to the project, in the regions activated on the project and in those the project can activate. Each location reports its availability zones, `regionActivated`, a `quotaStatus` with the quota resources that block it (`quotaLimitedBy`) and, for the `INSTANCE` type only, a `stockStatus` per availability zone.\n\n`links` point to related operations: a `SPECS` link on a model leads to the reference route describing it, and a location whose `quotaStatus` is `INSUFFICIENT` carries a `QUOTA` link.\n\nEvery filter is optional: `type` keeps the group of that product type only, `region` the locations of that region (letter case ignored), `name` the models with exactly that name and `nameContains` the models whose name contains that value (letter case ignored).",
+        "description": "### Product availability\n\nReturns the products available to this Public Cloud project, grouped by product type.\n\nThis is read-only reference data: the response is computed from the OVHcloud commercial catalog combined with the project's entitlements and its quota usage. It does not reflect existing resources and triggers no OpenStack call.\n\nThe response is an array with one entry per product type, in this order: `INSTANCE`, `VOLUME`, `LOADBALANCER`, `GATEWAY`, `FLOATING_IP`, `PUBLIC_IP`, `VOLUME_SNAPSHOT`, `VOLUME_BACKUP`, `INSTANCE_SNAPSHOT`, `SHARE`, `SHARE_SNAPSHOT`, `OBJECT_STORAGE`, `SWIFT`. Each type group carries its `models`. Each model carries the `locations` where it is sold to the project, in the regions activated on the project and in those the project can activate. Each location reports its availability zones, `regionActivated`, a `quotaStatus` with the quota resources that block it (`quotaLimitedBy`) and, for the `INSTANCE` type only, a `stockStatus` per availability zone.\n\n`links` point to related operations: a `SPECS` link on a model leads to the reference route describing it, and a location whose `quotaStatus` is `INSUFFICIENT` carries a `QUOTA` link.\n\nEvery filter is optional: `type` keeps the group of that product type only, `region` the locations of the given regions (letter case ignored), `name` the models with exactly that name and `nameContains` the models whose name contains that value (letter case ignored).",
         "operationId": "getProductAvailability",
         "parameters": [
           {
@@ -98632,11 +99550,14 @@
             }
           },
           {
-            "description": "Optional region filter, letter case ignored",
+            "description": "Regions to return, letter case ignored. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           },
           {
@@ -99174,11 +100095,14 @@
             }
           },
           {
-            "description": "Optional region filter, case-insensitive. Keeps the entries of this region only. A region that does not exist is rejected. One the project can neither use nor activate returns an empty list.",
+            "description": "Regions to return, case-insensitive. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -99265,11 +100189,14 @@
             }
           },
           {
-            "description": "Optional region filter, case-insensitive. Keeps the entries of this region only. A region that does not exist is rejected. One the project can neither use nor activate returns an empty list.",
+            "description": "Regions to return, case-insensitive. When omitted, every region is returned. A region that does not exist is rejected with a 400. A region the project can neither use nor activate matches no entry.",
             "in": "query",
             "name": "region",
             "schema": {
-              "type": "string"
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -99417,6 +100344,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -100402,6 +101340,17 @@
             }
           },
           {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "Filter by source volume ID",
             "in": "query",
             "name": "volumeId",
@@ -101046,6 +101995,17 @@
             }
           },
           {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "Filter by source volume ID",
             "in": "query",
             "name": "volumeId",
@@ -101685,6 +102645,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -102769,6 +103740,17 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
           }
         ],
         "responses": {
@@ -103224,6 +104206,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -104679,6 +105672,17 @@
             }
           },
           {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
             "description": "Filter by source file storage ID",
             "in": "query",
             "name": "shareId",
@@ -105406,6 +106410,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -109144,7 +110159,7 @@
     },
     "/publicCloud/project/{projectId}/storage/swift/container": {
       "get": {
-        "description": "Returns the containers of the project across every region offering Swift object storage.",
+        "description": "Returns the containers of the project across every region offering Swift object storage. Filter them by region with `region`, which can be repeated.",
         "operationId": "getSwiftContainers",
         "parameters": [
           {
@@ -109170,6 +110185,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -110349,7 +111375,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/endpointGroup": {
       "get": {
-        "description": "Returns the endpoint groups of the project, in every region.",
+        "description": "Returns the endpoint groups of the project. Filter them by region with `region`, which can be repeated.",
         "operationId": "getAllVpnEndpointGroups",
         "parameters": [
           {
@@ -110375,6 +111401,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -110997,7 +112034,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/gateway": {
       "get": {
-        "description": "Returns the VPN gateways of the project, in every region.",
+        "description": "Returns the VPN gateways of the project. Filter them by region with `region`, which can be repeated.",
         "operationId": "getAllVpnGateways",
         "parameters": [
           {
@@ -111023,6 +112060,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -113533,7 +114581,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/ikePolicy": {
       "get": {
-        "description": "Returns the IKE policies of the project, in every region.",
+        "description": "Returns the IKE policies of the project. Filter them by region with `region`, which can be repeated.",
         "operationId": "getAllVpnIkePolicies",
         "parameters": [
           {
@@ -113559,6 +114607,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
@@ -114175,7 +115234,7 @@
     },
     "/publicCloud/project/{projectId}/vpn/ipsecPolicy": {
       "get": {
-        "description": "Returns the IPsec policies of the project, in every region.",
+        "description": "Returns the IPsec policies of the project. Filter them by region with `region`, which can be repeated.",
         "operationId": "getAllVpnIpsecPolicies",
         "parameters": [
           {
@@ -114201,6 +115260,17 @@
             "required": true,
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Regions to return. When omitted, every region is returned. A region that does not exist or is not activated on the project is rejected with a 400.",
+            "in": "query",
+            "name": "region",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
             }
           }
         ],
