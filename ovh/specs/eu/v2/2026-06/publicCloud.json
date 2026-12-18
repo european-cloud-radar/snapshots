@@ -13141,8 +13141,9 @@
             "type": "string"
           },
           "expiresAt": {
-            "description": "Date the credential stops working",
+            "description": "Date the credential stops working. Null when `neverExpires` is true.",
             "format": "date-time",
+            "nullable": true,
             "readOnly": true,
             "type": "string"
           },
@@ -13150,6 +13151,11 @@
             "description": "Name of the credential",
             "readOnly": true,
             "type": "string"
+          },
+          "neverExpires": {
+            "description": "Whether the credential has no expiry",
+            "readOnly": true,
+            "type": "boolean"
           },
           "revokedAt": {
             "description": "Date the credential was revoked. Null unless the status is REVOKED.",
@@ -13179,7 +13185,7 @@
                 "$ref": "#/components/schemas/publicCloud.lakehouse.CredentialStatusEnum"
               }
             ],
-            "description": "Whether the credential works, computed from its expiry and revocation dates",
+            "description": "Whether the credential works, computed from its expiry and revocation dates. A credential without expiry is `ACTIVE` until it is revoked.",
             "readOnly": true
           }
         },
@@ -13207,7 +13213,7 @@
         "description": "Specification of a credential, as you requested it. Every field is optional on creation and always filled in responses.",
         "properties": {
           "expiresAt": {
-            "description": "Date the credential stops working. At least 10 minutes ahead and at most the lifetime limit of the lakehouse: 90 days unless OVHcloud set another limit. Immutable after creation. Defaults to that limit.",
+            "description": "Date the credential stops working. At least 10 minutes ahead and at most the lifetime limit of the lakehouse: 90 days unless OVHcloud set another limit. Null when `neverExpires` is true. Immutable after creation. Defaults to that limit.",
             "format": "date-time",
             "nullable": true,
             "type": "string"
@@ -13216,6 +13222,11 @@
             "description": "Name of the credential, 1 to 64 characters, not unique. Immutable after creation. Defaults to `credential-<yyyymmdd>` of the creation day.",
             "nullable": true,
             "type": "string"
+          },
+          "neverExpires": {
+            "description": "Whether the credential has no expiry. A credential without expiry works until you revoke it. Cannot be set with `expiresAt`. Refused when OVHcloud set another lifetime limit than 90 days for the lakehouse. Immutable after creation. Defaults to false.",
+            "nullable": true,
+            "type": "boolean"
           },
           "s3Access": {
             "description": "Whether the credential gets an S3 access key, for a tool that reads or writes the bucket directly. Apache Iceberg REST, SQL and the data console need none. Immutable after creation. Defaults to false.",
@@ -15612,7 +15623,7 @@
             "type": "integer"
           },
           "earliestExpiresAt": {
-            "description": "Earliest expiry date among the ACTIVE credentials of the user. Null when the user has no ACTIVE credential.",
+            "description": "Earliest expiry date among the ACTIVE credentials of the user. Null when the user has no ACTIVE credential, or when none of them expires.",
             "format": "date-time",
             "nullable": true,
             "readOnly": true,
@@ -76554,7 +76565,7 @@
         "x-response-identifier": "id"
       },
       "post": {
-        "description": "Creates a credential and returns it with its secrets once, in this response: the client secret and the S3 secret key cannot be read again, so store them safely. The credential works for Apache Iceberg REST, SQL and S3, with the rights of the roles of the user, including those of its groups, until it expires or is revoked.\n\nA credential expires after the lifetime limit of the lakehouse by default, and at most: 90 days unless OVHcloud set another limit for the lakehouse. An `expiresAt` beyond the limit is refused with a 400 whose details give the limit, and one less than 10 minutes ahead too. The name defaults to `credential-<yyyymmdd>` of the creation day and need not be unique.\n\nThe credential gets an S3 access key only when `targetSpec.s3Access` is true. Without one, `credentials.s3` is null. A user holds at most 3 ACTIVE credentials: one more is refused with a 409. The user must be READY: the creation is refused with a 409 otherwise. The creation is synchronous: it changes neither the target specification, nor the checksum, nor the status of the user, and records no task.\n\n<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "description": "Creates a credential and returns it with its secrets once, in this response: the client secret and the S3 secret key cannot be read again, so store them safely. The credential works for Apache Iceberg REST, SQL and S3, with the rights of the roles of the user, including those of its groups, until it expires or is revoked.\n\nA credential expires after the lifetime limit of the lakehouse by default, and at most: 90 days unless OVHcloud set another limit for the lakehouse. An `expiresAt` beyond the limit is refused with a 400 whose details give the limit, and one less than 10 minutes ahead too.\n\nWith `targetSpec.neverExpires` set to true the credential has no expiry: its `expiresAt` is null and it works until you revoke it, so nothing ends a leaked one but a revocation. Setting both `neverExpires` and `expiresAt` is refused with a 400. When OVHcloud set another lifetime limit than 90 days for the lakehouse, a credential without expiry is refused with the same 400 as an expiry beyond the limit. The name defaults to `credential-<yyyymmdd>` of the creation day and need not be unique.\n\nThe credential gets an S3 access key only when `targetSpec.s3Access` is true. Without one, `credentials.s3` is null. A user holds at most 3 ACTIVE credentials: one more is refused with a 409. The user must be READY: the creation is refused with a 409 otherwise. The creation is synchronous: it changes neither the target specification, nor the checksum, nor the status of the user, and records no task.\n\n<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
         "operationId": "createLakehouseUserCredential",
         "parameters": [
           {
@@ -76606,6 +76617,15 @@
                   "value": {
                     "targetSpec": {}
                   }
+                },
+                "Create a credential without expiry": {
+                  "summary": "Create a credential that works until it is revoked.",
+                  "value": {
+                    "targetSpec": {
+                      "name": "bi-dashboard",
+                      "neverExpires": true
+                    }
+                  }
                 }
               },
               "schema": {
@@ -76652,6 +76672,7 @@
                         "createdAt": "2026-10-19T09:00:00Z",
                         "expiresAt": "2027-01-17T09:00:00Z",
                         "name": "airflow-staging",
+                        "neverExpires": false,
                         "revokedAt": null,
                         "revokedBy": null,
                         "s3Access": true,
@@ -76663,6 +76684,7 @@
                       "targetSpec": {
                         "expiresAt": "2027-01-17T09:00:00Z",
                         "name": "airflow-staging",
+                        "neverExpires": false,
                         "s3Access": true
                       },
                       "updatedAt": "2026-10-19T09:00:00Z"
@@ -76683,7 +76705,7 @@
                   "Client::BadRequest::CredentialTtlTooLong": {
                     "value": {
                       "class": "Client::BadRequest::CredentialTtlTooLong",
-                      "message": "The expiry of a credential is beyond the lifetime limit of the lakehouse: the limit is in the details of this error"
+                      "message": "The expiry of a credential is beyond the lifetime limit of the lakehouse, or the credential has no expiry while OVHcloud set another lifetime limit than 90 days for the lakehouse: the limit is in the details of this error"
                     }
                   },
                   "Client::BadRequest::InvalidParameter": {
@@ -76984,6 +77006,7 @@
                         "createdAt": "2026-10-02T08:00:00Z",
                         "expiresAt": "2026-12-31T08:00:00Z",
                         "name": "airflow-prod",
+                        "neverExpires": false,
                         "revokedAt": null,
                         "revokedBy": null,
                         "s3Access": true,
@@ -76995,6 +77018,7 @@
                       "targetSpec": {
                         "expiresAt": "2026-12-31T08:00:00Z",
                         "name": "airflow-prod",
+                        "neverExpires": false,
                         "s3Access": true
                       },
                       "updatedAt": "2026-10-02T08:00:00Z"
@@ -77173,6 +77197,7 @@
                         "createdAt": "2026-10-02T08:00:00Z",
                         "expiresAt": "2026-12-31T08:00:00Z",
                         "name": "airflow-prod",
+                        "neverExpires": false,
                         "revokedAt": "2026-10-19T10:00:00Z",
                         "revokedBy": "CUSTOMER",
                         "s3Access": true,
@@ -77184,6 +77209,7 @@
                       "targetSpec": {
                         "expiresAt": "2026-12-31T08:00:00Z",
                         "name": "airflow-prod",
+                        "neverExpires": false,
                         "s3Access": true
                       },
                       "updatedAt": "2026-10-19T10:00:00Z"
@@ -77360,7 +77386,7 @@
     },
     "/publicCloud/project/{projectId}/managedAnalytics/lakehouse/{lakehouseId}/user/{userId}/credentials/reset": {
       "post": {
-        "description": "Deprecated, to be removed at the next breaking version of the API: create a credential and revoke credentials instead.\n\nRevokes every ACTIVE credential of the user, then creates one credential named `reset` that expires 90 days later, and returns it once, in this response: the client secret and the S3 secret key cannot be read again, so store them safely. The revoked credentials stop working through Apache Iceberg REST and SQL at once, including the tokens and sessions already open. Their S3 keys are deleted and may keep working for up to 30 minutes. To stop S3 access within about 3 minutes, revoke the credentials of the user instead, then create a credential.\n\nThe user must be READY: the reset is refused with a 409 otherwise. The reset is synchronous: it changes neither the target specification, nor the checksum, nor the status of the user, and records no task.\n\n<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
+        "description": "Deprecated, to be removed at the next breaking version of the API: create a credential and revoke credentials instead.\n\nRevokes every ACTIVE credential of the user, then creates one credential named `reset` that expires 90 days later, also when a revoked one had no expiry, and returns it once, in this response: the client secret and the S3 secret key cannot be read again, so store them safely. The revoked credentials stop working through Apache Iceberg REST and SQL at once, including the tokens and sessions already open. Their S3 keys are deleted and may keep working for up to 30 minutes. To stop S3 access within about 3 minutes, revoke the credentials of the user instead, then create a credential.\n\nThe user must be READY: the reset is refused with a 409 otherwise. The reset is synchronous: it changes neither the target specification, nor the checksum, nor the status of the user, and records no task.\n\n<sup>*</sup> S3 is a trademark filed by Amazon Technologies,Inc. OVHcloud's service is not sponsored by, endorsed by, or otherwise affiliated with Amazon Technologies,Inc.",
         "operationId": "resetLakehouseUserCredentials",
         "parameters": [
           {
@@ -77637,6 +77663,7 @@
                           "createdAt": "2026-10-02T08:00:00Z",
                           "expiresAt": "2026-12-31T08:00:00Z",
                           "name": "airflow-prod",
+                          "neverExpires": false,
                           "revokedAt": "2026-10-19T10:00:00Z",
                           "revokedBy": "CUSTOMER",
                           "s3Access": true,
@@ -77648,6 +77675,7 @@
                         "targetSpec": {
                           "expiresAt": "2026-12-31T08:00:00Z",
                           "name": "airflow-prod",
+                          "neverExpires": false,
                           "s3Access": true
                         },
                         "updatedAt": "2026-10-19T10:00:00Z"
@@ -77661,6 +77689,7 @@
                           "createdAt": "2026-10-01T09:10:00Z",
                           "expiresAt": "2026-10-24T09:10:00Z",
                           "name": "credential-20261001",
+                          "neverExpires": false,
                           "revokedAt": "2026-10-19T10:00:00Z",
                           "revokedBy": "CUSTOMER",
                           "s3Access": true,
@@ -77672,6 +77701,7 @@
                         "targetSpec": {
                           "expiresAt": "2026-10-24T09:10:00Z",
                           "name": "credential-20261001",
+                          "neverExpires": false,
                           "s3Access": true
                         },
                         "updatedAt": "2026-10-19T10:00:00Z"
