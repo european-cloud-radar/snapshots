@@ -1340,18 +1340,18 @@
                 "$ref": "#/components/schemas/domain.configuration.rules.OperatorEnum"
               }
             ],
-            "description": "The operator of the constraint",
+            "description": "Operator that checks the value of the field. When null, the constraint is checked as `notempty`.",
             "nullable": true,
             "readOnly": true
           },
           "value": {
-            "description": "The value to match against",
+            "description": "Single operand of the operator. For `eq` and `ne`, the value to compare with. For `match`, an RE2 regular expression, not anchored. For `minlength` and `maxlength`, an integer number of Unicode characters. For `gt`, `gte`, `lt` and `lte`, a number. Not used by the other operators.",
             "nullable": true,
             "readOnly": true,
             "type": "string"
           },
           "values": {
-            "description": "The values to match against",
+            "description": "List operand of the operator. For `contains`, the accepted values. For `notcontains`, the refused values. For `between`, two numbers: the minimum, then the maximum, both included. Not used by the other operators.",
             "items": {
               "type": "string"
             },
@@ -1379,7 +1379,7 @@
         "type": "string"
       },
       "domain.configuration.rules.OperatorEnum": {
-        "description": "Operator use in configuration rule to check content of a field",
+        "description": "Operator of a domain contact rule constraint, which checks the value of a field. Every constraint of a field is checked, whether the field is filled or not. A field that is not sent is checked as the empty string, as `false` for a boolean, or as the empty list for a list. In an update, the operators check the new value. Only `readonly` compares it with the current one. Comparisons are made on the text form of both sides, are case-sensitive and do not trim the value. A length is a number of Unicode characters (code points). `between`: the value, read as a decimal number, is from the first to the second number of `values`, both bounds included. `contains`: the value is one of `values`. For a list, every element is one of `values`. `empty`: the value is the empty string or the empty list. A boolean is never empty. `eq`: the value equals `value`. `gt`: the value, read as a decimal number, is strictly greater than `value`. `gte`: the value, read as a decimal number, is greater than or equal to `value`, bound included. `lt`: the value, read as a decimal number, is strictly lower than `value`. `lte`: the value, read as a decimal number, is lower than or equal to `value`, bound included. `match`: the value matches `value`, an RE2 regular expression. The expression is not anchored: it holds when the pattern is found anywhere in the value. Matching the whole value takes `^` and `$`. For a list, every element matches. `maxlength`: the value is a string of at most `value` characters, bound included. `minlength`: the value is a string of at least `value` characters, bound included. `ne`: the value differs from `value`. `notcontains`: the value is none of `values`. For a list, no element is one of `values`. `notempty`: the value is filled: a non-empty string, a list with at least one element, or any boolean, `false` included. `readonly`: in an update, the new value is identical to the current one. Outside an update, it always holds. `required`: same test as `notempty`. `shouldbetrue`: the value is the boolean `true`, or a string read as true: `1`, `t`, `T`, `true`, `TRUE` or `True`.",
         "enum": [
           "between",
           "contains",
@@ -2257,6 +2257,38 @@
         },
         "type": "object"
       },
+      "domain.extensions.registryConfigurations.OrderMessage": {
+        "description": "Message about an extension, to show to a customer who orders a domain name",
+        "properties": {
+          "code": {
+            "description": "Code of the message, unique within the extension, for example `TLD_INFORMATION`",
+            "readOnly": true,
+            "type": "string"
+          },
+          "placement": {
+            "description": "Where to show the message. `search_result`: next to the domain name in the search results. Other values may be added.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "text": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Plain text of the message in each available locale. The key is the locale, for example `fr_FR`.",
+            "readOnly": true,
+            "type": "object"
+          },
+          "when": {
+            "description": "States of the searched domain name for which to show the message. `available`: the domain name can be created. `aftermarket`: the domain name is sold on the aftermarket. Other values may be added.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "domain.extensions.registryConfigurations.RegistryConfigurations": {
         "description": "The registry configurations applied to a domain extension (TLD, SLD)",
         "properties": {
@@ -2286,6 +2318,15 @@
             ],
             "description": "Configurations on the lifecycle of a domain for the given extension",
             "readOnly": true
+          },
+          "orderMessages": {
+            "description": "Messages to show to a customer who orders a domain name with this extension, in display order. Empty when the extension has no message.",
+            "items": {
+              "$ref": "#/components/schemas/domain.extensions.registryConfigurations.OrderMessage"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
           }
         },
         "type": "object"

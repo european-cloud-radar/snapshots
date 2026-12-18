@@ -3500,6 +3500,12 @@
       "publicCloud.database.ServiceCurrentState": {
         "description": "Current state of a managed database service as deployed by the system",
         "properties": {
+          "aclsEnabled": {
+            "description": "Whether ACLs (access control lists) are enabled on this service. Null when the engine is not OpenSearch.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "advancedConfiguration": {
             "additionalProperties": {
               "type": "string"
@@ -3624,6 +3630,18 @@
             "description": "Region the service was created in, for example `eu-west-gra`",
             "nullable": true,
             "readOnly": true
+          },
+          "restApiEnabled": {
+            "description": "Whether the Kafka REST API is enabled on this service. Null when the engine is not Kafka.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "schemaRegistryEnabled": {
+            "description": "Whether the Schema Registry is enabled on this service. Null when the engine is not Kafka.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
           },
           "status": {
             "allOf": [
@@ -3824,6 +3842,12 @@
       "publicCloud.database.ServiceTargetSpec": {
         "description": "Desired state of a managed database service. Changes are applied asynchronously.",
         "properties": {
+          "aclsEnabled": {
+            "description": "Whether ACLs (access control lists) are requested on this service. Null when the engine is not OpenSearch.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "advancedConfiguration": {
             "additionalProperties": {
               "type": "string"
@@ -3899,6 +3923,18 @@
             "readOnly": true,
             "type": "boolean"
           },
+          "restApiEnabled": {
+            "description": "Whether the Kafka REST API is requested on this service. Null when the engine is not Kafka.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
+          "schemaRegistryEnabled": {
+            "description": "Whether the Schema Registry is requested on this service. Null when the engine is not Kafka.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          },
           "storage": {
             "allOf": [
               {
@@ -3938,6 +3974,11 @@
       "publicCloud.database.ServiceUpdateTargetSpec": {
         "description": "Changes to apply to a managed database service. Fields left out keep their current value. Changes are applied asynchronously.",
         "properties": {
+          "aclsEnabled": {
+            "description": "Whether to enable ACLs (access control lists) on this service. Applies only to OpenSearch.",
+            "nullable": true,
+            "type": "boolean"
+          },
           "advancedConfiguration": {
             "additionalProperties": {
               "type": "string"
@@ -4000,6 +4041,16 @@
           },
           "prometheusEnabled": {
             "description": "Whether to enable Prometheus monitoring on this service. Null for engines that do not expose a Prometheus endpoint.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "restApiEnabled": {
+            "description": "Whether to enable the Kafka REST API on this service. Applies only to Kafka.",
+            "nullable": true,
+            "type": "boolean"
+          },
+          "schemaRegistryEnabled": {
+            "description": "Whether to enable the Schema Registry on this service. Applies only to Kafka.",
             "nullable": true,
             "type": "boolean"
           },
@@ -42066,6 +42117,7 @@
                       "checksum": "abc123",
                       "createdAt": "2025-02-10T08:00:00Z",
                       "currentState": {
+                        "aclsEnabled": null,
                         "backup": {
                           "regions": [
                             "eu-west-gra"
@@ -42150,6 +42202,8 @@
                         "nodesCount": 3,
                         "plan": "business",
                         "prometheusEnabled": null,
+                        "restApiEnabled": false,
+                        "schemaRegistryEnabled": true,
                         "status": "READY",
                         "storage": {
                           "size": {
@@ -42164,6 +42218,7 @@
                       "id": "5b63f7ac-a41e-5c89-b15a-8d4e2f0a6b1c",
                       "resourceStatus": "READY",
                       "targetSpec": {
+                        "aclsEnabled": null,
                         "backup": {
                           "regions": [
                             "eu-west-gra"
@@ -42184,6 +42239,8 @@
                         "nodesCount": 3,
                         "plan": "business",
                         "prometheusEnabled": null,
+                        "restApiEnabled": false,
+                        "schemaRegistryEnabled": true,
                         "storage": {
                           "size": {
                             "unit": "GB",
@@ -51560,6 +51617,7 @@
                       "checksum": "abc123",
                       "createdAt": "2025-01-15T10:00:00Z",
                       "currentState": {
+                        "aclsEnabled": true,
                         "backup": {
                           "regions": [
                             "eu-west-gra"
@@ -51644,6 +51702,8 @@
                         "nodesCount": 3,
                         "plan": "business",
                         "prometheusEnabled": null,
+                        "restApiEnabled": null,
+                        "schemaRegistryEnabled": null,
                         "status": "READY",
                         "storage": {
                           "size": {
@@ -51658,6 +51718,7 @@
                       "id": "3a52e69b-e30d-4b78-a04f-7c3c1d2e5f9a",
                       "resourceStatus": "READY",
                       "targetSpec": {
+                        "aclsEnabled": true,
                         "backup": {
                           "regions": [
                             "eu-west-gra"
@@ -51678,6 +51739,8 @@
                         "nodesCount": 3,
                         "plan": "business",
                         "prometheusEnabled": null,
+                        "restApiEnabled": null,
+                        "schemaRegistryEnabled": null,
                         "storage": {
                           "size": {
                             "unit": "GB",
@@ -52027,6 +52090,83 @@
       }
     },
     "/publicCloud/project/{projectId}/managedAnalytics/opensearch/{serviceId}/index/{indexId}": {
+      "delete": {
+        "description": "Permanently deletes the index and its documents. The `.kibana_1` index cannot be deleted.",
+        "operationId": "deleteOpensearchIndex",
+        "parameters": [
+          {
+            "description": "Index ID",
+            "in": "path",
+            "name": "indexId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Project ID",
+            "in": "path",
+            "name": "projectId",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/publicCloud.database.opensearch.Index"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Delete an index",
+        "tags": [
+          "Managed Analytics",
+          "OpenSearch"
+        ],
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Public Cloud",
+            "Analytics",
+            "OpenSearch",
+            "Indexes@@@25"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "publicCloudProject:apiovh:analytics/opensearch/index/delete",
+            "required": true
+          }
+        ]
+      },
       "get": {
         "description": "Returns the document count, the size in bytes and the primary and replica shard counts of the index.",
         "operationId": "getOpensearchIndex",

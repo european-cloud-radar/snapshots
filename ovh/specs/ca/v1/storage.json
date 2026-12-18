@@ -2199,6 +2199,386 @@
   },
   "openapi": "3.0.0",
   "paths": {
+    "/storage/nasha": {
+      "get": {
+        "parameters": [
+          {
+            "description": "Filter resources on IAM tags",
+            "in": "query",
+            "name": "iamTags",
+            "schema": {
+              "additionalProperties": {
+                "items": {
+                  "$ref": "#/components/schemas/iam.resource.TagFilter"
+                },
+                "type": "array"
+              },
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "List available services",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}": {
+      "get": {
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Void",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/changeContact": {
+      "post": {
+        "description": "Change service contacts. Starts a procedure to change the admin, tech or billing contact of the service.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "contactAdmin": {
+                    "description": "The contact to set as admin contact",
+                    "type": "string"
+                  },
+                  "contactBilling": {
+                    "description": "The contact to set as billing contact",
+                    "type": "string"
+                  },
+                  "contactTech": {
+                    "description": "The contact to set as tech contact",
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "type": "integer"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Change service contacts",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/changeContact",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/confirmTermination": {
+      "post": {
+        "description": "Confirm service termination. Terminates the service with the token sent by email to the admin contact. A reason, a future use and a comment can be given.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "commentary": {
+                    "description": "Commentary about your termination request",
+                    "type": "string"
+                  },
+                  "futureUse": {
+                    "$ref": "#/components/schemas/service.TerminationFutureUseEnum",
+                    "description": "What next after your termination request"
+                  },
+                  "reason": {
+                    "$ref": "#/components/schemas/service.TerminationReasonEnum",
+                    "description": "Reason of your termination request"
+                  },
+                  "token": {
+                    "description": "The termination token sent by email to the admin contact",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "token"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Confirm service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/confirmTermination",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/serviceInfos": {
+      "get": {
+        "description": "Get service information. Returns the status, creation and expiration dates, contacts and renewal settings of the service.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.Service"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/serviceInfos/get",
+            "required": true
+          }
+        ]
+      },
+      "put": {
+        "description": "Update service information. Updates the renewal settings of the service: automatic renewal, period, or deletion at expiration.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.Service"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service information",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/serviceInfos/edit",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/storage/nasha/{serviceName}/terminate": {
+      "post": {
+        "description": "Request service termination. Starts the termination of the service. The admin contact receives a token by email, to confirm with the `confirmTermination` call.",
+        "parameters": [
+          {
+            "description": "The nasha storage id",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Request service termination",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:storage/terminate",
+            "required": true
+          }
+        ]
+      }
+    },
     "/storage/netapp": {
       "get": {
         "operationId": "getAllNetapps",
