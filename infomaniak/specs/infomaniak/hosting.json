@@ -1,6 +1,86 @@
 {
   "components": {
     "schemas": {
+      "2fa5ecbb_Apache": {
+        "properties": {
+          "auto_prepend_file": {
+            "description": "File to auto prepend, TODO: empty if none ?",
+            "title": "auto_prepend_file",
+            "type": "string"
+          },
+          "environment_variables": {
+            "description": "List of environment variables",
+            "example": "[var1: test, var2: test2]]",
+            "title": "environment_variables",
+            "type": "array",
+            "x-optional": true
+          },
+          "fpm_extensions": {
+            "description": "List of FPM extensions",
+            "example": "[.php, .php3, .php4, .php5]",
+            "items": {
+              "description": "List of FPM extensions",
+              "title": "fpm_extensions",
+              "type": "string"
+            },
+            "title": "fpm_extensions",
+            "type": "array"
+          },
+          "has_compressed_files": {
+            "description": "Are files compressed before sending",
+            "example": "true",
+            "title": "has_compressed_files",
+            "type": "boolean"
+          },
+          "has_google_page_speed": {
+            "description": "Does apache have Google Page Speed enabled",
+            "example": "false",
+            "title": "has_google_page_speed",
+            "type": "boolean"
+          },
+          "has_whitelist": {
+            "description": "Does Apache has a whitelist",
+            "example": "false",
+            "title": "has_whitelist",
+            "type": "boolean"
+          },
+          "max_conn_per_ip": {
+            "description": "Maximum number of connection per IP",
+            "example": 30,
+            "title": "max_conn_per_ip",
+            "type": "integer",
+            "x-optional": true
+          },
+          "prepend_file_path": {
+            "description": "File path prepend",
+            "example": "/home/clients/277bf99275f9026dfb34e1ec5c9cc8c2/",
+            "title": "prepend_file_path",
+            "type": "string"
+          },
+          "whitelisted_ips": {
+            "description": "Whitelisted IPs",
+            "items": {
+              "description": "Whitelisted IPs",
+              "title": "whitelisted_ips",
+              "type": "string"
+            },
+            "title": "whitelisted_ips",
+            "type": "array"
+          }
+        },
+        "required": [
+          "auto_prepend_file",
+          "fpm_extensions",
+          "has_compressed_files",
+          "has_google_page_speed",
+          "has_whitelist",
+          "prepend_file_path",
+          "whitelisted_ips"
+        ],
+        "title": "Apache",
+        "type": "object",
+        "x-ref": "Apache"
+      },
       "2fa5ecbb_DatabaseFeatureSummary": {
         "properties": {
           "id": {
@@ -47,6 +127,66 @@
         "title": "File",
         "type": "object",
         "x-ref": "File"
+      },
+      "2fa5ecbb_H2SiteAlias": {
+        "properties": {
+          "can_update_dns": {
+            "description": "Can the DNS be updated",
+            "example": "true",
+            "title": "can_update_dns",
+            "type": "boolean"
+          },
+          "domain_options": {
+            "description": "Domain options",
+            "title": "domain_options",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "domain_options"
+            ]
+          },
+          "fqdn": {
+            "description": "A fully qualified domain name (FQDN)",
+            "example": "domain.ch",
+            "title": "fqdn",
+            "type": "string"
+          },
+          "fqdn_idn": {
+            "description": "The punycoded version of the FQDN",
+            "example": "domain.ch",
+            "title": "fqdn_idn",
+            "type": "string"
+          },
+          "is_main": {
+            "description": "Is this the site's main FQDN",
+            "example": "true",
+            "title": "is_main",
+            "type": "boolean"
+          },
+          "is_synonym": {
+            "description": "Is the FQDN a synonym",
+            "example": "false",
+            "title": "is_synonym",
+            "type": "boolean"
+          },
+          "ssl_status": {
+            "description": "The FQDN's certificate status",
+            "example": "free",
+            "title": "ssl_status",
+            "type": "string",
+            "x-optional": true
+          }
+        },
+        "required": [
+          "can_update_dns",
+          "fqdn",
+          "fqdn_idn",
+          "is_main",
+          "is_synonym"
+        ],
+        "title": "H2 Site Alias",
+        "type": "object",
+        "x-ref": "H2SiteAlias"
       },
       "2fa5ecbb_Hosting": {
         "properties": {
@@ -102,6 +242,13 @@
               "product"
             ]
           },
+          "ssh_prefix": {
+            "description": "The prefix applied to SSH usernames",
+            "example": "abcdefghijk",
+            "title": "ssh_prefix",
+            "type": "string",
+            "x-optional": true
+          },
           "state": {
             "description": "Current state of the hosting in its lifecycle",
             "example": "Ready",
@@ -136,14 +283,1113 @@
             },
             "title": "databases",
             "type": "array"
+          },
+          "webapps": {
+            "description": "The WebApp hosting features",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_WebAppFeatureSummary"
+            },
+            "title": "webapps",
+            "type": "array"
           }
         },
         "required": [
-          "databases"
+          "databases",
+          "webapps"
         ],
         "title": "HostingFeatures",
         "type": "object",
         "x-ref": "HostingFeatures"
+      },
+      "2fa5ecbb_Hosting_4eb337b3": {
+        "properties": {
+          "account_id": {
+            "description": "The account identifier",
+            "example": 67890,
+            "title": "account_id",
+            "type": "integer"
+          },
+          "application_types": {
+            "description": "A list of application types used by the hosting",
+            "example": "[wordpress, prestashop, site_creator]",
+            "title": "application_types",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "application_types"
+            ]
+          },
+          "bill_periodicity": {
+            "description": "The billing renew periodicity (1:monthly, 2:yearly, 3:quarterly, 3:daily)",
+            "example": 2,
+            "title": "bill_periodicity",
+            "type": "integer"
+          },
+          "bill_reference": {
+            "description": "End user\\s billing reference",
+            "example": "AB1251",
+            "title": "bill_reference",
+            "type": "string"
+          },
+          "created_at": {
+            "description": "Creation date",
+            "example": 1642329538,
+            "format": "timestamp",
+            "title": "created_at",
+            "type": "integer"
+          },
+          "customer_name": {
+            "description": "End user name for hosting",
+            "example": "Super Hosting 1",
+            "title": "customer_name",
+            "type": "string"
+          },
+          "database": {
+            "description": "Database information",
+            "properties": {
+              "can_upgrade": {
+                "description": "Can the database be upgraded",
+                "example": "false",
+                "title": "can_upgrade",
+                "type": "boolean",
+                "x-optional": true
+              },
+              "hostname": {
+                "description": "The database hostname",
+                "example": "ab1ab.myd.infomaniak.com",
+                "title": "hostname",
+                "type": "string",
+                "x-optional": true
+              },
+              "ips_identifier": {
+                "description": "Infomaniak websocket message identifier",
+                "example": "17_00000_operation_running",
+                "title": "ips_identifier",
+                "type": "string",
+                "x-optional": true
+              },
+              "port": {
+                "description": "The database server's connection port",
+                "example": 3306,
+                "title": "port",
+                "type": "integer",
+                "x-optional": true
+              },
+              "type": {
+                "description": "The database type",
+                "example": "MariaDB",
+                "title": "type",
+                "type": "string",
+                "x-optional": true
+              },
+              "upgrade_type": {
+                "description": "Type of upgrade",
+                "example": "MySQL",
+                "title": "upgrade_type",
+                "type": "string",
+                "x-optional": true
+              },
+              "upgrade_version": {
+                "description": "Upgradable database version",
+                "example": "null",
+                "nullable": true,
+                "title": "upgrade_version",
+                "type": "string",
+                "x-optional": true
+              },
+              "url": {
+                "description": "The database phpmyadmin URL",
+                "example": "https://h2-phpmyadmin.infomaniak.com",
+                "title": "url",
+                "type": "string",
+                "x-optional": true
+              },
+              "version": {
+                "description": "The database version",
+                "example": "10.6.20",
+                "title": "version",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "database",
+            "type": "object",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "database"
+            ]
+          },
+          "dedicated_ip": {
+            "description": "Dedicated IP information",
+            "properties": {
+              "available": {
+                "description": "The number of available dedicated IPs",
+                "example": 2,
+                "title": "available",
+                "type": "integer",
+                "x-optional": true
+              },
+              "used": {
+                "description": "The number of used dedicated IPs",
+                "example": 1,
+                "title": "used",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "dedicated_ip",
+            "type": "object",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "dedicated_ip"
+            ]
+          },
+          "description": {
+            "description": "End user description for hosting",
+            "example": "This is the developer hosting",
+            "title": "description",
+            "type": "string"
+          },
+          "diagnostic_dns": {
+            "description": "DNS diagnostic information",
+            "properties": {
+              "has_error": {
+                "description": "Does the hosting have a DNS error",
+                "example": "false",
+                "title": "has_error",
+                "type": "boolean",
+                "x-optional": true
+              }
+            },
+            "title": "diagnostic_dns",
+            "type": "object",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "diagnostic_dns"
+            ]
+          },
+          "disk": {
+            "description": "Disk space information",
+            "nullable": true,
+            "properties": {
+              "available": {
+                "description": "The total available disk space in kb",
+                "example": 104857600,
+                "title": "available",
+                "type": "integer",
+                "x-optional": true
+              },
+              "used": {
+                "description": "The total used disk space in kb",
+                "example": 4572270,
+                "title": "used",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "disk",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "disk"
+            ]
+          },
+          "environments": {
+            "description": "An array of environments",
+            "example": "[type: mysql]",
+            "title": "environments",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "environments"
+            ]
+          },
+          "expired_at": {
+            "description": "Date the hosting will expire",
+            "example": 1649756338,
+            "format": "timestamp",
+            "title": "expired_at",
+            "type": "integer"
+          },
+          "ftp": {
+            "description": "FTP information",
+            "properties": {
+              "h3_hostname": {
+                "description": "The Hosting 3 ssh hostname",
+                "example": "ssh-xxxx.hosting-ik.com",
+                "title": "h3_hostname",
+                "type": "string",
+                "x-optional": true
+              },
+              "hostname": {
+                "description": "The FTP hostname",
+                "example": "ab1ab.ftp.infomaniak.com",
+                "title": "hostname",
+                "type": "string",
+                "x-optional": true
+              },
+              "port": {
+                "description": "The ftp port",
+                "example": 21,
+                "title": "port",
+                "type": "integer",
+                "x-optional": true
+              },
+              "quota": {
+                "description": "The FTP quota",
+                "example": 104857600,
+                "title": "quota",
+                "type": "integer",
+                "x-optional": true
+              },
+              "url": {
+                "description": "The FTP url",
+                "example": "https://manager.infomaniak.com/ftp/index.php",
+                "title": "url",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "ftp",
+            "type": "object",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "ftp"
+            ]
+          },
+          "has_maintenance": {
+            "description": "Is the hosting in maintenance",
+            "example": "true",
+            "title": "has_maintenance",
+            "type": "boolean"
+          },
+          "has_operation_in_progress": {
+            "description": "Does the hosting have an operation in progress",
+            "example": "false",
+            "title": "has_operation_in_progress",
+            "type": "boolean"
+          },
+          "has_paper_bill": {
+            "description": "Does the hosting has paper billing",
+            "example": "false",
+            "title": "has_paper_bill",
+            "type": "boolean"
+          },
+          "hosting_root_path": {
+            "description": "The user's root path on server",
+            "example": "/home/clients/a6be11c879133def33fdb767be80056f",
+            "title": "hosting_root_path",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "path"
+            ]
+          },
+          "ip": {
+            "description": "IP information",
+            "properties": {
+              "v4": {
+                "description": "This is the hosting IP version 4",
+                "example": "83.166.138.000",
+                "title": "v4",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true,
+                "x-with": [
+                  "ip"
+                ]
+              },
+              "v6": {
+                "description": "This is the hosting IP version 6",
+                "example": "2001:1600:4:13:d294:66ff:fe25:ab00",
+                "title": "v6",
+                "type": "string",
+                "x-conditional": true,
+                "x-optional": true,
+                "x-with": [
+                  "ip"
+                ]
+              }
+            },
+            "title": "ip",
+            "type": "object",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "ip"
+            ]
+          },
+          "ips_identifier": {
+            "title": "ips_identifier",
+            "type": "string"
+          },
+          "is_free": {
+            "description": "Does the hosting have a deal",
+            "example": "false",
+            "title": "is_free",
+            "type": "boolean"
+          },
+          "is_locked": {
+            "description": "Is the hosting locked",
+            "example": "false",
+            "title": "is_locked",
+            "type": "boolean"
+          },
+          "is_spam_blocked": {
+            "description": "Is the hosting blocked because of email spam",
+            "example": "true",
+            "title": "is_spam_blocked",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "is_trial": {
+            "description": "Is the hosting a trial",
+            "example": "false",
+            "title": "is_trial",
+            "type": "boolean"
+          },
+          "is_zero_price": {
+            "description": "Is the hosting free",
+            "example": "true",
+            "title": "is_zero_price",
+            "type": "boolean"
+          },
+          "main_domain": {
+            "title": "main_domain",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "type"
+            ]
+          },
+          "migration": {
+            "description": "Migration information",
+            "properties": {
+              "admin1": {
+                "title": "admin1",
+                "type": "string"
+              },
+              "is_migrating_admin1": {
+                "description": "If there a hosting v1 migration in progress",
+                "example": "false",
+                "title": "is_migrating_admin1",
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "is_migrating_admin1"
+            ],
+            "title": "migration",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "admin1"
+            ]
+          },
+          "pack": {
+            "description": "Pack information",
+            "properties": {
+              "additional_dedicated_ip_free": {
+                "description": "Number of additional free dedicated IPs",
+                "example": 0,
+                "title": "additional_dedicated_ip_free",
+                "type": "integer"
+              },
+              "additional_dedicated_ip_paid": {
+                "description": "Number of additional paid dedicated IPs",
+                "example": 2,
+                "title": "additional_dedicated_ip_paid",
+                "type": "integer"
+              },
+              "additional_disk_free": {
+                "description": "Number of additional free disk space",
+                "example": 0,
+                "title": "additional_disk_free",
+                "type": "integer"
+              },
+              "additional_disk_paid": {
+                "description": "Number of additional paid disk space",
+                "example": 0,
+                "title": "additional_disk_paid",
+                "type": "integer"
+              },
+              "additional_site_free": {
+                "description": "Number of additional free sites",
+                "example": 0,
+                "title": "additional_site_free",
+                "type": "integer"
+              },
+              "additional_site_paid": {
+                "description": "Number of additional paid sites",
+                "example": 10,
+                "title": "additional_site_paid",
+                "type": "integer"
+              },
+              "dedicated_id": {
+                "example": 2,
+                "title": "dedicated_id",
+                "type": "integer",
+                "x-optional": true
+              },
+              "description": {
+                "example": "Web",
+                "title": "description",
+                "type": "string"
+              },
+              "is_sites_limit_reached": {
+                "description": "Is the sites limit reach on Cloud Server",
+                "title": "is_sites_limit_reached",
+                "type": "boolean"
+              },
+              "pack_id": {
+                "example": 2,
+                "title": "pack_id",
+                "type": "integer"
+              },
+              "vps_id": {
+                "example": 2,
+                "title": "vps_id",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "required": [
+              "additional_dedicated_ip_free",
+              "additional_dedicated_ip_paid",
+              "additional_disk_free",
+              "additional_disk_paid",
+              "additional_site_free",
+              "additional_site_paid",
+              "description",
+              "is_sites_limit_reached",
+              "pack_id"
+            ],
+            "title": "pack",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "pack"
+            ]
+          },
+          "pasika": {
+            "description": "Pasika information",
+            "nullable": true,
+            "properties": {
+              "cluster": {
+                "description": "Pasika cluster that the server belongs to",
+                "title": "cluster",
+                "type": "string",
+                "x-optional": true
+              },
+              "namespace": {
+                "description": "Pasika namespace that the server belongs to",
+                "title": "namespace",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "pasika",
+            "type": "object"
+          },
+          "php": {
+            "description": "PHP information",
+            "properties": {
+              "alert_versions": {
+                "description": "List of PHP versions that will be alerted and are end of life",
+                "example": "[5.3, 5.4, 5.5]",
+                "items": {
+                  "description": "List of PHP versions that will be alerted and are end of life",
+                  "title": "alert_versions",
+                  "type": "string"
+                },
+                "title": "alert_versions",
+                "type": "array"
+              },
+              "available_versions": {
+                "description": "List of available PHP versions",
+                "items": {
+                  "$ref": "#/components/schemas/2fa5ecbb_SitePHPVersion"
+                },
+                "title": "available_versions",
+                "type": "array"
+              },
+              "default_version": {
+                "description": "Default PHP version",
+                "items": {
+                  "description": "Default PHP version",
+                  "title": "default_version",
+                  "type": "string"
+                },
+                "title": "default_version",
+                "type": "array"
+              },
+              "warning_versions": {
+                "description": "List of PHP versions that will be warned and which are no longer updated and are near end of life",
+                "example": "[5.6, 7.0, 7.1, 7.2, 7.3]",
+                "items": {
+                  "description": "List of PHP versions that will be warned and which are no longer updated and are near end of life",
+                  "title": "warning_versions",
+                  "type": "string"
+                },
+                "title": "warning_versions",
+                "type": "array"
+              }
+            },
+            "required": [
+              "alert_versions",
+              "available_versions",
+              "default_version",
+              "warning_versions"
+            ],
+            "title": "php",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "php"
+            ]
+          },
+          "prefix": {
+            "description": "Default FTP user limit",
+            "example": "100",
+            "title": "prefix",
+            "type": "string"
+          },
+          "rights": {
+            "description": "User's product rights",
+            "title": "rights",
+            "type": "string"
+          },
+          "server": {
+            "description": "Server information",
+            "properties": {
+              "can_access_antivirus": {
+                "description": "(vps only) can access antivirus to new version",
+                "example": "false",
+                "title": "can_access_antivirus",
+                "type": "boolean",
+                "x-optional": true
+              },
+              "can_access_phpmyadmin": {
+                "description": "(vps only) can access phpmyadmin to new version",
+                "example": "false",
+                "title": "can_access_phpmyadmin",
+                "type": "boolean",
+                "x-optional": true
+              },
+              "can_migrate": {
+                "description": "(vps only) can migrate to new version",
+                "example": "false",
+                "title": "can_migrate",
+                "type": "boolean",
+                "x-optional": true
+              },
+              "host_name": {
+                "description": "Server host name",
+                "example": "h2web00",
+                "title": "host_name",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "server",
+            "type": "object",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "server"
+            ]
+          },
+          "service_id": {
+            "description": "The service identifier",
+            "example": 1,
+            "title": "service_id",
+            "type": "integer"
+          },
+          "service_name": {
+            "description": "The service name",
+            "example": "hosting",
+            "title": "service_name",
+            "type": "string"
+          },
+          "site": {
+            "description": "Site information",
+            "nullable": true,
+            "properties": {
+              "available": {
+                "description": "The number of available sites",
+                "example": 3,
+                "title": "available",
+                "type": "integer",
+                "x-optional": true
+              },
+              "used": {
+                "description": "The number of used sites",
+                "example": 2,
+                "title": "used",
+                "type": "integer",
+                "x-optional": true
+              },
+              "with_ssl": {
+                "description": "Number of sites with a certificate",
+                "example": 1,
+                "title": "with_ssl",
+                "type": "integer",
+                "x-optional": true
+              }
+            },
+            "title": "site",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "site"
+            ]
+          },
+          "status": {
+            "description": "Status information",
+            "properties": {
+              "activated_at": {
+                "format": "timestamp",
+                "nullable": true,
+                "title": "activated_at",
+                "type": "integer"
+              },
+              "activated_by": {
+                "properties": {
+                  "display_name": {
+                    "title": "display_name",
+                    "type": "string"
+                  },
+                  "id": {
+                    "nullable": true,
+                    "title": "id",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "display_name",
+                  "id"
+                ],
+                "title": "activated_by",
+                "type": "object"
+              },
+              "locked": {
+                "properties": {
+                  "infomaniak": {
+                    "title": "infomaniak",
+                    "type": "boolean"
+                  },
+                  "superuser": {
+                    "title": "superuser",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "infomaniak",
+                  "superuser"
+                ],
+                "title": "locked",
+                "type": "object"
+              },
+              "maintenance": {
+                "properties": {
+                  "infomaniak": {
+                    "title": "infomaniak",
+                    "type": "boolean"
+                  },
+                  "superuser": {
+                    "title": "superuser",
+                    "type": "boolean"
+                  },
+                  "technical": {
+                    "title": "technical",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "infomaniak",
+                  "superuser",
+                  "technical"
+                ],
+                "title": "maintenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "activated_at",
+              "activated_by",
+              "locked",
+              "maintenance"
+            ],
+            "title": "status",
+            "type": "object",
+            "x-conditional": true
+          },
+          "tags": {
+            "deprecated": true,
+            "description": "End user tags",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_Tag"
+            },
+            "title": "tags",
+            "type": "array"
+          },
+          "tools": {
+            "description": "Tool information",
+            "properties": {
+              "antivirus": {
+                "description": "Antivirus information",
+                "properties": {
+                  "is_in_progress": {
+                    "description": "Is a virus scan in progress",
+                    "example": "false",
+                    "title": "is_in_progress",
+                    "type": "boolean",
+                    "x-optional": true
+                  }
+                },
+                "title": "antivirus",
+                "type": "object",
+                "x-conditional": true,
+                "x-optional": true,
+                "x-with": [
+                  "antivirus"
+                ]
+              },
+              "patchman": {
+                "description": "Patchman information",
+                "properties": {
+                  "can_use_patchman": {
+                    "description": "Can use Patchman",
+                    "example": "true",
+                    "title": "can_use_patchman",
+                    "type": "boolean",
+                    "x-optional": true
+                  },
+                  "has_patchman_enabled": {
+                    "description": "Is Patchman enabled",
+                    "example": "true",
+                    "title": "has_patchman_enabled",
+                    "type": "boolean",
+                    "x-optional": true
+                  }
+                },
+                "title": "patchman",
+                "type": "object",
+                "x-conditional": true,
+                "x-optional": true,
+                "x-with": [
+                  "patchman"
+                ]
+              },
+              "web_cron": {
+                "description": "Web cron information",
+                "properties": {
+                  "fqdn": {
+                    "description": "List of FQDN that can be used in web crons",
+                    "example": "[cron1.domain.com,cron2.domain.com]",
+                    "items": {
+                      "description": "List of FQDN that can be used in web crons",
+                      "title": "fqdn",
+                      "type": "string"
+                    },
+                    "title": "fqdn",
+                    "type": "array",
+                    "x-optional": true
+                  },
+                  "sms_user": {
+                    "description": "The user used for SMS messages",
+                    "properties": {
+                      "account_id": {
+                        "description": "The SMS user's account identifier",
+                        "example": 123456,
+                        "title": "account_id",
+                        "type": "integer",
+                        "x-optional": true
+                      },
+                      "credit": {
+                        "description": "The number of SMS credits remaining",
+                        "example": 45,
+                        "title": "credit",
+                        "type": "integer",
+                        "x-optional": true
+                      },
+                      "email": {
+                        "description": "The SMS user\\s email address",
+                        "example": "email@domain.com",
+                        "title": "email",
+                        "type": "string",
+                        "x-optional": true
+                      }
+                    },
+                    "title": "sms_user",
+                    "type": "object",
+                    "x-optional": true
+                  }
+                },
+                "title": "web_cron",
+                "type": "object",
+                "x-conditional": true,
+                "x-optional": true,
+                "x-with": [
+                  "web_cron"
+                ]
+              }
+            },
+            "title": "tools",
+            "type": "object"
+          },
+          "type": {
+            "description": "Hosting type information",
+            "properties": {
+              "can_migrate": {
+                "description": "Can the hosting be migrated",
+                "example": "false",
+                "title": "can_migrate",
+                "type": "boolean"
+              },
+              "has_application": {
+                "description": "Does the hosting have an application",
+                "example": "true",
+                "title": "has_application",
+                "type": "boolean"
+              },
+              "has_site": {
+                "description": "Does the hosting have a website",
+                "example": "true",
+                "title": "has_site",
+                "type": "boolean"
+              },
+              "has_site_creator": {
+                "description": "Does the hosting have a site creator",
+                "example": "true",
+                "title": "has_site_creator",
+                "type": "boolean"
+              },
+              "has_site_without_ssl": {
+                "description": "Does the hosting has a site without SSL",
+                "example": "false",
+                "title": "has_site_without_ssl",
+                "type": "boolean"
+              },
+              "has_wordpress": {
+                "description": "Does the hosting have a site with wordpress",
+                "example": "false",
+                "title": "has_wordpress",
+                "type": "boolean"
+              },
+              "is_h1": {
+                "description": "Is the hosting version 1",
+                "example": "false",
+                "title": "is_h1",
+                "type": "boolean"
+              },
+              "is_h2": {
+                "description": "Is the hosting version 2",
+                "example": "true",
+                "title": "is_h2",
+                "type": "boolean"
+              },
+              "is_mutualized": {
+                "description": "Is the hosting mutualized",
+                "example": "true",
+                "title": "is_mutualized",
+                "type": "boolean"
+              },
+              "is_pasika": {
+                "description": "Is the hosting pasika",
+                "example": "false",
+                "title": "is_pasika",
+                "type": "boolean"
+              },
+              "is_starter": {
+                "description": "Is the hosting a starter",
+                "example": "true",
+                "title": "is_starter",
+                "type": "boolean"
+              },
+              "label": {
+                "description": "Server label",
+                "example": "cloud",
+                "title": "label",
+                "type": "string"
+              }
+            },
+            "required": [
+              "can_migrate",
+              "has_application",
+              "has_site",
+              "has_site_creator",
+              "has_site_without_ssl",
+              "has_wordpress",
+              "is_h1",
+              "is_h2",
+              "is_mutualized",
+              "is_pasika",
+              "is_starter",
+              "label"
+            ],
+            "title": "type",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "type"
+            ]
+          },
+          "unique_id": {
+            "description": "Unique item identifier",
+            "example": 123456789,
+            "title": "unique_id",
+            "type": "integer"
+          },
+          "version": {
+            "description": "Hosting version",
+            "example": 2,
+            "title": "version",
+            "type": "integer"
+          },
+          "web_hosting_id": {
+            "description": "The hosting identifier",
+            "example": 12345,
+            "title": "web_hosting_id",
+            "type": "integer"
+          },
+          "website_builder_ids": {
+            "description": "list of site-creator ids",
+            "title": "website_builder_ids",
+            "type": "array",
+            "x-optional": true
+          },
+          "website_builder_status": {
+            "description": "Status of linked site-creator",
+            "title": "website_builder_status",
+            "type": "array",
+            "x-optional": true
+          }
+        },
+        "required": [
+          "account_id",
+          "bill_periodicity",
+          "bill_reference",
+          "created_at",
+          "customer_name",
+          "description",
+          "expired_at",
+          "has_maintenance",
+          "has_operation_in_progress",
+          "has_paper_bill",
+          "ips_identifier",
+          "is_free",
+          "is_locked",
+          "is_trial",
+          "is_zero_price",
+          "pasika",
+          "prefix",
+          "rights",
+          "service_id",
+          "service_name",
+          "tags",
+          "tools",
+          "unique_id",
+          "version",
+          "web_hosting_id"
+        ],
+        "title": "Hosting",
+        "type": "object",
+        "x-ref": "Hosting_4eb337b3"
+      },
+      "2fa5ecbb_MqttConnection": {
+        "properties": {
+          "password": {
+            "description": "Password for the MQTT broker connection",
+            "example": "mqtt-password",
+            "title": "password",
+            "type": "string"
+          },
+          "path": {
+            "description": "WebSocket path of the MQTT broker, to pass as a separate connection option by MQTT clients",
+            "example": "/ws",
+            "title": "path",
+            "type": "string"
+          },
+          "topic": {
+            "description": "MQTT topic to subscribe to for the operation progress updates",
+            "example": "progress/update/8f2b4c6a-9d1e-4f7a-b3c5-2e8d0a6f1b4c",
+            "title": "topic",
+            "type": "string"
+          },
+          "url": {
+            "description": "URL of the MQTT broker to connect to in order to follow the operation progress",
+            "example": "wss://info-mq.infomaniak.com",
+            "title": "url",
+            "type": "string"
+          },
+          "username": {
+            "description": "Username for the MQTT broker connection",
+            "example": "mqtt-username",
+            "title": "username",
+            "type": "string"
+          }
+        },
+        "required": [
+          "password",
+          "path",
+          "topic",
+          "url",
+          "username"
+        ],
+        "title": "MqttConnection",
+        "type": "object",
+        "x-ref": "MqttConnection"
+      },
+      "2fa5ecbb_Node": {
+        "properties": {
+          "hostname": {
+            "description": "Node server",
+            "example": "h2mysql00",
+            "title": "hostname",
+            "type": "string"
+          },
+          "type": {
+            "description": "Node name or type",
+            "example": "node_mysql",
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "hostname",
+          "type"
+        ],
+        "title": "Node",
+        "type": "object",
+        "x-ref": "Node"
+      },
+      "2fa5ecbb_OSVersion": {
+        "properties": {
+          "id": {
+            "description": "OS version identifier",
+            "example": 11,
+            "title": "id",
+            "type": "integer"
+          },
+          "name": {
+            "description": "OS version name",
+            "example": "bullseye",
+            "title": "name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "OSVersion",
+        "type": "object",
+        "x-ref": "OSVersion"
       },
       "2fa5ecbb_Offer": {
         "properties": {
@@ -167,6 +1413,126 @@
         "title": "Offer",
         "type": "object",
         "x-ref": "Offer"
+      },
+      "2fa5ecbb_PHP": {
+        "properties": {
+          "disabled_functions": {
+            "description": "List of disabled functions",
+            "example": "[passthru, exec, system]",
+            "title": "disabled_functions",
+            "type": "array",
+            "x-optional": true
+          },
+          "has_allow_url_fopen": {
+            "description": "Is the function allow_url_fopen enabled",
+            "example": "true",
+            "title": "has_allow_url_fopen",
+            "type": "boolean"
+          },
+          "has_enable_exec": {
+            "description": "Is the function exec (TODO or popen or ...) enabled",
+            "example": "true",
+            "title": "has_enable_exec",
+            "type": "boolean"
+          },
+          "has_mail": {
+            "description": "Is the function mail enabled",
+            "example": "true",
+            "title": "has_mail",
+            "type": "boolean"
+          },
+          "has_prefix_mysql": {
+            "description": "Is php using a mysql prefix (only for h1)",
+            "example": "false",
+            "title": "has_prefix_mysql",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "has_set_time_limit": {
+            "description": "Is the function set_time_limit enabled",
+            "example": "true",
+            "title": "has_set_time_limit",
+            "type": "boolean"
+          },
+          "is_unlimited": {
+            "description": "Is PHP unlimited",
+            "example": "true",
+            "title": "is_unlimited",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "limited_at": {
+            "description": "The date a which PHP will return to limited (as a timestamp)",
+            "example": 1718191035,
+            "format": "timestamp",
+            "title": "limited_at",
+            "type": "integer",
+            "x-optional": true
+          },
+          "loaded_extensions": {
+            "description": "List of loaded extensions",
+            "example": "[bcmath, bz2, calendar]",
+            "items": {
+              "description": "List of loaded extensions",
+              "title": "loaded_extensions",
+              "type": "string"
+            },
+            "title": "loaded_extensions",
+            "type": "array"
+          },
+          "max_children": {
+            "description": "The maximum number of children processes",
+            "example": 20,
+            "title": "max_children",
+            "type": "integer",
+            "x-optional": true
+          },
+          "max_execution_time": {
+            "description": "The maximum execution time for a php script in seconds",
+            "example": 60,
+            "title": "max_execution_time",
+            "type": "integer",
+            "x-optional": true
+          },
+          "max_input_time": {
+            "description": "The maximum input time for a request",
+            "example": 0,
+            "title": "max_input_time",
+            "type": "integer",
+            "x-optional": true
+          },
+          "max_input_vars": {
+            "description": "The maximum number of input variables",
+            "example": 10000,
+            "title": "max_input_vars",
+            "type": "integer"
+          },
+          "max_post_size": {
+            "description": "This is the maximum post size in Mo",
+            "example": 2048,
+            "title": "max_post_size",
+            "type": "integer",
+            "x-optional": true
+          },
+          "memory_limit": {
+            "description": "The current memory limit in Mo",
+            "example": 128,
+            "title": "memory_limit",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "has_allow_url_fopen",
+          "has_enable_exec",
+          "has_mail",
+          "has_set_time_limit",
+          "loaded_extensions",
+          "max_input_vars",
+          "memory_limit"
+        ],
+        "title": "PHP",
+        "type": "object",
+        "x-ref": "PHP"
       },
       "2fa5ecbb_Product": {
         "properties": {
@@ -387,6 +1753,2267 @@
         "type": "object",
         "x-ref": "Product"
       },
+      "2fa5ecbb_Progress": {
+        "properties": {
+          "mqtt": {
+            "$ref": "#/components/schemas/2fa5ecbb_MqttConnection",
+            "x-optional": true
+          },
+          "progress_id": {
+            "description": "Identifier of the asynchronous operation",
+            "example": "8f2b4c6a-9d1e-4f7a-b3c5-2e8d0a6f1b4c",
+            "title": "progress_id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "progress_id"
+        ],
+        "title": "Progress",
+        "type": "object",
+        "x-ref": "Progress"
+      },
+      "2fa5ecbb_Site": {
+        "properties": {
+          "account_id": {
+            "description": "The account identifier",
+            "example": 67890,
+            "title": "account_id",
+            "type": "integer"
+          },
+          "administrator_email": {
+            "description": "The administartor's email address",
+            "example": "admin@domain.com",
+            "title": "administrator_email",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "email"
+            ]
+          },
+          "aliases": {
+            "description": "List of aliases",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_H2SiteAlias"
+            },
+            "title": "aliases",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "alias"
+            ]
+          },
+          "antivirus": {
+            "description": "Antivirus information",
+            "properties": {
+              "count_virus_found": {
+                "description": "Number of viruses found during last scan",
+                "example": 3,
+                "title": "count_virus_found",
+                "type": "integer",
+                "x-optional": true
+              },
+              "last_scan_id": {
+                "description": "Last scan identifier",
+                "example": 303,
+                "title": "last_scan_id",
+                "type": "integer",
+                "x-optional": true
+              },
+              "status": {
+                "description": "Current antivirus status",
+                "example": "ok",
+                "title": "status",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "antivirus",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "antivirus"
+            ]
+          },
+          "apache": {
+            "description": "Apache information",
+            "properties": {
+              "auto_prepend_file": {
+                "description": "File to auto prepend",
+                "title": "auto_prepend_file",
+                "type": "string"
+              },
+              "environment_variables": {
+                "description": "Current Apache environment variables",
+                "items": {
+                  "description": "Current Apache environment variables",
+                  "title": "environment_variables",
+                  "type": "string"
+                },
+                "title": "environment_variables",
+                "type": "array"
+              },
+              "fpm_extensions": {
+                "description": "List of FPM extensions",
+                "example": "[.php, .php3, .php4, .php5]",
+                "items": {
+                  "description": "List of FPM extensions",
+                  "title": "fpm_extensions",
+                  "type": "string"
+                },
+                "title": "fpm_extensions",
+                "type": "array"
+              },
+              "has_compressed_files": {
+                "description": "Are files compressed before sending",
+                "example": "false",
+                "title": "has_compressed_files",
+                "type": "boolean"
+              },
+              "has_google_page_speed": {
+                "description": "Does Apache have Google page speed enabled",
+                "example": "false",
+                "title": "has_google_page_speed",
+                "type": "boolean"
+              },
+              "has_whitelist": {
+                "description": "Does Apache has a whitelist",
+                "example": "false",
+                "title": "has_whitelist",
+                "type": "boolean"
+              },
+              "prepend_file_path": {
+                "description": "File path prepend",
+                "example": "/home/clients/277bf99275f9026dfb34e1ec5c9cc8c2/",
+                "title": "prepend_file_path",
+                "type": "string"
+              },
+              "version": {
+                "description": "The current Apache version",
+                "example": "2.4.51",
+                "title": "version",
+                "type": "string"
+              },
+              "whitelist": {
+                "description": "Whitelist",
+                "items": {
+                  "description": "Whitelist",
+                  "title": "whitelist",
+                  "type": "string"
+                },
+                "title": "whitelist",
+                "type": "array"
+              }
+            },
+            "required": [
+              "auto_prepend_file",
+              "environment_variables",
+              "fpm_extensions",
+              "has_compressed_files",
+              "has_google_page_speed",
+              "has_whitelist",
+              "prepend_file_path",
+              "version",
+              "whitelist"
+            ],
+            "title": "apache",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "apache"
+            ]
+          },
+          "applications": {
+            "description": "List of installed applications",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_SiteApplication"
+            },
+            "title": "applications",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "application",
+              "infos"
+            ]
+          },
+          "available_urls": {
+            "description": "List of available URLs",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_SiteURL"
+            },
+            "title": "available_urls",
+            "type": "array",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "url"
+            ]
+          },
+          "certificate": {
+            "description": "Certificate information",
+            "properties": {
+              "alt_name": {
+                "description": "Certificate alternate FQDNs",
+                "example": "one.domain.com,two.domain.com",
+                "title": "alt_name",
+                "type": "string"
+              },
+              "emitted_at": {
+                "description": "Date that the certificate was emitted",
+                "example": 1644394335,
+                "format": "timestamp",
+                "title": "emitted_at",
+                "type": "integer"
+              },
+              "expired_at": {
+                "description": "Date that the certificate will expire",
+                "example": 1652170334,
+                "format": "timestamp",
+                "title": "expired_at",
+                "type": "integer"
+              },
+              "fqdn": {
+                "description": "Certificate FQDN",
+                "example": "domain.com",
+                "nullable": true,
+                "title": "fqdn",
+                "type": "string"
+              },
+              "issuer": {
+                "description": "Certificate issuer",
+                "example": "Let's Encrypt",
+                "title": "issuer",
+                "type": "string"
+              },
+              "issuer_all": {
+                "description": "Certificate issuer all",
+                "example": "Let's Encrypt, R3",
+                "title": "issuer_all",
+                "type": "string"
+              },
+              "name": {
+                "description": "Certificate main FQDN",
+                "example": "domain.com",
+                "title": "name",
+                "type": "string"
+              },
+              "organization": {
+                "description": "Certificate organization information",
+                "properties": {
+                  "address": {
+                    "description": "Organization address",
+                    "example": "123 Republic",
+                    "nullable": true,
+                    "title": "address",
+                    "type": "string"
+                  },
+                  "country_code": {
+                    "description": "Organization contry code",
+                    "example": "CH",
+                    "nullable": true,
+                    "title": "country_code",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "Organization name",
+                    "example": "Infomaniak",
+                    "title": "name",
+                    "type": "string"
+                  },
+                  "service": {
+                    "description": "Organization service",
+                    "example": "HR",
+                    "title": "service",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "address",
+                  "country_code",
+                  "name",
+                  "service"
+                ],
+                "title": "organization",
+                "type": "object"
+              },
+              "title": {
+                "description": "Certificate title",
+                "example": "Installed. Signed by Let's Encrypt",
+                "title": "title",
+                "type": "string"
+              },
+              "url": {
+                "description": "Certificate URL",
+                "example": "https://domain.com",
+                "title": "url",
+                "type": "string"
+              },
+              "version": {
+                "description": "Certificate version",
+                "example": 2,
+                "title": "version",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "alt_name",
+              "emitted_at",
+              "expired_at",
+              "fqdn",
+              "issuer",
+              "issuer_all",
+              "name",
+              "organization",
+              "title",
+              "url",
+              "version"
+            ],
+            "title": "certificate",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "certificate"
+            ]
+          },
+          "count_applications": {
+            "description": "The number of installed applications",
+            "example": 4,
+            "title": "count_applications",
+            "type": "integer"
+          },
+          "created_at": {
+            "description": "Creation date",
+            "example": 1642329538,
+            "format": "timestamp",
+            "title": "created_at",
+            "type": "integer"
+          },
+          "customer_name": {
+            "description": "End user name for hosting",
+            "example": "Super Hosting 1",
+            "title": "customer_name",
+            "type": "string"
+          },
+          "default_sender_email": {
+            "description": "The default sender's email address",
+            "example": "no_reply@domain.com",
+            "title": "default_sender_email",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "email"
+            ]
+          },
+          "description": {
+            "description": "End user description for hosting",
+            "example": "This is the developer hosting",
+            "title": "description",
+            "type": "string"
+          },
+          "directory": {
+            "description": "The sites folder relative to the hosting's root path",
+            "example": "/sites/domain.com",
+            "title": "directory",
+            "type": "string"
+          },
+          "expired_at": {
+            "description": "Date the hosting will expire",
+            "example": 1649756338,
+            "format": "timestamp",
+            "title": "expired_at",
+            "type": "integer"
+          },
+          "fqdn": {
+            "description": "The site's fully qualified domain name (FQDN)",
+            "example": "domain.com",
+            "title": "fqdn",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "infos"
+            ]
+          },
+          "fqdn_idn": {
+            "description": "The site's punycoded version of the FQDN",
+            "example": "domain.com",
+            "title": "fqdn_idn",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "infos"
+            ]
+          },
+          "has_dedicated_ip": {
+            "description": "Does the site have a dedicated IP",
+            "example": "false",
+            "title": "has_dedicated_ip",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-with": [
+              "infos"
+            ]
+          },
+          "has_dns_error": {
+            "description": "Does the site have any DNS errors",
+            "example": "false",
+            "title": "has_dns_error",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-with": [
+              "diagnostic_dns"
+            ]
+          },
+          "has_maintenance": {
+            "description": "Is the hosting in maintenance",
+            "example": "true",
+            "title": "has_maintenance",
+            "type": "boolean"
+          },
+          "has_operation_in_progress": {
+            "description": "Does the hosting have an operation in progress",
+            "example": "false",
+            "title": "has_operation_in_progress",
+            "type": "boolean"
+          },
+          "has_outdated_applications": {
+            "description": "Does the site have any outdated applications that should be updated",
+            "example": "true",
+            "title": "has_outdated_applications",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-with": [
+              "patchman"
+            ]
+          },
+          "has_sender_email_spf": {
+            "description": "Does the DNS has a SPF record",
+            "example": "true",
+            "title": "has_sender_email_spf",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-with": [
+              "email"
+            ]
+          },
+          "has_ssl": {
+            "description": "Does the site have ssl enabled",
+            "example": "true",
+            "title": "has_ssl",
+            "type": "boolean"
+          },
+          "has_wordpress": {
+            "description": "Does the site have Wordpress installed",
+            "example": "true",
+            "title": "has_wordpress",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "has_wordpress_preview": {
+            "description": "Does the site have wordpress a Wordpress preview",
+            "example": "true",
+            "title": "has_wordpress_preview",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "hosting": {
+            "description": "Web hosting information",
+            "properties": {
+              "customer_name": {
+                "description": "Parent hosting end user name",
+                "example": "Hosting One",
+                "title": "customer_name",
+                "type": "string"
+              },
+              "is_shared": {
+                "description": "Is the hosting mutulized",
+                "example": "true",
+                "title": "is_shared",
+                "type": "boolean",
+                "x-conditional": true,
+                "x-with": [
+                  "infos"
+                ]
+              },
+              "is_starter": {
+                "description": "Is the hosting a starter",
+                "example": "false",
+                "title": "is_starter",
+                "type": "boolean",
+                "x-conditional": true,
+                "x-with": [
+                  "infos"
+                ]
+              },
+              "service_id": {
+                "description": "Parent service identifier",
+                "example": 1,
+                "title": "service_id",
+                "type": "integer"
+              },
+              "service_name": {
+                "description": "Parent service name",
+                "example": "hosting",
+                "title": "service_name",
+                "type": "string"
+              },
+              "type": {
+                "description": "Parent Web hosting type",
+                "example": "h2",
+                "title": "type",
+                "type": "string"
+              },
+              "web_hosting_id": {
+                "description": "Parent web hosting identifier",
+                "example": 67890,
+                "title": "web_hosting_id",
+                "type": "integer"
+              }
+            },
+            "required": [
+              "customer_name",
+              "service_id",
+              "service_name",
+              "type",
+              "web_hosting_id"
+            ],
+            "title": "hosting",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "hosting"
+            ]
+          },
+          "internal_name": {
+            "description": "Name used internally",
+            "nullable": true,
+            "title": "internal_name",
+            "type": "string"
+          },
+          "ip": {
+            "description": "IP information",
+            "properties": {
+              "v4": {
+                "description": "This is the hosting IP version 4",
+                "example": "83.166.138.000",
+                "title": "v4",
+                "type": "string",
+                "x-conditional": true,
+                "x-with": [
+                  "infos"
+                ]
+              },
+              "v6": {
+                "description": "This is the hosting IP version 6",
+                "example": "2001:1600:4:13:d294:66ff:fe25:ab00",
+                "title": "v6",
+                "type": "string",
+                "x-conditional": true,
+                "x-with": [
+                  "infos"
+                ]
+              }
+            },
+            "title": "ip",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "infos"
+            ]
+          },
+          "is_free": {
+            "description": "Does the hosting have a deal",
+            "example": "false",
+            "title": "is_free",
+            "type": "boolean"
+          },
+          "is_in_app_subscription": {
+            "description": "Is the hosting an in app subscription",
+            "example": "false",
+            "title": "is_in_app_subscription",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "is_locked": {
+            "description": "Is the hosting locked",
+            "example": "false",
+            "title": "is_locked",
+            "type": "boolean"
+          },
+          "is_special": {
+            "example": "false",
+            "title": "is_special",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "is_trial": {
+            "description": "Is the hosting a trial",
+            "example": "false",
+            "title": "is_trial",
+            "type": "boolean"
+          },
+          "is_zero_price": {
+            "description": "Is the hosting free",
+            "example": "true",
+            "title": "is_zero_price",
+            "type": "boolean"
+          },
+          "name": {
+            "description": "End user name for the site",
+            "example": "New super website",
+            "title": "name",
+            "type": "string"
+          },
+          "operation_in_progress_type": {
+            "description": "The type of operation in progress",
+            "example": "creation",
+            "title": "operation_in_progress_type",
+            "type": "string",
+            "x-optional": true
+          },
+          "php": {
+            "description": "PHP information",
+            "properties": {
+              "available_versions": {
+                "description": "Available PHP versions",
+                "items": {
+                  "$ref": "#/components/schemas/2fa5ecbb_SitePHPVersion"
+                },
+                "title": "available_versions",
+                "type": "array",
+                "x-conditional": true,
+                "x-with": [
+                  "infos"
+                ]
+              },
+              "disabled_functions": {
+                "description": "List of disabled functions",
+                "example": "[passthru, system]",
+                "items": {
+                  "description": "List of disabled functions",
+                  "title": "disabled_functions",
+                  "type": "string"
+                },
+                "title": "disabled_functions",
+                "type": "array",
+                "x-conditional": true,
+                "x-with": [
+                  "php",
+                  "php_info"
+                ]
+              },
+              "full_version": {
+                "description": "The current full PHP version",
+                "example": "8.0.15",
+                "title": "full_version",
+                "type": "string",
+                "x-conditional": true,
+                "x-with": [
+                  "infos",
+                  "php"
+                ]
+              },
+              "has_alert_version": {
+                "description": "The currently used PHP version is end of life",
+                "example": "true",
+                "title": "has_alert_version",
+                "type": "boolean",
+                "x-conditional": true,
+                "x-with": [
+                  "infos",
+                  "php"
+                ]
+              },
+              "has_allow_url_fopen": {
+                "description": "Is the function allow_url_fopen enabled",
+                "example": "true",
+                "title": "has_allow_url_fopen",
+                "type": "boolean",
+                "x-conditional": true
+              },
+              "has_enable_exec": {
+                "description": "Is the function exec enabled",
+                "example": "true",
+                "title": "has_enable_exec",
+                "type": "boolean",
+                "x-conditional": true
+              },
+              "has_mail": {
+                "description": "Is the function mail enabled",
+                "example": "true",
+                "title": "has_mail",
+                "type": "boolean",
+                "x-conditional": true
+              },
+              "has_prefix_mysql": {
+                "description": "Is php using a mysql prefix",
+                "example": "false",
+                "title": "has_prefix_mysql",
+                "type": "boolean",
+                "x-conditional": true
+              },
+              "has_set_time_limit": {
+                "description": "Is the function set_time_limit enabled",
+                "example": "true",
+                "title": "has_set_time_limit",
+                "type": "boolean",
+                "x-conditional": true
+              },
+              "has_warning_version": {
+                "description": "The currently used PHP version will only receive security fixes",
+                "example": "false",
+                "title": "has_warning_version",
+                "type": "boolean",
+                "x-conditional": true,
+                "x-with": [
+                  "infos",
+                  "php"
+                ]
+              },
+              "is_limit_unlocked": {
+                "description": "Are PHP limits currently unlocked",
+                "example": "false",
+                "title": "is_limit_unlocked",
+                "type": "boolean",
+                "x-conditional": true
+              },
+              "is_using_max_version": {
+                "description": "Is the site using the latest PHP version on the server",
+                "example": "false",
+                "title": "is_using_max_version",
+                "type": "boolean",
+                "x-conditional": true,
+                "x-with": [
+                  "infos",
+                  "php"
+                ]
+              },
+              "limit": {
+                "description": "PHP limit information",
+                "properties": {
+                  "max_exec_time": {
+                    "description": "Maximum execution time limit in seconds",
+                    "example": 60,
+                    "title": "max_exec_time",
+                    "type": "integer"
+                  },
+                  "max_post_size": {
+                    "description": "Maximum post size limit in KB",
+                    "example": 300000,
+                    "title": "max_post_size",
+                    "type": "integer"
+                  },
+                  "memory_limit": {
+                    "description": "Memory limit in KB",
+                    "example": 640000,
+                    "title": "memory_limit",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "max_exec_time",
+                  "max_post_size",
+                  "memory_limit"
+                ],
+                "title": "limit",
+                "type": "object",
+                "x-conditional": true,
+                "x-with": [
+                  "php",
+                  "php_plus"
+                ]
+              },
+              "limit_unlocked_until": {
+                "description": "The limits are unlocked until this date",
+                "example": 1647929803,
+                "format": "timestamp",
+                "title": "limit_unlocked_until",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "loaded_extensions": {
+                "description": "List of loaded extensions",
+                "example": "[bcmath, bz2, calendar]",
+                "items": {
+                  "description": "List of loaded extensions",
+                  "title": "loaded_extensions",
+                  "type": "string"
+                },
+                "title": "loaded_extensions",
+                "type": "array",
+                "x-conditional": true,
+                "x-with": [
+                  "php",
+                  "php_info"
+                ]
+              },
+              "max_children": {
+                "description": "The maximum number of children",
+                "example": 20,
+                "title": "max_children",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "max_exec_time": {
+                "description": "The maximum execution time for a php script in seconds",
+                "example": 60,
+                "title": "max_exec_time",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "max_input_time": {
+                "description": "The maximum input time in seconds",
+                "example": 0,
+                "title": "max_input_time",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "max_input_vars": {
+                "description": "The maximum number of input variables",
+                "example": 10000,
+                "title": "max_input_vars",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "max_post_size": {
+                "description": "This is the maximum post size in KB",
+                "example": 300000,
+                "title": "max_post_size",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "memory_limit": {
+                "description": "The current memory limit in KB",
+                "example": 640000,
+                "title": "memory_limit",
+                "type": "integer",
+                "x-conditional": true
+              },
+              "php_info": {
+                "description": "Get the php_info file",
+                "title": "php_info",
+                "type": "string",
+                "x-conditional": true,
+                "x-with": [
+                  "php",
+                  "php_info"
+                ]
+              },
+              "show_error": {
+                "description": "Would an error be shown in the manager",
+                "example": "false",
+                "title": "show_error",
+                "type": "boolean",
+                "x-conditional": true,
+                "x-with": [
+                  "infos",
+                  "php"
+                ]
+              },
+              "version": {
+                "description": "The current PHP version (major et minor)",
+                "example": "8.0",
+                "title": "version",
+                "type": "string",
+                "x-conditional": true,
+                "x-with": [
+                  "infos",
+                  "php"
+                ]
+              }
+            },
+            "title": "php",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "infos",
+              "php"
+            ]
+          },
+          "service_id": {
+            "description": "The service identifier",
+            "example": 1,
+            "title": "service_id",
+            "type": "integer"
+          },
+          "service_name": {
+            "description": "The service name",
+            "example": "hosting",
+            "title": "service_name",
+            "type": "string"
+          },
+          "site_id": {
+            "description": "The site identifier",
+            "example": 123,
+            "title": "site_id",
+            "type": "integer"
+          },
+          "ssl_expired_at": {
+            "description": "The current certificate's expiration date",
+            "example": 1647518877,
+            "format": "timestamp",
+            "title": "ssl_expired_at",
+            "type": "integer"
+          },
+          "ssl_status": {
+            "description": "What is the site's current ssl status",
+            "example": "free",
+            "title": "ssl_status",
+            "type": "string"
+          },
+          "status": {
+            "description": "Status information",
+            "properties": {
+              "activated_at": {
+                "description": "When it has been activated",
+                "example": 155854732,
+                "format": "timestamp",
+                "nullable": true,
+                "title": "activated_at",
+                "type": "integer"
+              },
+              "activated_by": {
+                "description": "Information about the entity that has activated this status",
+                "properties": {
+                  "display_name": {
+                    "title": "display_name",
+                    "type": "string"
+                  },
+                  "id": {
+                    "description": "Id",
+                    "example": 15,
+                    "nullable": true,
+                    "title": "id",
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "display_name",
+                  "id"
+                ],
+                "title": "activated_by",
+                "type": "object"
+              },
+              "locked": {
+                "properties": {
+                  "infomaniak": {
+                    "description": "If it is locked by Infomaniak",
+                    "example": "false",
+                    "title": "infomaniak",
+                    "type": "boolean"
+                  },
+                  "superuser": {
+                    "description": "If it is locked by superuser",
+                    "example": "true",
+                    "title": "superuser",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "infomaniak",
+                  "superuser"
+                ],
+                "title": "locked",
+                "type": "object"
+              },
+              "maintenance": {
+                "description": "Information about the maintenance",
+                "properties": {
+                  "infomaniak": {
+                    "description": "If this is an infomaniak maintenance",
+                    "example": "false",
+                    "title": "infomaniak",
+                    "type": "boolean"
+                  },
+                  "superuser": {
+                    "description": "If this is a superuser maintenance",
+                    "example": "false",
+                    "title": "superuser",
+                    "type": "boolean"
+                  },
+                  "technical": {
+                    "description": "If this is a technical maintenance",
+                    "example": "true",
+                    "title": "technical",
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "infomaniak",
+                  "superuser",
+                  "technical"
+                ],
+                "title": "maintenance",
+                "type": "object"
+              }
+            },
+            "required": [
+              "activated_at",
+              "activated_by",
+              "locked",
+              "maintenance"
+            ],
+            "title": "status",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "status"
+            ]
+          },
+          "tags": {
+            "deprecated": true,
+            "description": "End user tags",
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_Tag"
+            },
+            "title": "tags",
+            "type": "array"
+          },
+          "unique_id": {
+            "description": "Unique item identifier",
+            "example": 123456789,
+            "title": "unique_id",
+            "type": "integer"
+          },
+          "url_preview": {
+            "description": "Site preview URL",
+            "example": "ab1cdefghi.preview.infomaniak.website",
+            "title": "url_preview",
+            "type": "string",
+            "x-conditional": true,
+            "x-with": [
+              "infos"
+            ]
+          },
+          "version": {
+            "description": "Site version",
+            "example": 2,
+            "title": "version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "account_id",
+          "count_applications",
+          "created_at",
+          "customer_name",
+          "description",
+          "directory",
+          "expired_at",
+          "has_maintenance",
+          "has_operation_in_progress",
+          "has_ssl",
+          "internal_name",
+          "is_free",
+          "is_locked",
+          "is_trial",
+          "is_zero_price",
+          "name",
+          "service_id",
+          "service_name",
+          "site_id",
+          "ssl_expired_at",
+          "ssl_status",
+          "tags",
+          "unique_id",
+          "version"
+        ],
+        "title": "Site",
+        "type": "object",
+        "x-ref": "Site"
+      },
+      "2fa5ecbb_SiteApplication": {
+        "properties": {
+          "application_id": {
+            "description": "The applications identifier",
+            "example": "4olhcqtj2uskco0wgwg0o408z",
+            "title": "application_id",
+            "type": "string"
+          },
+          "backup": {
+            "properties": {
+              "backup_configuration_id": {
+                "title": "backup_configuration_id",
+                "type": "string"
+              },
+              "backups": {
+                "items": {
+                  "$ref": "#/components/schemas/2fa5ecbb_SiteApplicationBackup"
+                },
+                "title": "backups",
+                "type": "array"
+              }
+            },
+            "required": [
+              "backup_configuration_id",
+              "backups"
+            ],
+            "title": "backup",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "backups"
+            ]
+          },
+          "database": {
+            "properties": {
+              "hostname": {
+                "title": "hostname",
+                "type": "string"
+              },
+              "name": {
+                "title": "name",
+                "type": "string"
+              },
+              "password": {
+                "title": "password",
+                "type": "string"
+              },
+              "url": {
+                "title": "url",
+                "type": "string"
+              },
+              "user": {
+                "title": "user",
+                "type": "string"
+              }
+            },
+            "required": [
+              "hostname",
+              "name",
+              "password",
+              "url",
+              "user"
+            ],
+            "title": "database",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "database"
+            ]
+          },
+          "database_size": {
+            "description": "The application's database size in KB",
+            "example": 968,
+            "title": "database_size",
+            "type": "integer"
+          },
+          "directory": {
+            "description": "The install directory with respect to the site's root folder",
+            "example": "/",
+            "title": "directory",
+            "type": "string"
+          },
+          "directory_full": {
+            "description": "The install directory with respect ot the hosting's root folder",
+            "example": "/sites/domain.com/",
+            "title": "directory_full",
+            "type": "string"
+          },
+          "extra": {
+            "properties": {
+              "admin_id": {
+                "title": "admin_id",
+                "type": "string"
+              },
+              "custom_theme": {
+                "title": "custom_theme",
+                "type": "boolean"
+              },
+              "document_root": {
+                "title": "document_root",
+                "type": "string"
+              },
+              "email": {
+                "title": "email",
+                "type": "string"
+              },
+              "email_idn": {
+                "title": "email_idn",
+                "type": "string"
+              },
+              "has_multi_site": {
+                "title": "has_multi_site",
+                "type": "string"
+              },
+              "has_plugin_cache": {
+                "title": "has_plugin_cache",
+                "type": "string"
+              },
+              "has_plugin_https": {
+                "title": "has_plugin_https",
+                "type": "string"
+              },
+              "has_ssl": {
+                "title": "has_ssl",
+                "type": "boolean"
+              },
+              "ipv4": {
+                "title": "ipv4",
+                "type": "string"
+              },
+              "is_installed": {
+                "title": "is_installed",
+                "type": "string"
+              },
+              "login": {
+                "title": "login",
+                "type": "string"
+              },
+              "plugins": {
+                "items": {
+                  "$ref": "#/components/schemas/2fa5ecbb_SiteApplicationPlugin"
+                },
+                "title": "plugins",
+                "type": "array"
+              },
+              "preview_url": {
+                "title": "preview_url",
+                "type": "string"
+              },
+              "theme": {
+                "properties": {
+                  "author": {
+                    "title": "author",
+                    "type": "string"
+                  },
+                  "name": {
+                    "title": "name",
+                    "type": "string"
+                  },
+                  "screenshot_url": {
+                    "title": "screenshot_url",
+                    "type": "string"
+                  },
+                  "slug": {
+                    "title": "slug",
+                    "type": "string"
+                  },
+                  "template": {
+                    "title": "template",
+                    "type": "string"
+                  },
+                  "template_author": {
+                    "title": "template_author",
+                    "type": "string"
+                  },
+                  "template_version": {
+                    "title": "template_version",
+                    "type": "string"
+                  },
+                  "version": {
+                    "title": "version",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "author",
+                  "name",
+                  "screenshot_url",
+                  "slug",
+                  "template",
+                  "template_author",
+                  "template_version",
+                  "version"
+                ],
+                "title": "theme",
+                "type": "object"
+              }
+            },
+            "required": [
+              "admin_id",
+              "custom_theme",
+              "document_root",
+              "email",
+              "email_idn",
+              "has_multi_site",
+              "has_plugin_cache",
+              "has_plugin_https",
+              "has_ssl",
+              "ipv4",
+              "is_installed",
+              "login",
+              "plugins",
+              "preview_url",
+              "theme"
+            ],
+            "title": "extra",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "extra"
+            ]
+          },
+          "files_size": {
+            "description": "The size of the application's files in KB",
+            "example": 199032,
+            "title": "files_size",
+            "type": "integer"
+          },
+          "fqdn": {
+            "description": "The application's FQDN",
+            "example": "example.domain.com",
+            "title": "fqdn",
+            "type": "string"
+          },
+          "icon_large_url": {
+            "description": "The application large icon's URL",
+            "example": "https://installatron.infomaniak.com/installatron/images_custom/icon_owncloud.png",
+            "title": "icon_large_url",
+            "type": "string"
+          },
+          "icon_url": {
+            "description": "The application icon's URL",
+            "example": "https://installatron.infomaniak.com/installatron/images_custom/icon64_owncloud.png",
+            "title": "icon_url",
+            "type": "string"
+          },
+          "installed_at": {
+            "description": "The date the application was installed",
+            "example": 1634196941,
+            "format": "timestamp",
+            "title": "installed_at",
+            "type": "integer"
+          },
+          "is_disabled": {
+            "description": "Is the application disabled",
+            "example": "false",
+            "title": "is_disabled",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "is_incomplete": {
+            "description": "Was there an incomplete install",
+            "example": "false",
+            "title": "is_incomplete",
+            "type": "boolean"
+          },
+          "is_update_available": {
+            "description": "Is an update available for the application",
+            "example": "true",
+            "nullable": true,
+            "title": "is_update_available",
+            "type": "boolean"
+          },
+          "lang": {
+            "properties": {
+              "languages": {
+                "items": {
+                  "title": "languages",
+                  "type": "string"
+                },
+                "title": "languages",
+                "type": "array",
+                "x-optional": true
+              },
+              "locale": {
+                "title": "locale",
+                "type": "string",
+                "x-optional": true
+              }
+            },
+            "title": "lang",
+            "type": "object",
+            "x-optional": true
+          },
+          "language": {
+            "description": "The application's installed language",
+            "example": "fr",
+            "nullable": true,
+            "title": "language",
+            "type": "string"
+          },
+          "latest_available_version": {
+            "description": "The latest available version",
+            "example": "10.9.1",
+            "nullable": true,
+            "title": "latest_available_version",
+            "type": "string"
+          },
+          "name": {
+            "description": "The application's name",
+            "example": "ownCloud",
+            "title": "name",
+            "type": "string"
+          },
+          "preview_image_url": {
+            "description": "Preview of the application",
+            "example": "https://installatron.infomaniak.com/installatron/images/ip_4olhcqtj2uskco0wgwg0o408z.png?20220322",
+            "nullable": true,
+            "title": "preview_image_url",
+            "type": "string"
+          },
+          "settings": {
+            "properties": {
+              "auto_backup": {
+                "nullable": true,
+                "title": "auto_backup",
+                "type": "boolean"
+              },
+              "auto_update": {
+                "nullable": true,
+                "title": "auto_update",
+                "type": "boolean"
+              },
+              "email_notifications": {
+                "nullable": true,
+                "title": "email_notifications",
+                "type": "boolean"
+              },
+              "notifications": {
+                "nullable": true,
+                "title": "notifications",
+                "type": "array"
+              }
+            },
+            "required": [
+              "auto_backup",
+              "auto_update",
+              "email_notifications",
+              "notifications"
+            ],
+            "title": "settings",
+            "type": "object",
+            "x-conditional": true,
+            "x-with": [
+              "settings"
+            ]
+          },
+          "site_fqdn_idn": {
+            "description": "The site's punycoded FQDN",
+            "example": "domain.com",
+            "title": "site_fqdn_idn",
+            "type": "string"
+          },
+          "site_id": {
+            "description": "The site identifier",
+            "example": 12345,
+            "title": "site_id",
+            "type": "integer"
+          },
+          "site_php_version": {
+            "description": "The PHP version used by the site",
+            "example": "8.0",
+            "title": "site_php_version",
+            "type": "string"
+          },
+          "slug": {
+            "description": "The application's slug",
+            "example": "owncloud",
+            "title": "slug",
+            "type": "string"
+          },
+          "title": {
+            "description": "End user title",
+            "example": "My Files",
+            "title": "title",
+            "type": "string"
+          },
+          "updated_at": {
+            "description": "The date the application was last updated",
+            "example": 1634196941,
+            "format": "timestamp",
+            "title": "updated_at",
+            "type": "integer"
+          },
+          "url": {
+            "description": "The application's URL",
+            "example": "https://example.domain.com",
+            "title": "url",
+            "type": "string"
+          },
+          "url_admin": {
+            "description": "The application's administrator URL",
+            "example": "https://example.domain.com/admin",
+            "title": "url_admin",
+            "type": "string"
+          },
+          "urls": {
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_SiteURL"
+            },
+            "title": "urls",
+            "type": "array",
+            "x-optional": true
+          },
+          "version": {
+            "description": "The installed version",
+            "example": "10.7.0",
+            "title": "version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_id",
+          "database_size",
+          "directory",
+          "directory_full",
+          "files_size",
+          "fqdn",
+          "icon_large_url",
+          "icon_url",
+          "installed_at",
+          "is_incomplete",
+          "is_update_available",
+          "language",
+          "latest_available_version",
+          "name",
+          "preview_image_url",
+          "site_fqdn_idn",
+          "site_id",
+          "site_php_version",
+          "slug",
+          "title",
+          "updated_at",
+          "url",
+          "url_admin",
+          "version"
+        ],
+        "title": "Site Application",
+        "type": "object",
+        "x-ref": "SiteApplication"
+      },
+      "2fa5ecbb_SiteApplicationBackup": {
+        "properties": {
+          "application_version": {
+            "title": "application_version",
+            "type": "string"
+          },
+          "backup_id": {
+            "title": "backup_id",
+            "type": "string"
+          },
+          "created_at": {
+            "format": "timestamp",
+            "title": "created_at",
+            "type": "integer"
+          },
+          "expires": {
+            "title": "expires",
+            "type": "string"
+          },
+          "size": {
+            "title": "size",
+            "type": "integer"
+          },
+          "type": {
+            "title": "type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "application_version",
+          "backup_id",
+          "created_at",
+          "expires",
+          "size",
+          "type"
+        ],
+        "title": "Site Application Backup",
+        "type": "object",
+        "x-ref": "SiteApplicationBackup"
+      },
+      "2fa5ecbb_SiteApplicationPlugin": {
+        "properties": {
+          "active": {
+            "title": "active",
+            "type": "boolean"
+          },
+          "author": {
+            "title": "author",
+            "type": "string"
+          },
+          "has_update": {
+            "title": "has_update",
+            "type": "boolean"
+          },
+          "is_installed": {
+            "title": "is_installed",
+            "type": "boolean"
+          },
+          "msf_bsampledatas": {
+            "nullable": true,
+            "title": "msf_bsampledatas",
+            "type": "string"
+          },
+          "msf_bsamplesettings": {
+            "nullable": true,
+            "title": "msf_bsamplesettings",
+            "type": "string"
+          },
+          "msf_categories": {
+            "nullable": true,
+            "title": "msf_categories",
+            "type": "string"
+          },
+          "msf_changelog": {
+            "nullable": true,
+            "title": "msf_changelog",
+            "type": "string"
+          },
+          "msf_download_psd_link": {
+            "nullable": true,
+            "title": "msf_download_psd_link",
+            "type": "string"
+          },
+          "msf_featured": {
+            "nullable": true,
+            "title": "msf_featured",
+            "type": "string"
+          },
+          "msf_original_preview_url": {
+            "nullable": true,
+            "title": "msf_original_preview_url",
+            "type": "string"
+          },
+          "msf_preview_url": {
+            "nullable": true,
+            "title": "msf_preview_url",
+            "type": "string"
+          },
+          "msf_publish": {
+            "nullable": true,
+            "title": "msf_publish",
+            "type": "string"
+          },
+          "msf_readme_url": {
+            "nullable": true,
+            "title": "msf_readme_url",
+            "type": "string"
+          },
+          "msf_real_path": {
+            "nullable": true,
+            "title": "msf_real_path",
+            "type": "string"
+          },
+          "msf_screenshots": {
+            "title": "msf_screenshots",
+            "type": "array"
+          },
+          "msf_tags": {
+            "nullable": true,
+            "title": "msf_tags",
+            "type": "string"
+          },
+          "msf_thumb": {
+            "nullable": true,
+            "title": "msf_thumb",
+            "type": "string"
+          },
+          "msf_title": {
+            "nullable": true,
+            "title": "msf_title",
+            "type": "string"
+          },
+          "msf_type": {
+            "nullable": true,
+            "title": "msf_type",
+            "type": "string"
+          },
+          "name": {
+            "title": "name",
+            "type": "string"
+          },
+          "path": {
+            "title": "path",
+            "type": "string"
+          },
+          "premium": {
+            "title": "premium",
+            "type": "boolean"
+          },
+          "remote_version": {
+            "nullable": true,
+            "title": "remote_version",
+            "type": "string"
+          },
+          "screenshot_url": {
+            "nullable": true,
+            "title": "screenshot_url",
+            "type": "string"
+          },
+          "slug": {
+            "title": "slug",
+            "type": "string"
+          },
+          "uri": {
+            "title": "uri",
+            "type": "string"
+          },
+          "version": {
+            "title": "version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "active",
+          "author",
+          "has_update",
+          "is_installed",
+          "msf_bsampledatas",
+          "msf_bsamplesettings",
+          "msf_categories",
+          "msf_changelog",
+          "msf_download_psd_link",
+          "msf_featured",
+          "msf_original_preview_url",
+          "msf_preview_url",
+          "msf_publish",
+          "msf_readme_url",
+          "msf_real_path",
+          "msf_screenshots",
+          "msf_tags",
+          "msf_thumb",
+          "msf_title",
+          "msf_type",
+          "name",
+          "path",
+          "premium",
+          "remote_version",
+          "screenshot_url",
+          "slug",
+          "uri",
+          "version"
+        ],
+        "title": "Site Application Plugin",
+        "type": "object",
+        "x-ref": "SiteApplicationPlugin"
+      },
+      "2fa5ecbb_SitePHPVersion": {
+        "properties": {
+          "full": {
+            "description": "Full PHP version number",
+            "example": "7.3.33",
+            "title": "full",
+            "type": "string"
+          },
+          "number": {
+            "description": "Majeur and minor PHP version number",
+            "example": "7.3",
+            "title": "number",
+            "type": "string"
+          }
+        },
+        "required": [
+          "full",
+          "number"
+        ],
+        "title": "Site PHP Version",
+        "type": "object",
+        "x-ref": "SitePHPVersion"
+      },
+      "2fa5ecbb_SiteURL": {
+        "properties": {
+          "url": {
+            "description": "A site URL",
+            "example": "https://domain.com",
+            "title": "url",
+            "type": "string"
+          },
+          "url_punycoded": {
+            "description": "The punycoded version of the URL",
+            "example": "https://domain.com",
+            "title": "url_punycoded",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "url_punycoded"
+        ],
+        "title": "Site URL",
+        "type": "object",
+        "x-ref": "SiteURL"
+      },
+      "2fa5ecbb_Site_1be2e3d3": {
+        "properties": {
+          "account_id": {
+            "description": "The account identifier",
+            "title": "account_id",
+            "type": "integer"
+          },
+          "admin": {
+            "nullable": true,
+            "title": "admin",
+            "type": "string",
+            "x-conditional": true
+          },
+          "advanced_params": {
+            "$ref": "#/components/schemas/2fa5ecbb_Site_220b38c9",
+            "x-conditional": true,
+            "x-with": [
+              "advanced_params"
+            ]
+          },
+          "application_types": {
+            "description": "List of installed application types",
+            "example": "[wordpress, prestashop]",
+            "title": "application_types",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "application_types"
+            ]
+          },
+          "applications": {
+            "description": "List on installed applications",
+            "example": "[mediawiki,joomla]",
+            "title": "applications",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "applications"
+            ]
+          },
+          "bill_reference": {
+            "title": "bill_reference",
+            "type": "string",
+            "x-optional": true
+          },
+          "can_install_applications": {
+            "description": "List on installed applications",
+            "example": "true",
+            "title": "can_install_applications",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "created_at": {
+            "format": "timestamp",
+            "title": "created_at",
+            "type": "integer"
+          },
+          "customer_name": {
+            "title": "customer_name",
+            "type": "string"
+          },
+          "deleted_at": {
+            "format": "timestamp",
+            "title": "deleted_at",
+            "type": "integer",
+            "x-optional": true
+          },
+          "description": {
+            "title": "description",
+            "type": "string",
+            "x-optional": true
+          },
+          "directory": {
+            "description": "website root directory",
+            "example": "/sites/my.website.ch",
+            "title": "directory",
+            "type": "string",
+            "x-optional": true
+          },
+          "email_sender_has_spf": {
+            "description": "Return email has spf",
+            "title": "email_sender_has_spf",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-with": [
+              "advanced_params"
+            ]
+          },
+          "environments": {
+            "description": "Environments",
+            "example": "[{type:apache_php}]",
+            "title": "environments",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "environments"
+            ]
+          },
+          "expired_at": {
+            "format": "timestamp",
+            "nullable": true,
+            "title": "expired_at",
+            "type": "integer"
+          },
+          "flags": {
+            "title": "flags",
+            "type": "array",
+            "x-conditional": true
+          },
+          "fqdn": {
+            "title": "fqdn",
+            "type": "string",
+            "x-conditional": true
+          },
+          "has_application_to_update": {
+            "description": "Does the website have at least one application to update",
+            "example": "true",
+            "title": "has_application_to_update",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-optional": true,
+            "x-with": [
+              "application_types"
+            ]
+          },
+          "has_maintenance": {
+            "title": "has_maintenance",
+            "type": "boolean"
+          },
+          "has_maintenance_by_infomaniak": {
+            "title": "has_maintenance_by_infomaniak",
+            "type": "boolean"
+          },
+          "has_operation_in_progress": {
+            "title": "has_operation_in_progress",
+            "type": "boolean"
+          },
+          "has_website_builder": {
+            "description": "Does the site a site-creator installed",
+            "example": "true",
+            "title": "has_website_builder",
+            "type": "boolean"
+          },
+          "has_wordpress": {
+            "description": "Does the site have wordpress installed",
+            "example": "false",
+            "title": "has_wordpress",
+            "type": "boolean"
+          },
+          "hosting_3": {
+            "description": "Extra information for new hosting hybridation",
+            "title": "hosting_3",
+            "type": "array",
+            "x-optional": true
+          },
+          "hosting_type": {
+            "description": "Hosting type",
+            "example": "starter",
+            "title": "hosting_type",
+            "type": "string"
+          },
+          "id": {
+            "title": "id",
+            "type": "integer"
+          },
+          "internal_name": {
+            "nullable": true,
+            "title": "internal_name",
+            "type": "string"
+          },
+          "ips": {
+            "description": "Ip addresses",
+            "example": "[ipv4:127.0.0.1]",
+            "title": "ips",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "ips"
+            ]
+          },
+          "is_free": {
+            "title": "is_free",
+            "type": "boolean"
+          },
+          "is_in_subscription": {
+            "title": "is_in_subscription",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "is_locked": {
+            "title": "is_locked",
+            "type": "boolean"
+          },
+          "is_managed_by_partner": {
+            "title": "is_managed_by_partner",
+            "type": "boolean",
+            "x-optional": true
+          },
+          "is_part_of_ksuite": {
+            "title": "is_part_of_ksuite",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "is_protected": {
+            "description": "Are all aliases protected by SSL",
+            "example": "false",
+            "title": "is_protected",
+            "type": "boolean",
+            "x-conditional": true,
+            "x-with": [
+              "ssl_infos"
+            ]
+          },
+          "is_special": {
+            "title": "is_special",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "is_transferable": {
+            "title": "is_transferable",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "is_trial": {
+            "title": "is_trial",
+            "type": "boolean"
+          },
+          "is_zero_price": {
+            "title": "is_zero_price",
+            "type": "boolean"
+          },
+          "link_wp_admin": {
+            "description": "Link admin wordpress",
+            "example": "[https://example.ch/wp-admin/]",
+            "title": "link_wp_admin",
+            "type": "string",
+            "x-optional": true
+          },
+          "locked": {
+            "title": "locked",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "main_fqdn": {
+            "description": "Main FQDN",
+            "example": "my.infomaniak.website",
+            "nullable": true,
+            "title": "main_fqdn",
+            "type": "string"
+          },
+          "maintenance": {
+            "title": "maintenance",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "operation_in_progress": {
+            "title": "operation_in_progress",
+            "type": "boolean",
+            "x-conditional": true
+          },
+          "operation_type": {
+            "title": "operation_type",
+            "type": "string",
+            "x-conditional": true,
+            "x-optional": true
+          },
+          "parent_hosting_name": {
+            "description": "The parent hosting customer name",
+            "example": "Super Hosting",
+            "nullable": true,
+            "title": "parent_hosting_name",
+            "type": "string"
+          },
+          "parent_id": {
+            "description": "The parent hosting customer id",
+            "example": 12345,
+            "nullable": true,
+            "title": "parent_id",
+            "type": "integer"
+          },
+          "parent_service_id": {
+            "title": "parent_service_id",
+            "type": "integer",
+            "x-optional": true
+          },
+          "parent_service_name": {
+            "title": "parent_service_name",
+            "type": "string",
+            "x-optional": true
+          },
+          "preview_url": {
+            "description": "Preview Url",
+            "example": "xxxxx.preview.infomaniak.website",
+            "title": "preview_url",
+            "type": "string"
+          },
+          "renew_preferences": {
+            "title": "renew_preferences",
+            "type": "array",
+            "x-conditional": true
+          },
+          "rights": {
+            "title": "rights",
+            "type": "string"
+          },
+          "service_id": {
+            "title": "service_id",
+            "type": "integer"
+          },
+          "service_name": {
+            "title": "service_name",
+            "type": "string"
+          },
+          "ssl_emitted_at": {
+            "description": "The emitted date for the SSL certificate",
+            "example": 1684886399,
+            "format": "timestamp",
+            "title": "ssl_emitted_at",
+            "type": "integer",
+            "x-optional": true
+          },
+          "ssl_expired_at": {
+            "description": "The expiration date for the SSL certificate",
+            "example": 1684886399,
+            "format": "timestamp",
+            "title": "ssl_expired_at",
+            "type": "integer",
+            "x-optional": true
+          },
+          "ssl_issuer": {
+            "description": "The issuer of the certificate",
+            "example": "Lets Encrypt",
+            "title": "ssl_issuer",
+            "type": "string",
+            "x-optional": true
+          },
+          "ssl_status": {
+            "description": "SSL certificate status",
+            "enum": [
+              "custom",
+              "disabled",
+              "expired",
+              "free",
+              "premium_dv",
+              "premium_ev",
+              "selfsigned",
+              "updating"
+            ],
+            "example": "free",
+            "title": "ssl_status",
+            "type": "string"
+          },
+          "status": {
+            "title": "status",
+            "type": "string",
+            "x-conditional": true
+          },
+          "subscription_end_at": {
+            "format": "timestamp",
+            "title": "subscription_end_at",
+            "type": "integer",
+            "x-conditional": true
+          },
+          "tags": {
+            "deprecated": true,
+            "items": {
+              "$ref": "#/components/schemas/2fa5ecbb_Tag"
+            },
+            "title": "tags",
+            "type": "array"
+          },
+          "teams": {
+            "title": "teams",
+            "type": "string",
+            "x-conditional": true,
+            "x-optional": true
+          },
+          "unique_id": {
+            "title": "unique_id",
+            "type": "integer"
+          },
+          "urls": {
+            "description": "Valid URLs",
+            "example": "[https://domain.com]",
+            "title": "urls",
+            "type": "array",
+            "x-conditional": true,
+            "x-with": [
+              "urls"
+            ]
+          },
+          "users": {
+            "title": "users",
+            "type": "string",
+            "x-conditional": true,
+            "x-optional": true
+          },
+          "version": {
+            "title": "version",
+            "type": "integer"
+          },
+          "website_builder_pack_id": {
+            "description": "The site-creator pack id",
+            "title": "website_builder_pack_id",
+            "type": "string",
+            "x-optional": true
+          },
+          "website_builder_status": {
+            "description": "site-creator status if available",
+            "example": "my.infomaniak.website",
+            "title": "website_builder_status",
+            "type": "string",
+            "x-optional": true
+          }
+        },
+        "required": [
+          "account_id",
+          "created_at",
+          "customer_name",
+          "expired_at",
+          "has_maintenance",
+          "has_maintenance_by_infomaniak",
+          "has_operation_in_progress",
+          "has_website_builder",
+          "has_wordpress",
+          "hosting_type",
+          "id",
+          "internal_name",
+          "is_free",
+          "is_locked",
+          "is_trial",
+          "is_zero_price",
+          "main_fqdn",
+          "parent_hosting_name",
+          "parent_id",
+          "preview_url",
+          "rights",
+          "service_id",
+          "service_name",
+          "ssl_status",
+          "tags",
+          "unique_id",
+          "version"
+        ],
+        "title": "Site",
+        "type": "object",
+        "x-ref": "Site_1be2e3d3"
+      },
+      "2fa5ecbb_Site_220b38c9": {
+        "properties": {
+          "administrator_email": {
+            "description": "The administartor's email address",
+            "example": "admin@domain.com",
+            "title": "administrator_email",
+            "type": "string"
+          },
+          "apache": {
+            "$ref": "#/components/schemas/2fa5ecbb_Apache"
+          },
+          "available_php_versions": {
+            "description": "The available php versions",
+            "example": "[{number:7.1,full:7.1.0}]",
+            "title": "available_php_versions",
+            "type": "array"
+          },
+          "default_sender_email": {
+            "description": "The default sender's email address",
+            "example": "no_reply@domain.com",
+            "title": "default_sender_email",
+            "type": "string"
+          },
+          "os_version": {
+            "$ref": "#/components/schemas/2fa5ecbb_OSVersion"
+          },
+          "php": {
+            "$ref": "#/components/schemas/2fa5ecbb_PHP"
+          }
+        },
+        "required": [
+          "administrator_email",
+          "apache",
+          "available_php_versions",
+          "default_sender_email",
+          "os_version",
+          "php"
+        ],
+        "title": "Site",
+        "type": "object",
+        "x-ref": "Site_220b38c9"
+      },
       "2fa5ecbb_Storagestatus": {
         "properties": {
           "capacity": {
@@ -450,6 +4077,29 @@
         "title": "Tag",
         "type": "object",
         "x-ref": "Tag"
+      },
+      "2fa5ecbb_WebAppFeatureSummary": {
+        "properties": {
+          "id": {
+            "description": "The hosting feature identifier, to be used as {web_app_id} in the related endpoints",
+            "example": 12345,
+            "title": "id",
+            "type": "integer"
+          },
+          "name": {
+            "description": "The feature name",
+            "example": "Wordpress",
+            "title": "name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name"
+        ],
+        "title": "WebAppFeatureSummary",
+        "type": "object",
+        "x-ref": "WebAppFeatureSummary"
       }
     }
   },
