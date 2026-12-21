@@ -1120,6 +1120,20 @@
         "type": "object",
         "x-ref": "HlsStreamForMetadataApi"
       },
+      "0cc1b8a9_Icecastagentconfiguration": {
+        "properties": {
+          "mounts": {
+            "title": "mounts",
+            "type": "array"
+          }
+        },
+        "required": [
+          "mounts"
+        ],
+        "title": "Icecast agent configuration",
+        "type": "object",
+        "x-ref": "Icecastagentconfiguration"
+      },
       "0cc1b8a9_KubernetesCluster": {
         "properties": {
           "api_token": {
@@ -2764,69 +2778,6 @@
         "title": "RelayInformation",
         "type": "object",
         "x-ref": "RelayInformation"
-      },
-      "0cc1b8a9_Relocation": {
-        "properties": {
-          "dns": {
-            "title": "dns",
-            "type": "string"
-          },
-          "meta": {
-            "title": "meta",
-            "type": "array"
-          },
-          "source_cluster": {
-            "title": "source_cluster",
-            "type": "string"
-          },
-          "station": {
-            "title": "station",
-            "type": "string"
-          },
-          "target_cluster": {
-            "title": "target_cluster",
-            "type": "string"
-          }
-        },
-        "required": [
-          "dns",
-          "meta",
-          "source_cluster",
-          "station",
-          "target_cluster"
-        ],
-        "title": "Relocation",
-        "type": "object",
-        "x-ref": "Relocation"
-      },
-      "0cc1b8a9_Relocationstatus": {
-        "properties": {
-          "cluster": {
-            "title": "cluster",
-            "type": "string"
-          },
-          "meta": {
-            "title": "meta",
-            "type": "array",
-            "x-optional": true
-          },
-          "old_cluster": {
-            "title": "old_cluster",
-            "type": "string",
-            "x-optional": true
-          },
-          "station": {
-            "title": "station",
-            "type": "string"
-          }
-        },
-        "required": [
-          "cluster",
-          "station"
-        ],
-        "title": "Relocation status",
-        "type": "object",
-        "x-ref": "Relocationstatus"
       },
       "0cc1b8a9_ServerEvent": {
         "properties": {
@@ -20878,7 +20829,7 @@
     },
     "/1/radios/{radio_product_id}/stations/{station_id}/autodj/playing_playlist": {
       "get": {
-        "description": "This endpoint allows you to get the playing playlist attached to AutoDJ.",
+        "description": "This endpoint allows you to get the playing playlist attached to AutoDJ.\n\nThe displayed list is the compiled grid (what liquidsoap actually\nplays), sliced at the playhead — only stations served by the v2\nengine are accepted (the v1 medias-table view is gone with the v1\nremoval).",
         "operationId": "Streaming/radioGetPlayingPlaylist",
         "parameters": [
           {
@@ -21015,49 +20966,29 @@
     },
     "/1/radios/{radio_product_id}/stations/{station_id}/autodj/playing_playlist/generate": {
       "post": {
-        "operationId": "Streaming/radioGeneratePlaylist",
+        "operationId": "Streaming/radioDeprecatedAliasOfPOSTautodjregenerate",
         "parameters": [
           {
-            "description": "The unique identifier (ID) of the radio product to request.",
             "explode": true,
             "in": "path",
             "name": "radio_product_id",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
             "style": "simple"
           },
           {
-            "description": "The unique identifier (ID) of the station to request.",
             "explode": true,
             "in": "path",
             "name": "station_id",
             "required": true,
             "schema": {
-              "type": "integer"
+              "type": "string"
             },
             "style": "simple"
           }
         ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "properties": {
-                  "force": {
-                    "description": "Specify if we force the generation and overwrite",
-                    "example": "1",
-                    "title": "force",
-                    "type": "boolean"
-                  }
-                },
-                "title": "Request body",
-                "type": "object"
-              }
-            }
-          }
-        },
         "responses": {
           "200": {
             "content": {
@@ -21072,44 +21003,6 @@
               }
             },
             "description": "OK"
-          },
-          "404": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    },
-                    {
-                      "properties": {
-                        "error": {
-                          "properties": {
-                            "code": {
-                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
-                              "enum": [
-                                "object_not_found"
-                              ],
-                              "example": "object_not_found",
-                              "type": "string"
-                            },
-                            "description": {
-                              "description": "More details about the error",
-                              "example": "Something wrong, additional information about the error code",
-                              "type": "string"
-                            }
-                          },
-                          "title": "The error returned when the http code is 404",
-                          "type": "object"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  ]
-                }
-              }
-            },
-            "description": "Not Found"
           }
         },
         "security": [
@@ -21117,7 +21010,7 @@
             "bearerAuth": []
           }
         ],
-        "summary": "Generate Playlist",
+        "summary": "Deprecated alias of POST .../autodj/regenerate.",
         "tags": [
           "AutoDJ > Playing playlist"
         ],
@@ -21307,7 +21200,7 @@
                     "type": "string"
                   },
                   "playing_media_id": {
-                    "description": "Specify the playing media id to put before or after",
+                    "description": "Specify the playing media id (grid slot uuid) to put before or after",
                     "example": "uuid-of-my-media",
                     "title": "playing_media_id",
                     "type": "string"
@@ -21497,44 +21390,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    },
-                    {
-                      "properties": {
-                        "error": {
-                          "properties": {
-                            "code": {
-                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_delete_object</strong>: Triggered when the entity cannot be deleted.</note>",
-                              "enum": [
-                                "cannot_delete_object"
-                              ],
-                              "example": "cannot_delete_object",
-                              "type": "string"
-                            },
-                            "description": {
-                              "description": "More details about the error",
-                              "example": "Something wrong, additional information about the error code",
-                              "type": "string"
-                            }
-                          },
-                          "title": "The error returned when the http code is 500",
-                          "type": "object"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  ]
-                }
-              }
-            },
-            "description": "Internal Server Error"
           }
         },
         "security": [
@@ -21599,7 +21454,7 @@
               "schema": {
                 "properties": {
                   "playing_media_id": {
-                    "description": "Specify the playing media id to put before or after",
+                    "description": "Specify the playing media id (grid slot uuid) to put before or after",
                     "example": "uuid-of-my-media",
                     "title": "playing_media_id",
                     "type": "string"
@@ -21677,44 +21532,6 @@
               }
             },
             "description": "Not Found"
-          },
-          "500": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/ErrorResponse"
-                    },
-                    {
-                      "properties": {
-                        "error": {
-                          "properties": {
-                            "code": {
-                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>cannot_update_object</strong>: Triggered when the entity cannot be updated.</note>",
-                              "enum": [
-                                "cannot_update_object"
-                              ],
-                              "example": "cannot_update_object",
-                              "type": "string"
-                            },
-                            "description": {
-                              "description": "More details about the error",
-                              "example": "Something wrong, additional information about the error code",
-                              "type": "string"
-                            }
-                          },
-                          "title": "The error returned when the http code is 500",
-                          "type": "object"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  ]
-                }
-              }
-            },
-            "description": "Internal Server Error"
           }
         },
         "security": [
