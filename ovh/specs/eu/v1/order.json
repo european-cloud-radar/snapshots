@@ -6581,6 +6581,16 @@
             "nullable": true,
             "readOnly": true
           },
+          "connectionPerSeconds": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalConnectionRate"
+              }
+            ],
+            "description": "Request rate of a Load Balancer pack. Null when the catalog does not describe it.",
+            "nullable": true,
+            "readOnly": true
+          },
           "cpu": {
             "allOf": [
               {
@@ -6588,6 +6598,16 @@
               }
             ],
             "description": "Processor",
+            "nullable": true,
+            "readOnly": true
+          },
+          "farm": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalFarm"
+              }
+            ],
+            "description": "Farms of a Load Balancer pack. Null when the catalog does not describe them.",
             "nullable": true,
             "readOnly": true
           },
@@ -6621,6 +6641,26 @@
             "nullable": true,
             "readOnly": true
           },
+          "metric": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalMetric"
+              }
+            ],
+            "description": "Metrics retention of a Load Balancer pack. Null when the catalog does not describe it.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "network": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalNetwork"
+              }
+            ],
+            "description": "Additional IPs of a Load Balancer pack. Null when the catalog does not describe them.",
+            "nullable": true,
+            "readOnly": true
+          },
           "os": {
             "allOf": [
               {
@@ -6638,6 +6678,16 @@
               }
             ],
             "description": "Server hardware of the product, with its processor, frame, range and included services. Null when the product is not a dedicated server.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "service": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalService"
+              }
+            ],
+            "description": "Service level and limits of a Load Balancer pack. Null when the catalog does not describe them.",
             "nullable": true,
             "readOnly": true
           },
@@ -6765,6 +6815,35 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.TechnicalConnectionRate": {
+        "description": "Request rate of a Load Balancer pack",
+        "properties": {
+          "unit": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.TechnicalConnectionRateUnitEnum"
+              }
+            ],
+            "description": "Unit of the request rate. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "unlimited": {
+            "description": "Whether the request rate is unlimited. Null when the catalog does not mark it unlimited.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalConnectionRateUnitEnum": {
+        "description": "Unit of the request rate of a Load Balancer pack. `req/s`: requests per second.",
+        "enum": [
+          "req/s"
+        ],
+        "type": "string"
+      },
       "order.catalog.formatted.TechnicalDisk": {
         "description": "Disk of a product",
         "properties": {
@@ -6803,6 +6882,18 @@
             "nullable": true,
             "readOnly": true,
             "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalFarm": {
+        "description": "Farms of a Load Balancer pack, the groups of back-end servers it balances",
+        "properties": {
+          "number": {
+            "description": "Number of farms included. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
           }
         },
         "type": "object"
@@ -7042,6 +7133,30 @@
         },
         "type": "object"
       },
+      "order.catalog.formatted.TechnicalMetric": {
+        "description": "Metrics of a Load Balancer pack",
+        "properties": {
+          "retentionPeriod": {
+            "description": "Retention period of the metrics in months. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalNetwork": {
+        "description": "Network of a Load Balancer pack",
+        "properties": {
+          "additionalIp": {
+            "description": "Maximum number of additional IPs. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.TechnicalOS": {
         "description": "Operating system of a product",
         "properties": {
@@ -7154,6 +7269,42 @@
             "nullable": true,
             "readOnly": true,
             "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.TechnicalService": {
+        "description": "Service level and limits of a Load Balancer pack",
+        "properties": {
+          "backend": {
+            "description": "Maximum number of back-end servers per farm. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "frontend": {
+            "description": "Maximum number of front-ends. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "gtr": {
+            "description": "Guaranteed time to repair in minutes. Null when the pack has none.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "integer"
+          },
+          "sla": {
+            "description": "Service level agreement in percent of availability. Null when the catalog does not give it.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "number"
+          },
+          "vrack": {
+            "description": "Whether the pack can join a vRack. Null when the catalog does not say.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "boolean"
           }
         },
         "type": "object"
@@ -41518,6 +41669,77 @@
           {
             "color": "blue",
             "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Product Catalog",
+            "Network"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/ipLoadbalancing": {
+      "get": {
+        "description": "Returns the packs of the public Load Balancer catalog (ipLoadbalancing) for a subsidiary. The packs come by ascending price, each advertised at its monthly price with the cheapest zone it is sold with. Each pack comes with its technical specifications, its commercial features and its option families: zones, SSL certificates and the traffic beyond its allowance. Supports a plan code filter and pagination.",
+        "operationId": "getOrderCatalogFormattedIpLoadbalancing",
+        "parameters": [
+          {
+            "description": "Number of results per page. Defaults to 25.",
+            "in": "query",
+            "name": "count",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Offset of the first result returned, used with count for pagination",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Return only the packs with these plan codes, comma-separated (for example iplb-lb1,iplb-lb2)",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.PlanList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the packs of the public Load Balancer catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
           }
         ],
         "x-developer-hub-navigation": [
