@@ -9212,6 +9212,20 @@
         ],
         "type": "object"
       },
+      "me.tag.MigrationStatusEnum": {
+        "description": "Billing migration status",
+        "enum": [
+          "EXCLUDED",
+          "FAILED",
+          "IN_PROGRESS",
+          "MIGRATED",
+          "ON_HOLD",
+          "PENDING",
+          "ROLLED_BACK",
+          "SCHEDULED"
+        ],
+        "type": "string"
+      },
       "me.tag.StatusEnum": {
         "description": "Tag status",
         "enum": [
@@ -9291,6 +9305,23 @@
             "nullable": true,
             "readOnly": true,
             "type": "string"
+          },
+          "migratedDate": {
+            "description": "Day the billing migration of the account completed. Null until migrationStatus is MIGRATED, and for tags other than ENTERPRISE_BILLING_MIGRATION.",
+            "format": "date",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
+          },
+          "migrationStatus": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/me.tag.MigrationStatusEnum"
+              }
+            ],
+            "description": "Status of the billing migration of the account. Null for tags other than ENTERPRISE_BILLING_MIGRATION.",
+            "nullable": true,
+            "readOnly": true
           }
         },
         "type": "object"
