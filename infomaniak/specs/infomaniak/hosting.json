@@ -4104,5 +4104,1441 @@
     }
   },
   "openapi": "3.1.0",
-  "paths": {}
+  "paths": {
+    "/1/web_hostings/sites": {
+      "get": {
+        "description": "Returns the sites of every web hosting of an account, with their name, directory, SSL status and installed applications.",
+        "operationId": "HostingListAccountSites",
+        "parameters": [
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "application",
+              "alias",
+              "infos",
+              "email",
+              "url",
+              "php",
+              "apache",
+              "download",
+              "diagnostic_dns",
+              "status",
+              "_php_plus",
+              "hosting"
+            ]
+          },
+          {
+            "description": "The account identifier",
+            "explode": true,
+            "in": "query",
+            "name": "account_id",
+            "required": true,
+            "schema": {
+              "description": "Account identifier",
+              "example": "12345",
+              "title": "account_id",
+              "type": "integer"
+            },
+            "style": "form"
+          },
+          {
+            "$ref": "#/components/parameters/Return"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          },
+          {
+            "$ref": "#/components/parameters/Skip"
+          },
+          {
+            "$ref": "#/components/parameters/Page",
+            "schema": {
+              "default": 1
+            }
+          },
+          {
+            "$ref": "#/components/parameters/PerPage",
+            "schema": {
+              "minimum": 1
+            }
+          },
+          {
+            "$ref": "#/components/parameters/OrderBy",
+            "schema": {
+              "enum": [
+                "customer_name",
+                "internal_name",
+                "expired_at"
+              ]
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Order"
+          },
+          {
+            "$ref": "#/components/parameters/OrderFor",
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "example": "order_for[customer_name]=asc"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "items": {
+                            "$ref": "#/components/schemas/2fa5ecbb_Site"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "type": "object"
+                    },
+                    {
+                      "$ref": "#/components/schemas/Pagination"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>validation_failed</strong>: Triggered when the input send does not pass the validation rule.</note>",
+                              "enum": [
+                                "validation_failed"
+                              ],
+                              "example": "validation_failed",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 422",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "List account sites",
+        "tags": [
+          "Web Hosting > Product Management"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-capabilities": [
+          {
+            "description": "Give the total number of records\n",
+            "name": "countable",
+            "values": []
+          },
+          {
+            "description": "Limit a request's results and define from which item you want the results\n",
+            "name": "offsetable",
+            "values": []
+          },
+          {
+            "description": "Group a request's items in pages and define which page you want to display\n",
+            "name": "paginable",
+            "values": []
+          },
+          {
+            "name": "sortable",
+            "values": []
+          }
+        ],
+        "x-paginable": true,
+        "x-scopes": [
+          "web"
+        ],
+        "x-sortable": true,
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/web_hostings/{web_hosting_id}": {
+      "get": {
+        "description": "Returns a hosting: its name, state, lifecycle dates and features. When `with=environments` or `with=ftp` is requested, the response may also include the Node.js environments and SSH hostname of this web hosting.",
+        "operationId": "HostingShowWebHosting",
+        "parameters": [
+          {
+            "description": "Hosting identifier",
+            "explode": true,
+            "in": "path",
+            "name": "web_hosting_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "server",
+              "type",
+              "site",
+              "dedicated_ip",
+              "disk",
+              "database",
+              "ftp",
+              "antivirus",
+              "web_cron",
+              "pack",
+              "admin1",
+              "_last_sync",
+              "_ftp",
+              "_deal",
+              "status",
+              "operation_in_progress",
+              "php",
+              "ip",
+              "node",
+              "limit",
+              "diagnostic_dns",
+              "path",
+              "sync_vhost",
+              "_sms",
+              "patchman",
+              "patchman_vulnerabilities",
+              "patchman_malware",
+              "_status_relock",
+              "classic",
+              "environments",
+              "application_types"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2fa5ecbb_Hosting_4eb337b3"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>validation_failed</strong>: Triggered when the input send does not pass the validation rule.</note>",
+                              "enum": [
+                                "validation_failed"
+                              ],
+                              "example": "validation_failed",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 422",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show web hosting",
+        "tags": [
+          "Web Hosting > Product Management"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "web"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    },
+    "/1/web_hostings/{web_hosting_id}/sites/{site_id}": {
+      "delete": {
+        "description": "Deletes the given site asynchronously and returns the identifier of the deletion operation. The request is refused with `400` when an operation is already running on the site or its hosting.",
+        "operationId": "HostingDeleteSite",
+        "parameters": [
+          {
+            "description": "Hosting identifier",
+            "explode": true,
+            "in": "path",
+            "name": "web_hosting_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Site identifier",
+            "explode": true,
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "delete_application_files",
+            "schema": {
+              "description": "An array of application identifiers to delete. This will delete their files and databases.",
+              "items": {
+                "description": "This sets if files and database for the given application identifier will be deleted",
+                "example": "abcd1234",
+                "title": "item",
+                "type": "string"
+              },
+              "title": "delete_application_files",
+              "type": "array"
+            },
+            "style": "form"
+          },
+          {
+            "explode": true,
+            "in": "query",
+            "name": "delete_wordpress_files",
+            "schema": {
+              "description": "This sets if Wordpress files and database will be deleted",
+              "example": "1",
+              "title": "delete_wordpress_files",
+              "type": "boolean"
+            },
+            "style": "form"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2fa5ecbb_Progress"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>validation_failed</strong>: Triggered when the input send does not pass the validation rule.</note>",
+                              "enum": [
+                                "validation_failed"
+                              ],
+                              "example": "validation_failed",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 422",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Delete site",
+        "tags": [
+          "Web Hosting > Sites > Management"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "web"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "get": {
+        "description": "Returns a site: its name, directory, main FQDN, SSL status, WordPress or site-creator presence and lifecycle dates.",
+        "operationId": "HostingShowSite",
+        "parameters": [
+          {
+            "description": "Hosting identifier",
+            "explode": true,
+            "in": "path",
+            "name": "web_hosting_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Site identifier",
+            "explode": true,
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "ips",
+              "applications",
+              "application_types",
+              "environments",
+              "advanced_params",
+              "urls",
+              "ssl_infos"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2fa5ecbb_Site_1be2e3d3"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>validation_failed</strong>: Triggered when the input send does not pass the validation rule.</note>",
+                              "enum": [
+                                "validation_failed"
+                              ],
+                              "example": "validation_failed",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 422",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Show site",
+        "tags": [
+          "Web Hosting > Sites > Management"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "web"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      },
+      "patch": {
+        "description": "Updates the given site and returns the updated site. The request is refused with `400` when an operation is already running on the site or its hosting.",
+        "operationId": "HostingUpdateSite",
+        "parameters": [
+          {
+            "description": "Hosting identifier",
+            "explode": true,
+            "in": "path",
+            "name": "web_hosting_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "Site identifier",
+            "explode": true,
+            "in": "path",
+            "name": "site_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "style": "simple"
+          },
+          {
+            "description": "*Optional* : Allows loading additional data about a resource, which may include related resources.",
+            "explode": true,
+            "in": "query",
+            "name": "with",
+            "schema": {
+              "type": "string"
+            },
+            "style": "form",
+            "x-values": [
+              "application",
+              "alias",
+              "infos",
+              "certificate",
+              "email",
+              "url",
+              "php",
+              "php_info",
+              "apache",
+              "download",
+              "status",
+              "_php_plus"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "administrator_email": {
+                    "description": "This sets the administrator email",
+                    "example": "admin@domain.com",
+                    "title": "administrator_email",
+                    "type": "string"
+                  },
+                  "apache": {
+                    "description": "Apache modifications",
+                    "properties": {
+                      "auto_prepend_file": {
+                        "description": "A file to automatically prepend to other files",
+                        "example": "prepend.txt",
+                        "title": "auto_prepend_file",
+                        "type": "string"
+                      },
+                      "compress_files": {
+                        "description": "Should apache compress the output files",
+                        "example": "1",
+                        "title": "compress_files",
+                        "type": "boolean"
+                      },
+                      "environment_variables": {
+                        "description": "Apache environment variables",
+                        "items": {
+                          "description": "The sets one apache environment variable",
+                          "properties": {
+                            "name": {
+                              "description": "This sets the environment variable name",
+                              "example": "ENV_var1",
+                              "title": "name",
+                              "type": "string"
+                            },
+                            "value": {
+                              "description": "This sets the environment variable value",
+                              "example": "value_to_set",
+                              "title": "value",
+                              "type": "string"
+                            }
+                          },
+                          "title": "item",
+                          "type": "object"
+                        },
+                        "title": "environment_variables",
+                        "type": "array"
+                      },
+                      "fpm_extensions": {
+                        "description": "FastCGI Process Manager (FPM) files extensions to enable",
+                        "items": {
+                          "description": "FastCGI Process Manager (FPM) extension to enable",
+                          "example": ".php",
+                          "minLength": 1,
+                          "title": "item",
+                          "type": "string"
+                        },
+                        "minItems": 1,
+                        "title": "fpm_extensions",
+                        "type": "array"
+                      },
+                      "google_page_speed": {
+                        "description": "Should apache use google page speed",
+                        "title": "google_page_speed",
+                        "type": "boolean"
+                      },
+                      "max_conn_per_ip": {
+                        "description": "This sets the maximum number of connections from one IP address",
+                        "example": "5",
+                        "maximum": 2147483647,
+                        "minimum": 1,
+                        "title": "max_conn_per_ip",
+                        "type": "integer"
+                      },
+                      "xmlrpc_whitelist": {
+                        "description": "A list of Classless Inter-Domain Routing (CIDR) to whitelist to use Wordpress xmlrpc.php",
+                        "items": {
+                          "description": "A Classless Inter-Domain Routing (CIDR) to whitelist to use Wordpress xmlrpc.php",
+                          "example": "192.168.0.5",
+                          "title": "item",
+                          "type": "string"
+                        },
+                        "title": "xmlrpc_whitelist",
+                        "type": "array"
+                      }
+                    },
+                    "title": "apache",
+                    "type": "object"
+                  },
+                  "default_sender_email": {
+                    "description": "This sets the default sender's email",
+                    "example": "no_reply@domain.com",
+                    "title": "default_sender_email",
+                    "type": "string"
+                  },
+                  "description": {
+                    "description": "This sets the site's description",
+                    "example": "New Site One",
+                    "maxLength": 255,
+                    "nullable": true,
+                    "title": "description",
+                    "type": "string"
+                  },
+                  "directory": {
+                    "description": "This sets the site's directory relative to the hosting's root directory",
+                    "example": "/sites/domain.com",
+                    "maxLength": 255,
+                    "title": "directory",
+                    "type": "string"
+                  },
+                  "php": {
+                    "description": "PHP modifications",
+                    "properties": {
+                      "allow_url_fopen": {
+                        "description": "Allow the function url_fopen to be used",
+                        "title": "allow_url_fopen",
+                        "type": "boolean"
+                      },
+                      "disable_functions": {
+                        "description": "Functions to disable",
+                        "items": {
+                          "description": "Disables the PHP function",
+                          "example": "exec",
+                          "title": "item",
+                          "type": "string"
+                        },
+                        "title": "disable_functions",
+                        "type": "array"
+                      },
+                      "enable_exec": {
+                        "description": "This sets if the function exec should be enabled",
+                        "title": "enable_exec",
+                        "type": "boolean"
+                      },
+                      "mail": {
+                        "description": "This sets if the function mail should be enabled",
+                        "title": "mail",
+                        "type": "boolean"
+                      },
+                      "max_children": {
+                        "description": "This sets the maximum number of child processes",
+                        "example": "5",
+                        "title": "max_children",
+                        "type": "integer"
+                      },
+                      "max_exec_time": {
+                        "description": "This sets the maximum time in seconds a script is allowed to run before it is terminated by the parser.",
+                        "example": "30",
+                        "minimum": 1,
+                        "title": "max_exec_time",
+                        "type": "integer"
+                      },
+                      "max_input_time": {
+                        "description": "This sets the maximum time in seconds a script is allowed to parse input data, like POST and GET.",
+                        "example": "60",
+                        "title": "max_input_time",
+                        "type": "integer"
+                      },
+                      "max_input_vars": {
+                        "description": "This sets the maximum number of input variables",
+                        "example": "50",
+                        "title": "max_input_vars",
+                        "type": "integer"
+                      },
+                      "max_post_size": {
+                        "description": "This sets the maximum file post size in MB",
+                        "example": "300",
+                        "title": "max_post_size",
+                        "type": "integer"
+                      },
+                      "memory_limit": {
+                        "description": "This sets the maximum amount of memory that can be used in MB",
+                        "example": "640",
+                        "minimum": 16,
+                        "title": "memory_limit",
+                        "type": "integer"
+                      },
+                      "prefix_mysql": {
+                        "description": "Should a prefix be applied to MySQL database calls",
+                        "title": "prefix_mysql",
+                        "type": "boolean"
+                      },
+                      "set_time_limit": {
+                        "description": "This sets if a time limit should be used",
+                        "title": "set_time_limit",
+                        "type": "boolean"
+                      },
+                      "unlock_limit": {
+                        "description": "This sets if php limits should be unlocked",
+                        "title": "unlock_limit",
+                        "type": "boolean"
+                      },
+                      "version": {
+                        "description": "This sets the PHP version to use for the site",
+                        "example": "8.0",
+                        "format": "double",
+                        "title": "version",
+                        "type": "number"
+                      }
+                    },
+                    "title": "php",
+                    "type": "object"
+                  }
+                },
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/2fa5ecbb_Site"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>not_authorized</strong>: Triggered when the user is not authorized to access this resource.</note>",
+                              "enum": [
+                                "not_authorized"
+                              ],
+                              "example": "not_authorized",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 401",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>access_denied</strong>: Triggered the user do not have access to this resource.</note>",
+                              "enum": [
+                                "access_denied"
+                              ],
+                              "example": "access_denied",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 403",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>object_not_found</strong>: Triggered when the asked entity is not accessible.</note>",
+                              "enum": [
+                                "object_not_found"
+                              ],
+                              "example": "object_not_found",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 404",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/ErrorResponse"
+                    },
+                    {
+                      "properties": {
+                        "error": {
+                          "properties": {
+                            "code": {
+                              "description": "The error code returned, the <strong>description</strong> add details relative to this code.<note><strong>validation_failed</strong>: Triggered when the input send does not pass the validation rule.</note>",
+                              "enum": [
+                                "validation_failed"
+                              ],
+                              "example": "validation_failed",
+                              "type": "string"
+                            },
+                            "description": {
+                              "description": "More details about the error",
+                              "example": "Something wrong, additional information about the error code",
+                              "type": "string"
+                            }
+                          },
+                          "title": "The error returned when the http code is 422",
+                          "type": "object"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Update site",
+        "tags": [
+          "Web Hosting > Sites > Management"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "web"
+        ],
+        "x-version": 1,
+        "x-visible": true
+      }
+    }
+  }
 }
