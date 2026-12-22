@@ -7610,6 +7610,22 @@
         ],
         "type": "string"
       },
+      "order.catalog.formatted.baremetalServers.BandwidthOption": {
+        "description": "Public or private bandwidth option of a bare-metal server",
+        "properties": {
+          "mbps": {
+            "description": "Bandwidth in Mbps. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "planCode": {
+            "description": "Plan code of the option in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "order.catalog.formatted.baremetalServers.CPUDetails": {
         "description": "Structured CPU characteristics of a server",
         "properties": {
@@ -7654,6 +7670,112 @@
             "description": "Number of threads",
             "readOnly": true,
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.baremetalServers.Configuration": {
+        "description": "Cheapest configuration of a bare-metal server matching the filters, with the options it orders and its price",
+        "properties": {
+          "availability": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.AvailabilityEnum"
+              }
+            ],
+            "description": "Best availability of the configuration across its datacenters. Null when the availability data cannot be read.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "bandwidth": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.BandwidthOption"
+              }
+            ],
+            "description": "Public bandwidth option of the configuration. Null when the server has no public bandwidth option.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "datacenters": {
+            "description": "Datacenters where the configuration is in stock. Without stock, the datacenters of the plan that match the datacenter filter. When empty, the plan serves none of the requested datacenters.",
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "memory": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.MemoryOption"
+              }
+            ],
+            "description": "Memory option of the configuration. Null when the server has no memory option.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "orderedPlanCode": {
+            "description": "Plan code to order. It is the plan of a datacenter (for example 24hci-a2-v2-sgp) when the datacenter filter selects one, else the base plan.",
+            "readOnly": true,
+            "type": "string"
+          },
+          "planCode": {
+            "description": "Base plan code of the server",
+            "readOnly": true,
+            "type": "string"
+          },
+          "price": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.ServerPrice"
+              }
+            ],
+            "description": "Price of the server with the options of the configuration",
+            "readOnly": true
+          },
+          "storage": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.StorageOption"
+              }
+            ],
+            "description": "Storage option of the configuration. Null when the server has no storage option.",
+            "nullable": true,
+            "readOnly": true
+          },
+          "vrack": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.BandwidthOption"
+              }
+            ],
+            "description": "Private bandwidth (vRack) option of the configuration. Null when the server has no private bandwidth option.",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.baremetalServers.ConfigurationList": {
+        "description": "Cheapest configurations of the public bare-metal dedicated servers matching the filters",
+        "properties": {
+          "configurations": {
+            "description": "One configuration per server, in the order of the requested plan codes, else by plan code. When empty, no server matches the filters.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.Configuration"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "display": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.PriceDisplay"
+              }
+            ],
+            "description": "How the subsidiary's prices are put forward on the website",
+            "readOnly": true
           }
         },
         "type": "object"
@@ -7788,6 +7910,22 @@
             "description": "Number of GPUs",
             "readOnly": true,
             "type": "integer"
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.baremetalServers.MemoryOption": {
+        "description": "Memory option of a bare-metal server",
+        "properties": {
+          "gb": {
+            "description": "Memory size in GB. Zero when the catalog does not give it.",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "planCode": {
+            "description": "Plan code of the option in the order catalog",
+            "readOnly": true,
+            "type": "string"
           }
         },
         "type": "object"
@@ -8440,6 +8578,32 @@
             ],
             "description": "Storage type (e.g. SSD NVMe, HDD SATA)",
             "readOnly": true
+          }
+        },
+        "type": "object"
+      },
+      "order.catalog.formatted.baremetalServers.StorageOption": {
+        "description": "Storage option of a bare-metal server",
+        "properties": {
+          "disks": {
+            "description": "Drives of the option. Null when the catalog does not describe them.",
+            "items": {
+              "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.DiskDetails"
+            },
+            "nullable": true,
+            "readOnly": true,
+            "type": "array"
+          },
+          "planCode": {
+            "description": "Plan code of the option in the order catalog",
+            "readOnly": true,
+            "type": "string"
+          },
+          "raid": {
+            "description": "RAID of the storage as the catalog names it, for example Hard RAID or Soft RAID. Null when the storage has no RAID.",
+            "nullable": true,
+            "readOnly": true,
+            "type": "string"
           }
         },
         "type": "object"
@@ -40364,6 +40528,154 @@
           }
         },
         "summary": "List the servers of the public bare-metal catalog for a subsidiary",
+        "x-badges": [
+          {
+            "color": "green",
+            "label": "Stable production version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Product Catalog",
+            "Bare Metal Cloud",
+            "Dedicated Servers"
+          ]
+        ]
+      }
+    },
+    "/order/catalog/formatted/baremetalServers/configurations": {
+      "get": {
+        "description": "Returns the cheapest configuration of each public bare-metal dedicated server of a subsidiary that matches the memory, storage, public bandwidth and private bandwidth filters. Each configuration gives the options it orders, the plan code to order, its availability, its datacenters and its monthly price with these options. A configuration in stock comes before a cheaper one out of stock. Without a memory or storage filter, the cheapest memory and storage in stock are taken, or the default ones when none is in stock. Without a bandwidth filter, the default bandwidth option is taken. A server with no option matching the filters is left out. Supports a plan code filter and a datacenter filter. Formatted prices follow the website's typography for the subsidiary.",
+        "operationId": "getOrderCatalogFormattedBaremetalServersConfigurations",
+        "parameters": [
+          {
+            "description": "Datacenter codes of the catalog, for example gra or sgp. They select the plan of a datacenter to price and limit the availability to these datacenters. Repeat the parameter for multiple values.",
+            "in": "query",
+            "name": "datacenters",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "Largest capacity of one storage drive in GB",
+            "in": "query",
+            "name": "diskMax",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Smallest capacity of one storage drive in GB",
+            "in": "query",
+            "name": "diskMin",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "description": "Largest memory in GB",
+            "in": "query",
+            "name": "memoryMax",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Smallest memory in GB",
+            "in": "query",
+            "name": "memoryMin",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "OVHcloud subsidiary targeted",
+            "in": "query",
+            "name": "ovhSubsidiary",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/nichandle.OvhSubsidiaryEnum"
+            }
+          },
+          {
+            "description": "Base plan codes of the servers to configure, comma-separated, at most 100 (for example 24adv01-v3,25rise01), matched case-insensitively. When omitted, every server is configured.",
+            "in": "query",
+            "name": "planCodes",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Largest private bandwidth (vRack) in Mbps",
+            "in": "query",
+            "name": "privateBwMax",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Smallest private bandwidth (vRack) in Mbps",
+            "in": "query",
+            "name": "privateBwMin",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Largest public bandwidth in Mbps",
+            "in": "query",
+            "name": "publicBwMax",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Smallest public bandwidth in Mbps",
+            "in": "query",
+            "name": "publicBwMin",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Interfaces of the storage drives, for example NVMe, SAS or SATA, matched case-insensitively. Repeat the parameter for multiple values.",
+            "in": "query",
+            "name": "storageInterfaces",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          },
+          {
+            "description": "RAID of the storage, for example Hard RAID or Soft RAID, matched case-insensitively. A dash can replace the space. Repeat the parameter for multiple values.",
+            "in": "query",
+            "name": "storageRaids",
+            "schema": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/order.catalog.formatted.baremetalServers.ConfigurationList"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "summary": "Get the cheapest configuration of each public bare-metal dedicated server matching memory, storage and bandwidth filters",
         "x-badges": [
           {
             "color": "green",
