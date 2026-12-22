@@ -658,6 +658,26 @@
           "subject_alternative_name"
         ]
       },
+      "scaleway.lb.v1.FailoverGroup": {
+        "properties": {
+          "ipam_id": {
+            "description": "ID of the ipam which can be moved between the load balancers for failover.",
+            "type": "string"
+          },
+          "lbs": {
+            "description": "List of Load Balancers that are part of the group in which the ipam can move.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.lb.v1.LbPeer"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "ipam_id",
+          "lbs"
+        ]
+      },
       "scaleway.lb.v1.ForwardPortAlgorithm": {
         "default": "roundrobin",
         "enum": [
@@ -1140,6 +1160,24 @@
           "srn"
         ]
       },
+      "scaleway.lb.v1.IpamIP": {
+        "properties": {
+          "id": {
+            "description": "IPAM IP ID. (UUID format)",
+            "example": "6170692e-7363-616c-6577-61792e636f6d",
+            "type": "string"
+          },
+          "ip_address": {
+            "description": "Actual IP address.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "id",
+          "ip_address"
+        ]
+      },
       "scaleway.lb.v1.Lb": {
         "properties": {
           "backend_count": {
@@ -1180,6 +1218,13 @@
             "description": "List of IP addresses attached to the Load Balancer.",
             "items": {
               "$ref": "#/components/schemas/scaleway.lb.v1.Ip"
+            },
+            "type": "array"
+          },
+          "ipam_ips": {
+            "description": "List of public IPAM IP addresses attached to the Load Balancer.",
+            "items": {
+              "$ref": "#/components/schemas/scaleway.lb.v1.IpamIP"
             },
             "type": "array"
           },
@@ -1262,6 +1307,7 @@
           "organization_id",
           "project_id",
           "ip",
+          "ipam_ips",
           "tags",
           "frontend_count",
           "backend_count",
@@ -1293,6 +1339,28 @@
           "deleting"
         ],
         "type": "string"
+      },
+      "scaleway.lb.v1.LbPeer": {
+        "properties": {
+          "active": {
+            "description": "Specifies if the Load Balancer is currently bearing the ip of the group.",
+            "type": "boolean"
+          },
+          "lb_id": {
+            "description": "ID of the Load Balancer.",
+            "type": "string"
+          },
+          "lb_zone": {
+            "description": "Availability Zone of the Load Balancer.",
+            "type": "string"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "lb_id",
+          "lb_zone",
+          "active"
+        ]
       },
       "scaleway.lb.v1.LbStats": {
         "properties": {
@@ -1480,6 +1548,33 @@
         "type": "object",
         "x-properties-order": [
           "certificates",
+          "total_count"
+        ]
+      },
+      "scaleway.lb.v1.ListFailoverGroupsRequest.OrderBy": {
+        "default": "created_at_asc",
+        "enum": [
+          "created_at_asc",
+          "created_at_desc"
+        ],
+        "type": "string"
+      },
+      "scaleway.lb.v1.ListFailoverGroupsResponse": {
+        "properties": {
+          "failover_groups": {
+            "items": {
+              "$ref": "#/components/schemas/scaleway.lb.v1.FailoverGroup"
+            },
+            "type": "array"
+          },
+          "total_count": {
+            "format": "uint64",
+            "type": "integer"
+          }
+        },
+        "type": "object",
+        "x-properties-order": [
+          "failover_groups",
           "total_count"
         ]
       },
@@ -3215,6 +3310,105 @@
         ]
       }
     },
+    "/lb/v1/zones/{zone}/failover-groups": {
+      "get": {
+        "description": "List failover groups for Load Balancers which share regional IPAM IP addresses.",
+        "operationId": "ListFailoverGroups",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Sort order of failover groups in the response.",
+            "in": "query",
+            "name": "order_by",
+            "schema": {
+              "$ref": "#/components/schemas/scaleway.lb.v1.ListFailoverGroupsRequest.OrderBy"
+            }
+          },
+          {
+            "description": "The page number to return, from the paginated results.",
+            "in": "query",
+            "name": "page",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Number of groups to return.",
+            "in": "query",
+            "name": "page_size",
+            "schema": {
+              "format": "uint32",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Scaleway Project ID to filter for.",
+            "in": "query",
+            "name": "project_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Load Balancer ID to filter for.",
+            "in": "query",
+            "name": "lb_id",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Ipam ID to filter for.",
+            "in": "query",
+            "name": "ipam_id",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.lb.v1.ListFailoverGroupsResponse"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "List LBs failover groups",
+        "tags": [
+          "Failover Groups"
+        ]
+      }
+    },
     "/lb/v1/zones/{zone}/frontends/{frontend_id}": {
       "delete": {
         "description": "Delete a given frontend, specified by its frontend ID. This action is irreversible and cannot be undone.",
@@ -4565,6 +4759,16 @@
                     },
                     "type": "array"
                   },
+                  "ipam_ip_ids": {
+                    "description": "List of IPAM IP IDs to attach to the Load Balancer. (UUID format)",
+                    "example": [
+                      "6170692e-7363-616c-6577-61792e636f6d"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
                   "name": {
                     "description": "Name for the Load Balancer.",
                     "type": "string"
@@ -4615,6 +4819,7 @@
                   "assign_flexible_ip",
                   "assign_flexible_ipv6",
                   "ip_ids",
+                  "ipam_ip_ids",
                   "tags",
                   "type",
                   "ssl_compatibility_level"
@@ -4852,6 +5057,91 @@
           }
         ],
         "summary": "Update a Load Balancer",
+        "tags": [
+          "Load Balancer"
+        ]
+      }
+    },
+    "/lb/v1/zones/{zone}/lbs/{lb_id}/attach-ipam-ip": {
+      "post": {
+        "description": "Attach one or several public IPAM IP addresses to a given Load Balancer, specified by its Load Balancer ID. The attached IPAM IP addresses are used for the public traffic of the Load Balancer. Note that you can attach the same regional IP to several LBs (max. 1 per zone) for cross-zone fail-over.",
+        "operationId": "AttachIpamIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Load Balancer ID.",
+            "in": "path",
+            "name": "lb_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ipam_ip_ids": {
+                    "description": "ID of an IPAM IP address to attach to the Load Balancer. (UUID format)",
+                    "example": [
+                      "6170692e-7363-616c-6577-61792e636f6d"
+                    ],
+                    "items": {
+                      "type": "string"
+                    },
+                    "type": "array"
+                  }
+                },
+                "required": [
+                  "ipam_ip_ids"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "ipam_ip_ids"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/scaleway.lb.v1.Lb"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ],
+        "summary": "Attach a public IPAM IP address to a Load Balancer",
         "tags": [
           "Load Balancer"
         ]
@@ -5909,6 +6199,73 @@
         ]
       }
     },
+    "/lb/v1/zones/{zone}/lbs/{lb_id}/move-ipam": {
+      "post": {
+        "operationId": "MoveIpamRegionalIP",
+        "parameters": [
+          {
+            "description": "The zone you want to target",
+            "in": "path",
+            "name": "zone",
+            "required": true,
+            "schema": {
+              "enum": [
+                "fr-par-1",
+                "fr-par-2",
+                "nl-ams-1",
+                "nl-ams-2",
+                "nl-ams-3",
+                "pl-waw-1",
+                "pl-waw-2",
+                "pl-waw-3"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Load Balancer ID.",
+            "in": "path",
+            "name": "lb_id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ipam_id": {
+                    "description": "Ipam ID.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ipam_id"
+                ],
+                "type": "object",
+                "x-properties-order": [
+                  "ipam_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "scaleway": []
+          }
+        ]
+      }
+    },
     "/lb/v1/zones/{zone}/lbs/{lb_id}/private-networks": {
       "get": {
         "description": "List the Private Networks attached to a given Load Balancer, specified by its Load Balancer ID. The response is an array of Private Network objects, giving information including the status, configuration, name and creation date of each Private Network.",
@@ -6819,6 +7176,10 @@
     {
       "description": "The Private Network object. It represents Scaleway Private Networks which can be attached to/detached from a Load Balancer. Use this endpoint to list the Private Networks attached to a Load Balancer, and to attach/detach a Load Balancer to/from a Private Network. To create new Private Networks, use the dedicated [Private Networks API](https://www.scaleway.com/en/developers/api/vpc/).",
       "name": "Private Networks"
+    },
+    {
+      "description": "The Load Balancer failover group object. It represents a set of Load Balancers sharing a regional IPAM IP address, so traffic can fail over across zones. Use this endpoint to list failover groups.",
+      "name": "Failover Groups"
     }
   ]
 }
