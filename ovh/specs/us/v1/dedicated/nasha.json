@@ -428,6 +428,141 @@
         },
         "type": "object"
       },
+      "dedicated.storage.Migration": {
+        "description": "The migration of a NAS-HA to a new server, planned by OVHcloud",
+        "properties": {
+          "canReschedule": {
+            "description": "True if the maintenance date can be rescheduled",
+            "type": "boolean"
+          },
+          "migrationDate": {
+            "description": "Maintenance date: the NAS-HA is read only for a few minutes, then moved to the new server",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "phase": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.MigrationPhase"
+              }
+            ],
+            "description": "Current phase of the migration"
+          },
+          "phaseIndex": {
+            "description": "Position of the current phase in phases, from 1",
+            "type": "integer"
+          },
+          "phases": {
+            "description": "All the phases of the migration, in order",
+            "items": {
+              "$ref": "#/components/schemas/dedicated.storage.MigrationPhase"
+            },
+            "type": "array"
+          },
+          "progress": {
+            "description": "Progress of the migration, in %",
+            "type": "integer"
+          },
+          "rescheduleWindow": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.MigrationRescheduleWindow"
+              }
+            ],
+            "description": "Where the new maintenance date must be when rescheduling"
+          },
+          "status": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.MigrationStatusEnum"
+              }
+            ],
+            "description": "Status of the migration"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.storage.MigrationPhase": {
+        "description": "A phase of the migration of a NAS-HA",
+        "properties": {
+          "code": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.MigrationPhaseCodeEnum"
+              }
+            ],
+            "description": "Code of the phase"
+          },
+          "label": {
+            "description": "Description of the phase",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.storage.MigrationPhaseCodeEnum": {
+        "description": "Code of a phase of the migration of a NAS-HA",
+        "enum": [
+          "dataCopy",
+          "done",
+          "finalSync",
+          "preSync",
+          "preparation",
+          "readOnly",
+          "restart",
+          "switch",
+          "waitingMaintenance"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.MigrationRescheduleWindow": {
+        "description": "Where the new maintenance date of a migration must be",
+        "properties": {
+          "from": {
+            "description": "Start of the allowed slots in the week, in the time zone, as \"<day> HH:MM\" (e.g. \"monday 06:00\")",
+            "type": "string"
+          },
+          "latest": {
+            "description": "The new maintenance date cannot be after this date (the initial maintenance date)",
+            "format": "date-time",
+            "nullable": true,
+            "type": "string"
+          },
+          "timezone": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/dedicated.storage.MigrationTimezoneEnum"
+              }
+            ],
+            "description": "Time zone of from and to",
+            "nullable": true
+          },
+          "to": {
+            "description": "End of the allowed slots in the week, in the time zone, as \"<day> HH:MM\" (e.g. \"friday 24:00\")",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "dedicated.storage.MigrationStatusEnum": {
+        "description": "Status of the migration of a NAS-HA",
+        "enum": [
+          "cancelled",
+          "done",
+          "error",
+          "inProgress"
+        ],
+        "type": "string"
+      },
+      "dedicated.storage.MigrationTimezoneEnum": {
+        "description": "Time zone of the migration of a NAS-HA",
+        "enum": [
+          "America/Montreal",
+          "Europe/Paris"
+        ],
+        "type": "string"
+      },
       "dedicated.storage.NasUsageTypeEnum": {
         "description": "Available types for NAS usage",
         "enum": [
@@ -1193,6 +1328,125 @@
         "x-iam-actions": [
           {
             "name": "nasHA:apiovh:metricsToken/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/migration": {
+      "get": {
+        "description": "Get the migration of the NAS-HA. Returns the migration of the NAS-HA to a new server planned by OVHcloud: its status, progress, maintenance date, and whether and until when it can be rescheduled. When no migration has been planned, the call returns an error.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/dedicated.storage.Migration"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Get the migration of the NAS-HA",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@20"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:migration/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/dedicated/nasha/{serviceName}/migrationReschedule": {
+      "post": {
+        "description": "Reschedule the migration of the NAS-HA planned by OVHcloud: moves its maintenance date, as many times as needed, at least 2 hours in the future, from Monday 06:00 to Friday 24:00 in the time zone of the migration (rescheduleWindow of GET /migration), and not after the initial maintenance date. It is possible until the migration starts. To move it after the initial maintenance date, contact the support.",
+        "parameters": [
+          {
+            "description": "The internal name of your storage",
+            "in": "path",
+            "name": "serviceName",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "migrationDate": {
+                    "description": "New maintenance date of the migration, at least 2 hours in the future",
+                    "format": "date-time",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "migrationDate"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Reschedule the migration of the NAS-HA planned by OVHcloud: moves its maintenance date, as many times as needed, at least 2 hours in the future, from Monday 06:00 to Friday 24:00 in the time zone of the migration (rescheduleWindow of GET /migration), and not after the initial maintenance date",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Storage & Backup",
+            "File Storage",
+            "NAS-HA@@@40"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "nasHA:apiovh:migrationReschedule",
             "required": true
           }
         ]
