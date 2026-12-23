@@ -1442,6 +1442,54 @@
         },
         "type": "object"
       },
+      "services.contacts.ContactChangeRequest": {
+        "description": "Contact change request",
+        "properties": {
+          "admin": {
+            "description": "List of accounts you want to be considered as 'admin' of the service",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "billing": {
+            "description": "List of accounts you want to be considered as 'billing' contact",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "technical": {
+            "description": "List of accounts you want to be considered as 'technical' contact",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "admin",
+          "billing",
+          "technical"
+        ],
+        "type": "object"
+      },
+      "services.contacts.Task": {
+        "description": "Contact change task",
+        "properties": {
+          "id": {
+            "description": "Unique identifier of the Task",
+            "readOnly": true,
+            "type": "integer"
+          },
+          "route": {
+            "description": "Computed API route to fetch and manage the Task created",
+            "readOnly": true,
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "services.expanded.Billing": {
         "description": "Billing information of the service",
         "properties": {
@@ -4665,6 +4713,67 @@
         "x-iam-actions": [
           {
             "name": "account:apiovh:services/consumption/history/element/get",
+            "required": true
+          }
+        ]
+      }
+    },
+    "/services/{serviceId}/contacts": {
+      "put": {
+        "operationId": "editServicesContacts",
+        "parameters": [
+          {
+            "description": "Service ID",
+            "in": "path",
+            "name": "serviceId",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/services.contacts.ContactChangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/services.contacts.Task"
+                }
+              }
+            },
+            "description": "successful operation"
+          }
+        },
+        "security": [
+          {
+            "oAuth2AuthCode": []
+          }
+        ],
+        "summary": "Update service contacts",
+        "x-badges": [
+          {
+            "color": "blue",
+            "label": "Beta version"
+          }
+        ],
+        "x-developer-hub-navigation": [
+          [
+            "Subscriptions"
+          ]
+        ],
+        "x-iam-actions": [
+          {
+            "name": "account:apiovh:services/contacts/edit",
             "required": true
           }
         ]
