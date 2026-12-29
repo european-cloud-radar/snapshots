@@ -3240,6 +3240,14 @@
             "type": "string",
             "x-optional": true
           },
+          "labels": {
+            "items": {
+              "$ref": "#/components/schemas/1527df96_Label"
+            },
+            "title": "labels",
+            "type": "array",
+            "x-optional": true
+          },
           "media_count": {
             "description": "The total count of media associated with the Mixtape",
             "example": 5,
@@ -5604,22 +5612,6 @@
         "type": "object",
         "x-ref": "Tag"
       },
-      "1527df96_Temporarytopic": {
-        "properties": {
-          "topic": {
-            "description": "MQTT topic to subscribe to for the channel realtime events",
-            "example": "vod.tmp.2f0a1c9e-8b47-4d2a-9c11-7e5f0a3d6b84",
-            "title": "topic",
-            "type": "string"
-          }
-        },
-        "required": [
-          "topic"
-        ],
-        "title": "Temporary topic",
-        "type": "object",
-        "x-ref": "Temporarytopic"
-      },
       "1527df96_Thumbnail": {
         "properties": {
           "checksum": {
@@ -7783,6 +7775,93 @@
           }
         ],
         "summary": "Move file(s).",
+        "tags": [
+          "V3 > Filesystem"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/vod/channels/{channel}/browse/rename": {
+      "put": {
+        "description": "Renames the single targeted file's underlying media or folder and returns the refreshed file.",
+        "operationId": "VODRenameAFileV2",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "channel",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "files": {
+                    "description": "A list of items, (either comma separated or as an array) (no duplicates) with the following rules: <note><bold>1</bold>: Identifier of an existing Bvf</note>",
+                    "example": "1jhvl2upwoctc,1jhvl2upwoctc,1jhvl2upwoctc",
+                    "title": "files",
+                    "type": "string"
+                  },
+                  "name": {
+                    "description": "a string free of XSS payloads",
+                    "example": "\"Hello World\"",
+                    "maxLength": 255,
+                    "title": "name",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "files",
+                  "name"
+                ],
+                "title": "Request body",
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    },
+                    {
+                      "properties": {
+                        "data": {
+                          "$ref": "#/components/schemas/1527df96_File"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "Rename a file.",
         "tags": [
           "V3 > Filesystem"
         ],
@@ -11777,6 +11856,44 @@
                     "title": "description",
                     "type": "string"
                   },
+                  "labels": {
+                    "description": "The {name} labels (attached, never stripped by an update)",
+                    "items": {
+                      "description": "Allowed array or object keys",
+                      "properties": {
+                        "name": {
+                          "description": "a string free of XSS payloads",
+                          "example": "\"Hello World\"",
+                          "maxLength": 255,
+                          "title": "name",
+                          "type": "string"
+                        },
+                        "options": {
+                          "description": "Allowed array or object keys",
+                          "nullable": true,
+                          "properties": {
+                            "color": {
+                              "description": "Hexadecimal color code (with or without the leading #)",
+                              "example": "#FFCC00",
+                              "title": "color",
+                              "type": "string"
+                            }
+                          },
+                          "title": "options",
+                          "type": "object"
+                        }
+                      },
+                      "required": [
+                        "name"
+                      ],
+                      "title": "item",
+                      "type": "object"
+                    },
+                    "maxItems": 20,
+                    "nullable": true,
+                    "title": "labels",
+                    "type": "array"
+                  },
                   "mixtapes": {
                     "description": "A list of items, (either comma separated or as an array) (no duplicates) with the following rules: <note><bold>1</bold>: Identifier of an existing Mixtape</note>",
                     "example": "1jhvl2upwoctc,1jhvl2upwoctc,1jhvl2upwoctc",
@@ -13020,64 +13137,6 @@
           }
         ],
         "x-paginable": true,
-        "x-scopes": [
-          "vod"
-        ],
-        "x-version": 2,
-        "x-visible": true
-      }
-    },
-    "/2/vod/channels/{channel}/topics": {
-      "post": {
-        "description": "Returns the temporary topic of the realtime (rps/MQTT) channel: a\ndedicated MQTT topic `vod.tmp.<token>` whose `<token>` suffix is a\nlong, non-guessable UUIDv4 serving as its secret name, on which every\nrealtime event of the channel is delivered.\n\nHow it works:\n1. The client calls this endpoint for a channel it is authorized on.\n2. When the channel already holds a live temporary topic, it is returned\nas is (its 24h sliding TTL is renewed); otherwise the backend\ngenerates an unguessable UUIDv4 `token` and registers it against\nthe channel.\n3. The client subscribes (MQTT) to the returned `topic`\n(`vod.tmp.<token>`) and receives every channel event there.\n\nTokens idle-expire after 24h: every dispatch delivering through the\ntopic silently renews it, so an actively delivering topic never\nexpires and a disconnected client's topic vanishes a day after its\nlast event.\n\nThis is the only way to consume realtime events: events are never\npublished on the permanent channel topic; the temporary topic is the\nsole delivery path, reachable only by clients holding the token the\nbackend handed out.",
-        "operationId": "VODGetOrOpenATemporaryRealtimeTopicV2",
-        "parameters": [
-          {
-            "explode": true,
-            "in": "path",
-            "name": "channel",
-            "required": true,
-            "schema": {
-              "type": "string"
-            },
-            "style": "simple"
-          }
-        ],
-        "responses": {
-          "201": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "allOf": [
-                    {
-                      "$ref": "#/components/schemas/Response"
-                    },
-                    {
-                      "properties": {
-                        "data": {
-                          "$ref": "#/components/schemas/1527df96_Temporarytopic"
-                        }
-                      },
-                      "type": "object"
-                    }
-                  ]
-                }
-              }
-            },
-            "description": "Created"
-          }
-        },
-        "security": [
-          {
-            "bearerAuth": []
-          }
-        ],
-        "summary": "Get or open a temporary realtime topic.",
-        "tags": [
-          "V3 > Topics"
-        ],
-        "x-auth-user": true,
-        "x-badges": [],
         "x-scopes": [
           "vod"
         ],
@@ -14404,14 +14463,8 @@
                   "configuration": {
                     "description": "FolderConfiguration",
                     "nullable": true,
-                    "properties": {
-                      "read_only": {
-                        "title": "read_only",
-                        "type": "string"
-                      }
-                    },
                     "title": "configuration",
-                    "type": "object"
+                    "type": "string"
                   },
                   "description": {
                     "description": "a string free of XSS payloads",
@@ -14492,6 +14545,13 @@
                     "example": "true",
                     "title": "key_restricted",
                     "type": "boolean"
+                  },
+                  "name": {
+                    "description": "A valid filename without any file system reserved or control characters",
+                    "example": "filename-with_special(chars)",
+                    "maxLength": 255,
+                    "title": "name",
+                    "type": "string"
                   },
                   "password": {
                     "description": "a simple string",
@@ -22548,6 +22608,57 @@
         "x-visible": true
       }
     },
+    "/2/vod/res/mixtapes/{mixtape}.{format}": {
+      "get": {
+        "description": "Render the mixtape image inline directly in the user browser.\nIf the mixtape has no image, a 404 error is returned.",
+        "operationId": "VODDisplayMixtapeImageV2",
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "format",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "path",
+            "name": "mixtape",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Display mixtape image.",
+        "tags": [
+          "V3 > Resources"
+        ],
+        "x-badges": [],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
     "/2/vod/res/players/{player}.{image}.{format}": {
       "get": {
         "description": "Render the player image inline directly in the user browser.\nIf the player has no image, a 404 error is returned.",
@@ -22782,7 +22893,7 @@
     },
     "/2/vod/res/subtitles/{subtitle}.{format}": {
       "get": {
-        "description": "Render the subtitle in the requested format.",
+        "description": "Render the subtitle in the requested format.\nUnpublished subtitles or medias are only served through a signed url:\nwithout a valid one, a 404 error is returned.",
         "operationId": "VODRenderSubtitleV2",
         "parameters": [
           {
@@ -26160,6 +26271,98 @@
         "summary": "Show thumbnail details.",
         "tags": [
           "V3 > Thumbnail"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/vod/topics": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "Others/Others"
+        ],
+        "x-auth-user": true,
+        "x-badges": [],
+        "x-scopes": [
+          "vod"
+        ],
+        "x-version": 2,
+        "x-visible": true
+      }
+    },
+    "/2/vod/topics/{family}/{identity}": {
+      "post": {
+        "parameters": [
+          {
+            "explode": true,
+            "in": "path",
+            "name": "family",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          },
+          {
+            "explode": true,
+            "in": "path",
+            "name": "identity",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "style": "simple"
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Response"
+                    }
+                  ]
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "tags": [
+          "Others/Others"
         ],
         "x-auth-user": true,
         "x-badges": [],
